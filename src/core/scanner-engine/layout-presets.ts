@@ -97,6 +97,20 @@ function clampBox(box: NormalizedBox): NormalizedBox {
   };
 }
 
+export function detectPresetFromImageDimensions(
+  width: number,
+  height: number,
+): DevicePresetId {
+  if (width <= 0 || height <= 0) return 'ipad_landscape';
+  const ratio = Math.max(width, height) / Math.min(width, height);
+  // iPad 4:3 (1.33), iPad Air/Pro 10:7 (1.43), iPad Mini 3:2 (1.50)
+  if (ratio <= 1.6) return 'ipad_landscape';
+  // Màn hình 16:10 (1.60+) & 16:9 (1.78)
+  if (ratio <= 1.92) return 'wide_16_9';
+  // Điện thoại màn hình dài 19.5:9 (2.16), 20:9 (2.22), 21:9 (2.33)
+  return 'phone_tall';
+}
+
 export function createDefaultCalibration(
   presetId: DevicePresetId,
   screenMode: ScanScreenMode,

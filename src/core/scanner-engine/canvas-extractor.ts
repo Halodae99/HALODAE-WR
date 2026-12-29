@@ -1,9 +1,15 @@
 import type {
   ChampionVisualFingerprint,
+  DevicePresetId,
   GridCalibration,
+  ScanScreenMode,
   ScreenshotScanResult,
 } from '../types/scanner.ts';
-import { computeSlotBoxes } from './layout-presets.ts';
+import {
+  computeSlotBoxes,
+  createDefaultCalibration,
+  detectPresetFromImageDimensions,
+} from './layout-presets.ts';
 import { analyzeExtractedSlotVectors } from './index.ts';
 
 const MAX_CANVAS_WIDTH = 1280;
@@ -80,11 +86,28 @@ function extractCenterRgb8x8(
 
 export async function scanScreenshotFileLocally(params: {
   file: Blob;
-  calibration: GridCalibration;
+  calibration?: GridCalibration;
+  screenMode?: ScanScreenMode;
+  resolveSavedCalibration?: (
+    presetId: DevicePresetId,
+    screenMode: ScanScreenMode,
+  ) => GridCalibration | null;
   fingerprints: ChampionVisualFingerprint[];
-}): Promise<ScreenshotScanResult> {
-  const { file, calibration, fingerprints } = params;
+}): Promise<{ result: ScreenshotScanResult; usedCalibration: GridCalibration }> {
+  const {
+    file,
+    calibration,
+    screenMode = calibration?.screenMode ?? 'scoreboard',
+    resolveSavedCalibration,
+    fingerprints,
+  } = params;
   const { canvas, origWidth, origHeight } = await loadImageToCanvas(file);
+
+  const detectedPreset = detectPresetFromImageDimensions(origWidth, origHeight);
+  const usedCalibration: GridCalibration =
+    calibration ??
+    resolveSavedCalibration?.(detectedPreset, screenMode) ??
+    createDefaultCalibration(detectedPreset, screenMode);
 
   const sampleCanvas = document.createElement('canvas');
   sampleCanvas.width = GRID_SIZE;
@@ -97,7 +120,7 @@ export async function scanScreenshotFileLocally(params: {
   }
 
   try {
-    const layout = computeSlotBoxes(calibration);
+    const layout = computeSlotBoxes(usedCalibration);
     const allyVectors = layout.allyBoxes.map((b) =>
       extractCenterRgb8x8(canvas, b, sampleCanvas, sampleCtx),
     );
@@ -105,15 +128,17 @@ export async function scanScreenshotFileLocally(params: {
       extractCenterRgb8x8(canvas, b, sampleCanvas, sampleCtx),
     );
 
-    return analyzeExtractedSlotVectors({
+    const result = analyzeExtractedSlotVectors({
       allyVectors,
       enemyVectors,
       fingerprints,
-      screenMode: calibration.screenMode,
-      presetId: calibration.presetId,
+      screenMode: usedCalibration.screenMode,
+      presetId: usedCalibration.presetId,
       imageWidth: origWidth,
       imageHeight: origHeight,
     });
+
+    return { result, usedCalibration };
   } finally {
     // Giải phóng RAM trên Safari iPadOS ngay lập tức (V4)
     canvas.width = 0;

@@ -40,8 +40,14 @@ interface ScreenshotScannerPanelProps {
   ) => void;
 }
 
+const PRESET_SHORT_VI: Record<DevicePresetId, string> = {
+  ipad_landscape: 'iPad (4:3 / 10:7)',
+  wide_16_9: 'Màn hình 16:9 / PC',
+  phone_tall: 'Điện thoại màn hình dài',
+};
+
 const PRESET_LABELS: Array<{ id: DevicePresetId; label: string }> = [
-  { id: 'ipad_landscape', label: 'iPad ngang (Mặc định)' },
+  { id: 'ipad_landscape', label: 'iPad (4:3 / 10:7)' },
   { id: 'wide_16_9', label: 'Màn hình 16:9 / PC' },
   { id: 'phone_tall', label: 'Điện thoại dài' },
 ];
@@ -91,7 +97,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     setCalibration(saved ?? createDefaultCalibration(presetId, screenMode));
   }, [presetId, screenMode]);
 
-  const runScan = async (file: Blob, cal: GridCalibration) => {
+  const runScan = async (file: Blob, manualCal?: GridCalibration) => {
     if (!visualFingerprints || visualFingerprints.champions.length === 0) {
       setErrorVi('Chưa tải xong kho dấu vân tay 144 tướng. Hãy tải lại trang.');
       return;
@@ -99,14 +105,18 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     setScanning(true);
     setErrorVi(null);
     try {
-      const res = await scanScreenshotFileLocally({
+      const { result: res, usedCalibration } = await scanScreenshotFileLocally({
         file,
-        calibration: cal,
+        calibration: manualCal,
+        screenMode,
+        resolveSavedCalibration: (p, m) => getSavedCalibration(window.localStorage, p, m),
         fingerprints: visualFingerprints.champions,
       });
+      setPresetId(usedCalibration.presetId);
+      setCalibration(usedCalibration);
       setScanResult(res);
       if (res.shouldAutoApply) {
-        onScanApplied({ result: res, calibration: cal });
+        onScanApplied({ result: res, calibration: usedCalibration });
       }
     } catch (err) {
       setErrorVi(
@@ -122,7 +132,8 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     const url = URL.createObjectURL(file);
     setImageFile(file);
     setPreviewUrl(url);
-    void runScan(file, calibration);
+    // Tự động nhận diện tỷ lệ thiết bị từ chính kích thước ảnh vừa gửi!
+    void runScan(file);
   };
 
   // Lắng nghe Ctrl+V dán ảnh trực tiếp trên máy tính
@@ -249,18 +260,6 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           </button>
         </div>
 
-        <select
-          value={presetId}
-          onChange={(e) => setPresetId(e.target.value as DevicePresetId)}
-          className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white"
-        >
-          {PRESET_LABELS.map((p) => (
-            <option key={p.id} value={p.id}>
-              Khung: {p.label}
-            </option>
-          ))}
-        </select>
-
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
@@ -270,6 +269,13 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           <Camera className="h-4 w-4" />
           <span>{scanning ? 'Đang quét ảnh...' : 'Chọn Ảnh Chụp Màn Hình'}</span>
         </button>
+
+        {/* Hiển thị tự nhận diện thiết bị theo ảnh (không cần chọn tay) */}
+        <span className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-300">
+          {scanResult
+            ? `Tự nhận diện: ${PRESET_SHORT_VI[scanResult.presetId]} (${scanResult.imageWidth}×${scanResult.imageHeight})`
+            : `Tự nhận khung theo ảnh (${PRESET_SHORT_VI[presetId]})`}
+        </span>
 
         {previewUrl && (
           <button
@@ -417,7 +423,25 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
             </label>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={presetId}
+              onChange={(e) => {
+                const nextP = e.target.value as DevicePresetId;
+                setPresetId(nextP);
+                const nextCal =
+                  getSavedCalibration(window.localStorage, nextP, screenMode) ??
+                  createDefaultCalibration(nextP, screenMode);
+                setCalibration(nextCal);
+              }}
+              className="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200"
+            >
+              {PRESET_LABELS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  Đổi mẫu khung: {p.label}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               onClick={() => {
