@@ -1,16 +1,36 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const BUILD_ID = new Date().toISOString();
+
+function emitBuildVersionPlugin(): Plugin {
+  return {
+    name: 'halodae-emit-build-version',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'build-version.json',
+        source: JSON.stringify({ buildId: BUILD_ID }),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: '/HALODAE-WR/',
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(BUILD_ID),
+  },
   plugins: [
     react(),
     tailwindcss(),
+    emitBuildVersionPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'data/*.json'],
+      // Không precache data/*.json để dữ liệu tướng/trang bị luôn cập nhật tức thì qua mạng
+      includeAssets: ['icon.svg'],
       manifest: {
         name: 'HALODAE WR — Trạm Nghiên Cứu & Trợ Lý Tốc Chiến',
         short_name: 'HALODAE WR',
@@ -42,7 +62,9 @@ export default defineConfig({
             urlPattern: /\/data\/.*\.json/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'halodae-wr-data-v1',
+              cacheName: 'halodae-wr-data-v2',
+              networkTimeoutSeconds: 4,
+              fetchOptions: { cache: 'no-store' },
               expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 7 },
             },
           },

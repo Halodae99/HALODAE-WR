@@ -113,18 +113,19 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setErrorVi(null);
     const base = import.meta.env.BASE_URL;
     const cacheBust = `?t=${Date.now()}`;
+    const noCache: RequestInit = { cache: 'no-store' };
     try {
       const [dict, meta, blds, mech, guides, status, fps, itemFps] = await Promise.all([
-        fetch(`${base}data/dictionary.json${cacheBust}`).then((r) => r.json() as Promise<DictionaryData>),
-        fetch(`${base}data/meta-cn.json${cacheBust}`).then((r) => r.json() as Promise<MetaCnData>),
-        fetch(`${base}data/builds-wrmeta.json${cacheBust}`).then((r) => r.json() as Promise<BuildsWrMetaData>),
-        fetch(`${base}data/mechanics-wiki.json${cacheBust}`).then((r) => r.json() as Promise<MechanicsWikiData>),
-        fetch(`${base}data/quick-guides.json${cacheBust}`).then((r) => r.json() as Promise<QuickGuidesData>),
-        fetch(`${base}data/sync-status.json${cacheBust}`).then((r) => r.json() as Promise<SyncStatusData>),
-        fetch(`${base}data/visual-fingerprints.json${cacheBust}`)
+        fetch(`${base}data/dictionary.json${cacheBust}`, noCache).then((r) => r.json() as Promise<DictionaryData>),
+        fetch(`${base}data/meta-cn.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MetaCnData>),
+        fetch(`${base}data/builds-wrmeta.json${cacheBust}`, noCache).then((r) => r.json() as Promise<BuildsWrMetaData>),
+        fetch(`${base}data/mechanics-wiki.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MechanicsWikiData>),
+        fetch(`${base}data/quick-guides.json${cacheBust}`, noCache).then((r) => r.json() as Promise<QuickGuidesData>),
+        fetch(`${base}data/sync-status.json${cacheBust}`, noCache).then((r) => r.json() as Promise<SyncStatusData>),
+        fetch(`${base}data/visual-fingerprints.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<VisualFingerprintsData>) : null))
           .catch(() => null),
-        fetch(`${base}data/item-fingerprints.json${cacheBust}`)
+        fetch(`${base}data/item-fingerprints.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<ItemFingerprintsData>) : null))
           .catch(() => null),
       ]);
