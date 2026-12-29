@@ -315,7 +315,7 @@ export const ChampionDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* Khối 2: Tóm tắt 5 kỹ năng dễ hiểu */}
+          {/* Khối 2: Tóm tắt 5 kỹ năng dễ hiểu kèm ảnh chính hãng Tốc Chiến */}
           <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
             <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wider text-teal-300">
               2. Bộ kỹ năng (Hiểu công dụng trong 10 giây)
@@ -326,10 +326,24 @@ export const ChampionDetailPage: React.FC = () => {
                   key={sk.slot}
                   className="rounded-xl border border-slate-800 bg-slate-950/80 p-3"
                 >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-400/15 text-xs font-extrabold text-amber-300">
-                      {sk.slot === 'P' ? 'NT' : sk.slot === 'R' ? 'R' : sk.slot}
-                    </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="relative shrink-0">
+                      {sk.iconUrl ? (
+                        <img
+                          src={sk.iconUrl}
+                          alt={sk.nameVi}
+                          loading="lazy"
+                          className="h-11 w-11 rounded-xl border border-amber-400/40 bg-slate-900 object-cover shadow"
+                        />
+                      ) : (
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-400/15 text-xs font-extrabold text-amber-300">
+                          {sk.slot === 'P' ? 'NT' : sk.slot}
+                        </div>
+                      )}
+                      <span className="absolute -bottom-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-md border border-slate-900 bg-amber-400 px-1 text-[10px] font-extrabold text-slate-950">
+                        {sk.slot === 'P' ? 'NT' : sk.slot === 'R' ? 'R' : sk.slot}
+                      </span>
+                    </div>
                     <span
                       className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${
                         SKILL_TAG_COLORS[sk.roleTagVi]
@@ -338,7 +352,7 @@ export const ChampionDetailPage: React.FC = () => {
                       {sk.roleTagVi}
                     </span>
                   </div>
-                  <div className="mt-2 text-xs font-bold text-white">{sk.nameVi}</div>
+                  <div className="mt-2.5 text-xs font-bold text-white">{sk.nameVi}</div>
                   <p className="mt-1 text-xs leading-relaxed text-slate-300">
                     {sk.plainSummaryVi}
                   </p>
@@ -384,17 +398,27 @@ export const ChampionDetailPage: React.FC = () => {
                 <div className="text-[11px] font-semibold text-slate-400">
                   Thứ tự nâng tối đa kỹ năng:
                 </div>
-                <div className="mt-1.5 flex items-center gap-2">
-                  {resolvedGuide.skillOrder.map((sk, idx) => (
-                    <React.Fragment key={idx}>
-                      <span className="rounded-xl border border-teal-400/40 bg-teal-500/15 px-3 py-1.5 text-sm font-extrabold text-teal-200">
-                        Chiêu {sk}
-                      </span>
-                      {idx < resolvedGuide.skillOrder.length - 1 && (
-                        <span className="font-bold text-slate-500">&gt;</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  {resolvedGuide.skillOrder.map((sk, idx) => {
+                    const skIcon = resolvedGuide.skills.find((s) => s.slot === sk)?.iconUrl;
+                    return (
+                      <React.Fragment key={idx}>
+                        <span className="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/40 bg-teal-500/15 px-2.5 py-1 text-xs font-extrabold text-teal-200">
+                          {skIcon && (
+                            <img
+                              src={skIcon}
+                              alt={`Chiêu ${sk}`}
+                              className="h-5 w-5 rounded-md object-cover"
+                            />
+                          )}
+                          <span>Chiêu {sk}</span>
+                        </span>
+                        {idx < resolvedGuide.skillOrder.length - 1 && (
+                          <span className="font-bold text-slate-500">&gt;</span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               </div>
               <div className="border-t border-slate-800 pt-3">
@@ -407,9 +431,16 @@ export const ChampionDetailPage: React.FC = () => {
                     return (
                       <div
                         key={spId}
-                        className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-bold text-white"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-white"
                       >
-                        {sp?.nameVi ?? spId}
+                        {sp?.iconUrl && (
+                          <img
+                            src={sp.iconUrl}
+                            alt={sp.nameVi}
+                            className="h-5 w-5 rounded-md object-cover"
+                          />
+                        )}
+                        <span>{sp?.nameVi ?? spId}</span>
                       </div>
                     );
                   })}
@@ -526,54 +557,104 @@ export const ChampionDetailPage: React.FC = () => {
                     Trang bị cốt lõi (Chuẩn Meta)
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {comparison.standardMeta.build.coreItemIds.map((itId) => (
-                      <span
-                        key={itId}
-                        className="rounded-xl border border-amber-400/35 bg-amber-400/10 px-2.5 py-1 text-xs font-bold text-amber-200"
-                      >
-                        {itemMap.get(itId)?.nameVi ?? itId}
-                      </span>
-                    ))}
-                    <span className="rounded-xl border border-sky-400/35 bg-sky-400/10 px-2.5 py-1 text-xs font-semibold text-sky-200">
-                      {itemMap.get(comparison.standardMeta.build.bootId)?.nameVi}
-                    </span>
-                    <span className="rounded-xl border border-purple-400/35 bg-purple-400/10 px-2.5 py-1 text-xs font-semibold text-purple-200">
-                      {itemMap.get(comparison.standardMeta.build.enchantId)?.nameVi}
-                    </span>
+                    {comparison.standardMeta.build.coreItemIds.map((itId) => {
+                      const it = itemMap.get(itId);
+                      return (
+                        <span
+                          key={itId}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-xs font-bold text-amber-200"
+                        >
+                          {it?.iconUrl && (
+                            <img src={it.iconUrl} alt={it.nameVi} className="h-5 w-5 rounded object-cover" />
+                          )}
+                          <span>{it?.nameVi ?? itId}</span>
+                        </span>
+                      );
+                    })}
+                    {(() => {
+                      const boot = itemMap.get(comparison.standardMeta.build.bootId);
+                      const ench = itemMap.get(comparison.standardMeta.build.enchantId);
+                      return (
+                        <>
+                          {boot && (
+                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-400/10 px-2 py-1 text-xs font-semibold text-sky-200">
+                              {boot.iconUrl && (
+                                <img src={boot.iconUrl} alt={boot.nameVi} className="h-5 w-5 rounded object-cover" />
+                              )}
+                              <span>{boot.nameVi}</span>
+                            </span>
+                          )}
+                          {ench && (
+                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/35 bg-purple-400/10 px-2 py-1 text-xs font-semibold text-purple-200">
+                              {ench.iconUrl && (
+                                <img src={ench.iconUrl} alt={ench.nameVi} className="h-5 w-5 rounded object-cover" />
+                              )}
+                              <span>{ench.nameVi}</span>
+                            </span>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
 
                 <div>
                   <div className="mb-1.5 text-xs font-bold text-slate-300">Trang bị tình huống</div>
                   <div className="flex flex-wrap gap-1.5">
-                    {comparison.standardMeta.build.situationalItemIds.map((itId) => (
-                      <span
-                        key={itId}
-                        className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-300"
-                      >
-                        {itemMap.get(itId)?.nameVi ?? itId}
-                      </span>
-                    ))}
+                    {comparison.standardMeta.build.situationalItemIds.map((itId) => {
+                      const it = itemMap.get(itId);
+                      return (
+                        <span
+                          key={itId}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-300"
+                        >
+                          {it?.iconUrl && (
+                            <img src={it.iconUrl} alt={it.nameVi} className="h-4 w-4 rounded object-cover" />
+                          )}
+                          <span>{it?.nameVi ?? itId}</span>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div>
                   <div className="mb-1.5 text-xs font-bold text-slate-300">Bảng ngọc chuẩn</div>
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2 py-1 text-xs font-bold text-amber-200">
-                      ★ {runeMap.get(comparison.standardMeta.build.keystoneId)?.nameVi}
-                    </span>
-                    {comparison.standardMeta.build.primaryRuneIds.map((rId) => (
-                      <span
-                        key={rId}
-                        className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200"
-                      >
-                        {runeMap.get(rId)?.nameVi ?? rId}
-                      </span>
-                    ))}
-                    <span className="rounded-lg border border-teal-500/30 bg-teal-500/10 px-2 py-1 text-xs text-teal-200">
-                      Phụ: {runeMap.get(comparison.standardMeta.build.secondaryRuneId)?.nameVi}
-                    </span>
+                    {(() => {
+                      const ks = runeMap.get(comparison.standardMeta.build.keystoneId);
+                      const sec = runeMap.get(comparison.standardMeta.build.secondaryRuneId);
+                      return (
+                        <>
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/15 px-2 py-1 text-xs font-bold text-amber-200">
+                            {ks?.iconUrl && (
+                              <img src={ks.iconUrl} alt={ks.nameVi} className="h-4 w-4 rounded-full object-contain" />
+                            )}
+                            <span>★ {ks?.nameVi}</span>
+                          </span>
+                          {comparison.standardMeta.build.primaryRuneIds.map((rId) => {
+                            const rn = runeMap.get(rId);
+                            return (
+                              <span
+                                key={rId}
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200"
+                              >
+                                {rn?.iconUrl && (
+                                  <img src={rn.iconUrl} alt={rn.nameVi} className="h-4 w-4 rounded-full object-contain" />
+                                )}
+                                <span>{rn?.nameVi ?? rId}</span>
+                              </span>
+                            );
+                          })}
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-teal-500/30 bg-teal-500/10 px-2 py-1 text-xs text-teal-200">
+                            {sec?.iconUrl && (
+                              <img src={sec.iconUrl} alt={sec.nameVi} className="h-4 w-4 rounded-full object-contain" />
+                            )}
+                            <span>Phụ: {sec?.nameVi}</span>
+                          </span>
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
               </div>
@@ -644,19 +725,33 @@ export const ChampionDetailPage: React.FC = () => {
                     Tỉ lệ sát thương & Hồi chiêu (LoL Wiki)
                   </div>
                   <div className="space-y-1">
-                    {wikiData.abilities.map((ab) => (
-                      <div
-                        key={ab.slot}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-xs"
-                      >
-                        <span className="font-semibold text-white">
-                          [{ab.slot === 'P' ? 'Nội tại' : ab.slot === 'R' ? 'Chiêu cuối' : `Chiêu ${ab.slot}`}] {ab.nameVi}
-                        </span>
-                        <span className="text-[11px] text-amber-300">
-                          {ab.scalings.join(' · ')} ({ab.cooldownText})
-                        </span>
-                      </div>
-                    ))}
+                    {wikiData.abilities.map((ab) => {
+                      const icon =
+                        ab.iconUrl ??
+                        resolvedGuide.skills.find((s) => s.slot === ab.slot)?.iconUrl;
+                      return (
+                        <div
+                          key={ab.slot}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-xs"
+                        >
+                          <div className="flex items-center gap-2">
+                            {icon && (
+                              <img
+                                src={icon}
+                                alt={ab.nameVi}
+                                className="h-6 w-6 rounded-md border border-amber-400/35 object-cover"
+                              />
+                            )}
+                            <span className="font-semibold text-white">
+                              [{ab.slot === 'P' ? 'Nội tại' : ab.slot === 'R' ? 'Chiêu cuối' : `Chiêu ${ab.slot}`}] {ab.nameVi}
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-amber-300">
+                            {ab.scalings.join(' · ')} ({ab.cooldownText})
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 

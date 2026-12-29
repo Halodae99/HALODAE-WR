@@ -163,6 +163,7 @@ export interface BuildsWrMetaData {
 export interface WikiAbilityScaling {
   slot: 'P' | '1' | '2' | '3' | 'R';
   nameVi: string;
+  iconUrl?: string;
   scalings: string[];
   cooldownText: string;
   summaryVi: string;
@@ -207,6 +208,7 @@ export type SkillRoleTagVi =
 export interface QuickGuideSkill {
   slot: 'P' | '1' | '2' | '3' | 'R';
   nameVi: string;
+  iconUrl?: string;
   roleTagVi: SkillRoleTagVi;
   plainSummaryVi: string;
 }

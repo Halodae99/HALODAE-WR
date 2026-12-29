@@ -7,6 +7,7 @@ import { MetaLabPage } from './features/meta-lab/MetaLabPage.tsx';
 import { ChampionCatalogPage } from './features/champion-guide/ChampionCatalogPage.tsx';
 import { ChampionDetailPage } from './features/champion-guide/ChampionDetailPage.tsx';
 import { FunRandomPage } from './features/fun-random/FunRandomPage.tsx';
+import { EncyclopediaPage } from './features/encyclopedia/EncyclopediaPage.tsx';
 import { SyncCenterPage } from './features/sync-center/SyncCenterPage.tsx';
 
 const AppRoutes: React.FC = () => {
@@ -44,6 +45,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/meta" element={<MetaLabPage />} />
       <Route path="/tuong" element={<ChampionCatalogPage />} />
       <Route path="/tuong/:id" element={<ChampionDetailPage />} />
+      <Route path="/bach-khoa" element={<EncyclopediaPage />} />
       <Route path="/random" element={<FunRandomPage />} />
       <Route path="/dong-bo" element={<SyncCenterPage />} />
     </Routes>

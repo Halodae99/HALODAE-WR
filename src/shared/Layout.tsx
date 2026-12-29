@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
+  BookMarked,
   BookOpen,
   Dices,
   Flame,
@@ -17,8 +18,9 @@ import { LANE_MAP_VI } from './constants-vi.ts';
 const NAV_ITEMS = [
   { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', icon: Swords, end: true },
   { to: '/meta', label: 'Meta & Độc Lạ', shortLabel: 'Meta', icon: Flame, end: false },
-  { to: '/tuong', label: 'Dạy Chơi Tướng', shortLabel: 'Dạy Chơi', icon: BookOpen, end: false },
-  { to: '/random', label: 'Random Giải Trí', shortLabel: 'Random', icon: Dices, end: false },
+  { to: '/tuong', label: 'Dạy Chơi Tướng', shortLabel: 'Tướng', icon: BookOpen, end: false },
+  { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
+  { to: '/random', label: 'Random', shortLabel: 'Random', icon: Dices, end: false },
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -152,18 +154,32 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                           Trang bị
                         </div>
                         {searchResults.items.map((it) => (
-                          <div
+                          <button
                             key={it.id}
-                            className="rounded-xl px-2 py-1.5 text-left"
+                            type="button"
+                            onMouseDown={() => {
+                              setQuery('');
+                              navigate('/bach-khoa');
+                            }}
+                            className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left hover:bg-slate-800/90"
                           >
-                            <div className="flex items-center justify-between text-xs font-semibold text-amber-200">
-                              <span>{it.nameVi}</span>
-                              <span className="text-[11px] text-slate-400">{it.cost} vàng</span>
+                            {it.iconUrl && (
+                              <img
+                                src={it.iconUrl}
+                                alt={it.nameVi}
+                                className="h-7 w-7 shrink-0 rounded-lg border border-amber-400/35 object-cover"
+                              />
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between text-xs font-semibold text-amber-200">
+                                <span className="truncate">{it.nameVi}</span>
+                                <span className="text-[11px] text-slate-400">{it.cost} vàng</span>
+                              </div>
+                              <p className="truncate text-[11px] text-slate-400">
+                                {it.statsSummaryVi}
+                              </p>
                             </div>
-                            <p className="truncate text-[11px] text-slate-400">
-                              {it.statsSummaryVi}
-                            </p>
-                          </div>
+                          </button>
                         ))}
                       </div>
                     )}
@@ -201,7 +217,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Thanh điều hướng đáy cố định cho Điện thoại */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/90 bg-[#0b101d]/95 backdrop-blur-md md:hidden">
-        <div className="grid grid-cols-4 gap-1 px-1.5 py-1.5">
+        <div className="grid grid-cols-5 gap-1 px-1 py-1.5">
           {NAV_ITEMS.map(({ to, shortLabel, icon: Icon, end }) => (
             <NavLink
               key={to}

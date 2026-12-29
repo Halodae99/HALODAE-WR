@@ -22,6 +22,11 @@ import type {
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
 import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
 import { buildItemVisualFingerprints } from './normalizer/item-fingerprint-builder.ts';
+import {
+  applySkillMetaToGuidesAndMechanics,
+  fetchAllChampionSkillMeta,
+} from './normalizer/skill-icons-builder.ts';
+import { buildGameEncyclopedia } from './normalizer/encyclopedia-builder.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -93,7 +98,7 @@ async function main(): Promise<void> {
   const prevItemFingerprints = await readJsonSafe<ItemFingerprintsData>(
     'item-fingerprints.json',
   );
-  const [fingerprints, itemFpRes] = await Promise.all([
+  const [fingerprints, itemFpRes, skillMetaByChamp] = await Promise.all([
     buildChampionVisualFingerprints({
       champions: result.dictionary.champions,
       patch: result.syncStatus.patch,
@@ -104,14 +109,42 @@ async function main(): Promise<void> {
       patch: result.syncStatus.patch,
       previous: prevItemFingerprints,
     }),
+    fetchAllChampionSkillMeta({
+      champions: result.dictionary.champions,
+      previousGuides: previous.quickGuides,
+    }),
   ]);
 
-  // Gắn iconUrl trang bị chính hãng từ equip.js vào dictionary.items
+  const appliedSkills = applySkillMetaToGuidesAndMechanics({
+    quickGuides: result.quickGuides,
+    mechanics: result.mechanics,
+    skillMetaByChamp,
+  });
+  result.quickGuides = appliedSkills.quickGuides;
+  result.mechanics = appliedSkills.mechanics;
+
+  const { encyclopedia, runeIconById, spellIconById } = await buildGameEncyclopedia({
+    patch: result.syncStatus.patch,
+    curatedItems: result.dictionary.items,
+    curatedRunes: result.dictionary.runes,
+    curatedSpells: result.dictionary.spells,
+    itemFingerprints: itemFpRes.itemFingerprints,
+  });
+
+  // Gắn iconUrl trang bị, bảng ngọc & phép bổ trợ chính hãng vào dictionary
   result.dictionary = {
     ...result.dictionary,
     items: result.dictionary.items.map((it) => ({
       ...it,
       iconUrl: itemFpRes.iconUrlByItemId[it.id] ?? it.iconUrl,
+    })),
+    runes: result.dictionary.runes.map((r) => ({
+      ...r,
+      iconUrl: runeIconById[r.id] ?? r.iconUrl,
+    })),
+    spells: result.dictionary.spells.map((s) => ({
+      ...s,
+      iconUrl: spellIconById[s.id] ?? s.iconUrl,
     })),
   };
 
@@ -124,11 +157,13 @@ async function main(): Promise<void> {
     writeJson('sync-status.json', result.syncStatus),
     writeJson('visual-fingerprints.json', fingerprints),
     writeJson('item-fingerprints.json', itemFpRes.itemFingerprints),
+    writeJson('game-encyclopedia.json', encyclopedia),
   ]);
 
   console.log('[HALODAE WR] Đồng bộ hoàn tất!');
   console.log(`- Phiên bản: ${result.syncStatus.patch}`);
-  console.log(`- Tổng số tướng: ${result.dictionary.champions.length}`);
+  console.log(`- Tổng số tướng: ${result.dictionary.champions.length} (đủ 5 ảnh kỹ năng/tướng)`);
+  console.log(`- Bách Khoa Game: ${encyclopedia.items.length} trang bị · ${encyclopedia.runes.length} ngọc · ${encyclopedia.spells.length} phép bổ trợ`);
   console.log(`- Dấu vân tay hình ảnh (không AI): ${fingerprints.champions.length} tướng & ${itemFpRes.itemFingerprints.items.length} trang bị`);
   console.log(`- Tổng số dòng thống kê rank CN: ${result.metaCn.rows.length}`);
   console.log(`- WRChina / CN: ${result.syncStatus.sources.cn.status} — ${result.syncStatus.sources.cn.messageVi}`);

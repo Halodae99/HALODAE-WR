@@ -104,7 +104,13 @@ function buildDefaultSkills(
     const nameVi = sanitizeVi(fromWiki?.nameVi, fb.name);
     const plainSummaryVi = sanitizeVi(fromWiki?.summaryVi, fb.summary);
     const roleTagVi = fromWiki ? inferRoleTag(slot, plainSummaryVi, champ) : fb.tag;
-    return { slot, nameVi, roleTagVi, plainSummaryVi };
+    return {
+      slot,
+      nameVi,
+      ...(fromWiki?.iconUrl ? { iconUrl: fromWiki.iconUrl } : {}),
+      roleTagVi,
+      plainSummaryVi,
+    };
   });
 }
 
