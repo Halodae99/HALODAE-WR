@@ -212,8 +212,8 @@ export const SyncCenterPage: React.FC = () => {
       <div className="space-y-3 rounded-2xl border border-teal-500/35 bg-[#0d1627] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-extrabold text-white">
-            <Cloud className="h-5 w-5 text-teal-400" />
-            <span>Tự Động Gửi Data iPad & Góp Ý Về Antigravity (Kho Private)</span>
+            <Cloud className="h-5 w-5 text-emerald-400" />
+            <span>Server Web Trung Tâm (Tự Gửi Data iPad &amp; Bạn Bè Về Antigravity)</span>
           </div>
           <button
             type="button"
@@ -224,11 +224,15 @@ export const SyncCenterPage: React.FC = () => {
             <RefreshCw className={`h-3.5 w-3.5 ${telemetrySyncing ? 'animate-spin' : ''}`} />
             <span>
               {pendingTelemetryCount > 0
-                ? `Đẩy ngay (${pendingTelemetryCount} mục chờ)`
-                : 'Tất cả đã đồng bộ'}
+                ? `Gửi bù ngay (${pendingTelemetryCount} mục chờ)`
+                : 'Đã kết nối Server 24/7'}
             </span>
           </button>
         </div>
+
+        <p className="text-xs text-emerald-200/90">
+          Đã kết nối sẵn <strong>Server Supabase (Singapore)</strong> — mọi thiết bị (iPad của bạn &amp; điện thoại của bạn bè) <strong>không cần dán bất kỳ Token nào</strong>, cứ quét ảnh hoặc bấm Gửi đóng góp là tự động gửi thẳng về Server để Antigravity tổng hợp nâng cấp web!
+        </p>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-center text-xs">
           <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
@@ -264,32 +268,21 @@ export const SyncCenterPage: React.FC = () => {
         )}
 
         <div className="border-t border-slate-800 pt-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
-            <KeyRound className="h-4 w-4 text-amber-400" />
-            <span>Dán 1 lần duy nhất mã GitHub Token trên iPad / máy tính</span>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
+            <KeyRound className="h-4 w-4 text-slate-400" />
+            <span>Tùy chọn nâng cao: GitHub Token cho nút bấm "Đồng bộ ngay 3 nguồn" (Không bắt buộc)</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">
-            Tạo 1 Fine-grained Token chỉ cấp quyền: <strong>Contents: Read &amp; Write</strong> cho kho riêng tư{' '}
-            <code className="rounded bg-slate-900 px-1 text-teal-300">Halodae99/HALODAE-WR-DATA</code> (và tùy chọn{' '}
-            <strong>Actions: Read &amp; Write</strong> cho <code className="rounded bg-slate-900 px-1 text-amber-200">HALODAE-WR</code>). Dán 1 lần duy nhất vào ô bên dưới — từ đó về sau mọi trận quét &amp; góp ý sẽ <strong>tự động gửi ngầm 24/7</strong> để Antigravity đọc thẳng!
+            Hệ thống đã tự động đồng bộ 3 nguồn Tốc Chiến mỗi ngày lúc 02:00 sáng và đã tự gửi Data iPad về Server Supabase mà không cần mục này. Chỉ cần điền nếu bạn muốn tự bấm nút "Đồng bộ ngay" chạy GitHub Actions tức thì.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <input
               type="password"
               value={githubToken}
               onChange={(e) => handleSaveToken(e.target.value)}
-              placeholder="github_pat_... (chỉ lưu cục bộ trong trình duyệt máy này)"
+              placeholder="github_pat_... (không bắt buộc)"
               className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
             />
-            <a
-              href="https://github.com/settings/personal-access-tokens/new"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/25"
-            >
-              <span>Tạo Token 30 giây</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
       </div>

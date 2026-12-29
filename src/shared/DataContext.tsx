@@ -40,10 +40,8 @@ import {
   upsertMatchTelemetry,
   type TelemetryStoreState,
 } from '../core/storage/match-history.ts';
-import {
-  flushPendingTelemetryToGitHub,
-  type TelemetrySyncSummary,
-} from '../core/storage/github-telemetry-sync.ts';
+import { type TelemetrySyncSummary } from '../core/storage/github-telemetry-sync.ts';
+import { flushPendingTelemetryToSupabase } from '../core/storage/supabase-telemetry-sync.ts';
 
 export const GITHUB_TOKEN_STORAGE_KEY = 'halodae_wr_github_pat_local';
 
@@ -141,24 +139,19 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const flushTelemetryNow = useCallback(async (): Promise<TelemetrySyncSummary> => {
-    const token = window.localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) ?? '';
-    if (!token.trim()) {
-      return { pushedMatches: 0, pushedFeedbacks: 0, failedCount: 0, skippedNoToken: true };
-    }
     setTelemetrySyncing(true);
     try {
-      const res = await flushPendingTelemetryToGitHub({
+      const res = await flushPendingTelemetryToSupabase({
         storage: window.localStorage,
-        token,
       });
       setTelemetryStore(loadTelemetryStore(window.localStorage));
       if (res.pushedMatches > 0 || res.pushedFeedbacks > 0) {
         setLastTelemetrySyncVi(
-          `Đã tự động gửi ${res.pushedMatches} trận & ${res.pushedFeedbacks} góp ý về kho riêng tư Antigravity.`,
+          `Đã tự động gửi ${res.pushedMatches} trận & ${res.pushedFeedbacks} góp ý thẳng lên Server Web cho Antigravity!`,
         );
       } else if (res.failedCount > 0) {
         setLastTelemetrySyncVi(
-          `Tạm chưa gửi được ${res.failedCount} mục (sẽ tự gửi bù khi có mạng/Token hợp lệ).`,
+          `Tạm chưa gửi được ${res.failedCount} mục do mất mạng — đã lưu hàng đợi tự gửi bù.`,
         );
       }
       return res;

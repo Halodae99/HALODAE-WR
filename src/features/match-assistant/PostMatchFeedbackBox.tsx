@@ -5,7 +5,7 @@ import {
   detectDeviceKind,
   formatFeedbackShareTextVi,
 } from '../../core/storage/match-history.ts';
-import { GITHUB_TOKEN_STORAGE_KEY, useAppData } from '../../shared/DataContext.tsx';
+import { useAppData } from '../../shared/DataContext.tsx';
 
 interface PostMatchFeedbackBoxProps {
   currentMatchId?: string;
@@ -23,9 +23,6 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
     [],
   );
   const screenResolution = `${window.screen.width}x${window.screen.height}`;
-  const hasAutoToken = Boolean(
-    window.localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY)?.trim(),
-  );
 
   const [testerName, setTesterName] = useState(telemetryStore.testerName || 'HaloDae');
   const [outcome, setOutcome] = useState<'win' | 'loss' | 'unknown'>('unknown');
@@ -63,9 +60,7 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
     setCommentVi('');
     setStatusMsg({
       ok: true,
-      text: hasAutoToken
-        ? 'Đã lưu & tự động gửi ngầm góp ý về kho riêng tư Antigravity!'
-        : 'Đã lưu góp ý trên thiết bị này! Vì máy bạn chưa gắn mã đồng bộ tự động, bạn có thể bấm nút Sao chép bên dưới gửi nhanh qua Zalo.',
+      text: 'Đã gửi thẳng đóng góp ý kiến lên Server Web cho Antigravity tổng hợp sửa web! Cảm ơn bạn nhiều!',
     });
   };
 
@@ -95,10 +90,11 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
           <MessageSquarePlus className="h-5 w-5 text-indigo-400" />
           <div>
             <h2 className="text-sm font-extrabold text-white">
-              Kết Thúc Trận — Gửi Đóng Góp Ý Kiến Cho Antigravity
+              Kết Thúc Trận — Gửi Đóng Góp Ý Kiến Về Server Web
             </h2>
             <p className="text-[11px] text-slate-400">
-              Thiết bị tự nhận diện: <strong className="text-indigo-200">{deviceLabel}</strong> ({screenResolution}) · Tổng đã góp ý: {telemetryStore.feedbacks.length}
+              Tự gửi thẳng về Server cho Antigravity (0 cần cài đặt) · Thiết bị:{' '}
+              <strong className="text-indigo-200">{deviceLabel}</strong> ({screenResolution})
             </p>
           </div>
         </div>
@@ -222,7 +218,7 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
           }`}
         >
           <span>{statusMsg.text}</span>
-          {statusMsg.ok && lastSubmitted && !hasAutoToken && (
+          {statusMsg.ok && lastSubmitted && !navigator.onLine && (
             <button
               type="button"
               onClick={handleCopyShare}
