@@ -1,11 +1,23 @@
 import { createWorker, type Worker } from 'tesseract.js';
 import type { Champion } from '../types/index.ts';
-import type { GridCalibration, ScreenshotScanResult } from '../types/scanner.ts';
+import type {
+  GridCalibration,
+  ItemVisualFingerprint,
+  NormalizedBox,
+  ScannedEnemyItemEntry,
+  ScannedEnemyItemRow,
+  ScreenshotScanResult,
+} from '../types/scanner.ts';
 import {
   createDefaultCalibration,
   detectPresetFromImageDimensions,
 } from './layout-presets.ts';
 import { buildScoreboardScanResultFromOcr } from './ocr-parser.ts';
+import {
+  computeEnemyItemSlotBoxes,
+  matchItemRgbVector,
+  summarizeDetectedEnemyItems,
+} from './item-matcher.ts';
 
 let cachedWorkerPromise: Promise<Worker> | null = null;
 
@@ -92,11 +104,98 @@ function getTextColumnRanges(presetId: GridCalibration['presetId']): {
   };
 }
 
+const ITEM_INNER_CROP = 0.82;
+const ITEM_GRID_SIZE = 8;
+
+function extractSquareBoxRgb8x8(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  box: NormalizedBox,
+): number[] {
+  const origW = img.naturalWidth || img.width;
+  const origH = img.naturalHeight || img.height;
+
+  const fullW = box.w * origW;
+  const fullH = box.h * origH;
+  const cropW = fullW * ITEM_INNER_CROP;
+  const cropH = fullH * ITEM_INNER_CROP;
+  const sx = box.x * origW + (fullW - cropW) / 2;
+  const sy = box.y * origH + (fullH - cropH) / 2;
+
+  ctx.clearRect(0, 0, ITEM_GRID_SIZE, ITEM_GRID_SIZE);
+  ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, ITEM_GRID_SIZE, ITEM_GRID_SIZE);
+  const data = ctx.getImageData(0, 0, ITEM_GRID_SIZE, ITEM_GRID_SIZE).data;
+
+  const rgb: number[] = [];
+  for (let i = 0; i < ITEM_GRID_SIZE * ITEM_GRID_SIZE; i++) {
+    rgb.push(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+  }
+  return rgb;
+}
+
+function scanEnemyItemsOnScoreboard(params: {
+  img: HTMLImageElement;
+  presetId: GridCalibration['presetId'];
+  enemyChampionIds: string[];
+  itemFingerprints: ItemVisualFingerprint[];
+}): {
+  enemyItemRows: ScannedEnemyItemRow[];
+  detectedEnemyItemIds: string[];
+  inferredEnemyItemThreats: NonNullable<ScreenshotScanResult['inferredEnemyItemThreats']>;
+} {
+  const { img, presetId, enemyChampionIds, itemFingerprints } = params;
+  const grid = computeEnemyItemSlotBoxes(presetId);
+
+  const tinyCanvas = document.createElement('canvas');
+  tinyCanvas.width = ITEM_GRID_SIZE;
+  tinyCanvas.height = ITEM_GRID_SIZE;
+  const ctx = tinyCanvas.getContext('2d', { willReadFrequently: true });
+
+  const enemyItemRows: ScannedEnemyItemRow[] = [];
+  try {
+    if (ctx && itemFingerprints.length > 0) {
+      for (let r = 0; r < 5; r++) {
+        const items: ScannedEnemyItemEntry[] = [];
+        for (let s = 0; s < 6; s++) {
+          const rgb = extractSquareBoxRgb8x8(ctx, img, grid[r][s]);
+          const matched = matchItemRgbVector(rgb, itemFingerprints, s);
+          if (!matched.isEmpty && matched.itemId && matched.nameVi && matched.tier) {
+            items.push({
+              slotIndex: s,
+              itemId: matched.itemId,
+              nameVi: matched.nameVi,
+              iconUrl: matched.iconUrl,
+              tier: matched.tier,
+              confidence: matched.confidence,
+            });
+          }
+        }
+        enemyItemRows.push({
+          enemySlotIndex: r,
+          championId: enemyChampionIds[r] ?? null,
+          items,
+        });
+      }
+    }
+  } finally {
+    tinyCanvas.width = 0;
+    tinyCanvas.height = 0;
+  }
+
+  const summary = summarizeDetectedEnemyItems(enemyItemRows, itemFingerprints);
+  return {
+    enemyItemRows,
+    detectedEnemyItemIds: summary.detectedItemIds,
+    inferredEnemyItemThreats: summary.inferredThreats,
+  };
+}
+
 export async function scanScoreboardWithLocalOcr(params: {
   file: Blob;
   champions: Champion[];
+  itemFingerprints?: ItemVisualFingerprint[];
 }): Promise<{ result: ScreenshotScanResult; usedCalibration: GridCalibration }> {
-  const { file, champions } = params;
+  const { file, champions, itemFingerprints = [] } = params;
   const url = URL.createObjectURL(file);
 
   const canvasesToFree: HTMLCanvasElement[] = [];
@@ -207,6 +306,22 @@ export async function scanScoreboardWithLocalOcr(params: {
         imageWidth: origW,
         imageHeight: origH,
       });
+    }
+
+    // Đọc luôn 6 ô trang bị của 5 tướng địch (0% AI, so khớp dấu vân tay hình vuông)
+    if (itemFingerprints.length > 0 && !result.isPortraitWarning) {
+      const itemScan = scanEnemyItemsOnScoreboard({
+        img,
+        presetId,
+        enemyChampionIds: result.enemyChampionIds,
+        itemFingerprints,
+      });
+      result = {
+        ...result,
+        enemyItemRows: itemScan.enemyItemRows,
+        detectedEnemyItemIds: itemScan.detectedEnemyItemIds,
+        inferredEnemyItemThreats: itemScan.inferredEnemyItemThreats,
+      };
     }
 
     return { result, usedCalibration };

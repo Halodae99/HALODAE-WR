@@ -1,0 +1,283 @@
+import type { ThreatTag } from '../types/index.ts';
+import type {
+  DevicePresetId,
+  ItemFingerprintTier,
+  ItemVisualFingerprint,
+  NormalizedBox,
+  ScannedEnemyItemRow,
+} from '../types/scanner.ts';
+
+interface EnemyItemGridGeometry {
+  startX: number;
+  stepX: number;
+  boxW: number;
+  boxH: number;
+  startY: number;
+  stepY: number;
+}
+
+// Tọa độ chuẩn hóa (0..1) 5 hàng × 6 ô vuông trang bị Địch (đo trực tiếp trên ảnh iPad thật 2752×2064)
+const ENEMY_ITEM_GRID: Record<DevicePresetId, EnemyItemGridGeometry> = {
+  ipad_landscape: {
+    startX: 0.7155,
+    stepX: 0.0273,
+    boxW: 0.0242,
+    boxH: 0.0322,
+    startY: 0.3345,
+    stepY: 0.1025,
+  },
+  wide_16_9: {
+    startX: 0.706,
+    stepX: 0.0245,
+    boxW: 0.0218,
+    boxH: 0.0385,
+    startY: 0.268,
+    stepY: 0.125,
+  },
+  phone_tall: {
+    startX: 0.688,
+    stepX: 0.0212,
+    boxW: 0.0188,
+    boxH: 0.041,
+    startY: 0.262,
+    stepY: 0.128,
+  },
+};
+
+function clamp(n: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, n));
+}
+
+export function computeEnemyItemSlotBoxes(
+  presetId: DevicePresetId,
+  rowYOverrides?: Array<number | null | undefined>,
+): NormalizedBox[][] {
+  const g = ENEMY_ITEM_GRID[presetId];
+  const rows: NormalizedBox[][] = [];
+
+  for (let r = 0; r < 5; r++) {
+    const customY = rowYOverrides?.[r];
+    const y = clamp(
+      typeof customY === 'number' && Number.isFinite(customY)
+        ? customY
+        : g.startY + r * g.stepY,
+      0,
+      1 - g.boxH,
+    );
+    const cols: NormalizedBox[] = [];
+    for (let s = 0; s < 6; s++) {
+      const x = clamp(g.startX + s * g.stepX, 0, 1 - g.boxW);
+      cols.push({
+        x: Math.round(x * 10000) / 10000,
+        y: Math.round(y * 10000) / 10000,
+        w: g.boxW,
+        h: g.boxH,
+      });
+    }
+    rows.push(cols);
+  }
+
+  return rows;
+}
+
+export function isEmptyItemSlot(rgb8x8: number[]): boolean {
+  if (rgb8x8.length < 192) return true;
+
+  const pixels = Math.floor(rgb8x8.length / 3);
+  let sumLum = 0;
+  let sumChroma = 0;
+  const lums: number[] = new Array(pixels);
+
+  for (let i = 0; i < pixels; i++) {
+    const r = rgb8x8[i * 3];
+    const g = rgb8x8[i * 3 + 1];
+    const b = rgb8x8[i * 3 + 2];
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    lums[i] = lum;
+    sumLum += lum;
+    sumChroma += Math.max(r, g, b) - Math.min(r, g, b);
+  }
+
+  const meanLum = sumLum / pixels;
+  const meanChroma = sumChroma / pixels;
+
+  let varSum = 0;
+  for (let i = 0; i < pixels; i++) {
+    const diff = lums[i] - meanLum;
+    varSum += diff * diff;
+  }
+  const stdLum = Math.sqrt(varSum / pixels);
+
+  // Ô trống trên bảng điểm Tốc Chiến màu xanh đen phẳng, không có chi tiết sáng hay sắc độ
+  return meanLum < 56 && stdLum < 14 && meanChroma < 18;
+}
+
+function scoreRgbSimilarity(a: number[], b: number[]): number {
+  const len = Math.min(a.length, b.length);
+  if (len < 12) return 0;
+
+  let sumA = 0;
+  let sumB = 0;
+  let l1Sum = 0;
+  let meanRa = 0;
+  let meanGa = 0;
+  let meanBa = 0;
+  let meanRb = 0;
+  let meanGb = 0;
+  let meanBb = 0;
+
+  for (let i = 0; i < len; i++) {
+    const va = a[i];
+    const vb = b[i];
+    sumA += va;
+    sumB += vb;
+    l1Sum += Math.abs(va - vb);
+  }
+
+  const pixels = Math.floor(len / 3);
+  for (let p = 0; p < pixels; p++) {
+    meanRa += a[p * 3];
+    meanGa += a[p * 3 + 1];
+    meanBa += a[p * 3 + 2];
+    meanRb += b[p * 3];
+    meanGb += b[p * 3 + 1];
+    meanBb += b[p * 3 + 2];
+  }
+  meanRa /= pixels;
+  meanGa /= pixels;
+  meanBa /= pixels;
+  meanRb /= pixels;
+  meanGb /= pixels;
+  meanBb /= pixels;
+
+  const avgA = sumA / len;
+  const avgB = sumB / len;
+
+  let cov = 0;
+  let varA = 0;
+  let varB = 0;
+  for (let i = 0; i < len; i++) {
+    const da = a[i] - avgA;
+    const db = b[i] - avgB;
+    cov += da * db;
+    varA += da * da;
+    varB += db * db;
+  }
+
+  const denom = Math.sqrt(varA * varB);
+  const zncc = denom > 1e-6 ? cov / denom : 0; // -1..1
+  const znccScore = clamp((zncc + 1) * 50, 0, 100);
+  const rawRgbScore = clamp((1 - l1Sum / (len * 255)) * 100, 0, 100);
+  const meanColorDiff =
+    (Math.abs(meanRa - meanRb) + Math.abs(meanGa - meanGb) + Math.abs(meanBa - meanBb)) /
+    3;
+  const meanColorScore = clamp((1 - meanColorDiff / 255) * 100, 0, 100);
+
+  return 0.5 * znccScore + 0.35 * rawRgbScore + 0.15 * meanColorScore;
+}
+
+export interface ItemSlotMatchResult {
+  isEmpty: boolean;
+  itemId: string | null;
+  nameVi: string | null;
+  iconUrl?: string;
+  tier: ItemFingerprintTier | null;
+  confidence: number;
+  topCandidates: Array<{ itemId: string; nameVi: string; score: number }>;
+}
+
+export function matchItemRgbVector(
+  sampleRgb: number[],
+  fingerprints: ItemVisualFingerprint[],
+  slotIndex: number,
+  minConfidence = 54,
+): ItemSlotMatchResult {
+  if (isEmptyItemSlot(sampleRgb) || fingerprints.length === 0) {
+    return {
+      isEmpty: true,
+      itemId: null,
+      nameVi: null,
+      tier: null,
+      confidence: 0,
+      topCandidates: [],
+    };
+  }
+
+  const scored = fingerprints.map((fp) => {
+    let score = scoreRgbSimilarity(sampleRgb, fp.rgb8x8);
+    // Quy tắc UI Tốc Chiến (0% AI): Ô thứ 6 (index 5) CHỈ chứa Giày hoặc Phù Phép; ô 0..4 là trang bị thường
+    if (slotIndex === 5) {
+      if (fp.tier === 'boots') score += 10;
+      else if (fp.tier === 'enchant') score += 5;
+      else score -= 15;
+    } else if (fp.tier === 'boots') {
+      score -= 10;
+    }
+    return {
+      fp,
+      score: Math.round(clamp(score, 0, 100) * 10) / 10,
+    };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored[0];
+  const topCandidates = scored.slice(0, 3).map((s) => ({
+    itemId: s.fp.itemId,
+    nameVi: s.fp.nameVi,
+    score: s.score,
+  }));
+
+  if (!best || best.score < minConfidence) {
+    return {
+      isEmpty: false,
+      itemId: null,
+      nameVi: null,
+      tier: null,
+      confidence: best?.score ?? 0,
+      topCandidates,
+    };
+  }
+
+  return {
+    isEmpty: false,
+    itemId: best.fp.itemId,
+    nameVi: best.fp.nameVi,
+    iconUrl: best.fp.iconUrl,
+    tier: best.fp.tier,
+    confidence: best.score,
+    topCandidates,
+  };
+}
+
+export function summarizeDetectedEnemyItems(
+  rows: ScannedEnemyItemRow[],
+  fingerprints: ItemVisualFingerprint[],
+): {
+  detectedItemIds: string[];
+  inferredThreats: ThreatTag[];
+} {
+  const fpMap = new Map(fingerprints.map((fp) => [fp.itemId, fp]));
+  const seenItems = new Set<string>();
+  const detectedItemIds: string[] = [];
+  const threats = new Set<ThreatTag>();
+
+  for (const row of rows) {
+    for (const entry of row.items) {
+      if (!seenItems.has(entry.itemId)) {
+        seenItems.add(entry.itemId);
+        detectedItemIds.push(entry.itemId);
+      }
+      const fp = fpMap.get(entry.itemId);
+      if (fp?.enemyThreatSignals) {
+        for (const t of fp.enemyThreatSignals) {
+          threats.add(t);
+        }
+      }
+    }
+  }
+
+  return {
+    detectedItemIds,
+    inferredThreats: Array.from(threats),
+  };
+}

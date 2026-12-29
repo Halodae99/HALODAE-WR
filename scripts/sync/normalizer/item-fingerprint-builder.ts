@@ -1,0 +1,369 @@
+import { PNG } from 'pngjs';
+import type { Item, ThreatTag } from '../../../src/core/types/index.ts';
+import type {
+  ItemFingerprintsData,
+  ItemFingerprintTier,
+  ItemVisualFingerprint,
+} from '../../../src/core/types/scanner.ts';
+import {
+  containsChineseCharacters,
+  normalizeVietnamese,
+} from '../../../src/core/search/index.ts';
+
+interface CnEquipRaw {
+  equipId: string;
+  name: string;
+  iconPath?: string;
+  type?: string;
+  level?: string;
+  price?: string;
+  hp?: string;
+  armor?: string;
+  magicBlock?: string;
+  ad?: string;
+  magicAttack?: string;
+  critRate?: string;
+  attackSpeed?: string;
+  healthPerAttack?: string;
+  healthPerMagic?: string;
+  armorPene?: string;
+  magicPene?: string;
+}
+
+interface DDragonItemRaw {
+  name: string;
+}
+
+interface ExplicitItemOverride {
+  itemId: string;
+  nameVi: string;
+  tier?: ItemFingerprintTier;
+  extraThreats?: ThreatTag[];
+}
+
+// Ánh xạ chuẩn cho trang bị độc quyền Tốc Chiến hoặc tên CN khác Data Dragon PC
+const CN_EQUIP_OVERRIDES: Record<string, ExplicitItemOverride> = {
+  '2113': { itemId: 'starter-ring', nameVi: 'Nhẫn Khởi Nguyên', tier: 'component' },
+  '2129': { itemId: 'void-amethyst', nameVi: 'Tử Tinh Hư Không', tier: 'component', extraThreats: ['heavy_burst'] },
+  '2141': { itemId: 'liandrys-torment', nameVi: 'Mặt Nạ Đọa Đày Liandry', tier: 'completed' },
+  '2145': { itemId: 'rabadon-deathcap', nameVi: 'Mũ Phù Thủy Rabadon', tier: 'completed', extraThreats: ['heavy_burst'] },
+  '2148': { itemId: 'ludens-echo', nameVi: 'Vọng Âm Luden', tier: 'completed', extraThreats: ['heavy_burst'] },
+  '2155': { itemId: 'harmonic-echo', nameVi: 'Vọng Âm Hòa Điệu', tier: 'completed', extraThreats: ['heavy_heal'] },
+  '2158': { itemId: 'infinity-orb', nameVi: 'Ngọc Vô Cực', tier: 'completed', extraThreats: ['heavy_burst'] },
+  '2168': { itemId: 'riftmaker', nameVi: 'Quyền Trượng Ác Thần', tier: 'completed', extraThreats: ['heavy_heal'] },
+  '2170': { itemId: 'oceanids-trident', nameVi: 'Đinh Ba Hải Thần', tier: 'completed' },
+  '2221': { itemId: 'vampiric-scepter', nameVi: 'Huyết Trượng', tier: 'component', extraThreats: ['heavy_heal'] },
+  '2229': { itemId: 'executioners-calling', nameVi: 'Gươm Đồ Tể', tier: 'component' },
+  '2231': { itemId: 'kircheis-shard', nameVi: 'Mảnh Vỡ Kircheis', tier: 'component', extraThreats: ['heavy_crit_as'] },
+  '2255': { itemId: 'youmuus-ghostblade', nameVi: 'Kiếm Ma Youmuu', tier: 'completed', extraThreats: ['heavy_burst'] },
+  '2271': { itemId: 'navori-quickblades', nameVi: 'Đoản Đao Navori', tier: 'completed', extraThreats: ['heavy_crit_as'] },
+  '2295': { itemId: 'enchant-quicksilver', nameVi: 'Phù Phép: Khăn Giải Thuật', tier: 'enchant' },
+  '2326': { itemId: 'jaurims-fist', nameVi: 'Nắm Đấm Jaurim', tier: 'component', extraThreats: ['heavy_hp'] },
+  '2355': { itemId: 'winters-approach', nameVi: 'Băng Giáp', tier: 'completed', extraThreats: ['heavy_hp', 'heavy_shield'] },
+  '2356': { itemId: 'fimbulwinter', nameVi: 'Giáp Băng Fimbulwinter', tier: 'completed', extraThreats: ['heavy_hp', 'heavy_shield'] },
+  '2361': { itemId: 'searing-crown', nameVi: 'Áo Choàng Nhật Thực', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_hp'] },
+  '2362': { itemId: 'amaranths-twinguard', nameVi: 'Giáp Bảo Hộ Bình Minh', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_mr'] },
+  '2363': { itemId: 'mantle-twelfth-hour', nameVi: 'Áo Choàng Hoàng Hôn', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_mr', 'heavy_heal'] },
+  '2374': { itemId: 'yordle-trap', nameVi: 'Bẫy Yordle', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_hp'] },
+  '2379': { itemId: 'protectors-vow', nameVi: 'Lời Thề Hộ Vệ', tier: 'completed', extraThreats: ['heavy_shield', 'heavy_armor'] },
+  '2380': { itemId: 'enchant-locket', nameVi: 'Phù Phép: Dây Chuyền Iron Solari', tier: 'enchant', extraThreats: ['heavy_shield'] },
+  '2383': { itemId: 'enchant-gargoyle', nameVi: 'Phù Phép: Thú Tượng Thạch Giáp', tier: 'enchant', extraThreats: ['heavy_shield'] },
+  '2385': { itemId: 'enchant-protobelt', nameVi: 'Phù Phép: Đai Lưng Hextech', tier: 'enchant', extraThreats: ['heavy_burst'] },
+  '2386': { itemId: 'enchant-stasis', nameVi: 'Phù Phép: Đồng Hồ Cát', tier: 'enchant' },
+  '2403': { itemId: 'boots-berserkers', nameVi: 'Giày Cuồng Nộ', tier: 'boots', extraThreats: ['heavy_crit_as'] },
+  '2405': { itemId: 'boots-mercury-treads', nameVi: 'Giày Thủy Ngân', tier: 'boots', extraThreats: ['heavy_mr'] },
+  '2406': { itemId: 'boots-plated-steelcaps', nameVi: 'Giày Thép Gai', tier: 'boots', extraThreats: ['heavy_armor'] },
+  '2407': { itemId: 'boots-lucidity', nameVi: 'Giày Khai Sáng Ionia', tier: 'boots' },
+  '2408': { itemId: 'boots-gluttonous', nameVi: 'Giày Phàm Ăn', tier: 'boots', extraThreats: ['heavy_heal'] },
+  '2409': { itemId: 'boots-of-mana', nameVi: 'Giày Năng Lượng', tier: 'boots', extraThreats: ['heavy_burst'] },
+  '2410': { itemId: 'boots-of-dynamism', nameVi: 'Giày Bộc Phát', tier: 'boots', extraThreats: ['heavy_burst'] },
+  '2412': { itemId: 'boots-gunmetal', nameVi: 'Giày Đồng Pháo', tier: 'boots', extraThreats: ['heavy_crit_as'] },
+  '2413': { itemId: 'boots-chainlaced', nameVi: 'Giày Xích Nghiền', tier: 'boots', extraThreats: ['heavy_mr'] },
+  '2414': { itemId: 'boots-armored-advance', nameVi: 'Giày Chiến Giáp', tier: 'boots', extraThreats: ['heavy_armor'] },
+  '2415': { itemId: 'boots-crimson-lucidity', nameVi: 'Giày Đỏ Ionia', tier: 'boots' },
+  '2416': { itemId: 'boots-immortal', nameVi: 'Giày Bất Tử', tier: 'boots', extraThreats: ['heavy_heal'] },
+  '2417': { itemId: 'boots-spellslinger', nameVi: 'Giày Tâm Linh', tier: 'boots', extraThreats: ['heavy_burst'] },
+  '2418': { itemId: 'boots-armor-breaker', nameVi: 'Giày Phá Giáp', tier: 'boots', extraThreats: ['heavy_burst'] },
+  '2601': { itemId: 'boots-of-speed', nameVi: 'Giày Thường', tier: 'boots' },
+  '2707': { itemId: 'durands-edge', nameVi: 'Kiếm Nhọn Durand', tier: 'completed' },
+  '2807': { itemId: 'tycoons-plate', nameVi: 'Giáp Tài Phiệt', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_hp'] },
+  '2904': { itemId: 'hysteria-blade', nameVi: 'Linh Thống', tier: 'completed', extraThreats: ['heavy_crit_as'] },
+};
+
+const INNER_SQUARE_CROP = 0.82;
+const GRID_SIZE = 8;
+
+function toKebabSlug(input: string): string {
+  return normalizeVietnamese(input)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function extractSquareRgb8x8FromPng(buffer: Buffer): number[] {
+  const png = PNG.sync.read(buffer);
+  const { width, height, data } = png;
+
+  const cropW = width * INNER_SQUARE_CROP;
+  const cropH = height * INNER_SQUARE_CROP;
+  const startX = (width - cropW) / 2;
+  const startY = (height - cropH) / 2;
+  const cellW = cropW / GRID_SIZE;
+  const cellH = cropH / GRID_SIZE;
+
+  const rgb: number[] = [];
+  for (let gy = 0; gy < GRID_SIZE; gy++) {
+    const y0 = Math.max(0, Math.floor(startY + gy * cellH));
+    const y1 = Math.min(height, Math.max(y0 + 1, Math.floor(startY + (gy + 1) * cellH)));
+
+    for (let gx = 0; gx < GRID_SIZE; gx++) {
+      const x0 = Math.max(0, Math.floor(startX + gx * cellW));
+      const x1 = Math.min(width, Math.max(x0 + 1, Math.floor(startX + (gx + 1) * cellW)));
+
+      let rSum = 0;
+      let gSum = 0;
+      let bSum = 0;
+      let count = 0;
+
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const idx = (y * width + x) * 4;
+          rSum += data[idx];
+          gSum += data[idx + 1];
+          bSum += data[idx + 2];
+          count += 1;
+        }
+      }
+
+      if (count === 0) {
+        rgb.push(0, 0, 0);
+      } else {
+        rgb.push(
+          Math.round(rSum / count),
+          Math.round(gSum / count),
+          Math.round(bSum / count),
+        );
+      }
+    }
+  }
+  return rgb;
+}
+
+function inferThreatSignalsFromRaw(
+  raw: CnEquipRaw,
+  curated?: Item,
+  extra?: ThreatTag[],
+): ThreatTag[] {
+  const set = new Set<ThreatTag>(curated?.enemyThreatSignals ?? []);
+  if (extra) {
+    for (const t of extra) set.add(t);
+  }
+
+  const armor = Number(raw.armor ?? 0);
+  const mr = Number(raw.magicBlock ?? 0);
+  const hp = Number(raw.hp ?? 0);
+  const ap = Number(raw.magicAttack ?? 0);
+  const crit = Number(raw.critRate ?? 0);
+  const vamp = Number(raw.healthPerAttack ?? 0) + Number(raw.healthPerMagic ?? 0);
+  const flatPen = Number(raw.armorPene ?? 0) + Number(raw.magicPene ?? 0);
+
+  if (armor >= 300000) set.add('heavy_armor');
+  if (mr >= 300000) set.add('heavy_mr');
+  if (hp >= 3500000) set.add('heavy_hp');
+  if (vamp > 0) set.add('heavy_heal');
+  if (crit >= 2000) set.add('heavy_crit_as');
+  if (ap >= 750000 || flatPen >= 100000) set.add('heavy_burst');
+
+  return Array.from(set);
+}
+
+export async function buildItemVisualFingerprints(params: {
+  curatedItems: Item[];
+  patch: string;
+  previous?: ItemFingerprintsData | null;
+}): Promise<{
+  itemFingerprints: ItemFingerprintsData;
+  iconUrlByItemId: Record<string, string>;
+}> {
+  const { curatedItems, patch, previous = null } = params;
+  const prevByIcon = new Map(
+    (previous?.items ?? []).map((fp) => [fp.iconUrl, fp]),
+  );
+
+  const [versionsRes, cnEquipRes] = await Promise.all([
+    fetch('https://ddragon.leagueoflegends.com/api/versions.json').then(
+      (r) => r.json() as Promise<string[]>,
+    ),
+    fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js').then(
+      (r) => r.json() as Promise<{ equipList?: CnEquipRaw[] | Record<string, CnEquipRaw> }>,
+    ),
+  ]);
+
+  const ddVer = versionsRes[0];
+  const [zhItemsRes, viItemsRes, enItemsRes] = await Promise.all([
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_CN/item.json`).then(
+      (r) => r.json() as Promise<{ data: Record<string, DDragonItemRaw> }>,
+    ),
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/vi_VN/item.json`).then(
+      (r) => r.json() as Promise<{ data: Record<string, DDragonItemRaw> }>,
+    ),
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/en_US/item.json`).then(
+      (r) => r.json() as Promise<{ data: Record<string, DDragonItemRaw> }>,
+    ),
+  ]);
+
+  const zhToDd = new Map<string, { viName: string; enName: string }>();
+  for (const [ddId, zh] of Object.entries(zhItemsRes.data)) {
+    const vi = viItemsRes.data[ddId];
+    const en = enItemsRes.data[ddId];
+    if (vi && en) {
+      zhToDd.set(zh.name.trim(), { viName: vi.name.trim(), enName: en.name.trim() });
+    }
+  }
+
+  const curatedByNormVi = new Map<string, Item>();
+  const curatedByNormEn = new Map<string, Item>();
+  const curatedById = new Map<string, Item>();
+  for (const it of curatedItems) {
+    curatedById.set(it.id, it);
+    curatedByNormVi.set(normalizeVietnamese(it.nameVi), it);
+    if (it.enSlug) {
+      curatedByNormEn.set(normalizeVietnamese(it.enSlug.replace(/-/g, ' ')), it);
+    }
+  }
+
+  const rawList: CnEquipRaw[] = Array.isArray(cnEquipRes.equipList)
+    ? cnEquipRes.equipList
+    : Object.values(cnEquipRes.equipList ?? {});
+
+  // Chỉ giữ trang bị xếp hạng/Summoner's Rift (equipId < 3000, loại Arena/Arcade/Thuốc)
+  const rankedEquip = rawList.filter((e) => {
+    const numId = Number(e.equipId);
+    if (!Number.isFinite(numId) || numId >= 3000) return false;
+    if (!e.iconPath) return false;
+    if (e.type === 'Arcade' || e.type === 'Medicine' || e.type === 'Recommend') return false;
+    return true;
+  });
+
+  // Khử trùng lặp theo iconPath & ưu tiên bản chuẩn
+  interface ResolvedItemCandidate {
+    itemId: string;
+    nameVi: string;
+    iconUrl: string;
+    tier: ItemFingerprintTier;
+    enemyThreatSignals: ThreatTag[];
+  }
+
+  const seenIconUrl = new Set<string>();
+  const seenItemId = new Set<string>();
+  const resolvedList: ResolvedItemCandidate[] = [];
+  const iconUrlByItemId: Record<string, string> = {};
+
+  for (const raw of rankedEquip) {
+    const iconUrl = raw.iconPath!;
+    if (seenIconUrl.has(iconUrl)) continue;
+
+    const override = CN_EQUIP_OVERRIDES[raw.equipId];
+    const ddHit = zhToDd.get((raw.name || '').trim());
+
+    let curated: Item | undefined;
+    if (override) {
+      curated = curatedById.get(override.itemId);
+    } else if (ddHit) {
+      curated =
+        curatedByNormVi.get(normalizeVietnamese(ddHit.viName)) ??
+        curatedByNormEn.get(normalizeVietnamese(ddHit.enName));
+    }
+
+    const nameVi = curated?.nameVi ?? override?.nameVi ?? ddHit?.viName ?? '';
+    if (!nameVi || containsChineseCharacters(nameVi)) continue;
+
+    const itemId =
+      curated?.id ??
+      override?.itemId ??
+      toKebabSlug(ddHit?.enName || nameVi) ??
+      `wr-item-${raw.equipId}`;
+
+    if (seenItemId.has(itemId)) continue;
+
+    const tier: ItemFingerprintTier =
+      override?.tier ??
+      (curated?.category === 'boots'
+        ? 'boots'
+        : curated?.category === 'enchant'
+          ? 'enchant'
+          : raw.type === 'Active'
+            ? 'boots'
+            : raw.level === '高级'
+              ? 'completed'
+              : 'component');
+
+    const enemyThreatSignals = inferThreatSignalsFromRaw(
+      raw,
+      curated,
+      override?.extraThreats,
+    );
+
+    seenIconUrl.add(iconUrl);
+    seenItemId.add(itemId);
+    iconUrlByItemId[itemId] = iconUrl;
+    resolvedList.push({
+      itemId,
+      nameVi,
+      iconUrl,
+      tier,
+      enemyThreatSignals,
+    });
+  }
+
+  const items: ItemVisualFingerprint[] = [];
+  const CONCURRENCY = 10;
+
+  for (let i = 0; i < resolvedList.length; i += CONCURRENCY) {
+    const slice = resolvedList.slice(i, i + CONCURRENCY);
+    const batch = await Promise.all(
+      slice.map(async (entry): Promise<ItemVisualFingerprint | null> => {
+        try {
+          const res = await fetch(entry.iconUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const buf = Buffer.from(await res.arrayBuffer());
+          const rgb8x8 = extractSquareRgb8x8FromPng(buf);
+          return {
+            itemId: entry.itemId,
+            nameVi: entry.nameVi,
+            iconUrl: entry.iconUrl,
+            tier: entry.tier,
+            enemyThreatSignals: entry.enemyThreatSignals,
+            rgb8x8,
+          };
+        } catch {
+          const prev = prevByIcon.get(entry.iconUrl);
+          if (prev) {
+            return {
+              ...prev,
+              itemId: entry.itemId,
+              nameVi: entry.nameVi,
+              tier: entry.tier,
+              enemyThreatSignals: entry.enemyThreatSignals,
+            };
+          }
+          return null;
+        }
+      }),
+    );
+
+    for (const fp of batch) {
+      if (fp) items.push(fp);
+    }
+  }
+
+  return {
+    itemFingerprints: {
+      version: 1,
+      patch,
+      updatedAt: new Date().toISOString(),
+      gridSize: 8,
+      items,
+    },
+    iconUrlByItemId,
+  };
+}

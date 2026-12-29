@@ -16,6 +16,7 @@ import type {
 } from '../core/types/index.ts';
 import type {
   GridCalibration,
+  ItemFingerprintsData,
   MatchTelemetryRecord,
   PostMatchFeedback,
   ScanCorrectionEntry,
@@ -55,6 +56,7 @@ export interface AppDataContextValue {
   quickGuides: QuickGuidesData | null;
   syncStatus: SyncStatusData | null;
   visualFingerprints: VisualFingerprintsData | null;
+  itemFingerprints: ItemFingerprintsData | null;
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
   runeMap: Map<string, Rune>;
@@ -95,6 +97,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [quickGuides, setQuickGuides] = useState<QuickGuidesData | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatusData | null>(null);
   const [visualFingerprints, setVisualFingerprints] = useState<VisualFingerprintsData | null>(null);
+  const [itemFingerprints, setItemFingerprints] = useState<ItemFingerprintsData | null>(null);
   const [personalLab, setPersonalLab] = useState<PersonalLabState>(() =>
     loadPersonalLab(window.localStorage),
   );
@@ -111,7 +114,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const base = import.meta.env.BASE_URL;
     const cacheBust = `?t=${Date.now()}`;
     try {
-      const [dict, meta, blds, mech, guides, status, fps] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps, itemFps] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`).then((r) => r.json() as Promise<BuildsWrMetaData>),
@@ -121,6 +124,9 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         fetch(`${base}data/visual-fingerprints.json${cacheBust}`)
           .then((r) => (r.ok ? (r.json() as Promise<VisualFingerprintsData>) : null))
           .catch(() => null),
+        fetch(`${base}data/item-fingerprints.json${cacheBust}`)
+          .then((r) => (r.ok ? (r.json() as Promise<ItemFingerprintsData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -129,6 +135,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setQuickGuides(guides);
       setSyncStatus(status);
       setVisualFingerprints(fps);
+      setItemFingerprints(itemFps);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -203,6 +210,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     quickGuides,
     syncStatus,
     visualFingerprints,
+    itemFingerprints,
     championMap,
     itemMap,
     runeMap,

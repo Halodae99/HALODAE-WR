@@ -36,6 +36,41 @@ export interface VisualFingerprintsData {
   champions: ChampionVisualFingerprint[];
 }
 
+export type ItemFingerprintTier = 'completed' | 'boots' | 'enchant' | 'component';
+
+export interface ItemVisualFingerprint {
+  itemId: string;
+  nameVi: string;
+  iconUrl: string;
+  tier: ItemFingerprintTier;
+  enemyThreatSignals: ThreatTag[];
+  /** 8x8 RGB flattened (192 values 0..255) từ vùng lõi 82% hình vuông icon trang bị */
+  rgb8x8: number[];
+}
+
+export interface ItemFingerprintsData {
+  version: 1;
+  patch: string;
+  updatedAt: string;
+  gridSize: 8;
+  items: ItemVisualFingerprint[];
+}
+
+export interface ScannedEnemyItemEntry {
+  slotIndex: number; // 0..5
+  itemId: string;
+  nameVi: string;
+  iconUrl?: string;
+  tier: ItemFingerprintTier;
+  confidence: number; // 0..100
+}
+
+export interface ScannedEnemyItemRow {
+  enemySlotIndex: number; // 0..4
+  championId: string | null;
+  items: ScannedEnemyItemEntry[];
+}
+
 export interface SlotCandidate {
   championId: string;
   score: number; // 0..100
@@ -63,6 +98,9 @@ export interface ScreenshotScanResult {
   slots: ScannedSlotResult[];
   allyChampionIds: string[];
   enemyChampionIds: string[];
+  enemyItemRows?: ScannedEnemyItemRow[];
+  detectedEnemyItemIds?: string[];
+  inferredEnemyItemThreats?: ThreatTag[];
 }
 
 export interface StaticAxisBreakdown {

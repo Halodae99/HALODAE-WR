@@ -8,7 +8,9 @@ import {
   Crosshair,
   RotateCcw,
   Save,
+  X,
 } from 'lucide-react';
+import type { ThreatTag } from '../../core/types/index.ts';
 import type {
   DevicePresetId,
   GridCalibration,
@@ -23,6 +25,7 @@ import {
 } from '../../core/scanner-engine/layout-presets.ts';
 import { scanScreenshotFileLocally } from '../../core/scanner-engine/canvas-extractor.ts';
 import { scanScoreboardWithLocalOcr } from '../../core/scanner-engine/scoreboard-ocr.ts';
+import { summarizeDetectedEnemyItems } from '../../core/scanner-engine/item-matcher.ts';
 import {
   detectDeviceKind,
   getSavedCalibration,
@@ -40,6 +43,10 @@ interface ScreenshotScannerPanelProps {
     nextAllyIds: string[],
     nextEnemyIds: string[],
   ) => void;
+  onEnemyItemsUpdated?: (
+    detectedItemIds: string[],
+    inferredThreats: ThreatTag[],
+  ) => void;
 }
 
 const PRESET_SHORT_VI: Record<DevicePresetId, string> = {
@@ -51,9 +58,11 @@ const PRESET_SHORT_VI: Record<DevicePresetId, string> = {
 export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   onScanApplied,
   onSlotManualCorrected,
+  onEnemyItemsUpdated,
 }) => {
   const {
     visualFingerprints,
+    itemFingerprints,
     championMap,
     dictionary,
     saveCalibration,
@@ -108,11 +117,12 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
     try {
       if (activeMode === 'scoreboard' && dictionary) {
-        // Bảng Điểm Trong Trận: Tự đọc tên 10 tướng trực tiếp bằng OCR cục bộ (0% AI, KHÔNG CẦN CĂN KHUNG!)
-        setScanStageVi('Đang đọc tên 10 tướng trên Bảng Điểm (tự động, không cần căn khung)...');
+        // Bảng Điểm Trong Trận: Tự đọc tên 10 tướng + 6 ô trang bị địch cục bộ (0% AI, KHÔNG CẦN CĂN KHUNG!)
+        setScanStageVi('Đang đọc 10 tướng & trang bị địch trên Bảng Điểm (tự động, 0% AI)...');
         const { result: res, usedCalibration } = await scanScoreboardWithLocalOcr({
           file,
           champions: dictionary.champions,
+          itemFingerprints: itemFingerprints?.items ?? [],
         });
         setPresetId(usedCalibration.presetId);
         setCalibration(usedCalibration);
@@ -246,6 +256,23 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     );
   };
 
+  const handleDismissEnemyItem = (enemySlotIndex: number, itemSlotIndex: number) => {
+    if (!scanResult?.enemyItemRows) return;
+    const nextRows = scanResult.enemyItemRows.map((row) =>
+      row.enemySlotIndex === enemySlotIndex
+        ? { ...row, items: row.items.filter((it) => it.slotIndex !== itemSlotIndex) }
+        : row,
+    );
+    const summary = summarizeDetectedEnemyItems(nextRows, itemFingerprints?.items ?? []);
+    setScanResult({
+      ...scanResult,
+      enemyItemRows: nextRows,
+      detectedEnemyItemIds: summary.detectedItemIds,
+      inferredEnemyItemThreats: summary.inferredThreats,
+    });
+    onEnemyItemsUpdated?.(summary.detectedItemIds, summary.inferredThreats);
+  };
+
   return (
     <div className="space-y-3 rounded-2xl border border-teal-500/30 bg-[#0d1628] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -259,7 +286,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng tên 10 tướng và chấm điểm tĩnh ngay!
+            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng <strong>10 tướng + 6 ô trang bị địch</strong>, chấm điểm tĩnh &amp; báo đồ khắc chế ngay!
           </p>
         </div>
 
@@ -478,8 +505,12 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         <div className="space-y-2.5 border-t border-slate-800 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-200">
-              Web đã đọc được {scanResult.allyChampionIds.length} tướng Ta &amp;{' '}
-              {scanResult.enemyChampionIds.length} tướng Địch (Độ tin cậy TB: {scanResult.averageConfidence}%):
+              Web đã đọc được {scanResult.allyChampionIds.length} tướng Ta,{' '}
+              {scanResult.enemyChampionIds.length} tướng Địch
+              {scanResult.detectedEnemyItemIds && scanResult.detectedEnemyItemIds.length > 0
+                ? ` & ${scanResult.detectedEnemyItemIds.length} món đồ địch`
+                : ''}{' '}
+              (Độ tin cậy TB: {scanResult.averageConfidence}%):
             </span>
             {savedToast && <Save className="h-3.5 w-3.5 text-emerald-400" />}
           </div>
@@ -505,66 +536,108 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                   </div>
                   {teamSlots.map((slot) => {
                     const champ = slot.championId ? championMap.get(slot.championId) : null;
+                    const enemyItems =
+                      team === 'enemy'
+                        ? scanResult.enemyItemRows?.find(
+                            (r) => r.enemySlotIndex === slot.slotIndex,
+                          )?.items ?? []
+                        : [];
                     return (
                       <div
                         key={`${team}-${slot.slotIndex}`}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/80 px-2.5 py-1.5"
+                        className="space-y-1.5 rounded-lg border border-slate-800 bg-slate-950/80 px-2.5 py-1.5"
                       >
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-slate-500">
-                            #{slot.slotIndex + 1}
-                          </span>
-                          {champ ? (
-                            <>
-                              <ChampionAvatar champion={champ} size="xs" />
-                              <div>
-                                <div className="text-xs font-bold text-white">{champ.nameVi}</div>
-                                <div className="text-[10px] text-slate-400">
-                                  Khớp {slot.confidence}%
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-bold text-slate-500">
+                              #{slot.slotIndex + 1}
+                            </span>
+                            {champ ? (
+                              <>
+                                <ChampionAvatar champion={champ} size="xs" />
+                                <div>
+                                  <div className="text-xs font-bold text-white">{champ.nameVi}</div>
+                                  <div className="text-[10px] text-slate-400">
+                                    Khớp {slot.confidence}%
+                                  </div>
                                 </div>
-                              </div>
-                            </>
-                          ) : (
-                            <span className="text-xs text-slate-500">Chưa nhận / Trống</span>
-                          )}
+                              </>
+                            ) : (
+                              <span className="text-xs text-slate-500">Chưa nhận / Trống</span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1">
+                            {slot.topCandidates.slice(1, 3).map((cand) => {
+                              const cc = championMap.get(cand.championId);
+                              if (!cc) return null;
+                              return (
+                                <button
+                                  key={cand.championId}
+                                  type="button"
+                                  onClick={() =>
+                                    handleQuickCorrect(team, slot.slotIndex, cand.championId)
+                                  }
+                                  className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:border-amber-400 hover:text-amber-200"
+                                >
+                                  {cc.nameVi}?
+                                </button>
+                              );
+                            })}
+                            <select
+                              value={slot.championId ?? ''}
+                              onChange={(e) =>
+                                handleQuickCorrect(
+                                  team,
+                                  slot.slotIndex,
+                                  e.target.value || null,
+                                )
+                              }
+                              className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-200"
+                            >
+                              <option value="">-- Trống --</option>
+                              {dictionary.champions.map((c) => (
+                                <option key={c.id} value={c.id}>
+                                  {c.nameVi}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1">
-                          {slot.topCandidates.slice(1, 3).map((cand) => {
-                            const cc = championMap.get(cand.championId);
-                            if (!cc) return null;
-                            return (
-                              <button
-                                key={cand.championId}
-                                type="button"
-                                onClick={() =>
-                                  handleQuickCorrect(team, slot.slotIndex, cand.championId)
-                                }
-                                className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:border-amber-400 hover:text-amber-200"
+                        {team === 'enemy' && enemyItems.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1 border-t border-slate-800/80 pt-1.5">
+                            <span className="text-[10px] font-semibold text-amber-300/90">
+                              Đồ đang cầm:
+                            </span>
+                            {enemyItems.map((it) => (
+                              <span
+                                key={`${slot.slotIndex}-${it.slotIndex}-${it.itemId}`}
+                                title={`${it.nameVi} (Khớp ${it.confidence}%)`}
+                                className="inline-flex items-center gap-1 rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-100"
                               >
-                                {cc.nameVi}?
-                              </button>
-                            );
-                          })}
-                          <select
-                            value={slot.championId ?? ''}
-                            onChange={(e) =>
-                              handleQuickCorrect(
-                                team,
-                                slot.slotIndex,
-                                e.target.value || null,
-                              )
-                            }
-                            className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-200"
-                          >
-                            <option value="">-- Trống --</option>
-                            {dictionary.champions.map((c) => (
-                              <option key={c.id} value={c.id}>
-                                {c.nameVi}
-                              </option>
+                                {it.iconUrl && (
+                                  <img
+                                    src={it.iconUrl}
+                                    alt={it.nameVi}
+                                    className="h-3.5 w-3.5 rounded-sm object-cover"
+                                  />
+                                )}
+                                <span>{it.nameVi}</span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleDismissEnemyItem(slot.slotIndex, it.slotIndex)
+                                  }
+                                  className="text-amber-200/70 hover:text-rose-300"
+                                  aria-label={`Bỏ ${it.nameVi}`}
+                                >
+                                  <X className="h-2.5 w-2.5" />
+                                </button>
+                              </span>
                             ))}
-                          </select>
-                        </div>
+                          </div>
+                        )}
                       </div>
                     );
                   })}

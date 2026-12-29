@@ -71,6 +71,7 @@ export const MatchAssistantPage: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<ChampionRole | null>(null);
   const [selectedThreats, setSelectedThreats] = useState<ThreatTag[]>([]);
   const [enemyItemIds, setEnemyItemIds] = useState<string[]>([]);
+  const [scannedEnemyItemNames, setScannedEnemyItemNames] = useState<string[]>([]);
   const [itemQuery, setItemQuery] = useState('');
 
   const draftResult = useMemo(() => {
@@ -130,6 +131,18 @@ export const MatchAssistantPage: React.FC = () => {
       setActiveMatchChampionId(result.allyChampionIds[0]);
     }
 
+    const rawScannedItems = result.detectedEnemyItemIds ?? [];
+    const knownScannedItemIds = rawScannedItems.filter((id) => itemMap.has(id));
+    if (knownScannedItemIds.length > 0) {
+      setEnemyItemIds(knownScannedItemIds);
+    }
+    const scannedNames = Array.from(
+      new Set(
+        (result.enemyItemRows ?? []).flatMap((row) => row.items.map((it) => it.nameVi)),
+      ),
+    );
+    setScannedEnemyItemNames(scannedNames);
+
     if (dictionary && metaCn && builds) {
       const card = evaluateStaticMatchScorecard({
         allyChampionIds: result.allyChampionIds,
@@ -139,10 +152,14 @@ export const MatchAssistantPage: React.FC = () => {
         builds,
       });
 
-      if (card.inferredEnemyThreats.length > 0) {
-        setSelectedThreats((prev) =>
-          Array.from(new Set([...prev, ...card.inferredEnemyThreats])),
-        );
+      const mergedThreats = Array.from(
+        new Set([
+          ...card.inferredEnemyThreats,
+          ...(result.inferredEnemyItemThreats ?? []),
+        ]),
+      );
+      if (mergedThreats.length > 0) {
+        setSelectedThreats(mergedThreats);
       }
 
       const nowIso = new Date().toISOString();
@@ -165,7 +182,7 @@ export const MatchAssistantPage: React.FC = () => {
         rawScannedEnemyIds: scannedEnemies,
         allyChampionIds: result.allyChampionIds,
         enemyChampionIds: scannedEnemies,
-        enemyItemIds,
+        enemyItemIds: rawScannedItems.length > 0 ? rawScannedItems : enemyItemIds,
         scanCorrections: [],
         averageScanConfidence: result.averageConfidence,
         scorecard: card,
@@ -173,6 +190,16 @@ export const MatchAssistantPage: React.FC = () => {
         syncState: 'pending',
       };
       recordMatchTelemetry(record);
+    }
+  };
+
+  const handleEnemyItemsUpdated = (
+    detectedItemIds: string[],
+    inferredThreats: ThreatTag[],
+  ) => {
+    setEnemyItemIds(detectedItemIds.filter((id) => itemMap.has(id)));
+    if (inferredThreats.length > 0) {
+      setSelectedThreats((prev) => Array.from(new Set([...prev, ...inferredThreats])));
     }
   };
 
@@ -304,6 +331,7 @@ export const MatchAssistantPage: React.FC = () => {
       <ScreenshotScannerPanel
         onScanApplied={handleScanApplied}
         onSlotManualCorrected={handleSlotManualCorrected}
+        onEnemyItemsUpdated={handleEnemyItemsUpdated}
       />
 
       {staticScorecard && (allyIds.length > 0 || enemyIds.length > 0) && (
@@ -315,6 +343,58 @@ export const MatchAssistantPage: React.FC = () => {
           }}
         />
       )}
+
+      {/* Khối gợi ý đồ khắc chế TỨC THÌ ngay dưới Bảng Điểm khi ảnh đọc được trang bị địch */}
+      {counterResult &&
+        scannedEnemyItemNames.length > 0 &&
+        counterResult.recommendedItems.length > 0 &&
+        tab === 'draft' && (
+          <div className="space-y-2.5 rounded-2xl border border-amber-400/40 bg-gradient-to-br from-[#141c2f] to-[#0c1322] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-extrabold text-amber-300">
+                  Khắc Chế Tức Thì Theo Đồ Địch Vừa Đọc Từ Ảnh
+                </h3>
+                <p className="mt-0.5 text-[11px] text-slate-300">
+                  Địch đang lên: {scannedEnemyItemNames.slice(0, 8).join(', ')}
+                  {scannedEnemyItemNames.length > 8 ? '...' : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTab('ingame')}
+                className="rounded-xl bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:brightness-110"
+              >
+                Mở bảng Trong Trận (Counter) →
+              </button>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {counterResult.recommendedItems.slice(0, 3).map((rec, idx) => (
+                <div
+                  key={rec.item.id}
+                  className="rounded-xl border border-slate-800 bg-slate-950/85 p-2.5"
+                >
+                  <div className="flex items-center gap-2">
+                    {rec.item.iconUrl && (
+                      <img
+                        src={rec.item.iconUrl}
+                        alt={rec.item.nameVi}
+                        className="h-8 w-8 rounded-lg border border-amber-400/40 object-cover"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-extrabold text-white">
+                        #{idx + 1} {rec.item.nameVi}
+                      </div>
+                      <div className="text-[10px] text-amber-300">{rec.item.cost} vàng</div>
+                    </div>
+                  </div>
+                  <p className="mt-1.5 text-[11px] text-slate-300">{rec.reasonVi}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
       {/* ========================================================= */}
       {/* TAB 1: CẤM / CHỌN                                         */}
@@ -750,13 +830,20 @@ export const MatchAssistantPage: React.FC = () => {
                       key={it.id}
                       type="button"
                       onClick={() => toggleEnemyItem(it.id)}
-                      className={`rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
                         chosen
                           ? 'border-amber-400 bg-amber-400/20 text-amber-100'
                           : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600'
                       }`}
                     >
-                      {it.nameVi}
+                      {it.iconUrl && (
+                        <img
+                          src={it.iconUrl}
+                          alt={it.nameVi}
+                          className="h-4 w-4 rounded-sm object-cover"
+                        />
+                      )}
+                      <span>{it.nameVi}</span>
                     </button>
                   );
                 })}
@@ -837,9 +924,18 @@ export const MatchAssistantPage: React.FC = () => {
                                 className="rounded-xl border border-slate-800 bg-slate-950/80 p-3"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-sm font-bold text-white">
-                                    #{idx + 1} {rec.item.nameVi}
-                                  </span>
+                                  <div className="flex items-center gap-2">
+                                    {rec.item.iconUrl && (
+                                      <img
+                                        src={rec.item.iconUrl}
+                                        alt={rec.item.nameVi}
+                                        className="h-7 w-7 rounded-lg border border-slate-700 object-cover"
+                                      />
+                                    )}
+                                    <span className="text-sm font-bold text-white">
+                                      #{idx + 1} {rec.item.nameVi}
+                                    </span>
+                                  </div>
                                   <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
                                     {rec.item.cost}g
                                   </span>
@@ -867,10 +963,19 @@ export const MatchAssistantPage: React.FC = () => {
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-extrabold text-white">
-                            {idx === 0 ? '★ Ưu tiên #1: ' : `#${idx + 1} `}
-                            {rec.item.nameVi}
-                          </span>
+                          <div className="flex items-center gap-2">
+                            {rec.item.iconUrl && (
+                              <img
+                                src={rec.item.iconUrl}
+                                alt={rec.item.nameVi}
+                                className="h-8 w-8 rounded-lg border border-amber-400/40 object-cover"
+                              />
+                            )}
+                            <span className="text-sm font-extrabold text-white">
+                              {idx === 0 ? '★ Ưu tiên #1: ' : `#${idx + 1} `}
+                              {rec.item.nameVi}
+                            </span>
+                          </div>
                           <span className="text-xs font-semibold text-amber-300">
                             {rec.item.cost}g
                           </span>

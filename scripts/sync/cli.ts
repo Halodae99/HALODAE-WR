@@ -15,9 +15,13 @@ import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
 import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
 import { fetchWrMetaBuilds } from './adapters/wrmeta-adapter.ts';
 import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
-import type { VisualFingerprintsData } from '../../src/core/types/scanner.ts';
+import type {
+  ItemFingerprintsData,
+  VisualFingerprintsData,
+} from '../../src/core/types/scanner.ts';
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
 import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
+import { buildItemVisualFingerprints } from './normalizer/item-fingerprint-builder.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -86,11 +90,30 @@ async function main(): Promise<void> {
   const prevFingerprints = await readJsonSafe<VisualFingerprintsData>(
     'visual-fingerprints.json',
   );
-  const fingerprints = await buildChampionVisualFingerprints({
-    champions: result.dictionary.champions,
-    patch: result.syncStatus.patch,
-    previous: prevFingerprints,
-  });
+  const prevItemFingerprints = await readJsonSafe<ItemFingerprintsData>(
+    'item-fingerprints.json',
+  );
+  const [fingerprints, itemFpRes] = await Promise.all([
+    buildChampionVisualFingerprints({
+      champions: result.dictionary.champions,
+      patch: result.syncStatus.patch,
+      previous: prevFingerprints,
+    }),
+    buildItemVisualFingerprints({
+      curatedItems: result.dictionary.items,
+      patch: result.syncStatus.patch,
+      previous: prevItemFingerprints,
+    }),
+  ]);
+
+  // Gắn iconUrl trang bị chính hãng từ equip.js vào dictionary.items
+  result.dictionary = {
+    ...result.dictionary,
+    items: result.dictionary.items.map((it) => ({
+      ...it,
+      iconUrl: itemFpRes.iconUrlByItemId[it.id] ?? it.iconUrl,
+    })),
+  };
 
   await Promise.all([
     writeJson('dictionary.json', result.dictionary),
@@ -100,12 +123,13 @@ async function main(): Promise<void> {
     writeJson('quick-guides.json', result.quickGuides),
     writeJson('sync-status.json', result.syncStatus),
     writeJson('visual-fingerprints.json', fingerprints),
+    writeJson('item-fingerprints.json', itemFpRes.itemFingerprints),
   ]);
 
   console.log('[HALODAE WR] Đồng bộ hoàn tất!');
   console.log(`- Phiên bản: ${result.syncStatus.patch}`);
   console.log(`- Tổng số tướng: ${result.dictionary.champions.length}`);
-  console.log(`- Dấu vân tay hình ảnh (không AI): ${fingerprints.champions.length} tướng`);
+  console.log(`- Dấu vân tay hình ảnh (không AI): ${fingerprints.champions.length} tướng & ${itemFpRes.itemFingerprints.items.length} trang bị`);
   console.log(`- Tổng số dòng thống kê rank CN: ${result.metaCn.rows.length}`);
   console.log(`- WRChina / CN: ${result.syncStatus.sources.cn.status} — ${result.syncStatus.sources.cn.messageVi}`);
   console.log(`- WR-Meta: ${result.syncStatus.sources.wrmeta.status} — ${result.syncStatus.sources.wrmeta.messageVi}`);
