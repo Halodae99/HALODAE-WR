@@ -38,6 +38,9 @@ jobs:
       - name: Build ứng dụng Web + PWA
         run: npm run build
 
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Tải gói xuất bản lên GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
