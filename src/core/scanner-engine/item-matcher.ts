@@ -173,7 +173,7 @@ function scoreRgbSimilarity(a: number[], b: number[]): number {
     3;
   const meanColorScore = clamp((1 - meanColorDiff / 255) * 100, 0, 100);
 
-  return 0.5 * znccScore + 0.35 * rawRgbScore + 0.15 * meanColorScore;
+  return 0.62 * znccScore + 0.28 * rawRgbScore + 0.1 * meanColorScore;
 }
 
 export interface ItemSlotMatchResult {

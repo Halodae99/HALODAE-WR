@@ -1,4 +1,5 @@
 import { PNG } from 'pngjs';
+import jpeg from 'jpeg-js';
 import type { Item, ThreatTag } from '../../../src/core/types/index.ts';
 import type {
   ItemFingerprintsData,
@@ -99,9 +100,30 @@ function toKebabSlug(input: string): string {
     .replace(/^-|-$/g, '');
 }
 
-export function extractSquareRgb8x8FromPng(buffer: Buffer): number[] {
+function decodeImageRgba(buffer: Buffer): {
+  width: number;
+  height: number;
+  data: Uint8Array;
+} {
+  // Một số ảnh trên CDN Tencent có đuôi .png nhưng dữ liệu thực là JPEG (0xFF 0xD8)
+  if (buffer.length >= 2 && buffer[0] === 0xff && buffer[1] === 0xd8) {
+    const decoded = jpeg.decode(buffer, { useTArray: true });
+    return {
+      width: decoded.width,
+      height: decoded.height,
+      data: decoded.data,
+    };
+  }
   const png = PNG.sync.read(buffer);
-  const { width, height, data } = png;
+  return {
+    width: png.width,
+    height: png.height,
+    data: png.data,
+  };
+}
+
+export function extractSquareRgb8x8FromPng(buffer: Buffer): number[] {
+  const { width, height, data } = decodeImageRgba(buffer);
 
   const cropW = width * INNER_SQUARE_CROP;
   const cropH = height * INNER_SQUARE_CROP;
