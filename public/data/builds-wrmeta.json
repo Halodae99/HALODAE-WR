@@ -1,0 +1,4941 @@
+{
+  "patch": "7.0c",
+  "updatedAt": "2026-12-29T14:32:24.913Z",
+  "builds": {
+    "aatrox": {
+      "championId": "aatrox",
+      "lane": "baron",
+      "coreItemIds": [
+        "eclipse",
+        "warmogs-armor",
+        "steraks-gage"
+      ],
+      "situationalItemIds": [
+        "deaths-dance",
+        "amaranths-twinguard",
+        "youmuus-ghostblade"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "bone-plating"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/332-aatrox.html"
+    },
+    "ahri": {
+      "championId": "ahri",
+      "lane": "mid",
+      "coreItemIds": [
+        "blackfire-torch",
+        "muramana",
+        "lich-bane"
+      ],
+      "situationalItemIds": [
+        "rabadon-deathcap",
+        "warmogs-armor",
+        "infinity-orb"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "hexflash",
+        "transcendence",
+        "scorch"
+      ],
+      "secondaryRuneId": "coup-de-grace",
+      "spellIds": [
+        "ignite",
+        "flash"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/1-ahri.html"
+    },
+    "akali": {
+      "championId": "akali",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/2-akali.html"
+    },
+    "akshan": {
+      "championId": "akshan",
+      "lane": "mid",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/311-akshan.html"
+    },
+    "alistar": {
+      "championId": "alistar",
+      "lane": "support",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/42-alistar.html"
+    },
+    "ambessa": {
+      "championId": "ambessa",
+      "lane": "baron",
+      "coreItemIds": [
+        "eclipse",
+        "warmogs-armor",
+        "black-cleaver"
+      ],
+      "situationalItemIds": [
+        "steraks-gage",
+        "deaths-dance",
+        "amaranths-twinguard"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "second-wind"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/528-ambessa.html"
+    },
+    "amumu": {
+      "championId": "amumu",
+      "lane": "jungle",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/46-amumu.html"
+    },
+    "annie": {
+      "championId": "annie",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/45-annie.html"
+    },
+    "ashe": {
+      "championId": "ashe",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/41-ashe.html"
+    },
+    "aurelionsol": {
+      "championId": "aurelionsol",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/24-aurelion-sol.html"
+    },
+    "aurora": {
+      "championId": "aurora",
+      "lane": "baron",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/526-aurora.html"
+    },
+    "bard": {
+      "championId": "bard",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/336-bard.html"
+    },
+    "blitzcrank": {
+      "championId": "blitzcrank",
+      "lane": "support",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/43-blitzcrank.html"
+    },
+    "brand": {
+      "championId": "brand",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/313-brand.html"
+    },
+    "braum": {
+      "championId": "braum",
+      "lane": "support",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/44-braum.html"
+    },
+    "caitlyn": {
+      "championId": "caitlyn",
+      "lane": "baron",
+      "coreItemIds": [
+        "the-collector",
+        "infinity-edge",
+        "rapid-firecannon"
+      ],
+      "situationalItemIds": [
+        "bloodthirster",
+        "muramana",
+        "warmogs-armor"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "exhaust",
+        "barrier"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/317-caitlyn.html"
+    },
+    "camille": {
+      "championId": "camille",
+      "lane": "baron",
+      "coreItemIds": [
+        "divine-sunderer",
+        "warmogs-armor",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "steraks-gage",
+        "amaranths-twinguard",
+        "trinity-force"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "second-wind"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "heal",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/18-camille.html"
+    },
+    "chogath": {
+      "championId": "chogath",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/339-chogath.html"
+    },
+    "corki": {
+      "championId": "corki",
+      "lane": "mid",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/57-corki.html"
+    },
+    "darius": {
+      "championId": "darius",
+      "lane": "baron",
+      "coreItemIds": [
+        "youmuus-ghostblade",
+        "divine-sunderer",
+        "warmogs-armor"
+      ],
+      "situationalItemIds": [
+        "steraks-gage",
+        "amaranths-twinguard",
+        "trinity-force"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "phase-rush",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "bone-plating"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "heal",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/49-darius.html"
+    },
+    "diana": {
+      "championId": "diana",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/216-diana.html"
+    },
+    "drmundo": {
+      "championId": "drmundo",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/17-dr-mundo.html"
+    },
+    "draven": {
+      "championId": "draven",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/51-draven.html"
+    },
+    "ekko": {
+      "championId": "ekko",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/328-ekko.html"
+    },
+    "evelynn": {
+      "championId": "evelynn",
+      "lane": "jungle",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/10-evelynn.html"
+    },
+    "ezreal": {
+      "championId": "ezreal",
+      "lane": "baron",
+      "coreItemIds": [
+        "muramana",
+        "trinity-force",
+        "serylda-grudge"
+      ],
+      "situationalItemIds": [
+        "riftmaker",
+        "blade-of-the-ruined-king",
+        "lich-bane"
+      ],
+      "bootId": "boots-gluttonous",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "empowerment",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-bloodline",
+      "spellIds": [
+        "exhaust",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/40-ezreal.html"
+    },
+    "fiddlesticks": {
+      "championId": "fiddlesticks",
+      "lane": "jungle",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/341-fiddlesticks.html"
+    },
+    "fiora": {
+      "championId": "fiora",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/9-fiora.html"
+    },
+    "fizz": {
+      "championId": "fizz",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/8-fizz.html"
+    },
+    "galio": {
+      "championId": "galio",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/238-galio.html"
+    },
+    "garen": {
+      "championId": "garen",
+      "lane": "baron",
+      "coreItemIds": [
+        "warmogs-armor",
+        "black-cleaver",
+        "divine-sunderer"
+      ],
+      "situationalItemIds": [
+        "steraks-gage",
+        "amaranths-twinguard",
+        "muramana"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "second-wind"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "heal",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/13-garen.html"
+    },
+    "gnar": {
+      "championId": "gnar",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/343-gnar.html"
+    },
+    "gragas": {
+      "championId": "gragas",
+      "lane": "jungle",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/26-gragas.html"
+    },
+    "graves": {
+      "championId": "graves",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/14-graves.html"
+    },
+    "gwen": {
+      "championId": "gwen",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/344-gwen.html"
+    },
+    "hecarim": {
+      "championId": "hecarim",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/345-hecarim.html"
+    },
+    "heimerdinger": {
+      "championId": "heimerdinger",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/346-heimerdinger.html"
+    },
+    "hwei": {
+      "championId": "hwei",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/505-hwei.html"
+    },
+    "irelia": {
+      "championId": "irelia",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/282-irelia.html"
+    },
+    "janna": {
+      "championId": "janna",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/28-janna.html"
+    },
+    "jarvaniv": {
+      "championId": "jarvaniv",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/16-jarvan-iv.html"
+    },
+    "jax": {
+      "championId": "jax",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/15-jax.html"
+    },
+    "jayce": {
+      "championId": "jayce",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/316-jayce.html"
+    },
+    "jhin": {
+      "championId": "jhin",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/27-jhin.html"
+    },
+    "jinx": {
+      "championId": "jinx",
+      "lane": "baron",
+      "coreItemIds": [
+        "mortal-reminder",
+        "youmuus-ghostblade",
+        "infinity-edge"
+      ],
+      "situationalItemIds": [
+        "muramana",
+        "warmogs-armor",
+        "randuins-omen"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "heal",
+        "cleanse"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/39-jinx.html"
+    },
+    "ksante": {
+      "championId": "ksante",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/419-ksante.html"
+    },
+    "kaisa": {
+      "championId": "kaisa",
+      "lane": "baron",
+      "coreItemIds": [
+        "mortal-reminder",
+        "youmuus-ghostblade",
+        "nashors-tooth"
+      ],
+      "situationalItemIds": [
+        "warmogs-armor",
+        "rabadon-deathcap",
+        "blade-of-the-ruined-king"
+      ],
+      "bootId": "boots-gluttonous",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-bloodline",
+      "spellIds": [
+        "flash",
+        "ghost"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/5-kaisa.html"
+    },
+    "kalista": {
+      "championId": "kalista",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/349-kalista.html"
+    },
+    "karma": {
+      "championId": "karma",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/323-karma.html"
+    },
+    "kassadin": {
+      "championId": "kassadin",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/329-kassadin.html"
+    },
+    "katarina": {
+      "championId": "katarina",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/211-katarina.html"
+    },
+    "kayle": {
+      "championId": "kayle",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/319-kayle.html"
+    },
+    "kayn": {
+      "championId": "kayn",
+      "lane": "jungle",
+      "coreItemIds": [
+        "warmogs-armor",
+        "youmuus-ghostblade",
+        "eclipse"
+      ],
+      "situationalItemIds": [
+        "serylda-grudge",
+        "edge-of-night",
+        "black-cleaver"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "first-strike",
+      "primaryRuneIds": [
+        "hexflash",
+        "sudden-impact",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "perseverance",
+      "spellIds": [
+        "smite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/351-kayn.html"
+    },
+    "kennen": {
+      "championId": "kennen",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/58-kennen.html"
+    },
+    "khazix": {
+      "championId": "khazix",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/253-kha-zix.html"
+    },
+    "kindred": {
+      "championId": "kindred",
+      "lane": "jungle",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/352-kindred.html"
+    },
+    "kogmaw": {
+      "championId": "kogmaw",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/354-kogmaw.html"
+    },
+    "leesin": {
+      "championId": "leesin",
+      "lane": "jungle",
+      "coreItemIds": [
+        "warmogs-armor",
+        "youmuus-ghostblade",
+        "trinity-force"
+      ],
+      "situationalItemIds": [
+        "serylda-grudge",
+        "deaths-dance",
+        "guardian-angel"
+      ],
+      "bootId": "boots-gluttonous",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "hexflash",
+        "coup-de-grace",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "smite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/6-lee-sin.html"
+    },
+    "leona": {
+      "championId": "leona",
+      "lane": "support",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/215-leona.html"
+    },
+    "lillia": {
+      "championId": "lillia",
+      "lane": "jungle",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/356-lillia.html"
+    },
+    "lissandra": {
+      "championId": "lissandra",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/357-lissandra.html"
+    },
+    "lucian": {
+      "championId": "lucian",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/295-lucian.html"
+    },
+    "lulu": {
+      "championId": "lulu",
+      "lane": "support",
+      "coreItemIds": [
+        "ardent-censer",
+        "harmonic-echo",
+        "muramana"
+      ],
+      "situationalItemIds": [
+        "warmogs-armor",
+        "maw-of-malmortius",
+        "mortal-reminder"
+      ],
+      "bootId": "boots-lucidity",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "hexflash",
+        "font-of-life",
+        "bone-plating"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "heal",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/56-lulu.html"
+    },
+    "lux": {
+      "championId": "lux",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "muramana",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "rabadon-deathcap",
+        "warmogs-armor",
+        "force-of-nature"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "arcane-comet",
+      "primaryRuneIds": [
+        "hexflash",
+        "cheap-shot",
+        "transcendence"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "heal",
+        "barrier"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/30-lux.html"
+    },
+    "malphite": {
+      "championId": "malphite",
+      "lane": "support",
+      "coreItemIds": [
+        "warmogs-armor",
+        "muramana",
+        "thornmail"
+      ],
+      "situationalItemIds": [
+        "amaranths-twinguard",
+        "frozen-heart",
+        "malignance"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "hexflash",
+        "demolish",
+        "second-wind"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "heal",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/47-malphite.html"
+    },
+    "maokai": {
+      "championId": "maokai",
+      "lane": "jungle",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/364-maokai.html"
+    },
+    "masteryi": {
+      "championId": "masteryi",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/7-master-yi.html"
+    },
+    "mel": {
+      "championId": "mel",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/536-mel.html"
+    },
+    "milio": {
+      "championId": "milio",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/426-milio.html"
+    },
+    "missfortune": {
+      "championId": "missfortune",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/31-miss-fortune.html"
+    },
+    "mordekaiser": {
+      "championId": "mordekaiser",
+      "lane": "baron",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/365-mordekaiser.html"
+    },
+    "morgana": {
+      "championId": "morgana",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/318-morgana.html"
+    },
+    "nami": {
+      "championId": "nami",
+      "lane": "support",
+      "coreItemIds": [
+        "ardent-censer",
+        "muramana",
+        "harmonic-echo"
+      ],
+      "situationalItemIds": [
+        "warmogs-armor",
+        "maw-of-malmortius",
+        "mortal-reminder"
+      ],
+      "bootId": "boots-lucidity",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "hexflash",
+        "font-of-life",
+        "bone-plating"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "heal",
+        "flash"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/32-nami.html"
+    },
+    "nasus": {
+      "championId": "nasus",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/20-nasus.html"
+    },
+    "nautilus": {
+      "championId": "nautilus",
+      "lane": "support",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/327-nautilus.html"
+    },
+    "nidalee": {
+      "championId": "nidalee",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/367-nidalee.html"
+    },
+    "nilah": {
+      "championId": "nilah",
+      "lane": "jungle",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/368-nilah.html"
+    },
+    "nocturne": {
+      "championId": "nocturne",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/382-nocturne.html"
+    },
+    "norra": {
+      "championId": "norra",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/552-norra.html"
+    },
+    "olaf": {
+      "championId": "olaf",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/21-olaf.html"
+    },
+    "orianna": {
+      "championId": "orianna",
+      "lane": "mid",
+      "coreItemIds": [
+        "blackfire-torch",
+        "muramana",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "warmogs-armor",
+        "rabadon-deathcap",
+        "force-of-nature"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "hexflash",
+        "transcendence",
+        "nimbus-cloak"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/33-orianna.html"
+    },
+    "ornn": {
+      "championId": "ornn",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/383-ornn.html"
+    },
+    "pantheon": {
+      "championId": "pantheon",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/217-pantheon.html"
+    },
+    "poppy": {
+      "championId": "poppy",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/384-poppy.html"
+    },
+    "pyke": {
+      "championId": "pyke",
+      "lane": "support",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/326-pyke.html"
+    },
+    "rakan": {
+      "championId": "rakan",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/166-rakan.html"
+    },
+    "rammus": {
+      "championId": "rammus",
+      "lane": "jungle",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/242-rammus.html"
+    },
+    "reksai": {
+      "championId": "reksai",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/387-reksai.html"
+    },
+    "rell": {
+      "championId": "rell",
+      "lane": "support",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/388-rell.html"
+    },
+    "renekton": {
+      "championId": "renekton",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/264-renekton.html"
+    },
+    "rengar": {
+      "championId": "rengar",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/252-rengar.html"
+    },
+    "riven": {
+      "championId": "riven",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/283-riven.html"
+    },
+    "rumble": {
+      "championId": "rumble",
+      "lane": "baron",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/390-rumble.html"
+    },
+    "ryze": {
+      "championId": "ryze",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/391-ryze.html"
+    },
+    "samira": {
+      "championId": "samira",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/330-samira.html"
+    },
+    "senna": {
+      "championId": "senna",
+      "lane": "support",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/296-senna.html"
+    },
+    "seraphine": {
+      "championId": "seraphine",
+      "lane": "support",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/34-seraphine.html"
+    },
+    "sett": {
+      "championId": "sett",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/320-sett.html"
+    },
+    "shen": {
+      "championId": "shen",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/322-shen.html"
+    },
+    "shyvana": {
+      "championId": "shyvana",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/23-shyvana.html"
+    },
+    "singed": {
+      "championId": "singed",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/35-singed.html"
+    },
+    "sion": {
+      "championId": "sion",
+      "lane": "baron",
+      "coreItemIds": [
+        "heartsteel",
+        "thornmail",
+        "amaranths-twinguard"
+      ],
+      "situationalItemIds": [
+        "randuins-omen",
+        "force-of-nature",
+        "frozen-heart"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "courage-colossus",
+        "bone-plating",
+        "overgrowth"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/331-sion.html"
+    },
+    "sivir": {
+      "championId": "sivir",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/394-sivir.html"
+    },
+    "skarner": {
+      "championId": "skarner",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/395-skarner.html"
+    },
+    "smolder": {
+      "championId": "smolder",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/506-smolder.html"
+    },
+    "sona": {
+      "championId": "sona",
+      "lane": "support",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/36-sona.html"
+    },
+    "soraka": {
+      "championId": "soraka",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/37-soraka.html"
+    },
+    "swain": {
+      "championId": "swain",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/396-swain.html"
+    },
+    "sylas": {
+      "championId": "sylas",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/397-sylas.html"
+    },
+    "syndra": {
+      "championId": "syndra",
+      "lane": "mid",
+      "coreItemIds": [
+        "blackfire-torch",
+        "muramana",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "rabadon-deathcap",
+        "warmogs-armor",
+        "force-of-nature"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "first-strike",
+      "primaryRuneIds": [
+        "hexflash",
+        "transcendence",
+        "scorch"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "ignite",
+        "flash"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/398-syndra.html"
+    },
+    "taliyah": {
+      "championId": "taliyah",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/400-taliyah.html"
+    },
+    "talon": {
+      "championId": "talon",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/401-talon.html"
+    },
+    "teemo": {
+      "championId": "teemo",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/59-teemo.html"
+    },
+    "thresh": {
+      "championId": "thresh",
+      "lane": "support",
+      "coreItemIds": [
+        "warmogs-armor",
+        "frozen-heart",
+        "muramana"
+      ],
+      "situationalItemIds": [
+        "amaranths-twinguard",
+        "thornmail",
+        "mortal-reminder"
+      ],
+      "bootId": "boots-mercury-treads",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "grasp",
+      "primaryRuneIds": [
+        "hexflash",
+        "font-of-life",
+        "bone-plating"
+      ],
+      "secondaryRuneId": "overgrowth",
+      "spellIds": [
+        "heal",
+        "flash"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/312-thresh.html"
+    },
+    "tristana": {
+      "championId": "tristana",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/55-tristana.html"
+    },
+    "tryndamere": {
+      "championId": "tryndamere",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/22-tryndamere.html"
+    },
+    "twistedfate": {
+      "championId": "twistedfate",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/38-twisted-fate.html"
+    },
+    "twitch": {
+      "championId": "twitch",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/404-twitch.html"
+    },
+    "urgot": {
+      "championId": "urgot",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/406-urgot.html"
+    },
+    "varus": {
+      "championId": "varus",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/25-varus.html"
+    },
+    "vayne": {
+      "championId": "vayne",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/3-vayne.html"
+    },
+    "velkoz": {
+      "championId": "velkoz",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/407-velkoz.html"
+    },
+    "vex": {
+      "championId": "vex",
+      "lane": "mid",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/381-vex.html"
+    },
+    "vi": {
+      "championId": "vi",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/12-vi.html"
+    },
+    "viego": {
+      "championId": "viego",
+      "lane": "jungle",
+      "coreItemIds": [
+        "warmogs-armor",
+        "the-collector",
+        "immortal-shieldbow"
+      ],
+      "situationalItemIds": [
+        "guardian-angel",
+        "blade-of-the-ruined-king",
+        "muramana"
+      ],
+      "bootId": "boots-gluttonous",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "smite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/408-viego.html"
+    },
+    "viktor": {
+      "championId": "viktor",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/409-viktor.html"
+    },
+    "vladimir": {
+      "championId": "vladimir",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/410-vladimir.html"
+    },
+    "volibear": {
+      "championId": "volibear",
+      "lane": "baron",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/411-volibear.html"
+    },
+    "warwick": {
+      "championId": "warwick",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/362-warwick.html"
+    },
+    "xayah": {
+      "championId": "xayah",
+      "lane": "baron",
+      "coreItemIds": [
+        "youmuus-ghostblade",
+        "infinity-edge",
+        "guardian-angel"
+      ],
+      "situationalItemIds": [
+        "warmogs-armor",
+        "muramana",
+        "randuins-omen"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "heal",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/165-xayah.html"
+    },
+    "xinzhao": {
+      "championId": "xinzhao",
+      "lane": "jungle",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "smite"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/19-xin-zhao.html"
+    },
+    "yasuo": {
+      "championId": "yasuo",
+      "lane": "mid",
+      "coreItemIds": [
+        "blade-of-the-ruined-king",
+        "immortal-shieldbow",
+        "infinity-edge"
+      ],
+      "situationalItemIds": [
+        "deaths-dance",
+        "warmogs-armor",
+        "guardian-angel"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/11-yasuo.html"
+    },
+    "yone": {
+      "championId": "yone",
+      "lane": "mid",
+      "coreItemIds": [
+        "blade-of-the-ruined-king",
+        "immortal-shieldbow",
+        "infinity-edge"
+      ],
+      "situationalItemIds": [
+        "guardian-angel",
+        "warmogs-armor",
+        "youmuus-ghostblade"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "hexflash",
+        "brutal",
+        "coup-de-grace"
+      ],
+      "secondaryRuneId": "legend-alacrity",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/363-yone.html"
+    },
+    "yunara": {
+      "championId": "yunara",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/545-yunara.html"
+    },
+    "yuumi": {
+      "championId": "yuumi",
+      "lane": "support",
+      "coreItemIds": [
+        "trinity-force",
+        "black-cleaver",
+        "deaths-dance"
+      ],
+      "situationalItemIds": [
+        "chempunk-chainsword",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "bootId": "boots-plated-steelcaps",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "conqueror",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/321-yuumi.html"
+    },
+    "zed": {
+      "championId": "zed",
+      "lane": "mid",
+      "coreItemIds": [
+        "youmuus-ghostblade",
+        "eclipse",
+        "serylda-grudge"
+      ],
+      "situationalItemIds": [
+        "serpents-fang",
+        "edge-of-night",
+        "warmogs-armor"
+      ],
+      "bootId": "boots-lucidity",
+      "enchantId": "enchant-gargoyle",
+      "keystoneId": "first-strike",
+      "primaryRuneIds": [
+        "hexflash",
+        "sudden-impact",
+        "transcendence"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "ignite",
+        "heal"
+      ],
+      "skillOrder": [
+        "1",
+        "3",
+        "2"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/4-zed.html"
+    },
+    "zeri": {
+      "championId": "zeri",
+      "lane": "baron",
+      "coreItemIds": [
+        "bloodthirster",
+        "infinity-edge",
+        "mortal-reminder"
+      ],
+      "situationalItemIds": [
+        "immortal-shieldbow",
+        "guardian-angel",
+        "rapid-firecannon"
+      ],
+      "bootId": "boots-berserkers",
+      "enchantId": "enchant-quicksilver",
+      "keystoneId": "lethal-tempo",
+      "primaryRuneIds": [
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
+      ],
+      "secondaryRuneId": "bone-plating",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/415-zeri.html"
+    },
+    "ziggs": {
+      "championId": "ziggs",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/29-ziggs.html"
+    },
+    "zilean": {
+      "championId": "zilean",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "aery",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/416-zilean.html"
+    },
+    "zoe": {
+      "championId": "zoe",
+      "lane": "mid",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "ignite"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/417-zoe.html"
+    },
+    "zyra": {
+      "championId": "zyra",
+      "lane": "support",
+      "coreItemIds": [
+        "ludens-echo",
+        "rabadon-deathcap",
+        "infinity-orb"
+      ],
+      "situationalItemIds": [
+        "morellonomicon",
+        "crown-shattered-queen",
+        "oceanids-trident"
+      ],
+      "bootId": "boots-of-mana",
+      "enchantId": "enchant-stasis",
+      "keystoneId": "electrocute",
+      "primaryRuneIds": [
+        "scorch",
+        "sudden-impact",
+        "eyeball-collector"
+      ],
+      "secondaryRuneId": "transcendence",
+      "spellIds": [
+        "flash",
+        "exhaust"
+      ],
+      "skillOrder": [
+        "1",
+        "2",
+        "3"
+      ],
+      "strongAgainstIds": [],
+      "weakAgainstIds": [],
+      "sourceUrl": "https://wr-meta.com/418-zyra.html"
+    }
+  }
+}

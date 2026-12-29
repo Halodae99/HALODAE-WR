@@ -1,0 +1,5569 @@
+{
+  "patch": "7.0c",
+  "updatedAt": "2026-12-29T14:32:13.667Z",
+  "champions": [
+    {
+      "id": "aatrox",
+      "cnId": "10002",
+      "enSlug": "aatrox",
+      "nameVi": "Aatrox",
+      "titleVi": "Quỷ Kiếm Darkin",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10002.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Aatrox_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ahri",
+      "cnId": "10038",
+      "enSlug": "ahri",
+      "nameVi": "Ahri",
+      "titleVi": "Hồ Ly Chín Đuôi",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ahri_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "akali",
+      "cnId": "10031",
+      "enSlug": "akali",
+      "nameVi": "Akali",
+      "titleVi": "Sát Thủ Đơn Độc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10031.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Akali_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "akshan",
+      "cnId": "10100",
+      "enSlug": "akshan",
+      "nameVi": "Akshan",
+      "titleVi": "Vệ Binh Ranh Mãnh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10100.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Akshan_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "alistar",
+      "cnId": "10081",
+      "enSlug": "alistar",
+      "nameVi": "Alistar",
+      "titleVi": "Quái Vật Đầu Bò",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10081.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Alistar_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ambessa",
+      "cnId": "10082",
+      "enSlug": "ambessa",
+      "nameVi": "Ambessa",
+      "titleVi": "Nữ Tướng Chiến Tranh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10082.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ambessa_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "amumu",
+      "cnId": "10004",
+      "enSlug": "amumu",
+      "nameVi": "Amumu",
+      "titleVi": "Xác Ướp U Sầu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10004.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Amumu_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "annie",
+      "cnId": "10036",
+      "enSlug": "annie",
+      "nameVi": "Annie",
+      "titleVi": "Đứa Trẻ Bóng Tối",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10036.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Annie_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ashe",
+      "cnId": "10079",
+      "enSlug": "ashe",
+      "nameVi": "Ashe",
+      "titleVi": "Cung Băng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10079.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ashe_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "aurelionsol",
+      "cnId": "10023",
+      "enSlug": "aurelion-sol",
+      "nameVi": "Aurelion Sol",
+      "titleVi": "Ác Long Thượng Giới",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10023.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/AurelionSol_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "aurora",
+      "cnId": "10085",
+      "enSlug": "aurora",
+      "nameVi": "Aurora",
+      "titleVi": "Phù Thủy Giữa Hai Thế Giới",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10085.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Aurora_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "bard",
+      "cnId": "10105",
+      "enSlug": "bard",
+      "nameVi": "Bard",
+      "titleVi": "Ông Bụt Vũ Trụ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10105.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Bard_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "blitzcrank",
+      "cnId": "10033",
+      "enSlug": "blitzcrank",
+      "nameVi": "Blitzcrank",
+      "titleVi": "Người Máy Hơi Nước",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10033.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Blitzcrank_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "brand",
+      "cnId": "10119",
+      "enSlug": "brand",
+      "nameVi": "Brand",
+      "titleVi": "Thần Lửa",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10119.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Brand_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "braum",
+      "cnId": "10021",
+      "enSlug": "braum",
+      "nameVi": "Braum",
+      "titleVi": "Trái Tim của Freljord",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10021.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Braum_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "caitlyn",
+      "cnId": "10112",
+      "enSlug": "caitlyn",
+      "nameVi": "Caitlyn",
+      "titleVi": "Cảnh Sát Trưởng Piltover",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10112.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Caitlyn_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "camille",
+      "cnId": "10055",
+      "enSlug": "camille",
+      "nameVi": "Camille",
+      "titleVi": "Bóng Thép",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10055.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Camille_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "chogath",
+      "cnId": "10088",
+      "enSlug": "chogath",
+      "nameVi": "Cho'Gath",
+      "titleVi": "Quái Vật Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10088.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Chogath_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "corki",
+      "cnId": "10060",
+      "enSlug": "corki",
+      "nameVi": "Corki",
+      "titleVi": "Phi Công Quả Cảm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10060.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Corki_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "darius",
+      "cnId": "10071",
+      "enSlug": "darius",
+      "nameVi": "Darius",
+      "titleVi": "Đại Tướng Noxus",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10071.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Darius_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "diana",
+      "cnId": "10013",
+      "enSlug": "diana",
+      "nameVi": "Diana",
+      "titleVi": "Vầng Trăng Ai Oán",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10013.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Diana_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "drmundo",
+      "cnId": "10062",
+      "enSlug": "dr-mundo",
+      "nameVi": "Dr. Mundo",
+      "titleVi": "Cuồng Nhân Xứ Zaun",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10062.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/DrMundo_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "draven",
+      "cnId": "10077",
+      "enSlug": "draven",
+      "nameVi": "Draven",
+      "titleVi": "Đao Phủ Kiêu Hùng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10077.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Draven_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "ekko",
+      "cnId": "10011",
+      "enSlug": "ekko",
+      "nameVi": "Ekko",
+      "titleVi": "Cậu Bé Đảo Lộn Thời Gian",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10011.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ekko_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "evelynn",
+      "cnId": "10029",
+      "enSlug": "evelynn",
+      "nameVi": "Evelynn",
+      "titleVi": "Yêu Nữ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10029.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Evelynn_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "ezreal",
+      "cnId": "10098",
+      "enSlug": "ezreal",
+      "nameVi": "Ezreal",
+      "titleVi": "Nhà Thám Hiểm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10098.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ezreal_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "fiddlesticks",
+      "cnId": "10133",
+      "enSlug": "fiddlesticks",
+      "nameVi": "Fiddlesticks",
+      "titleVi": "Nỗi Sợ Viễn Cổ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10133.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fiddlesticks_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "fiora",
+      "cnId": "10032",
+      "enSlug": "fiora",
+      "nameVi": "Fiora",
+      "titleVi": "Nữ Kiếm Sư",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10032.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fiora_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "fizz",
+      "cnId": "10086",
+      "enSlug": "fizz",
+      "nameVi": "Fizz",
+      "titleVi": "Chú Cá Tinh Nghịch",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10086.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Fizz_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "galio",
+      "cnId": "10099",
+      "enSlug": "galio",
+      "nameVi": "Galio",
+      "titleVi": "Vệ Thần Khổng Lồ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10099.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Galio_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "garen",
+      "cnId": "10001",
+      "enSlug": "garen",
+      "nameVi": "Garen",
+      "titleVi": "Sức Mạnh Của Demacia",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10001.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Garen_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "gnar",
+      "cnId": "10078",
+      "enSlug": "gnar",
+      "nameVi": "Gnar",
+      "titleVi": "Mắt Xích Thượng Cổ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10078.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gnar_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "gragas",
+      "cnId": "10089",
+      "enSlug": "gragas",
+      "nameVi": "Gragas",
+      "titleVi": "Gã Bợm Rượu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10089.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gragas_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "graves",
+      "cnId": "10072",
+      "enSlug": "graves",
+      "nameVi": "Graves",
+      "titleVi": "Kẻ Ngoài Vòng Pháp Luật",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10072.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Graves_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "gwen",
+      "cnId": "10054",
+      "enSlug": "gwen",
+      "nameVi": "Gwen",
+      "titleVi": "Búp Bê Ước Nguyện",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10054.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Gwen_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "hecarim",
+      "cnId": "10019",
+      "enSlug": "hecarim",
+      "nameVi": "Hecarim",
+      "titleVi": "Bóng Ma Chiến Tranh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10019.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Hecarim_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "heimerdinger",
+      "cnId": "10127",
+      "enSlug": "heimerdinger",
+      "nameVi": "Heimerdinger",
+      "titleVi": "Nhà Phát Minh Lỗi Lạc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10127.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Heimerdinger_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "hwei",
+      "cnId": "10147",
+      "enSlug": "hwei",
+      "nameVi": "Hwei",
+      "titleVi": "Họa Sĩ Vạn Cảnh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10147.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Hwei_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "irelia",
+      "cnId": "10094",
+      "enSlug": "irelia",
+      "nameVi": "Irelia",
+      "titleVi": "Vũ Kiếm Sư",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10094.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Irelia_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "janna",
+      "cnId": "10075",
+      "enSlug": "janna",
+      "nameVi": "Janna",
+      "titleVi": "Cơn Thịnh Nộ Của Bão Tố",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10075.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Janna_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "jarvaniv",
+      "cnId": "10056",
+      "enSlug": "jarvan-iv",
+      "nameVi": "Jarvan IV",
+      "titleVi": "Biểu Tượng Của Demacia",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10056.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/JarvanIV_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "jax",
+      "cnId": "10040",
+      "enSlug": "jax",
+      "nameVi": "Jax",
+      "titleVi": "Bậc Thầy Vũ Khí",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10040.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jax_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "jayce",
+      "cnId": "10101",
+      "enSlug": "jayce",
+      "nameVi": "Jayce",
+      "titleVi": "Người Bảo Hộ Mai Sau",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jayce_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "jhin",
+      "cnId": "10022",
+      "enSlug": "jhin",
+      "nameVi": "Jhin",
+      "titleVi": "Nghệ Sĩ Tử Thần",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10022.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jhin_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "jinx",
+      "cnId": "10018",
+      "enSlug": "jinx",
+      "nameVi": "Jinx",
+      "titleVi": "Khẩu Pháo Nổi Loạn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10018.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Jinx_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ksante",
+      "cnId": "10152",
+      "enSlug": "ksante",
+      "nameVi": "K'Sante",
+      "titleVi": "Niềm Kiêu Hãnh của Nazumah",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10152.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ksante_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "kaisa",
+      "cnId": "10026",
+      "enSlug": "kaisa",
+      "nameVi": "Kai'Sa",
+      "titleVi": "Ái Nữ Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10026.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kaisa_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "kalista",
+      "cnId": "10134",
+      "enSlug": "kalista",
+      "nameVi": "Kalista",
+      "titleVi": "Mũi Giáo Phục Hận",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10134.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kalista_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "karma",
+      "cnId": "10007",
+      "enSlug": "karma",
+      "nameVi": "Karma",
+      "titleVi": "Kẻ Được Khai Sáng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10007.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Karma_0.jpg",
+      "primaryLanes": [
+        "support",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "kassadin",
+      "cnId": "10103",
+      "enSlug": "kassadin",
+      "nameVi": "Kassadin",
+      "titleVi": "Lữ Khách Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10103.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kassadin_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "katarina",
+      "cnId": "10095",
+      "enSlug": "katarina",
+      "nameVi": "Katarina",
+      "titleVi": "Ác Kiếm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10095.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Katarina_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "kayle",
+      "cnId": "10041",
+      "enSlug": "kayle",
+      "nameVi": "Kayle",
+      "titleVi": "Thiên Thần Phán Quyết",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10041.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kayle_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "kayn",
+      "cnId": "10005",
+      "enSlug": "kayn",
+      "nameVi": "Kayn",
+      "titleVi": "Tử Thần Bóng Tối",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kayn_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "kennen",
+      "cnId": "10061",
+      "enSlug": "kennen",
+      "nameVi": "Kennen",
+      "titleVi": "Trái Tim Sấm Sét",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10061.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kennen_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "khazix",
+      "cnId": "10017",
+      "enSlug": "khazix",
+      "nameVi": "Kha'Zix",
+      "titleVi": "Sát Thủ Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10017.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Khazix_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "kindred",
+      "cnId": "10073",
+      "enSlug": "kindred",
+      "nameVi": "Kindred",
+      "titleVi": "Thợ Săn Vĩnh Hằng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10073.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kindred_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "kogmaw",
+      "cnId": "10110",
+      "enSlug": "kogmaw",
+      "nameVi": "Kog'Maw",
+      "titleVi": "Miệng Của Vực Thẳm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10110.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Kogmaw_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "leesin",
+      "cnId": "10059",
+      "enSlug": "lee-sin",
+      "nameVi": "Lee Sin",
+      "titleVi": "Thầy Tu Mù",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/LeeSin_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "leona",
+      "cnId": "10044",
+      "enSlug": "leona",
+      "nameVi": "Leona",
+      "titleVi": "Bình Minh Rực Rỡ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10044.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Leona_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "lillia",
+      "cnId": "10135",
+      "enSlug": "lillia",
+      "nameVi": "Lillia",
+      "titleVi": "Nụ Hoa Bẽn Lẽn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10135.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lillia_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "lissandra",
+      "cnId": "10109",
+      "enSlug": "lissandra",
+      "nameVi": "Lissandra",
+      "titleVi": "Mụ Phù Thủy Băng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10109.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lissandra_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "lucian",
+      "cnId": "10042",
+      "enSlug": "lucian",
+      "nameVi": "Lucian",
+      "titleVi": "Kẻ Thanh Trừng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10042.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lucian_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "lulu",
+      "cnId": "10048",
+      "enSlug": "lulu",
+      "nameVi": "Lulu",
+      "titleVi": "Pháp Sư Tinh Linh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10048.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lulu_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "lux",
+      "cnId": "10003",
+      "enSlug": "lux",
+      "nameVi": "Lux",
+      "titleVi": "Tiểu Thư Ánh Sáng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10003.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Lux_0.jpg",
+      "primaryLanes": [
+        "support",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "malphite",
+      "cnId": "10083",
+      "enSlug": "malphite",
+      "nameVi": "Malphite",
+      "titleVi": "Mảnh Vỡ Thiên Thạch",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10083.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Malphite_0.jpg",
+      "primaryLanes": [
+        "support",
+        "baron"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "maokai",
+      "cnId": "10074",
+      "enSlug": "maokai",
+      "nameVi": "Maokai",
+      "titleVi": "Ma Cây",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10074.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Maokai_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron",
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "masteryi",
+      "cnId": "10070",
+      "enSlug": "master-yi",
+      "nameVi": "Master Yi",
+      "titleVi": "Kiếm Sư Wuju",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10070.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MasterYi_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "mel",
+      "cnId": "10139",
+      "enSlug": "mel",
+      "nameVi": "Mel",
+      "titleVi": "Ảnh Chiếu Của Tâm Hồn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10139.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Mel_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "milio",
+      "cnId": "10108",
+      "enSlug": "milio",
+      "nameVi": "Milio",
+      "titleVi": "Ngọn Lửa Dịu Êm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10108.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Milio_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "missfortune",
+      "cnId": "10066",
+      "enSlug": "miss-fortune",
+      "nameVi": "Miss Fortune",
+      "titleVi": "Thợ Săn Tiền Thưởng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10066.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MissFortune_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "mordekaiser",
+      "cnId": "10035",
+      "enSlug": "mordekaiser",
+      "nameVi": "Mordekaiser",
+      "titleVi": "Ác Quỷ Thiết Giáp",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10035.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Mordekaiser_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "morgana",
+      "cnId": "10028",
+      "enSlug": "morgana",
+      "nameVi": "Morgana",
+      "titleVi": "Thiên Thần Sa Ngã",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10028.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Morgana_0.jpg",
+      "primaryLanes": [
+        "support",
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "nami",
+      "cnId": "10091",
+      "enSlug": "nami",
+      "nameVi": "Nami",
+      "titleVi": "Nàng Tiên Cá",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nami_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "nasus",
+      "cnId": "10065",
+      "enSlug": "nasus",
+      "nameVi": "Nasus",
+      "titleVi": "Nhà Thông Thái Sa Mạc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10065.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nasus_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "nautilus",
+      "cnId": "10132",
+      "enSlug": "nautilus",
+      "nameVi": "Nautilus",
+      "titleVi": "Khổng Lồ Biển Sâu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10132.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nautilus_0.jpg",
+      "primaryLanes": [
+        "support",
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "monkeyking",
+      "cnId": "10009",
+      "enSlug": "ng-kh-ng",
+      "nameVi": "Ngộ Không",
+      "titleVi": "Hầu Vương",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10009.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/MonkeyKing_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "nidalee",
+      "cnId": "10084",
+      "enSlug": "nidalee",
+      "nameVi": "Nidalee",
+      "titleVi": "Nữ Thợ Săn Hóa Thú",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10084.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nidalee_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "nilah",
+      "cnId": "10027",
+      "enSlug": "nilah",
+      "nameVi": "Nilah",
+      "titleVi": "Hiện Thân của Niềm Vui",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10027.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nilah_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "nocturne",
+      "cnId": "10151",
+      "enSlug": "nocturne",
+      "nameVi": "Nocturne",
+      "titleVi": "Ác Mộng Vĩnh Cửu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10151.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nocturne_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "norra",
+      "cnId": "10166",
+      "enSlug": "norra",
+      "nameVi": "Norra",
+      "titleVi": "Hành Trình Kỳ Diệu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10166.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Norra_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage",
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "nunu",
+      "cnId": "10008",
+      "enSlug": "nunu-willump",
+      "nameVi": "Nunu & Willump",
+      "titleVi": "Cậu Bé & Người Tuyết",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10008.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Nunu_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "olaf",
+      "cnId": "10106",
+      "enSlug": "olaf",
+      "nameVi": "Olaf",
+      "titleVi": "Chiến Binh Điên Cuồng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10106.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Olaf_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "orianna",
+      "cnId": "10012",
+      "enSlug": "orianna",
+      "nameVi": "Orianna",
+      "titleVi": "Quý Cô Dây Cót",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10012.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Orianna_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ornn",
+      "cnId": "10136",
+      "enSlug": "ornn",
+      "nameVi": "Ornn",
+      "titleVi": "Ngọn Lửa Khởi Nguyên",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10136.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ornn_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "pantheon",
+      "cnId": "10030",
+      "enSlug": "pantheon",
+      "nameVi": "Pantheon",
+      "titleVi": "Mũi Giáo Bất Diệt",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10030.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Pantheon_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "poppy",
+      "cnId": "10076",
+      "enSlug": "poppy",
+      "nameVi": "Poppy",
+      "titleVi": "Người Giữ Búa",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10076.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Poppy_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "pyke",
+      "cnId": "10124",
+      "enSlug": "pyke",
+      "nameVi": "Pyke",
+      "titleVi": "Sát Thủ Vùng Nước Đỏ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10124.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Pyke_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "rakan",
+      "cnId": "10052",
+      "enSlug": "rakan",
+      "nameVi": "Rakan",
+      "titleVi": "Anh Chàng Quyến Rũ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10052.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rakan_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "rammus",
+      "cnId": "10064",
+      "enSlug": "rammus",
+      "nameVi": "Rammus",
+      "titleVi": "Tê Tê Gai",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10064.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rammus_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "reksai",
+      "cnId": "10145",
+      "enSlug": "reksai",
+      "nameVi": "Rek'Sai",
+      "titleVi": "Nấm Mồ Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10145.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Reksai_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "rell",
+      "cnId": "10116",
+      "enSlug": "rell",
+      "nameVi": "Rell",
+      "titleVi": "Nữ Kỵ Sĩ Thép",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10116.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rell_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "renekton",
+      "cnId": "10121",
+      "enSlug": "renekton",
+      "nameVi": "Renekton",
+      "titleVi": "Đồ Tể Sa Mạc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Renekton_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "rengar",
+      "cnId": "10006",
+      "enSlug": "rengar",
+      "nameVi": "Rengar",
+      "titleVi": "Thú Săn Mồi Kiêu Hãnh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10006.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rengar_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "riven",
+      "cnId": "10092",
+      "enSlug": "riven",
+      "nameVi": "Riven",
+      "titleVi": "Kẻ Lưu Đày",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10092.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Riven_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "rumble",
+      "cnId": "10140",
+      "enSlug": "rumble",
+      "nameVi": "Rumble",
+      "titleVi": "Hiểm Họa Cơ Khí",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10140.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Rumble_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "ryze",
+      "cnId": "10137",
+      "enSlug": "ryze",
+      "nameVi": "Ryze",
+      "titleVi": "Pháp Sư Cổ Ngữ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10137.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ryze_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "samira",
+      "cnId": "10104",
+      "enSlug": "samira",
+      "nameVi": "Samira",
+      "titleVi": "Hoa Hồng Sa Mạc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10104.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Samira_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "senna",
+      "cnId": "10123",
+      "enSlug": "senna",
+      "nameVi": "Senna",
+      "titleVi": "Người Cứu Chuộc",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10123.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Senna_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "seraphine",
+      "cnId": "10034",
+      "enSlug": "seraphine",
+      "nameVi": "Seraphine",
+      "titleVi": "Ca Sĩ Mộng Mơ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10034.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Seraphine_0.jpg",
+      "primaryLanes": [
+        "support",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "sett",
+      "cnId": "10068",
+      "enSlug": "sett",
+      "nameVi": "Sett",
+      "titleVi": "Đại Ca",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10068.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sett_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "shen",
+      "cnId": "10118",
+      "enSlug": "shen",
+      "nameVi": "Shen",
+      "titleVi": "Mắt Hoàng Hôn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10118.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Shen_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "shyvana",
+      "cnId": "10049",
+      "enSlug": "shyvana",
+      "nameVi": "Shyvana",
+      "titleVi": "Long Nữ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10049.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Shyvana_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "singed",
+      "cnId": "10096",
+      "enSlug": "singed",
+      "nameVi": "Singed",
+      "titleVi": "Dược Sĩ Điên",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10096.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Singed_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "sion",
+      "cnId": "10125",
+      "enSlug": "sion",
+      "nameVi": "Sion",
+      "titleVi": "Chiến Binh Bất Tử",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10125.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sion_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "sivir",
+      "cnId": "10107",
+      "enSlug": "sivir",
+      "nameVi": "Sivir",
+      "titleVi": "Nữ Chúa Chiến Trường",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10107.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sivir_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "skarner",
+      "cnId": "10117",
+      "enSlug": "skarner",
+      "nameVi": "Skarner",
+      "titleVi": "Thần Quyền Cổ Đại",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10117.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Skarner_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "smolder",
+      "cnId": "10138",
+      "enSlug": "smolder",
+      "nameVi": "Smolder",
+      "titleVi": "Tiểu Hỏa Long",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10138.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Smolder_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "sona",
+      "cnId": "10047",
+      "enSlug": "sona",
+      "nameVi": "Sona",
+      "titleVi": "Đại Cầm Nữ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10047.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sona_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "soraka",
+      "cnId": "10097",
+      "enSlug": "soraka",
+      "nameVi": "Soraka",
+      "titleVi": "Tinh Nữ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10097.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Soraka_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "swain",
+      "cnId": "10126",
+      "enSlug": "swain",
+      "nameVi": "Swain",
+      "titleVi": "Nguyên Soái Noxus",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10126.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Swain_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support",
+        "baron"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "sylas",
+      "cnId": "10120",
+      "enSlug": "sylas",
+      "nameVi": "Sylas",
+      "titleVi": "Kẻ Phá Xiềng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10120.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Sylas_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "syndra",
+      "cnId": "10024",
+      "enSlug": "syndra",
+      "nameVi": "Syndra",
+      "titleVi": "Nữ Chúa Bóng Tối",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10024.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Syndra_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "taliyah",
+      "cnId": "10146",
+      "enSlug": "taliyah",
+      "nameVi": "Taliyah",
+      "titleVi": "Phù Thủy Đá",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10146.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Taliyah_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "talon",
+      "cnId": "10128",
+      "enSlug": "talon",
+      "nameVi": "Talon",
+      "titleVi": "Sát Thủ Bóng Đêm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10128.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Talon_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "teemo",
+      "cnId": "10046",
+      "enSlug": "teemo",
+      "nameVi": "Teemo",
+      "titleVi": "Trinh Sát Nhanh Nhẹn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10046.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Teemo_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "thresh",
+      "cnId": "10130",
+      "enSlug": "thresh",
+      "nameVi": "Thresh",
+      "titleVi": "Cai Ngục Xiềng Xích",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10130.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Thresh_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "tank"
+      ],
+      "damageType": "mixed",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "tristana",
+      "cnId": "10045",
+      "enSlug": "tristana",
+      "nameVi": "Tristana",
+      "titleVi": "Tay Súng Yordle",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10045.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Tristana_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "tryndamere",
+      "cnId": "10015",
+      "enSlug": "tryndamere",
+      "nameVi": "Tryndamere",
+      "titleVi": "Bá Vương Man Di",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10015.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Tryndamere_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "twistedfate",
+      "cnId": "10025",
+      "enSlug": "twisted-fate",
+      "nameVi": "Twisted Fate",
+      "titleVi": "Thần Bài",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10025.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/TwistedFate_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "mixed",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "twitch",
+      "cnId": "10053",
+      "enSlug": "twitch",
+      "nameVi": "Twitch",
+      "titleVi": "Chuột Thành Tinh",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10053.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Twitch_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "urgot",
+      "cnId": "10102",
+      "enSlug": "urgot",
+      "nameVi": "Urgot",
+      "titleVi": "Pháo Đài Di Động",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10102.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Urgot_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "varus",
+      "cnId": "10093",
+      "enSlug": "varus",
+      "nameVi": "Varus",
+      "titleVi": "Mũi Tên Báo Thù",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10093.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Varus_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "vayne",
+      "cnId": "10010",
+      "enSlug": "vayne",
+      "nameVi": "Vayne",
+      "titleVi": "Thợ Săn Bóng Đêm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10010.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vayne_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "veigar",
+      "cnId": "10122",
+      "enSlug": "veigar",
+      "nameVi": "Veigar",
+      "titleVi": "Bậc Thầy Tiểu Quỷ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10122.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Veigar_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "velkoz",
+      "cnId": "10129",
+      "enSlug": "velkoz",
+      "nameVi": "Vel'Koz",
+      "titleVi": "Con Mắt Hư Không",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Velkoz_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "support"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "vex",
+      "cnId": "10141",
+      "enSlug": "vex",
+      "nameVi": "Vex",
+      "titleVi": "Pháp Sư Khó Chịu",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10141.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vex_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "vi",
+      "cnId": "10050",
+      "enSlug": "vi",
+      "nameVi": "Vi",
+      "titleVi": "Cảnh Binh Piltover ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10050.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vi_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "viego",
+      "cnId": "10057",
+      "enSlug": "viego",
+      "nameVi": "Viego",
+      "titleVi": "Hắc Diệt Đế Vương",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10057.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Viego_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "viktor",
+      "cnId": "10144",
+      "enSlug": "viktor",
+      "nameVi": "Viktor",
+      "titleVi": "Sứ Giả Của Arcane",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10144.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Viktor_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "hard",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "vladimir",
+      "cnId": "10090",
+      "enSlug": "vladimir",
+      "nameVi": "Vladimir",
+      "titleVi": "Thần Chết Đỏ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10090.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Vladimir_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "volibear",
+      "cnId": "10058",
+      "enSlug": "volibear",
+      "nameVi": "Volibear",
+      "titleVi": "Bão Tố Cuồng Nộ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10058.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Volibear_0.jpg",
+      "primaryLanes": [
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "warwick",
+      "cnId": "10131",
+      "enSlug": "warwick",
+      "nameVi": "Warwick",
+      "titleVi": "Quái Thú Sổng Chuồng",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10131.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Warwick_0.jpg",
+      "primaryLanes": [
+        "jungle",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "xayah",
+      "cnId": "10051",
+      "enSlug": "xayah",
+      "nameVi": "Xayah",
+      "titleVi": "Cô Nàng Nổi Loạn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10051.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Xayah_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "xinzhao",
+      "cnId": "10016",
+      "enSlug": "xin-zhao",
+      "nameVi": "Xin Zhao",
+      "titleVi": " Tể Tướng Demacia",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10016.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/XinZhao_0.jpg",
+      "primaryLanes": [
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": true,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "yasuo",
+      "cnId": "10037",
+      "enSlug": "yasuo",
+      "nameVi": "Yasuo",
+      "titleVi": "Kẻ Bất Dung Thứ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10037.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yasuo_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "yone",
+      "cnId": "10069",
+      "enSlug": "yone",
+      "nameVi": "Yone",
+      "titleVi": "Kẻ Về Từ Cõi Chết",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10069.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yone_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "baron",
+        "jungle"
+      ],
+      "roles": [
+        "fighter"
+      ],
+      "damageType": "physical",
+      "difficulty": "hard",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": true,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": true,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "yunara",
+      "cnId": "10148",
+      "enSlug": "yunara",
+      "nameVi": "Yunara",
+      "titleVi": "Bất Phá Tín Niệm",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10148.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yunara_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "yuumi",
+      "cnId": "10020",
+      "enSlug": "yuumi",
+      "nameVi": "Yuumi",
+      "titleVi": "Cô Mèo Ma Thuật",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10020.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Yuumi_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "mixed",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "zed",
+      "cnId": "10039",
+      "enSlug": "zed",
+      "nameVi": "Zed",
+      "titleVi": "Chúa Tể Bóng Tối",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10039.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zed_0.jpg",
+      "primaryLanes": [
+        "mid",
+        "jungle"
+      ],
+      "roles": [
+        "assassin"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": false,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": true,
+        "isBurst": true,
+        "isScaling": false,
+        "blindPickSafe": false
+      }
+    },
+    {
+      "id": "zeri",
+      "cnId": "10067",
+      "enSlug": "zeri",
+      "nameVi": "Zeri",
+      "titleVi": "Tia Chớp Thành Zaun",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10067.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zeri_0.jpg",
+      "primaryLanes": [
+        "baron"
+      ],
+      "roles": [
+        "marksman"
+      ],
+      "damageType": "physical",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": false,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "ziggs",
+      "cnId": "10087",
+      "enSlug": "ziggs",
+      "nameVi": "Ziggs",
+      "titleVi": "Chuyên Gia Chất Nổ",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10087.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Ziggs_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "easy",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "zilean",
+      "cnId": "10080",
+      "enSlug": "zilean",
+      "nameVi": "Zilean",
+      "titleVi": "Giám Hộ Thời Gian",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10080.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zilean_0.jpg",
+      "primaryLanes": [
+        "support"
+      ],
+      "roles": [
+        "support"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": true,
+        "isMobile": false,
+        "isBurst": false,
+        "isScaling": false,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "zoe",
+      "cnId": "10014",
+      "enSlug": "zoe",
+      "nameVi": "Zoe",
+      "titleVi": "Bậc Thầy Biến Ảo",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10014.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zoe_0.jpg",
+      "primaryLanes": [
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    },
+    {
+      "id": "zyra",
+      "cnId": "10063",
+      "enSlug": "zyra",
+      "nameVi": "Zyra",
+      "titleVi": "Gai Nổi Loạn",
+      "avatarUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10063.png",
+      "posterUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/Posters/Zyra_0.jpg",
+      "primaryLanes": [
+        "support",
+        "mid"
+      ],
+      "roles": [
+        "mage"
+      ],
+      "damageType": "magic",
+      "difficulty": "medium",
+      "usesMana": true,
+      "tags": {
+        "hasHardCC": true,
+        "hasEngage": false,
+        "isFrontline": false,
+        "hasHealOrShield": false,
+        "isMobile": false,
+        "isBurst": true,
+        "isScaling": true,
+        "blindPickSafe": true
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "mortal-reminder",
+      "enSlug": "mortal-reminder",
+      "nameVi": "Lời Nhắc Tử Vong",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "last_whisper",
+        "grievous_wounds"
+      ],
+      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+      "counterThreats": [
+        "heavy_heal",
+        "heavy_armor"
+      ],
+      "counterTipVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh."
+    },
+    {
+      "id": "serylda-grudge",
+      "enSlug": "seryldas-grudge",
+      "nameVi": "Thương Phục Hận Serylda",
+      "cost": 3100,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "last_whisper"
+      ],
+      "statsSummaryVi": "+40 SMCK, +15 Điểm hồi kỹ năng, +30% Xuyên giáp, Làm chậm kỹ năng",
+      "counterThreats": [
+        "heavy_armor"
+      ],
+      "counterTipVi": "Rất mạnh cho tướng vật lý tung chiêu nhiều để xuyên giáp và thả diều."
+    },
+    {
+      "id": "chempunk-chainsword",
+      "enSlug": "chempunk-chainsword",
+      "nameVi": "Cưa Xích Hóa Kỹ",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "grievous_wounds"
+      ],
+      "statsSummaryVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+      "counterThreats": [
+        "heavy_heal"
+      ],
+      "counterTipVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý."
+    },
+    {
+      "id": "serpents-fang",
+      "enSlug": "serpents-fang",
+      "nameVi": "Kiếm Ác Xà",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "shield_reaver"
+      ],
+      "statsSummaryVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+      "counterThreats": [
+        "heavy_shield"
+      ],
+      "counterTipVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi)."
+    },
+    {
+      "id": "blade-of-the-ruined-king",
+      "enSlug": "blade-of-the-ruined-king",
+      "nameVi": "Gươm Của Vua Vô Danh",
+      "cost": 3200,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "bork"
+      ],
+      "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +10% Hút máu, Sát thương theo % máu hiện tại",
+      "counterThreats": [
+        "heavy_hp"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_crit_as"
+      ],
+      "counterTipVi": "Bào máu cực nhanh các tướng siêu nhiều máu như Mundo, Sion, Heartsteel."
+    },
+    {
+      "id": "divine-sunderer",
+      "enSlug": "divine-sunderer",
+      "nameVi": "Búa Rìu Sát Thần",
+      "cost": 3400,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "spellblade"
+      ],
+      "statsSummaryVi": "+25 SMCK, +400 Máu, +20 Điểm hồi kỹ năng, Kiếm Phép % Máu & Hồi phục",
+      "counterThreats": [
+        "heavy_hp",
+        "heavy_armor"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_hp"
+      ],
+      "counterTipVi": "Vừa đánh theo % máu tối đa vừa hồi máu lớn khi tay đôi với Đỡ đòn."
+    },
+    {
+      "id": "trinity-force",
+      "enSlug": "trinity-force",
+      "nameVi": "Tam Hợp Kiếm",
+      "cost": 3333,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "spellblade"
+      ],
+      "statsSummaryVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
+      "counterThreats": []
+    },
+    {
+      "id": "black-cleaver",
+      "enSlug": "black-cleaver",
+      "nameVi": "Rìu Đen",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "carve"
+      ],
+      "statsSummaryVi": "+40 SMCK, +350 Máu, +20 Điểm hồi kỹ năng, Trừ giáp cả đội địch",
+      "counterThreats": [
+        "heavy_armor",
+        "heavy_hp"
+      ],
+      "counterTipVi": "Giảm giáp mục tiêu giúp cả bạn lẫn Xạ thủ đồng minh bắn đau hơn hẳn."
+    },
+    {
+      "id": "maw-of-malmortius",
+      "enSlug": "maw-of-malmortius",
+      "nameVi": "Chùy Gai Malmortius",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "lifeline"
+      ],
+      "statsSummaryVi": "+55 SMCK, +45 Kháng phép, Tạo khiên phép chặn sốc sát thương SMPT",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "counterTipVi": "Sống sót qua combo dồn sát thương phép của Pháp sư/Sát thủ phép địch."
+    },
+    {
+      "id": "steraks-gage",
+      "enSlug": "steraks-gage",
+      "nameVi": "Móng Vuốt Sterak",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical",
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "lifeline"
+      ],
+      "statsSummaryVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_cc"
+      ],
+      "counterTipVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương."
+    },
+    {
+      "id": "deaths-dance",
+      "enSlug": "deaths-dance",
+      "nameVi": "Vũ Điệu Tử Thần",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "cauterize"
+      ],
+      "statsSummaryVi": "+40 SMCK, +40 Giáp, Trì hoãn sát thương nhận vào & hồi máu khi hạ gục",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_crit_as"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_armor"
+      ],
+      "counterTipVi": "Tránh bị bốc hơi tức thì trước sát thủ vật lý và lật kèo nhờ hồi máu khi tham gia hạ gục."
+    },
+    {
+      "id": "guardian-angel",
+      "enSlug": "guardian-angel",
+      "nameVi": "Giáp Thiên Thần",
+      "cost": 3100,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "revive"
+      ],
+      "statsSummaryVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "counterTipVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi."
+    },
+    {
+      "id": "edge-of-night",
+      "enSlug": "edge-of-night",
+      "nameVi": "Áo Choàng Bóng Tối",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "spellshield"
+      ],
+      "statsSummaryVi": "+50 SMCK, +250 Máu, Xuyên giáp phẳng, Khiên chặn 1 kỹ năng địch",
+      "counterThreats": [
+        "heavy_cc",
+        "heavy_burst"
+      ],
+      "counterTipVi": "Chặn đứng chiêu khống chế mở giao tranh đầu tiên của địch khi lao vào."
+    },
+    {
+      "id": "wits-end",
+      "enSlug": "wits-end",
+      "nameVi": "Đao Tím",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "fray"
+      ],
+      "statsSummaryVi": "+45% Tốc đánh, +50 Kháng phép, Sát thương phép trên đòn đánh & hồi phục",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_armor"
+      ],
+      "counterTipVi": "Lựa chọn công thủ toàn diện cho tướng đánh tay khi gặp đội hình nhiều sát thương phép."
+    },
+    {
+      "id": "bloodthirster",
+      "enSlug": "bloodthirster",
+      "nameVi": "Huyết Kiếm",
+      "cost": 3300,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "bt_shield"
+      ],
+      "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Hút máu mạnh & tạo khiên ảo",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_crit_as"
+      ]
+    },
+    {
+      "id": "infinity-edge",
+      "enSlug": "infinity-edge",
+      "nameVi": "Vô Cực Kiếm",
+      "cost": 3400,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "crit_amp"
+      ],
+      "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Khuếch đại mạnh sát thương chí mạng",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ]
+    },
+    {
+      "id": "the-collector",
+      "enSlug": "the-collector",
+      "nameVi": "Súng Hải Tặc",
+      "cost": 2900,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "execute"
+      ],
+      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, Xuyên giáp phẳng, Kết liễu địch dưới 5% máu",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_burst",
+        "heavy_crit_as"
+      ]
+    },
+    {
+      "id": "youmuus-ghostblade",
+      "enSlug": "youmuus-ghostblade",
+      "nameVi": "Kiếm Ma Youmuu",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "momentum"
+      ],
+      "statsSummaryVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ]
+    },
+    {
+      "id": "eclipse",
+      "enSlug": "eclipse",
+      "nameVi": "Nguyệt Đao",
+      "cost": 2900,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "ever_rising_moon"
+      ],
+      "statsSummaryVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
+      "counterThreats": [
+        "heavy_hp"
+      ],
+      "enemyThreatSignals": [
+        "heavy_shield",
+        "heavy_burst"
+      ]
+    },
+    {
+      "id": "muramana",
+      "enSlug": "manamune",
+      "nameVi": "Thần Kiếm Muramana",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "tear"
+      ],
+      "statsSummaryVi": "+25 SMCK, +1000 Năng lượng, Chuyển hóa năng lượng thành sát thương cộng thêm",
+      "counterThreats": [],
+      "grantsManaOnly": true
+    },
+    {
+      "id": "phantom-dancer",
+      "enSlug": "phantom-dancer",
+      "nameVi": "Ma Vũ Song Kiếm",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "spectral"
+      ],
+      "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +25% Chí mạng, Tốc chạy thả diều",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ]
+    },
+    {
+      "id": "rapid-firecannon",
+      "enSlug": "rapid-firecannon",
+      "nameVi": "Đại Bác Liên Thanh",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "energized"
+      ],
+      "statsSummaryVi": "+35% Tốc đánh, +25% Chí mạng, Tăng tầm đánh đòn tích điện",
+      "counterThreats": []
+    },
+    {
+      "id": "immortal-shieldbow",
+      "enSlug": "immortal-shieldbow",
+      "nameVi": "Nỏ Tử Thủ",
+      "cost": 3200,
+      "category": "completed",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "lifeline"
+      ],
+      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +15% Tốc đánh, Khiên bảo hiểm khi thấp máu",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_shield",
+        "heavy_heal"
+      ],
+      "counterTipVi": "Giúp Xạ thủ sống sót khi sát thủ địch lao vào dồn sát thương."
+    },
+    {
+      "id": "morellonomicon",
+      "enSlug": "morellonomicon",
+      "nameVi": "Quỷ Thư Morello",
+      "cost": 2500,
+      "category": "completed",
+      "forClasses": [
+        "magic",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "grievous_wounds"
+      ],
+      "statsSummaryVi": "+70 SMPT, +150 Máu, +20 Điểm hồi kỹ năng, Vết Thương Sâu",
+      "counterThreats": [
+        "heavy_heal"
+      ],
+      "counterTipVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép."
+    },
+    {
+      "id": "oceanids-trident",
+      "enSlug": "oceanids-trident",
+      "nameVi": "Đinh Ba Hải Thần",
+      "cost": 2600,
+      "category": "completed",
+      "forClasses": [
+        "magic",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "shield_reaver"
+      ],
+      "statsSummaryVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+      "counterThreats": [
+        "heavy_shield"
+      ],
+      "counterTipVi": "Cực kỳ lợi hại cho Pháp sư khi team địch spam lá chắn liên tục."
+    },
+    {
+      "id": "liandrys-torment",
+      "enSlug": "liandrys-torment",
+      "nameVi": "Mặt Nạ Đọa Đày Liandry",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "burn"
+      ],
+      "statsSummaryVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+      "counterThreats": [
+        "heavy_hp",
+        "heavy_mr"
+      ],
+      "counterTipVi": "Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu."
+    },
+    {
+      "id": "crown-shattered-queen",
+      "enSlug": "crown-of-the-shattered-queen",
+      "nameVi": "Vương Miện Hậu Vương Tan Vỡ",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "safeguard"
+      ],
+      "statsSummaryVi": "+60 SMPT, +200 Năng lượng, +20 Điểm hồi kỹ năng, Khiên chặn kỹ năng & giảm mạnh sốc sát thương",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_cc"
+      ],
+      "counterTipVi": "Lớp giáp chống sốc cực mạnh giúp Pháp sư không bị bốc hơi khi bị sát thủ bắt lẻ."
+    },
+    {
+      "id": "rabadon-deathcap",
+      "enSlug": "rabadons-deathcap",
+      "nameVi": "Mũ Phù Thủy Rabadon",
+      "cost": 3400,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "ap_amp"
+      ],
+      "statsSummaryVi": "+100 SMPT, +7% Xuyên kháng phép, Khuếch đại tổng SMPT cực lớn",
+      "counterThreats": [
+        "heavy_mr"
+      ],
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ]
+    },
+    {
+      "id": "infinity-orb",
+      "enSlug": "infinity-orb",
+      "nameVi": "Ngọc Vô Cực",
+      "cost": 2900,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "magic_crit"
+      ],
+      "statsSummaryVi": "+85 SMPT, +15 Xuyên kháng phép, Chí mạng kỹ năng lên mục tiêu dưới 35% máu",
+      "counterThreats": [
+        "heavy_mr"
+      ],
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ]
+    },
+    {
+      "id": "ludens-echo",
+      "enSlug": "ludens-echo",
+      "nameVi": "Vọng Âm Luden",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "echo"
+      ],
+      "statsSummaryVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+      "counterThreats": []
+    },
+    {
+      "id": "blackfire-torch",
+      "enSlug": "blackfire-torch",
+      "nameVi": "Đuốc Lửa Đen",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "blackfire"
+      ],
+      "statsSummaryVi": "+80 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Thiêu đốt diện rộng & tăng SMPT",
+      "counterThreats": [
+        "heavy_hp"
+      ]
+    },
+    {
+      "id": "lich-bane",
+      "enSlug": "lich-bane",
+      "nameVi": "Kiếm Tai Ương",
+      "cost": 2950,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "spellblade"
+      ],
+      "statsSummaryVi": "+80 SMPT, +5% Tốc chạy, +10 Điểm hồi kỹ năng, Kiếm Phép SMPT",
+      "counterThreats": []
+    },
+    {
+      "id": "riftmaker",
+      "enSlug": "riftmaker",
+      "nameVi": "Quyền Trượng Ác Thần",
+      "cost": 3200,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "void_corruption"
+      ],
+      "statsSummaryVi": "+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài",
+      "counterThreats": [
+        "heavy_mr",
+        "heavy_hp"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal"
+      ],
+      "counterTipVi": "Chuyển hóa thành sát thương chuẩn xuyên qua lớp kháng phép dày của địch."
+    },
+    {
+      "id": "archangels-staff",
+      "enSlug": "archangels-staff",
+      "nameVi": "Quyền Trượng Thiên Thần",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "tear"
+      ],
+      "statsSummaryVi": "+500 Năng lượng, +35 SMPT, +20 Điểm hồi kỹ năng, Tích năng lượng & tạo khiên",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "grantsManaOnly": true
+    },
+    {
+      "id": "rylais-crystal-scepter",
+      "enSlug": "rylais-crystal-scepter",
+      "nameVi": "Trượng Pha Lê Rylai",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "magic",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "icy"
+      ],
+      "statsSummaryVi": "+70 SMPT, +350 Máu, Kỹ năng gây sát thương sẽ làm chậm địch 30%",
+      "counterThreats": []
+    },
+    {
+      "id": "nashors-tooth",
+      "enSlug": "nashors-tooth",
+      "nameVi": "Nanh Nashor",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic",
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "icathian"
+      ],
+      "statsSummaryVi": "+45% Tốc đánh, +20 Điểm hồi kỹ năng, Sát thương thích ứng trên đòn đánh",
+      "counterThreats": []
+    },
+    {
+      "id": "malignance",
+      "enSlug": "malignance",
+      "nameVi": "Ác Tính",
+      "cost": 3000,
+      "category": "completed",
+      "forClasses": [
+        "magic"
+      ],
+      "uniquePassiveGroups": [
+        "hatefog"
+      ],
+      "statsSummaryVi": "+75 SMPT, +400 Năng lượng, Giảm hồi Chiêu cuối & đốt vùng giảm kháng phép địch",
+      "counterThreats": [
+        "heavy_mr"
+      ]
+    },
+    {
+      "id": "thornmail",
+      "enSlug": "thornmail",
+      "nameVi": "Giáp Gai",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "grievous_wounds"
+      ],
+      "statsSummaryVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+      "counterThreats": [
+        "heavy_heal",
+        "heavy_crit_as"
+      ],
+      "enemyThreatSignals": [
+        "heavy_armor"
+      ],
+      "counterTipVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
+    },
+    {
+      "id": "randuins-omen",
+      "enSlug": "randuins-omen",
+      "nameVi": "Khiên Băng Randuin",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "crit_reduce"
+      ],
+      "statsSummaryVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+      "counterThreats": [
+        "heavy_crit_as"
+      ],
+      "enemyThreatSignals": [
+        "heavy_armor"
+      ],
+      "counterTipVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng."
+    },
+    {
+      "id": "frozen-heart",
+      "enSlug": "frozen-heart",
+      "nameVi": "Tim Băng",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "winter_caress"
+      ],
+      "statsSummaryVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+      "counterThreats": [
+        "heavy_crit_as"
+      ],
+      "enemyThreatSignals": [
+        "heavy_armor"
+      ],
+      "counterTipVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
+    },
+    {
+      "id": "force-of-nature",
+      "enSlug": "force-of-nature",
+      "nameVi": "Giáp Thiên Nhiên",
+      "cost": 2850,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "mr_stack"
+      ],
+      "statsSummaryVi": "+350 Máu, +50 Kháng phép, +5% Tốc chạy, Giảm tới 25% sát thương phép nhận vào",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_mr"
+      ],
+      "counterTipVi": "Trang bị kháng phép mạnh nhất cho tướng chống chịu khi gặp đội hình 2+ sát thương phép."
+    },
+    {
+      "id": "amaranths-twinguard",
+      "enSlug": "amaranths-twinguard",
+      "nameVi": "Giáp Bảo Hộ Bình Minh",
+      "cost": 3200,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "endurance"
+      ],
+      "statsSummaryVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+      "counterThreats": [
+        "heavy_cc",
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_mr"
+      ],
+      "counterTipVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài."
+    },
+    {
+      "id": "heartsteel",
+      "enSlug": "heartsteel",
+      "nameVi": "Trái Tim Khổng Thần",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "colossal"
+      ],
+      "statsSummaryVi": "+700 Máu, +150% Hồi máu cơ bản, Cộng dồn Máu tối đa vĩnh viễn theo mỗi cú đập",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_hp"
+      ]
+    },
+    {
+      "id": "spirit-visage",
+      "enSlug": "spirit-visage",
+      "nameVi": "Giáp Tâm Linh",
+      "cost": 2800,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "blessed"
+      ],
+      "statsSummaryVi": "+350 Máu, +50 Kháng phép, +20 Điểm hồi kỹ năng, Tăng 30% mọi hồi máu & lá chắn",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_mr"
+      ]
+    },
+    {
+      "id": "warmogs-armor",
+      "enSlug": "warmogs-armor",
+      "nameVi": "Giáp Máu Warmog",
+      "cost": 2850,
+      "category": "completed",
+      "forClasses": [
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "warmogs"
+      ],
+      "statsSummaryVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_heal"
+      ]
+    },
+    {
+      "id": "sunfire-aegis",
+      "enSlug": "sunfire-aegis",
+      "nameVi": "Khiên Thái Dương",
+      "cost": 2900,
+      "category": "completed",
+      "forClasses": [
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "immolate"
+      ],
+      "statsSummaryVi": "+500 Máu, +15 Điểm hồi kỹ năng, Thiêu đốt diện rộng theo Máu tối đa",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_hp"
+      ]
+    },
+    {
+      "id": "harmonic-echo",
+      "enSlug": "harmonic-echo",
+      "nameVi": "Vọng Âm Hòa Điệu",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "harmonic"
+      ],
+      "statsSummaryVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_heal"
+      ]
+    },
+    {
+      "id": "ardent-censer",
+      "enSlug": "ardent-censer",
+      "nameVi": "Lư Hương Sôi Sục",
+      "cost": 2600,
+      "category": "completed",
+      "forClasses": [
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "ardent"
+      ],
+      "statsSummaryVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+      "counterThreats": [],
+      "enemyThreatSignals": [
+        "heavy_shield"
+      ]
+    },
+    {
+      "id": "protectors-vow",
+      "enSlug": "protectors-vow",
+      "nameVi": "Lời Thề Hộ Vệ",
+      "cost": 2700,
+      "category": "completed",
+      "forClasses": [
+        "support",
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "protector"
+      ],
+      "statsSummaryVi": "+400 Máu, +40 Giáp, +10 Điểm hồi kỹ năng, Tạo lá chắn bảo kê đồng minh gần nhất",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "enemyThreatSignals": [
+        "heavy_shield"
+      ]
+    },
+    {
+      "id": "boots-plated-steelcaps",
+      "enSlug": "plated-steelcaps",
+      "nameVi": "Giày Thép Gai",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "physical",
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+      "counterThreats": [
+        "heavy_crit_as"
+      ]
+    },
+    {
+      "id": "boots-mercury-treads",
+      "enSlug": "mercurys-treads",
+      "nameVi": "Giày Thủy Ngân",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "physical",
+        "magic",
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +35 Kháng phép, +35% Kháng hiệu ứng khống chế",
+      "counterThreats": [
+        "heavy_cc",
+        "heavy_burst"
+      ]
+    },
+    {
+      "id": "boots-of-mana",
+      "enSlug": "boots-of-mana",
+      "nameVi": "Giày Năng Lượng",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "magic",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +55 SMPT, +8 Xuyên kháng phép, Hồi năng lượng",
+      "counterThreats": []
+    },
+    {
+      "id": "boots-gluttonous",
+      "enSlug": "gluttonous-greaves",
+      "nameVi": "Giày Phàm Ăn",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
+      "counterThreats": []
+    },
+    {
+      "id": "boots-berserkers",
+      "enSlug": "berserkers-greaves",
+      "nameVi": "Giày Cuồng Nộ",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +20 SMCK, +35% Tốc độ đánh",
+      "counterThreats": []
+    },
+    {
+      "id": "boots-lucidity",
+      "enSlug": "ionian-boots-of-lucidity",
+      "nameVi": "Giày Khai Sáng Ionia",
+      "cost": 1400,
+      "category": "boots",
+      "forClasses": [
+        "magic",
+        "support",
+        "tank",
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "boots"
+      ],
+      "statsSummaryVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+      "counterThreats": []
+    },
+    {
+      "id": "enchant-stasis",
+      "enSlug": "stasis-enchant",
+      "nameVi": "Phù Phép: Đồng Hồ Cát",
+      "cost": 1000,
+      "category": "enchant",
+      "forClasses": [
+        "physical",
+        "magic",
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Ngưng đọng 2.5 giây không thể bị chọn làm mục tiêu, né trọn combo dồn sát thương",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "counterTipVi": "Bấm ngay khi sát thủ địch dồn chiêu cuối (Zed, Fizz, Syndra, Rengar)."
+    },
+    {
+      "id": "enchant-quicksilver",
+      "enSlug": "quicksilver-enchant",
+      "nameVi": "Phù Phép: Khăn Giải Thuật",
+      "cost": 800,
+      "category": "enchant",
+      "forClasses": [
+        "physical",
+        "magic",
+        "tank",
+        "support"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Giải ngay lập tức mọi hiệu ứng khống chế cứng và tăng tốc chạy thoáng chốc",
+      "counterThreats": [
+        "heavy_cc"
+      ],
+      "counterTipVi": "Cực kỳ bắt buộc khi gặp Ashe, Morgana, Lissandra, Leona, TF."
+    },
+    {
+      "id": "enchant-gargoyle",
+      "enSlug": "gargoyle-enchant",
+      "nameVi": "Phù Phép: Thú Tượng Thạch Giáp",
+      "cost": 500,
+      "category": "enchant",
+      "forClasses": [
+        "tank",
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_crit_as"
+      ],
+      "counterTipVi": "Phù phép tối ưu cho tướng chống chịu và đấu sĩ mở giao tranh."
+    },
+    {
+      "id": "enchant-locket",
+      "enSlug": "locket-enchant",
+      "nameVi": "Phù Phép: Dây Chuyền Iron Solari",
+      "cost": 500,
+      "category": "enchant",
+      "forClasses": [
+        "support",
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+      "counterThreats": [
+        "heavy_burst"
+      ],
+      "counterTipVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand)."
+    },
+    {
+      "id": "enchant-protobelt",
+      "enSlug": "protobelt-enchant",
+      "nameVi": "Phù Phép: Đai Lưng Hextech",
+      "cost": 500,
+      "category": "enchant",
+      "forClasses": [
+        "magic",
+        "physical",
+        "tank"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Lướt nhanh về phía trước và bắn tên lửa mở góc bắt chủ lực",
+      "counterThreats": [
+        "heavy_armor",
+        "heavy_mr"
+      ]
+    },
+    {
+      "id": "enchant-repulsor",
+      "enSlug": "repulsor-enchant",
+      "nameVi": "Phù Phép: Đẩy Lùi",
+      "cost": 500,
+      "category": "enchant",
+      "forClasses": [
+        "support",
+        "magic",
+        "physical"
+      ],
+      "uniquePassiveGroups": [
+        "enchant"
+      ],
+      "statsSummaryVi": "Đẩy văng kẻ địch áp sát xung quanh ra xa và ngắt chiêu lao vào",
+      "counterThreats": [
+        "heavy_burst",
+        "heavy_cc"
+      ]
+    }
+  ],
+  "runes": [
+    {
+      "id": "conqueror",
+      "nameVi": "Chinh Phục",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Cộng dồn sát thương thích ứng & hút máu toàn phần khi giao tranh dài"
+    },
+    {
+      "id": "electrocute",
+      "nameVi": "Sốc Điện",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Gây nổ sát thương lớn sau 3 đòn đánh hoặc kỹ năng riêng biệt"
+    },
+    {
+      "id": "lethal-tempo",
+      "nameVi": "Nhịp Độ Chết Người",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Tăng mạnh tốc độ đánh và tầm đánh khi giao tranh liên tục"
+    },
+    {
+      "id": "grasp",
+      "nameVi": "Quyền Năng Bất Diệt",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Đòn đánh cường hóa gây thêm sát thương phép, hồi máu & cộng máu tối đa vĩnh viễn"
+    },
+    {
+      "id": "first-strike",
+      "nameVi": "Đòn Phủ Đầu",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Ra tay trước địch nhận thêm sát thương chuẩn và vàng thưởng"
+    },
+    {
+      "id": "fleet-footwork",
+      "nameVi": "Bước Chân Thần Tốc",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Hồi máu và tăng tốc chạy khi đòn đánh tích năng lượng trúng đích"
+    },
+    {
+      "id": "phase-rush",
+      "nameVi": "Tăng Tốc Pha",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Bùng nổ tốc chạy & giảm hồi chiêu sau 3 đòn/kỹ năng trúng tướng"
+    },
+    {
+      "id": "aery",
+      "nameVi": "Triệu Hồi Aery",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Cấu rỉa thêm sát thương hoặc tạo lá chắn bảo vệ đồng minh liên tục"
+    },
+    {
+      "id": "aftershock",
+      "nameVi": "Dư Chấn",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Khống chế cứng địch nhận cực nhiều Giáp & Kháng phép rồi nổ sát thương"
+    },
+    {
+      "id": "arcane-comet",
+      "nameVi": "Thiên Thạch Bí Ẩn",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Kỹ năng trúng tướng triệu hồi thiên thạch rơi gây sát thương phép diện rộng"
+    },
+    {
+      "id": "empowerment",
+      "nameVi": "Sẵn Sàng Tấn Công",
+      "slot": "keystone",
+      "tree": "keystone",
+      "summaryVi": "Đánh 3 đòn làm suy yếu mục tiêu, tăng sát thương gánh chịu của địch"
+    },
+    {
+      "id": "scorch",
+      "nameVi": "Thiêu Rụi",
+      "slot": "primary_1",
+      "tree": "domination",
+      "summaryVi": "Kỹ năng trúng tướng đốt thêm sát thương phép đi đường"
+    },
+    {
+      "id": "psychic-wave",
+      "nameVi": "Sóng Tâm Linh",
+      "slot": "primary_1",
+      "tree": "domination",
+      "summaryVi": "Kỹ năng kèm đòn đánh nổ thêm sát thương thích ứng diện nhỏ"
+    },
+    {
+      "id": "sudden-impact",
+      "nameVi": "Tác Động Bất Chợt",
+      "slot": "primary_2",
+      "tree": "domination",
+      "summaryVi": "Nhận xuyên giáp & xuyên kháng phép sau khi lướt hoặc thoát tàng hình"
+    },
+    {
+      "id": "cheap-shot",
+      "nameVi": "Phát Bắn Đơn Giản",
+      "slot": "primary_2",
+      "tree": "domination",
+      "summaryVi": "Gây thêm sát thương chuẩn lên kẻ địch đang bị làm chậm/khống chế"
+    },
+    {
+      "id": "eyeball-collector",
+      "nameVi": "Thu Thập Nhãn Cầu",
+      "slot": "primary_3",
+      "tree": "domination",
+      "summaryVi": "Tăng vĩnh viễn sát thương thích ứng khi tham gia hạ gục tướng"
+    },
+    {
+      "id": "ingenious-hunter",
+      "nameVi": "Thợ Săn Tài Tình",
+      "slot": "primary_3",
+      "tree": "domination",
+      "summaryVi": "Giảm mạnh thời gian hồi trang bị kích hoạt và phù phép giày"
+    },
+    {
+      "id": "brutal",
+      "nameVi": "Tàn Bạo",
+      "slot": "primary_1",
+      "tree": "precision",
+      "summaryVi": "Đòn đánh thường gây thêm sát thương thích ứng ổn định"
+    },
+    {
+      "id": "triumph",
+      "nameVi": "Đắc Thắng",
+      "slot": "primary_1",
+      "tree": "precision",
+      "summaryVi": "Tham gia hạ gục hồi 10% máu đã mất & tăng sát thương lên mục tiêu thấp máu"
+    },
+    {
+      "id": "giant-slayer",
+      "nameVi": "Diệt Khổng Lồ",
+      "slot": "primary_2",
+      "tree": "precision",
+      "summaryVi": "Gây thêm tới 14% sát thương lên tướng có nhiều máu tối đa hơn bạn"
+    },
+    {
+      "id": "coup-de-grace",
+      "nameVi": "Nhát Chém Ân Huệ",
+      "slot": "primary_2",
+      "tree": "precision",
+      "summaryVi": "Gây thêm sát thương lên tướng địch dưới 40% máu"
+    },
+    {
+      "id": "legend-alacrity",
+      "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+      "slot": "primary_3",
+      "tree": "precision",
+      "summaryVi": "Tích cộng dồn tăng tốc đánh mạnh về giữa trận"
+    },
+    {
+      "id": "legend-bloodline",
+      "nameVi": "Huyền Thoại: Hút Máu",
+      "slot": "primary_3",
+      "tree": "precision",
+      "summaryVi": "Tích cộng dồn hút máu toàn phần duy trì giao tranh"
+    },
+    {
+      "id": "font-of-life",
+      "nameVi": "Suối Nguồn Sinh Mệnh",
+      "slot": "primary_1",
+      "tree": "resolve",
+      "summaryVi": "Khống chế địch giúp hồi máu cho bản thân và đồng minh xung quanh"
+    },
+    {
+      "id": "courage-colossus",
+      "nameVi": "Dũng Khí Khổng Lồ",
+      "slot": "primary_1",
+      "tree": "resolve",
+      "summaryVi": "Khống chế cứng địch nhận ngay lớp lá chắn chống trao đổi"
+    },
+    {
+      "id": "bone-plating",
+      "nameVi": "Giáp Cốt",
+      "slot": "primary_2",
+      "tree": "resolve",
+      "summaryVi": "Giảm mạnh sát thương từ 3 đòn/chiêu liên tiếp đầu tiên của địch"
+    },
+    {
+      "id": "second-wind",
+      "nameVi": "Ngọn Gió Thứ Hai",
+      "slot": "primary_2",
+      "tree": "resolve",
+      "summaryVi": "Hồi lại một phần máu đã mất sau khi bị địch cấu rỉa"
+    },
+    {
+      "id": "overgrowth",
+      "nameVi": "Lan Tràn",
+      "slot": "primary_3",
+      "tree": "resolve",
+      "summaryVi": "Tăng vĩnh viễn máu tối đa khi quái/lính bị hạ gục gần bạn"
+    },
+    {
+      "id": "perseverance",
+      "nameVi": "Kiên Cường",
+      "slot": "primary_3",
+      "tree": "resolve",
+      "summaryVi": "Tăng kháng hiệu ứng & thêm Giáp/Kháng phép khi bị khống chế"
+    },
+    {
+      "id": "hexflash",
+      "nameVi": "Tốc Biến Ma Thuật",
+      "slot": "primary_1",
+      "tree": "inspiration",
+      "summaryVi": "Cho phép vận lực tốc biến qua tường khi Tốc Biến đang hồi"
+    },
+    {
+      "id": "sweet-tooth",
+      "nameVi": "Hảo Ngọt",
+      "slot": "primary_1",
+      "tree": "inspiration",
+      "summaryVi": "Ăn Quả Hồi Phục được hồi thêm máu và nhận thêm vàng"
+    },
+    {
+      "id": "transcendence",
+      "nameVi": "Thăng Tiến Sức Mạnh",
+      "slot": "primary_2",
+      "tree": "inspiration",
+      "summaryVi": "Nhận thêm Điểm hồi kỹ năng theo cấp độ giúp xả chiêu liên tục"
+    },
+    {
+      "id": "future-market",
+      "nameVi": "Thị Trường Tương Lai",
+      "slot": "primary_2",
+      "tree": "inspiration",
+      "summaryVi": "Cho phép mua nợ trang bị sớm hơn đối thủ ở các mốc quan trọng"
+    },
+    {
+      "id": "demolish",
+      "nameVi": "Tàn Phá Hủy Diệt",
+      "slot": "primary_3",
+      "tree": "inspiration",
+      "summaryVi": "Tích đòn nổ cực lớn vào trụ để lấy lớp giáp trụ sớm"
+    },
+    {
+      "id": "nimbus-cloak",
+      "nameVi": "Áo Choàng Mây",
+      "slot": "primary_3",
+      "tree": "inspiration",
+      "summaryVi": "Tăng mạnh tốc độ chạy ngay sau khi dùng Phép bổ trợ"
+    }
+  ],
+  "spells": [
+    {
+      "id": "flash",
+      "nameVi": "Tốc Biến",
+      "cooldownSec": 150,
+      "summaryVi": "Dịch chuyển tức thì qua địa hình để né chiêu hoặc tạo đột biến",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerFlash.png"
+    },
+    {
+      "id": "ignite",
+      "nameVi": "Thiêu Đốt",
+      "cooldownSec": 90,
+      "summaryVi": "Đốt sát thương chuẩn và áp hiệu ứng Vết Thương Sâu giảm hồi máu",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerDot.png"
+    },
+    {
+      "id": "smite",
+      "nameVi": "Trừng Phạt",
+      "cooldownSec": 45,
+      "isSmite": true,
+      "summaryVi": "Bắt buộc để Đi Rừng, dọn quái nhanh và tranh chấp Rồng/Baron",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerSmite.png"
+    },
+    {
+      "id": "barrier",
+      "nameVi": "Lá Chắn",
+      "cooldownSec": 120,
+      "summaryVi": "Tạo lớp khiên lớn chặn sát thương sốc trong 2 giây",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerBarrier.png"
+    },
+    {
+      "id": "exhaust",
+      "nameVi": "Kiệt Sức",
+      "cooldownSec": 100,
+      "summaryVi": "Làm chậm mạnh và giảm 40% sát thương gây ra của chủ lực địch",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerExhaust.png"
+    },
+    {
+      "id": "ghost",
+      "nameVi": "Tốc Hành",
+      "cooldownSec": 90,
+      "summaryVi": "Tăng mạnh tốc độ di chuyển liên tục và kéo dài khi tham gia hạ gục",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerHaste.png"
+    },
+    {
+      "id": "heal",
+      "nameVi": "Hồi Máu",
+      "cooldownSec": 120,
+      "summaryVi": "Hồi máu và tăng tốc chạy cho bản thân cùng 1 đồng minh thấp máu",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerHeal.png"
+    },
+    {
+      "id": "cleanse",
+      "nameVi": "Thanh Tẩy",
+      "cooldownSec": 110,
+      "summaryVi": "Giải ngay khống chế cứng và nhận kháng hiệu ứng ngắn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerBoost.png"
+    }
+  ]
+}

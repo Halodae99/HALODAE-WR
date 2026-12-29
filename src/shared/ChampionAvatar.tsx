@@ -1,0 +1,36 @@
+import React from 'react';
+import type { Champion } from '../core/types/index.ts';
+
+export const ChampionAvatar: React.FC<{
+  champion: Champion;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  className?: string;
+}> = ({ champion, size = 'md', className = '' }) => {
+  const sizeClass =
+    size === 'xs'
+      ? 'h-7 w-7 text-[10px]'
+      : size === 'sm'
+        ? 'h-9 w-9 text-xs'
+        : size === 'lg'
+          ? 'h-16 w-16 text-lg'
+          : 'h-11 w-11 text-sm';
+
+  return (
+    <div
+      className={`relative shrink-0 overflow-hidden rounded-xl border border-amber-400/25 bg-slate-800 ${sizeClass} ${className}`}
+    >
+      <img
+        src={champion.avatarUrl}
+        alt={champion.nameVi}
+        loading="lazy"
+        className="h-full w-full object-cover"
+        onError={(e) => {
+          (e.currentTarget as HTMLImageElement).style.display = 'none';
+        }}
+      />
+      <span className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center font-bold text-amber-300">
+        {champion.nameVi.slice(0, 2).toUpperCase()}
+      </span>
+    </div>
+  );
+};

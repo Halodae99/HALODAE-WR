@@ -1,0 +1,49 @@
+name: Đồng bộ 3 nguồn Tốc Chiến (Hàng ngày & Thủ công)
+
+on:
+  schedule:
+    # Chạy tự động mỗi ngày lúc 02:00 sáng giờ Việt Nam (19:00 UTC)
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+# Luật A4: Chống chạy đè 2 lượt đồng bộ song song
+concurrency:
+  group: halodae-wr-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn kho dự án
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cài đặt gói phụ thuộc
+        run: npm ci
+
+      - name: Chạy đồng bộ chống sập 3 nguồn (WRChina/CN, WR-Meta, LoL Wiki)
+        run: npm run sync
+
+      - name: Chạy bộ kiểm thử đã khóa (Bước 7)
+        run: npm test
+
+      - name: Lưu dữ liệu mới lên kho GitHub nếu có thay đổi
+        run: |
+          git config user.name "halodae-wr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi dữ liệu mới."
+          else
+            git commit -m "data: tự động đồng bộ 3 nguồn Tốc Chiến ($(date -u +%Y-%m-%d))"
+            git push
+          fi

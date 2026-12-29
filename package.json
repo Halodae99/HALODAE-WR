@@ -1,0 +1,35 @@
+{
+  "name": "halodae-wr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HALODAE WR - Trạm nghiên cứu sâu Meta Tốc Chiến, Trợ lý Cấm/Chọn & Trong trận, Cẩm nang dạy chơi 30 giây và Random Giải trí (100% Tiếng Việt)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sync": "tsx scripts/sync/cli.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.5.0",
+    "cheerio": "^1.0.0",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.1.3"
+  }
+}

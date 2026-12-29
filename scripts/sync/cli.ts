@@ -1,0 +1,105 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type {
+  BuildsWrMetaData,
+  DictionaryData,
+  MechanicsWikiData,
+  MetaCnData,
+  QuickGuidesData,
+  SyncStatusData,
+} from '../../src/core/types/index.ts';
+import { validateVietnameseDictionary } from '../../src/core/search/index.ts';
+import { buildQuickGuidesForAllChampions } from '../../src/core/guide-engine/index.ts';
+import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
+import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
+import { fetchWrMetaBuilds } from './adapters/wrmeta-adapter.ts';
+import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
+import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, '../../public/data');
+
+async function readJsonSafe<T>(filename: string): Promise<T | null> {
+  try {
+    const raw = await fs.readFile(path.join(DATA_DIR, filename), 'utf8');
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function writeJson(filename: string, data: unknown): Promise<void> {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(
+    path.join(DATA_DIR, filename),
+    JSON.stringify(data, null, 2),
+    'utf8',
+  );
+}
+
+async function main(): Promise<void> {
+  console.log('[HALODAE WR] Bắt đầu đồng bộ 3 nguồn Tốc Chiến...');
+
+  const previous: ExistingDataBundle = {
+    dictionary: await readJsonSafe<DictionaryData>('dictionary.json'),
+    metaCn: await readJsonSafe<MetaCnData>('meta-cn.json'),
+    builds: await readJsonSafe<BuildsWrMetaData>('builds-wrmeta.json'),
+    mechanics: await readJsonSafe<MechanicsWikiData>('mechanics-wiki.json'),
+    quickGuides: await readJsonSafe<QuickGuidesData>('quick-guides.json'),
+    syncStatus: await readJsonSafe<SyncStatusData>('sync-status.json'),
+  };
+
+  const patchHint = await fetchWikiLatestPatch();
+
+  const result = await executeResilientSync({
+    adapters: {
+      fetchCn: () => fetchCnWildRiftData(patchHint),
+      fetchWrMeta: (dict) => fetchWrMetaBuilds(dict, 24),
+      fetchWiki: (dict) => fetchWikiWildRiftMechanics(dict, 16),
+    },
+    previous,
+  });
+
+  // Trộn gói cẩm nang biên soạn sâu 100% tiếng Việt vào quickGuides
+  const enhancedGuides = buildQuickGuidesForAllChampions({
+    champions: result.dictionary.champions,
+    builds: result.builds,
+    mechanics: result.mechanics,
+    curatedGuides: CURATED_QUICK_GUIDES_VI,
+  });
+  result.quickGuides = {
+    ...result.quickGuides,
+    guides: enhancedGuides,
+  };
+
+  // Kiểm định Luật 2 (100% tiếng Việt, 0 ký tự tiếng Trung) trước khi xuất bản
+  const validation = validateVietnameseDictionary(result.dictionary);
+  if (!validation.valid) {
+    throw new Error(
+      `Từ điển vi phạm Luật 2 (100% Tiếng Việt):\n${validation.errorsVi.join('\n')}`,
+    );
+  }
+
+  await Promise.all([
+    writeJson('dictionary.json', result.dictionary),
+    writeJson('meta-cn.json', result.metaCn),
+    writeJson('builds-wrmeta.json', result.builds),
+    writeJson('mechanics-wiki.json', result.mechanics),
+    writeJson('quick-guides.json', result.quickGuides),
+    writeJson('sync-status.json', result.syncStatus),
+  ]);
+
+  console.log('[HALODAE WR] Đồng bộ hoàn tất!');
+  console.log(`- Phiên bản: ${result.syncStatus.patch}`);
+  console.log(`- Tổng số tướng: ${result.dictionary.champions.length}`);
+  console.log(`- Tổng số dòng thống kê rank CN: ${result.metaCn.rows.length}`);
+  console.log(`- WRChina / CN: ${result.syncStatus.sources.cn.status} — ${result.syncStatus.sources.cn.messageVi}`);
+  console.log(`- WR-Meta: ${result.syncStatus.sources.wrmeta.status} — ${result.syncStatus.sources.wrmeta.messageVi}`);
+  console.log(`- LoL Wiki: ${result.syncStatus.sources.wiki.status} — ${result.syncStatus.sources.wiki.messageVi}`);
+}
+
+main().catch((err) => {
+  console.error('[HALODAE WR] Lỗi nghiêm trọng khi đồng bộ:', err);
+  process.exit(1);
+});
