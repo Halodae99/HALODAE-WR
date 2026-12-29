@@ -333,17 +333,20 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         )}
 
         {/* Chỉ hiện nút Chạm 2 Góc khi đang ở chế độ Cấm/Chọn */}
-        {previewUrl && screenMode === 'champ_select' && (
+        {screenMode === 'champ_select' && (
           <button
             type="button"
+            disabled={!previewUrl}
             onClick={() => {
               setTapAlly1(null);
               setTapStep(tapStep === 0 ? 1 : 0);
             }}
             className={`inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-bold ${
-              tapStep > 0
-                ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400'
+              !previewUrl
+                ? 'cursor-not-allowed border-slate-800 bg-slate-900/50 text-slate-500'
+                : tapStep > 0
+                  ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                  : 'border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
             }`}
           >
             <Crosshair className="h-3.5 w-3.5" />

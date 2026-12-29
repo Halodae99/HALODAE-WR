@@ -47,12 +47,12 @@ function preprocessColumnCanvas(
 
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
 
-  // Chuyển sang xám đảo ngược tăng tương phản (chữ sáng trên nền tối game -> chữ đen đậm trên nền trắng)
+  // Đảo ngược và đẩy tương phản mạnh: chữ tên tướng màu xám nhạt trên nền xanh tối -> chữ ĐEN ĐẬM trên nền TRẮNG TINH
   const imgData = ctx.getImageData(0, 0, dw, dh);
   const d = imgData.data;
   for (let i = 0; i < d.length; i += 4) {
     const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const inv = Math.max(0, Math.min(255, Math.round((255 - lum - 20) * 1.35)));
+    const inv = Math.max(0, Math.min(255, Math.round((165 - lum) * 3.0)));
     d[i] = inv;
     d[i + 1] = inv;
     d[i + 2] = inv;
@@ -62,6 +62,36 @@ function preprocessColumnCanvas(
   return canvas;
 }
 
+function getTextColumnRanges(presetId: GridCalibration['presetId']): {
+  tightAlly: [number, number];
+  tightEnemy: [number, number];
+  wideAlly: [number, number];
+  wideEnemy: [number, number];
+} {
+  if (presetId === 'ipad_landscape') {
+    return {
+      tightAlly: [0.104, 0.242],
+      tightEnemy: [0.562, 0.708],
+      wideAlly: [0.08, 0.30],
+      wideEnemy: [0.535, 0.76],
+    };
+  }
+  if (presetId === 'wide_16_9') {
+    return {
+      tightAlly: [0.165, 0.295],
+      tightEnemy: [0.575, 0.715],
+      wideAlly: [0.12, 0.34],
+      wideEnemy: [0.535, 0.77],
+    };
+  }
+  return {
+    tightAlly: [0.195, 0.32],
+    tightEnemy: [0.575, 0.715],
+    wideAlly: [0.15, 0.37],
+    wideEnemy: [0.53, 0.77],
+  };
+}
+
 export async function scanScoreboardWithLocalOcr(params: {
   file: Blob;
   champions: Champion[];
@@ -69,8 +99,7 @@ export async function scanScoreboardWithLocalOcr(params: {
   const { file, champions } = params;
   const url = URL.createObjectURL(file);
 
-  let allyCanvas: HTMLCanvasElement | null = null;
-  let enemyCanvas: HTMLCanvasElement | null = null;
+  const canvasesToFree: HTMLCanvasElement[] = [];
 
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -84,39 +113,108 @@ export async function scanScoreboardWithLocalOcr(params: {
     const origH = img.naturalHeight || img.height;
     const presetId = detectPresetFromImageDimensions(origW, origH);
     const usedCalibration = createDefaultCalibration(presetId, 'scoreboard');
-
-    // Dải cột tên tướng thích ứng cho cả iPad 4:3, 16:9 và điện thoại 20:9 mà không cần căn khung!
-    const allyX0 = presetId === 'ipad_landscape' ? 0.095 : presetId === 'wide_16_9' ? 0.13 : 0.17;
-    const allyX1 = presetId === 'ipad_landscape' ? 0.30 : presetId === 'wide_16_9' ? 0.34 : 0.38;
-    const enemyX0 = presetId === 'ipad_landscape' ? 0.545 : 0.54;
-    const enemyX1 = presetId === 'ipad_landscape' ? 0.76 : 0.77;
-
-    allyCanvas = preprocessColumnCanvas(img, allyX0, allyX1, 0.25, 0.86);
-    enemyCanvas = preprocessColumnCanvas(img, enemyX0, enemyX1, 0.25, 0.86);
+    const ranges = getTextColumnRanges(presetId);
 
     const worker = await getOcrWorker();
-    const allyRes = await worker.recognize(allyCanvas);
-    const enemyRes = await worker.recognize(enemyCanvas);
 
-    const result = buildScoreboardScanResultFromOcr({
-      allyOcrText: allyRes.data.text,
-      enemyOcrText: enemyRes.data.text,
+    // Lượt 1: Cắt đúng cột tên tướng (loại bỏ ảnh đại diện & cột KDA/đồ gây nhiễu)
+    const allyTightCanvas = preprocessColumnCanvas(
+      img,
+      ranges.tightAlly[0],
+      ranges.tightAlly[1],
+      0.25,
+      0.86,
+    );
+    const enemyTightCanvas = preprocessColumnCanvas(
+      img,
+      ranges.tightEnemy[0],
+      ranges.tightEnemy[1],
+      0.25,
+      0.86,
+    );
+    canvasesToFree.push(allyTightCanvas, enemyTightCanvas);
+
+    const allyTightRes = await worker.recognize(allyTightCanvas);
+    const enemyTightRes = await worker.recognize(enemyTightCanvas);
+
+    let result = buildScoreboardScanResultFromOcr({
+      allyOcrText: allyTightRes.data.text,
+      enemyOcrText: enemyTightRes.data.text,
       champions,
       presetId,
       imageWidth: origW,
       imageHeight: origH,
     });
 
+    // Lượt 2 dự phòng (chỉ chạy nếu bên nào chưa đủ 5 tướng, ví dụ iPad tỉ lệ lạ hoặc chia đôi màn hình)
+    if (result.allyChampionIds.length < 5 || result.enemyChampionIds.length < 5) {
+      let allyText = allyTightRes.data.text;
+      let enemyText = enemyTightRes.data.text;
+
+      if (result.allyChampionIds.length < 5) {
+        const allyWideCanvas = preprocessColumnCanvas(
+          img,
+          ranges.wideAlly[0],
+          ranges.wideAlly[1],
+          0.24,
+          0.88,
+        );
+        canvasesToFree.push(allyWideCanvas);
+        const allyWideRes = await worker.recognize(allyWideCanvas);
+        const wideOnly = buildScoreboardScanResultFromOcr({
+          allyOcrText: allyWideRes.data.text,
+          enemyOcrText: '',
+          champions,
+          presetId,
+          imageWidth: origW,
+          imageHeight: origH,
+        });
+        allyText =
+          wideOnly.allyChampionIds.length > result.allyChampionIds.length
+            ? allyWideRes.data.text
+            : `${allyTightRes.data.text}\n${allyWideRes.data.text}`;
+      }
+
+      if (result.enemyChampionIds.length < 5) {
+        const enemyWideCanvas = preprocessColumnCanvas(
+          img,
+          ranges.wideEnemy[0],
+          ranges.wideEnemy[1],
+          0.24,
+          0.88,
+        );
+        canvasesToFree.push(enemyWideCanvas);
+        const enemyWideRes = await worker.recognize(enemyWideCanvas);
+        const wideOnly = buildScoreboardScanResultFromOcr({
+          allyOcrText: '',
+          enemyOcrText: enemyWideRes.data.text,
+          champions,
+          presetId,
+          imageWidth: origW,
+          imageHeight: origH,
+        });
+        enemyText =
+          wideOnly.enemyChampionIds.length > result.enemyChampionIds.length
+            ? enemyWideRes.data.text
+            : `${enemyTightRes.data.text}\n${enemyWideRes.data.text}`;
+      }
+
+      result = buildScoreboardScanResultFromOcr({
+        allyOcrText: allyText,
+        enemyOcrText: enemyText,
+        champions,
+        presetId,
+        imageWidth: origW,
+        imageHeight: origH,
+      });
+    }
+
     return { result, usedCalibration };
   } finally {
     URL.revokeObjectURL(url);
-    if (allyCanvas) {
-      allyCanvas.width = 0;
-      allyCanvas.height = 0;
-    }
-    if (enemyCanvas) {
-      enemyCanvas.width = 0;
-      enemyCanvas.height = 0;
+    for (const c of canvasesToFree) {
+      c.width = 0;
+      c.height = 0;
     }
   }
 }
