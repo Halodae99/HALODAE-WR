@@ -5,9 +5,9 @@ import {
   Check,
   Cloud,
   CloudOff,
+  Crosshair,
+  RotateCcw,
   Save,
-  SlidersHorizontal,
-  Sparkles,
 } from 'lucide-react';
 import type {
   DevicePresetId,
@@ -17,10 +17,12 @@ import type {
   ScreenshotScanResult,
 } from '../../core/types/scanner.ts';
 import {
+  buildCalibrationFromTwoTaps,
   computeSlotBoxes,
   createDefaultCalibration,
 } from '../../core/scanner-engine/layout-presets.ts';
 import { scanScreenshotFileLocally } from '../../core/scanner-engine/canvas-extractor.ts';
+import { scanScoreboardWithLocalOcr } from '../../core/scanner-engine/scoreboard-ocr.ts';
 import {
   detectDeviceKind,
   getSavedCalibration,
@@ -45,12 +47,6 @@ const PRESET_SHORT_VI: Record<DevicePresetId, string> = {
   wide_16_9: 'Màn hình 16:9 / PC',
   phone_tall: 'Điện thoại màn hình dài',
 };
-
-const PRESET_LABELS: Array<{ id: DevicePresetId; label: string }> = [
-  { id: 'ipad_landscape', label: 'iPad (4:3 / 10:7)' },
-  { id: 'wide_16_9', label: 'Màn hình 16:9 / PC' },
-  { id: 'phone_tall', label: 'Điện thoại dài' },
-];
 
 export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   onScanApplied,
@@ -84,31 +80,59 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   const [imageFile, setImageFile] = useState<Blob | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
+  const [scanStageVi, setScanStageVi] = useState('');
   const [scanResult, setScanResult] = useState<ScreenshotScanResult | null>(null);
-  const [showCalibrator, setShowCalibrator] = useState(false);
+  // Chế độ chạm 2 góc siêu dễ cho Cấm/Chọn (thay hoàn toàn 4 thanh trượt khó dùng!)
+  const [tapStep, setTapStep] = useState<0 | 1 | 2>(0);
+  const [tapAlly1, setTapAlly1] = useState<{ x: number; y: number } | null>(null);
   const [savedToast, setSavedToast] = useState(false);
   const [errorVi, setErrorVi] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Đồng bộ khung căn đã lưu khi đổi preset hoặc chế độ màn hình
   useEffect(() => {
     const saved = getSavedCalibration(window.localStorage, presetId, screenMode);
     setCalibration(saved ?? createDefaultCalibration(presetId, screenMode));
+    setTapStep(0);
+    setTapAlly1(null);
   }, [presetId, screenMode]);
 
-  const runScan = async (file: Blob, manualCal?: GridCalibration) => {
-    if (!visualFingerprints || visualFingerprints.champions.length === 0) {
-      setErrorVi('Chưa tải xong kho dấu vân tay 144 tướng. Hãy tải lại trang.');
-      return;
-    }
+  const runScan = async (
+    file: Blob,
+    modeOverride?: ScanScreenMode,
+    manualCal?: GridCalibration,
+  ) => {
+    const activeMode = modeOverride ?? screenMode;
     setScanning(true);
     setErrorVi(null);
+
     try {
+      if (activeMode === 'scoreboard' && dictionary) {
+        // Bảng Điểm Trong Trận: Tự đọc tên 10 tướng trực tiếp bằng OCR cục bộ (0% AI, KHÔNG CẦN CĂN KHUNG!)
+        setScanStageVi('Đang đọc tên 10 tướng trên Bảng Điểm (tự động, không cần căn khung)...');
+        const { result: res, usedCalibration } = await scanScoreboardWithLocalOcr({
+          file,
+          champions: dictionary.champions,
+        });
+        setPresetId(usedCalibration.presetId);
+        setCalibration(usedCalibration);
+        setScanResult(res);
+        if (res.shouldAutoApply) {
+          onScanApplied({ result: res, calibration: usedCalibration });
+        }
+        return;
+      }
+
+      // Màn Hình Cấm/Chọn: Quét dấu vân tay 144 tướng
+      if (!visualFingerprints || visualFingerprints.champions.length === 0) {
+        setErrorVi('Chưa tải xong kho dấu vân tay 144 tướng. Hãy tải lại trang.');
+        return;
+      }
+      setScanStageVi('Đang so khớp 144 ảnh đại diện tướng...');
       const { result: res, usedCalibration } = await scanScreenshotFileLocally({
         file,
         calibration: manualCal,
-        screenMode,
+        screenMode: activeMode,
         resolveSavedCalibration: (p, m) => getSavedCalibration(window.localStorage, p, m),
         fingerprints: visualFingerprints.champions,
       });
@@ -124,6 +148,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
       );
     } finally {
       setScanning(false);
+      setScanStageVi('');
     }
   };
 
@@ -132,11 +157,11 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     const url = URL.createObjectURL(file);
     setImageFile(file);
     setPreviewUrl(url);
-    // Tự động nhận diện tỷ lệ thiết bị từ chính kích thước ảnh vừa gửi!
+    setTapStep(0);
+    setTapAlly1(null);
     void runScan(file);
   };
 
-  // Lắng nghe Ctrl+V dán ảnh trực tiếp trên máy tính
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
@@ -156,6 +181,32 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   });
 
   const overlayLayout = useMemo(() => computeSlotBoxes(calibration), [calibration]);
+
+  const handleImageTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (tapStep === 0 || !imageFile) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+    if (tapStep === 1) {
+      setTapAlly1({ x, y });
+      setTapStep(2);
+    } else if (tapStep === 2 && tapAlly1) {
+      const nextCal = buildCalibrationFromTwoTaps({
+        ally1Center: tapAlly1,
+        enemy5Center: { x, y },
+        presetId,
+        screenMode: 'champ_select',
+      });
+      setCalibration(nextCal);
+      saveCalibration(nextCal);
+      setTapStep(0);
+      setTapAlly1(null);
+      setSavedToast(true);
+      setTimeout(() => setSavedToast(false), 2500);
+      void runScan(imageFile, 'champ_select', nextCal);
+    }
+  };
 
   const handleQuickCorrect = (
     team: 'ally' | 'enemy',
@@ -201,55 +252,60 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              Quét Ảnh Màn Hình Trận Đấu (Kiểu Bot TFT — 0% AI)
+              Đọc Ảnh Trận Đấu Tự Động (0% AI · Không Cần Căn Khung)
             </h2>
             <span className="rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-              Không cần API Key · &lt; 0.5 giây
+              Hoạt động mọi iPad / Điện thoại / Skin
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Chọn ảnh chụp màn hình trên iPad hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd> trên máy tính — web tự đọc 10 tướng và chấm điểm tĩnh ngay.
+            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng tên 10 tướng và chấm điểm tĩnh ngay!
           </p>
         </div>
 
-        {/* Trạng thái tự đẩy ngầm về kho Antigravity */}
         <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-300">
           {telemetrySyncing ? (
             <>
               <Cloud className="h-3.5 w-3.5 animate-pulse text-teal-400" />
-              <span>Đang gửi về Antigravity...</span>
+              <span>Đang gửi về Server...</span>
             </>
           ) : pendingTelemetryCount > 0 ? (
             <>
               <CloudOff className="h-3.5 w-3.5 text-amber-400" />
-              <span>Chờ đẩy ({pendingTelemetryCount})</span>
+              <span>Chờ gửi bù ({pendingTelemetryCount})</span>
             </>
           ) : (
             <>
               <Cloud className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Tự gửi Antigravity: Sẵn sàng</span>
+              <span>Server Antigravity: Đã kết nối</span>
             </>
           )}
         </div>
       </div>
 
-      {/* Chọn loại ảnh & Preset iPad */}
+      {/* Thanh hành động siêu gọn: Loại ảnh + Nút chọn ảnh */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex rounded-xl border border-slate-700 bg-slate-950 p-0.5 text-xs">
           <button
             type="button"
-            onClick={() => setScreenMode('scoreboard')}
+            onClick={() => {
+              setScreenMode('scoreboard');
+              if (imageFile) void runScan(imageFile, 'scoreboard');
+            }}
             className={`rounded-lg px-2.5 py-1.5 font-bold ${
               screenMode === 'scoreboard'
                 ? 'bg-teal-400 text-slate-950'
                 : 'text-slate-300'
             }`}
           >
-            Bảng Điểm Trong Trận
+            Bảng Điểm Trong Trận (Tự đọc tên)
           </button>
           <button
             type="button"
-            onClick={() => setScreenMode('champ_select')}
+            onClick={() => {
+              setScreenMode('champ_select');
+              if (imageFile) void runScan(imageFile, 'champ_select');
+            }}
             className={`rounded-lg px-2.5 py-1.5 font-bold ${
               screenMode === 'champ_select'
                 ? 'bg-amber-400 text-slate-950'
@@ -267,24 +323,31 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-110 active:scale-[0.99]"
         >
           <Camera className="h-4 w-4" />
-          <span>{scanning ? 'Đang quét ảnh...' : 'Chọn Ảnh Chụp Màn Hình'}</span>
+          <span>{scanning ? 'Đang đọc ảnh...' : 'Chọn Ảnh Chụp Màn Hình'}</span>
         </button>
 
-        {/* Hiển thị tự nhận diện thiết bị theo ảnh (không cần chọn tay) */}
-        <span className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-[11px] font-semibold text-slate-300">
-          {scanResult
-            ? `Tự nhận diện: ${PRESET_SHORT_VI[scanResult.presetId]} (${scanResult.imageWidth}×${scanResult.imageHeight})`
-            : `Tự nhận khung theo ảnh (${PRESET_SHORT_VI[presetId]})`}
-        </span>
+        {scanResult && (
+          <span className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300">
+            {PRESET_SHORT_VI[scanResult.presetId]} · {scanResult.imageWidth}×{scanResult.imageHeight}
+          </span>
+        )}
 
-        {previewUrl && (
+        {/* Chỉ hiện nút Chạm 2 Góc khi đang ở chế độ Cấm/Chọn */}
+        {previewUrl && screenMode === 'champ_select' && (
           <button
             type="button"
-            onClick={() => setShowCalibrator((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-amber-400"
+            onClick={() => {
+              setTapAlly1(null);
+              setTapStep(tapStep === 0 ? 1 : 0);
+            }}
+            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-bold ${
+              tapStep > 0
+                ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-400'
+            }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{showCalibrator ? 'Ẩn chỉnh khung' : 'Căn khung máy này'}</span>
+            <Crosshair className="h-3.5 w-3.5" />
+            <span>{tapStep > 0 ? 'Hủy chạm 2 điểm' : 'Chạm 2 điểm căn khung'}</span>
           </button>
         )}
 
@@ -301,6 +364,13 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         />
       </div>
 
+      {scanning && scanStageVi && (
+        <div className="flex items-center gap-2 rounded-xl border border-teal-400/35 bg-teal-500/10 px-3 py-2 text-xs font-semibold text-teal-200">
+          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-teal-300/30 border-t-teal-300" />
+          <span>{scanStageVi}</span>
+        </div>
+      )}
+
       {errorVi && (
         <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
           {errorVi}
@@ -313,7 +383,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{scanResult.warningVi}</span>
           </div>
-          {!scanResult.shouldAutoApply && (
+          {!scanResult.shouldAutoApply && scanResult.allyChampionIds.length + scanResult.enemyChampionIds.length > 0 && (
             <button
               type="button"
               onClick={() => onScanApplied({ result: scanResult, calibration })}
@@ -325,11 +395,40 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         </div>
       )}
 
-      {/* Khung xem trước ảnh + 10 ô cắt vẽ đè & 4 thanh chỉnh cho iPad */}
-      {previewUrl && (showCalibrator || scanResult?.lowConfidenceWarning) && (
-        <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-3">
-          <div className="relative mx-auto max-w-2xl overflow-hidden rounded-xl border border-slate-700">
-            <img src={previewUrl} alt="Ảnh trận đấu đang quét" className="block w-full h-auto" />
+      {/* Chế độ Chạm 2 Điểm siêu dễ cho Cấm/Chọn (KHÔNG CÒN 4 THANH TRƯỢT!) */}
+      {previewUrl && screenMode === 'champ_select' && tapStep > 0 && (
+        <div className="space-y-2.5 rounded-xl border border-amber-400/45 bg-slate-950/90 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-extrabold text-amber-200">
+              {tapStep === 1
+                ? '👉 Bước 1/2: Chạm đúng vào giữa mặt TƯỚNG TA #1 (ô trên cùng bên trái)'
+                : '👉 Bước 2/2: Chạm đúng vào giữa mặt TƯỚNG ĐỊCH #5 (ô dưới cùng bên phải)'}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const def = createDefaultCalibration(presetId, 'champ_select');
+                setCalibration(def);
+                saveCalibration(def);
+                setTapStep(0);
+                setTapAlly1(null);
+                if (imageFile) void runScan(imageFile, 'champ_select', def);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300"
+            >
+              <RotateCcw className="h-3 w-3" /> Đặt lại mặc định
+            </button>
+          </div>
+
+          <div
+            onClick={handleImageTap}
+            className="relative mx-auto max-w-2xl cursor-crosshair overflow-hidden rounded-xl border-2 border-amber-400/60"
+          >
+            <img
+              src={previewUrl}
+              alt="Chạm 2 góc để căn khung"
+              className="block w-full h-auto select-none pointer-events-none"
+            />
             {overlayLayout.allyBoxes.map((box, idx) => (
               <div
                 key={`a-${idx}`}
@@ -339,12 +438,8 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                   width: `${box.w * 100}%`,
                   height: `${box.h * 100}%`,
                 }}
-                className="pointer-events-none absolute rounded border-2 border-teal-400 bg-teal-400/15"
-              >
-                <span className="absolute -top-4 left-0 rounded bg-teal-500 px-1 text-[9px] font-bold text-slate-950">
-                  T{idx + 1}
-                </span>
-              </div>
+                className="pointer-events-none absolute rounded border-2 border-teal-400/70 bg-teal-400/10"
+              />
             ))}
             {overlayLayout.enemyBoxes.map((box, idx) => (
               <div
@@ -355,126 +450,35 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                   width: `${box.w * 100}%`,
                   height: `${box.h * 100}%`,
                 }}
-                className="pointer-events-none absolute rounded border-2 border-rose-400 bg-rose-400/15"
-              >
-                <span className="absolute -top-4 left-0 rounded bg-rose-500 px-1 text-[9px] font-bold text-white">
-                  Đ{idx + 1}
-                </span>
-              </div>
+                className="pointer-events-none absolute rounded border-2 border-rose-400/70 bg-rose-400/10"
+              />
             ))}
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-4 text-[11px] text-slate-300">
-            <label>
-              Dịch ngang ({(calibration.offsetX * 100).toFixed(1)}%)
-              <input
-                type="range"
-                min={-0.12}
-                max={0.12}
-                step={0.005}
-                value={calibration.offsetX}
-                onChange={(e) =>
-                  setCalibration((c) => ({ ...c, offsetX: Number(e.target.value) }))
-                }
-                className="w-full accent-teal-400"
+            {tapAlly1 && (
+              <div
+                style={{ left: `${tapAlly1.x * 100}%`, top: `${tapAlly1.y * 100}%` }}
+                className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-teal-400 shadow"
               />
-            </label>
-            <label>
-              Dịch dọc ({(calibration.offsetY * 100).toFixed(1)}%)
-              <input
-                type="range"
-                min={-0.12}
-                max={0.12}
-                step={0.005}
-                value={calibration.offsetY}
-                onChange={(e) =>
-                  setCalibration((c) => ({ ...c, offsetY: Number(e.target.value) }))
-                }
-                className="w-full accent-teal-400"
-              />
-            </label>
-            <label>
-              Cỡ ngang ({Math.round(calibration.scaleX * 100)}%)
-              <input
-                type="range"
-                min={0.75}
-                max={1.25}
-                step={0.02}
-                value={calibration.scaleX}
-                onChange={(e) =>
-                  setCalibration((c) => ({ ...c, scaleX: Number(e.target.value) }))
-                }
-                className="w-full accent-amber-400"
-              />
-            </label>
-            <label>
-              Cỡ dọc ({Math.round(calibration.scaleY * 100)}%)
-              <input
-                type="range"
-                min={0.75}
-                max={1.25}
-                step={0.02}
-                value={calibration.scaleY}
-                onChange={(e) =>
-                  setCalibration((c) => ({ ...c, scaleY: Number(e.target.value) }))
-                }
-                className="w-full accent-amber-400"
-              />
-            </label>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              value={presetId}
-              onChange={(e) => {
-                const nextP = e.target.value as DevicePresetId;
-                setPresetId(nextP);
-                const nextCal =
-                  getSavedCalibration(window.localStorage, nextP, screenMode) ??
-                  createDefaultCalibration(nextP, screenMode);
-                setCalibration(nextCal);
-              }}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200"
-            >
-              {PRESET_LABELS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  Đổi mẫu khung: {p.label}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => {
-                if (imageFile) void runScan(imageFile, calibration);
-              }}
-              className="inline-flex items-center gap-1 rounded-xl bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Quét lại theo khung vừa chỉnh
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                saveCalibration(calibration);
-                setSavedToast(true);
-                setTimeout(() => setSavedToast(false), 2500);
-              }}
-              className="inline-flex items-center gap-1 rounded-xl border border-amber-400/45 bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-200"
-            >
-              {savedToast ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
-              {savedToast ? 'Đã lưu cho máy này!' : 'Lưu khung cho iPad / máy này'}
-            </button>
+            )}
           </div>
         </div>
       )}
 
-      {/* Kết quả 10 ô nhận diện + Top 3 chạm sửa 1 giây */}
+      {savedToast && (
+        <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-200">
+          <Check className="h-4 w-4" />
+          <span>Đã căn chuẩn 2 điểm, tự quét lại và lưu nhớ cho máy này!</span>
+        </div>
+      )}
+
+      {/* Kết quả 10 ô nhận diện + Chạm sửa 1 giây */}
       {scanResult && dictionary && (
         <div className="space-y-2.5 border-t border-slate-800 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-200">
-              Web nhận diện được (Độ tin cậy TB: {scanResult.averageConfidence}% — chạm Top 3 hoặc chọn lại nếu có ô mặc skin lạ):
+              Web đã đọc được {scanResult.allyChampionIds.length} tướng Ta &amp;{' '}
+              {scanResult.enemyChampionIds.length} tướng Địch (Độ tin cậy TB: {scanResult.averageConfidence}%):
             </span>
+            {savedToast && <Save className="h-3.5 w-3.5 text-emerald-400" />}
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
@@ -518,7 +522,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                               </div>
                             </>
                           ) : (
-                            <span className="text-xs text-slate-500">Ô trống</span>
+                            <span className="text-xs text-slate-500">Chưa nhận / Trống</span>
                           )}
                         </div>
 
@@ -534,7 +538,6 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                                   handleQuickCorrect(team, slot.slotIndex, cand.championId)
                                 }
                                 className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:border-amber-400 hover:text-amber-200"
-                                title="Chạm để sửa nhanh sang tướng này"
                               >
                                 {cc.nameVi}?
                               </button>

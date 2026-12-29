@@ -21,15 +21,15 @@ interface PresetBaseGeometry {
 
 // Tọa độ chuẩn hóa (0..1) theo giao diện ngang của Tốc Chiến cho từng nhóm tỷ lệ màn hình
 const BASE_GEOMETRY: Record<DevicePresetId, Record<ScanScreenMode, PresetBaseGeometry>> = {
-  // iPad 4:3 / 10:7 ngang (mặc định theo yêu cầu chủ dự án)
+  // iPad 4:3 / 10:7 ngang (đã đo chính xác từ ảnh thật iPad 2752x2064!)
   ipad_landscape: {
     scoreboard: {
-      allyX: 0.095,
-      enemyX: 0.545,
-      startY: 0.245,
-      stepY: 0.122,
-      boxW: 0.062,
-      boxH: 0.084,
+      allyX: 0.056,
+      enemyX: 0.514,
+      startY: 0.312,
+      stepY: 0.103,
+      boxW: 0.055,
+      boxH: 0.073,
     },
     champ_select: {
       allyX: 0.032,
@@ -122,6 +122,38 @@ export function createDefaultCalibration(
     offsetY: 0,
     scaleX: 1,
     scaleY: 1,
+  };
+}
+
+/**
+ * Căn khung siêu dễ bằng đúng 2 lần chạm ngón tay:
+ * - ally1Center: tâm ô Tướng Ta #1 (trên cùng bên trái)
+ * - enemy5Center: tâm ô Tướng Địch #5 (dưới cùng bên phải)
+ */
+export function buildCalibrationFromTwoTaps(params: {
+  ally1Center: { x: number; y: number };
+  enemy5Center: { x: number; y: number };
+  presetId: DevicePresetId;
+  screenMode: ScanScreenMode;
+}): GridCalibration {
+  const { ally1Center, enemy5Center, presetId, screenMode } = params;
+  const geom = BASE_GEOMETRY[presetId][screenMode];
+
+  const desiredStepY = Math.max(0.05, (enemy5Center.y - ally1Center.y) / 4);
+  const scaleY = clamp(desiredStepY / geom.stepY, 0.7, 1.3);
+  const boxH = geom.boxH * scaleY;
+  const boxW = geom.boxW;
+
+  const offsetX = clamp(ally1Center.x - boxW / 2 - geom.allyX, -0.15, 0.15);
+  const offsetY = clamp(ally1Center.y - boxH / 2 - geom.startY, -0.15, 0.15);
+
+  return {
+    presetId,
+    screenMode,
+    offsetX: Math.round(offsetX * 10000) / 10000,
+    offsetY: Math.round(offsetY * 10000) / 10000,
+    scaleX: 1,
+    scaleY: Math.round(scaleY * 1000) / 1000,
   };
 }
 
