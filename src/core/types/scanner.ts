@@ -98,6 +98,8 @@ export interface ScreenshotScanResult {
   slots: ScannedSlotResult[];
   allyChampionIds: string[];
   enemyChampionIds: string[];
+  allyItemRows?: ScannedEnemyItemRow[];
+  detectedAllyItemIds?: string[];
   enemyItemRows?: ScannedEnemyItemRow[];
   detectedEnemyItemIds?: string[];
   inferredEnemyItemThreats?: ThreatTag[];

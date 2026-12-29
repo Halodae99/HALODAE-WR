@@ -14,6 +14,7 @@ import {
 } from './layout-presets.ts';
 import { buildScoreboardScanResultFromOcr } from './ocr-parser.ts';
 import {
+  computeAllyItemSlotBoxes,
   computeEnemyItemSlotBoxes,
   isEmptyItemSlot,
   matchItemRgbSamples,
@@ -134,18 +135,17 @@ function extractSquareBoxRgb8x8(
   return rgb;
 }
 
-function scanEnemyItemsOnScoreboard(params: {
+function scanTeamItemsOnScoreboard(params: {
   img: HTMLImageElement;
-  presetId: GridCalibration['presetId'];
-  enemyChampionIds: string[];
+  grid: NormalizedBox[][];
+  championIds: string[];
   itemFingerprints: ItemVisualFingerprint[];
 }): {
-  enemyItemRows: ScannedEnemyItemRow[];
-  detectedEnemyItemIds: string[];
-  inferredEnemyItemThreats: NonNullable<ScreenshotScanResult['inferredEnemyItemThreats']>;
+  itemRows: ScannedEnemyItemRow[];
+  detectedItemIds: string[];
+  inferredThreats: NonNullable<ScreenshotScanResult['inferredEnemyItemThreats']>;
 } {
-  const { img, presetId, enemyChampionIds, itemFingerprints } = params;
-  const grid = computeEnemyItemSlotBoxes(presetId);
+  const { img, grid, championIds, itemFingerprints } = params;
 
   const tinyCanvas = document.createElement('canvas');
   tinyCanvas.width = ITEM_GRID_SIZE;
@@ -162,7 +162,7 @@ function scanEnemyItemsOnScoreboard(params: {
     [-0.0018, -0.0024],
   ];
 
-  const enemyItemRows: ScannedEnemyItemRow[] = [];
+  const itemRows: ScannedEnemyItemRow[] = [];
   try {
     if (ctx && itemFingerprints.length > 0) {
       for (let r = 0; r < 5; r++) {
@@ -197,9 +197,9 @@ function scanEnemyItemsOnScoreboard(params: {
             });
           }
         }
-        enemyItemRows.push({
+        itemRows.push({
           enemySlotIndex: r,
-          championId: enemyChampionIds[r] ?? null,
+          championId: championIds[r] ?? null,
           items,
         });
       }
@@ -209,11 +209,11 @@ function scanEnemyItemsOnScoreboard(params: {
     tinyCanvas.height = 0;
   }
 
-  const summary = summarizeDetectedEnemyItems(enemyItemRows, itemFingerprints);
+  const summary = summarizeDetectedEnemyItems(itemRows, itemFingerprints);
   return {
-    enemyItemRows,
-    detectedEnemyItemIds: summary.detectedItemIds,
-    inferredEnemyItemThreats: summary.inferredThreats,
+    itemRows,
+    detectedItemIds: summary.detectedItemIds,
+    inferredThreats: summary.inferredThreats,
   };
 }
 
@@ -335,19 +335,27 @@ export async function scanScoreboardWithLocalOcr(params: {
       });
     }
 
-    // Đọc luôn 6 ô trang bị của 5 tướng địch (0% AI, so khớp dấu vân tay hình vuông)
+    // Đọc luôn 6 ô trang bị của CẢ 5 tướng Ta & 5 tướng Địch (60 ô, 0% AI)
     if (itemFingerprints.length > 0 && !result.isPortraitWarning) {
-      const itemScan = scanEnemyItemsOnScoreboard({
+      const allyItemScan = scanTeamItemsOnScoreboard({
         img,
-        presetId,
-        enemyChampionIds: result.enemyChampionIds,
+        grid: computeAllyItemSlotBoxes(presetId),
+        championIds: result.allyChampionIds,
+        itemFingerprints,
+      });
+      const enemyItemScan = scanTeamItemsOnScoreboard({
+        img,
+        grid: computeEnemyItemSlotBoxes(presetId),
+        championIds: result.enemyChampionIds,
         itemFingerprints,
       });
       result = {
         ...result,
-        enemyItemRows: itemScan.enemyItemRows,
-        detectedEnemyItemIds: itemScan.detectedEnemyItemIds,
-        inferredEnemyItemThreats: itemScan.inferredEnemyItemThreats,
+        allyItemRows: allyItemScan.itemRows,
+        detectedAllyItemIds: allyItemScan.detectedItemIds,
+        enemyItemRows: enemyItemScan.itemRows,
+        detectedEnemyItemIds: enemyItemScan.detectedItemIds,
+        inferredEnemyItemThreats: enemyItemScan.inferredThreats,
       };
     }
 

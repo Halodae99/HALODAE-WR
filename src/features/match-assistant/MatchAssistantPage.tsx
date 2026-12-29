@@ -71,6 +71,7 @@ export const MatchAssistantPage: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<ChampionRole | null>(null);
   const [selectedThreats, setSelectedThreats] = useState<ThreatTag[]>([]);
   const [enemyItemIds, setEnemyItemIds] = useState<string[]>([]);
+  const [allyScannedItemIds, setAllyScannedItemIds] = useState<string[]>([]);
   const [scannedEnemyItemNames, setScannedEnemyItemNames] = useState<string[]>([]);
   const [itemQuery, setItemQuery] = useState('');
 
@@ -136,6 +137,7 @@ export const MatchAssistantPage: React.FC = () => {
     if (knownScannedItemIds.length > 0) {
       setEnemyItemIds(knownScannedItemIds);
     }
+    setAllyScannedItemIds(result.detectedAllyItemIds ?? []);
     const scannedNames = Array.from(
       new Set(
         (result.enemyItemRows ?? []).flatMap((row) => row.items.map((it) => it.nameVi)),
@@ -383,8 +385,15 @@ export const MatchAssistantPage: React.FC = () => {
                       />
                     )}
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-extrabold text-white">
-                        #{idx + 1} {rec.item.nameVi}
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate text-xs font-extrabold text-white">
+                          #{idx + 1} {rec.item.nameVi}
+                        </span>
+                        {allyScannedItemIds.includes(rec.item.id) && (
+                          <span className="shrink-0 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] font-bold text-emerald-300">
+                            Đội ta đã có
+                          </span>
+                        )}
                       </div>
                       <div className="text-[10px] text-amber-300">{rec.item.cost} vàng</div>
                     </div>
