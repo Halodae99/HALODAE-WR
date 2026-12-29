@@ -44,7 +44,7 @@ interface ExplicitItemOverride {
 
 // Ánh xạ chuẩn cho trang bị độc quyền Tốc Chiến hoặc tên CN khác Data Dragon PC
 const CN_EQUIP_OVERRIDES: Record<string, ExplicitItemOverride> = {
-  '2113': { itemId: 'starter-ring', nameVi: 'Nhẫn Khởi Nguyên', tier: 'component' },
+  '2113': { itemId: 'ring-of-revelation', nameVi: 'Nhẫn Khải Huyền', tier: 'component' },
   '2129': { itemId: 'void-amethyst', nameVi: 'Tử Tinh Hư Không', tier: 'component', extraThreats: ['heavy_burst'] },
   '2141': { itemId: 'liandrys-torment', nameVi: 'Mặt Nạ Đọa Đày Liandry', tier: 'completed' },
   '2145': { itemId: 'rabadon-deathcap', nameVi: 'Mũ Phù Thủy Rabadon', tier: 'completed', extraThreats: ['heavy_burst'] },
@@ -57,6 +57,7 @@ const CN_EQUIP_OVERRIDES: Record<string, ExplicitItemOverride> = {
   '2229': { itemId: 'executioners-calling', nameVi: 'Gươm Đồ Tể', tier: 'component' },
   '2231': { itemId: 'kircheis-shard', nameVi: 'Mảnh Vỡ Kircheis', tier: 'component', extraThreats: ['heavy_crit_as'] },
   '2255': { itemId: 'youmuus-ghostblade', nameVi: 'Kiếm Ma Youmuu', tier: 'completed', extraThreats: ['heavy_burst'] },
+  '2263': { itemId: 'muramana', nameVi: 'Thần Kiếm Muramana', tier: 'completed' },
   '2271': { itemId: 'navori-quickblades', nameVi: 'Đoản Đao Navori', tier: 'completed', extraThreats: ['heavy_crit_as'] },
   '2295': { itemId: 'enchant-quicksilver', nameVi: 'Phù Phép: Khăn Giải Thuật', tier: 'enchant' },
   '2326': { itemId: 'jaurims-fist', nameVi: 'Nắm Đấm Jaurim', tier: 'component', extraThreats: ['heavy_hp'] },
@@ -86,10 +87,81 @@ const CN_EQUIP_OVERRIDES: Record<string, ExplicitItemOverride> = {
   '2417': { itemId: 'boots-spellslinger', nameVi: 'Giày Tâm Linh', tier: 'boots', extraThreats: ['heavy_burst'] },
   '2418': { itemId: 'boots-armor-breaker', nameVi: 'Giày Phá Giáp', tier: 'boots', extraThreats: ['heavy_burst'] },
   '2601': { itemId: 'boots-of-speed', nameVi: 'Giày Thường', tier: 'boots' },
+  '2705': { itemId: 'spectral-cutlass', nameVi: 'Đao Bóng Ma', tier: 'completed', extraThreats: ['heavy_burst'] },
   '2707': { itemId: 'durands-edge', nameVi: 'Kiếm Nhọn Durand', tier: 'completed' },
+  '2708': { itemId: 'ravenous-hydra', nameVi: 'Rìu Mãng Xà', tier: 'completed', extraThreats: ['heavy_heal'] },
+  '2709': { itemId: 'profane-hydra', nameVi: 'Rìu Tà Ác', tier: 'completed', extraThreats: ['heavy_burst'] },
   '2807': { itemId: 'tycoons-plate', nameVi: 'Giáp Tài Phiệt', tier: 'completed', extraThreats: ['heavy_armor', 'heavy_hp'] },
   '2904': { itemId: 'hysteria-blade', nameVi: 'Linh Thống', tier: 'completed', extraThreats: ['heavy_crit_as'] },
 };
+
+// Các trang bị/mảnh có trong Tốc Chiến thực tế nhưng thiếu trong equip.js (lấy icon chính hãng từ LoL Wiki WR)
+const EXTRA_WR_WIKI_ITEMS: Array<{
+  itemId: string;
+  nameVi: string;
+  iconUrl: string;
+  tier: ItemFingerprintTier;
+  enemyThreatSignals: ThreatTag[];
+}> = [
+  {
+    itemId: 'cloak-of-agility',
+    nameVi: 'Áo Choàng Tím',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Cloak_of_Agility_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: ['heavy_crit_as'],
+  },
+  {
+    itemId: 'stinger',
+    nameVi: 'Kiếm Chích',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Stinger_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: ['heavy_crit_as'],
+  },
+  {
+    itemId: 'sapphire-crystal',
+    nameVi: 'Lam Ngọc',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Sapphire_Crystal_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: [],
+  },
+  {
+    itemId: 'shimmering-spark',
+    nameVi: 'Tia Lửa Lấp Lánh',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Shimmering_Spark_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: [],
+  },
+  {
+    itemId: 'nashors-talon',
+    nameVi: 'Móng Vuốt Nashor',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Nashor%27s_Talon_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: [],
+  },
+  {
+    itemId: 'ancient-coin',
+    nameVi: 'Đồng Xu Cổ Đại',
+    iconUrl: 'https://wiki.leagueoflegends.com/en-us/images/Ancient_Coin_WR_item.png',
+    tier: 'component',
+    enemyThreatSignals: [],
+  },
+  {
+    itemId: 'solari-chargeblade',
+    nameVi: 'Lưỡi Gươm Năng Lượng Solari',
+    iconUrl:
+      'https://wiki.leagueoflegends.com/en-us/images/thumb/Solari_Chargeblade_WR_item_HD.png/128px-Solari_Chargeblade_WR_item_HD.png',
+    tier: 'completed',
+    enemyThreatSignals: ['heavy_crit_as', 'heavy_burst'],
+  },
+  {
+    itemId: 'crystalline-reflector',
+    nameVi: 'Phản Quang Kết Tinh',
+    iconUrl:
+      'https://wiki.leagueoflegends.com/en-us/images/thumb/Crystalline_Reflector_WR_item_HD.png/128px-Crystalline_Reflector_WR_item_HD.png',
+    tier: 'completed',
+    enemyThreatSignals: ['heavy_armor'],
+  },
+];
 
 const INNER_SQUARE_CROP = 0.82;
 const GRID_SIZE = 8;
@@ -337,6 +409,19 @@ export async function buildItemVisualFingerprints(params: {
     });
   }
 
+  for (const extra of EXTRA_WR_WIKI_ITEMS) {
+    if (seenItemId.has(extra.itemId)) continue;
+    seenItemId.add(extra.itemId);
+    iconUrlByItemId[extra.itemId] = extra.iconUrl;
+    resolvedList.push({
+      itemId: extra.itemId,
+      nameVi: extra.nameVi,
+      iconUrl: extra.iconUrl,
+      tier: extra.tier,
+      enemyThreatSignals: extra.enemyThreatSignals,
+    });
+  }
+
   const items: ItemVisualFingerprint[] = [];
   const CONCURRENCY = 10;
 
@@ -345,7 +430,11 @@ export async function buildItemVisualFingerprints(params: {
     const batch = await Promise.all(
       slice.map(async (entry): Promise<ItemVisualFingerprint | null> => {
         try {
-          const res = await fetch(entry.iconUrl);
+          const res = await fetch(entry.iconUrl, {
+            headers: {
+              'User-Agent': 'HalodaeWR/1.0 (personal-study; +https://github.com/Halodae99)',
+            },
+          });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const buf = Buffer.from(await res.arrayBuffer());
           const rgb8x8 = extractSquareRgb8x8FromPng(buf);
