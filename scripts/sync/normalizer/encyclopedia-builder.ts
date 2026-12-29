@@ -9,11 +9,13 @@ import type {
   GameBasicsSection,
   GameEncyclopediaData,
 } from '../../../src/core/types/encyclopedia.ts';
+import { containsChineseCharacters } from '../../../src/core/search/index.ts';
 
 interface CnEquipRaw {
   equipId: string;
   name?: string;
   iconPath?: string;
+  from?: string[];
   type?: string;
   price?: string;
   hp?: string;
@@ -33,6 +35,12 @@ interface CnEquipRaw {
   cd?: string;
   moveSpeed?: string;
   moveRate?: string;
+}
+
+interface DDragonItemDetailRaw {
+  name?: string;
+  description?: string;
+  plaintext?: string;
 }
 
 interface CnRuneRaw {
@@ -819,19 +827,61 @@ function formatEquipmentStatsVi(raw?: CnEquipRaw): string {
   return parts.length > 0 ? parts.join(', ') : 'Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến';
 }
 
+const SUPPORT_ITEM_IDS = new Set([
+  'echoes-of-helia',
+  'harmonic-echo',
+  'ardent-censer',
+  'staff-of-flowing-water',
+  'imperial-mandate',
+  'redemption',
+  'shurelya-s-battlesong',
+  'mikael-s-blessing',
+  'protectors-vow',
+  'zeke-s-convergence',
+  'locket-of-the-iron-solari',
+  'relic-shield',
+  'bulwark-of-the-mountain',
+  'spectral-sickle',
+  'black-mist-scythe',
+  'ancient-coin',
+  'forbidden-idol',
+  'bandleglass-mirror',
+  'dawncore',
+  'whispering-circlet',
+]);
+
 function resolveItemGroup(
+  itemId: string,
   tier: EncyclopediaItem['tier'],
   curated?: Item,
   raw?: CnEquipRaw,
 ): EncyclopediaItemGroup {
   if (tier === 'boots' || tier === 'enchant') return 'boots_enchant';
+  if (SUPPORT_ITEM_IDS.has(itemId) || raw?.type === 'Support') return 'support';
+
+  const ad = Number(raw?.ad ?? 0);
+  const ap = Number(raw?.magicAttack ?? 0);
+  const armor = Number(raw?.armor ?? 0);
+  const mr = Number(raw?.magicBlock ?? 0);
+  const hp = Number(raw?.hp ?? 0);
+  const crit = Number(raw?.critRate ?? 0);
+  const as = Number(raw?.attackSpeed ?? 0);
+
+  // Kiểm tra trực tiếp theo chỉ số thực tế trước để tuyệt đối không để đồ SMPT hoặc Đỡ đòn lọt vào SMCK!
+  if (ap > 0 && ad === 0) {
+    return curated?.forClasses[0] === 'support' ? 'support' : 'magic';
+  }
+  if ((armor > 0 || mr > 0 || hp > 0) && ad === 0 && ap === 0 && crit === 0 && as === 0) {
+    return 'defense';
+  }
+  if (ad > 0 || crit > 0 || as > 0) {
+    return 'physical';
+  }
+
   if (curated) {
-    if (curated.forClasses.includes('support') && !curated.forClasses.includes('magic')) {
-      return 'support';
-    }
+    if (curated.forClasses[0] === 'support') return 'support';
     if (curated.forClasses[0] === 'magic') return 'magic';
     if (curated.forClasses[0] === 'tank') return 'defense';
-    if (curated.forClasses[0] === 'support') return 'support';
     return 'physical';
   }
   switch (raw?.type) {
@@ -848,9 +898,127 @@ function resolveItemGroup(
   }
 }
 
+// Mô tả nội tại chi tiết 100% Tiếng Việt cho trang bị đặc trưng Tốc Chiến & Giày/Phù phép
+const WR_ITEM_PASSIVES_VI: Record<string, string[]> = {
+  'echoes-of-helia': [
+    'Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất.',
+  ],
+  'harmonic-echo': [
+    'Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh.',
+  ],
+  'oceanids-trident': [
+    'Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây.',
+  ],
+  'infinity-orb': [
+    'Nội tại — Kết Liễu: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương lên mục tiêu còn dưới 35% máu.',
+  ],
+  'amaranths-twinguard': [
+    'Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh.',
+  ],
+  'searing-crown': [
+    'Nội tại — Thiêu Cháy: Đòn đánh hoặc kỹ năng thiêu đốt mục tiêu gây sát thương phép theo % máu tối đa mỗi giây trong 3 giây.',
+  ],
+  'mantle-twelfth-hour': [
+    'Nội tại — Bảo Hiểm Hoàng Hôn: Khi nhận sát thương khiến máu tụt dưới 35%, hồi mạnh máu theo Máu cộng thêm và tăng tốc chạy cùng kháng làm chậm trong 3 giây.',
+  ],
+  'yordle-trap': [
+    'Nội tại — Cạm Bẫy Yordle: Kéo hoặc khống chế cứng tướng địch sẽ làm lộ diện, giảm mạnh Giáp và Kháng Phép của mục tiêu đồng thời thưởng thêm vàng cho bạn và đồng minh khi hạ gục.',
+  ],
+  'solari-chargeblade': [
+    'Nội tại — Quang Năng: Dùng kỹ năng tích cộng dồn Ánh Sáng (tối đa 3), tăng mạnh tỉ lệ chí mạng; đòn đánh chí mạng tiêu thụ cộng dồn gây thêm sát thương phép.',
+  ],
+  'crystalline-reflector': [
+    'Nội tại — Mảnh Gương: Tung kỹ năng tạo mảnh gương (tối đa 3). Mỗi mảnh chặn sát thương vật lý từ tướng địch và phản lại sát thương phép theo SMPT.',
+  ],
+  'boots-of-mana': [
+    'Nội tại — Hồi Phục: Cộng thêm tốc độ hồi năng lượng cơ bản và xuyên kháng phép phẳng cho Pháp sư.',
+  ],
+  'boots-gluttonous': [
+    'Nội tại — Phàm Ăn: Cung cấp Hút Máu Toàn Phần giúp trụ đường và giao tranh bền bỉ cho Đấu sĩ/Sát thủ.',
+  ],
+  'boots-plated-steelcaps': [
+    'Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch.',
+  ],
+  'boots-mercury-treads': [
+    'Nội tại — Kháng Phép & Khống Chế: Giảm sát thương phép nhận vào và rút ngắn thời gian chịu hiệu ứng khống chế cứng.',
+  ],
+  'boots-berserkers': [
+    'Nội tại — Cuồng Nộ: Cung cấp tốc độ đánh và SMCK vượt trội ở đầu trận cho Xạ thủ và tướng đánh tay.',
+  ],
+  'boots-lucidity': [
+    'Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng.',
+  ],
+  'boots-of-dynamism': [
+    'Nội tại — Bộc Phát: Cung cấp Xuyên Giáp phẳng sớm giúp Sát thủ vật lý dồn sát thương chủ lực máu giấy cực đau.',
+  ],
+  'enchant-stasis': [
+    'Kích hoạt — Ngưng Đọng: Hóa vàng bất tử không thể bị chọn làm mục tiêu trong 2.5 giây nhưng không thể di chuyển hay hành động.',
+  ],
+  'enchant-quicksilver': [
+    'Kích hoạt — Khăn Giải Thuật: Hóa giải ngay lập tức mọi hiệu ứng khống chế cứng đang dính trên người và nhận thêm tốc chạy + kháng hiệu ứng thoáng chốc.',
+  ],
+  'enchant-gargoyle': [
+    'Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên).',
+  ],
+  'enchant-locket': [
+    'Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc.',
+  ],
+  'enchant-protobelt': [
+    'Kích hoạt — Đai Lưng Hextech: Lướt nhanh một đoạn về phía trước và bắn chùm tên lửa phép gây sát thương.',
+  ],
+  'enchant-repulsor': [
+    'Kích hoạt — Đẩy Lùi: Tạo sóng xung kích đẩy văng toàn bộ kẻ địch áp sát xung quanh ra xa và ngắt chiêu lao vào.',
+  ],
+  'ring-of-revelation': [
+    'Mảnh khởi đầu đặc trưng Tốc Chiến (+10 Điểm hồi kỹ năng), dùng để ghép lên Thủy Kiếm và các trang bị phép.',
+  ],
+  stinger: [
+    'Mảnh trung cấp cộng mạnh Tốc Độ Đánh và Điểm Hồi Kỹ Năng, dùng để ghép lên Tam Hợp Kiếm hoặc Lưỡi Gươm Solari.',
+  ],
+  'cloak-of-agility': [
+    'Mảnh chí mạng (+15% Tỉ lệ chí mạng), dùng để ghép lên các trang bị chủ lực như Vô Cực Kiếm, Lời Nhắc Tử Vong, Súng Hải Tặc.',
+  ],
+};
+
+function parseDDragonPassivesVi(descriptionHtml?: string): string[] {
+  if (!descriptionHtml) return [];
+  // Bỏ khối <stats>...</stats> vì chỉ số đã hiển thị riêng chuẩn theo Tốc Chiến
+  let cleaned = descriptionHtml
+    .replace(/<stats>[\s\S]*?<\/stats>/gi, '')
+    .replace(/<flavorText>[\s\S]*?<\/flavorText>/gi, '')
+    .replace(/<rules>([\s\S]*?)<\/rules>/gi, '\n$1\n')
+    .replace(/<passive>([\s\S]*?)<\/passive>/gi, '\n§Nội tại — $1: ')
+    .replace(/<active>([\s\S]*?)<\/active>/gi, '\n§Kích hoạt — $1: ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<li>/gi, '\n• ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\r/g, '');
+
+  // Gom từng khối nội tại/kích hoạt gọn gàng
+  const rawBlocks = cleaned
+    .split(/\n\s*\n|§/)
+    .map((b) => b.replace(/\s+/g, ' ').replace(/:\s*:\s*/g, ': ').trim())
+    .filter((b) => b.length >= 12 && !containsChineseCharacters(b));
+
+  // Khử trùng lặp và giới hạn tối đa 4 đoạn gọn gàng
+  const unique: string[] = [];
+  for (const b of rawBlocks) {
+    if (!unique.includes(b)) unique.push(b);
+    if (unique.length >= 4) break;
+  }
+  return unique;
+}
+
 const EXTRA_WIKI_ITEM_INFO: Record<
   string,
-  { cost: number; group: EncyclopediaItemGroup; statsSummaryVi: string }
+  {
+    cost: number;
+    group: EncyclopediaItemGroup;
+    statsSummaryVi: string;
+    buildFromIds?: string[];
+  }
 > = {
   'cloak-of-agility': {
     cost: 1000,
@@ -861,6 +1029,7 @@ const EXTRA_WIKI_ITEM_INFO: Record<
     cost: 1200,
     group: 'physical',
     statsSummaryVi: '+35% Tốc độ đánh, +10 Điểm hồi kỹ năng (mảnh ghép Tam Hợp Kiếm)',
+    buildFromIds: ['dagger'],
   },
   'sapphire-crystal': {
     cost: 500,
@@ -886,11 +1055,13 @@ const EXTRA_WIKI_ITEM_INFO: Record<
     cost: 3000,
     group: 'physical',
     statsSummaryVi: '+30% Tốc đánh, +25% Chí mạng, +20 Điểm hồi kỹ năng, tích tụ sát thương phép chí mạng',
+    buildFromIds: ['stinger', 'cloak-of-agility'],
   },
   'crystalline-reflector': {
     cost: 2900,
     group: 'magic',
     statsSummaryVi: '+60 SMPT, +45 Giáp, +15 Điểm hồi kỹ năng, tạo mảnh gương chặn và phản sát thương vật lý',
+    buildFromIds: ['seeker-s-armguard', 'fiendish-codex'],
   },
 };
 
@@ -907,7 +1078,10 @@ export async function buildGameEncyclopedia(params: {
 }> {
   const { patch, curatedItems, curatedRunes, curatedSpells, itemFingerprints } = params;
 
-  const [cnEquipRes, cnRuneRes, cnSkillRes] = await Promise.all([
+  const [versionsRes, cnEquipRes, cnRuneRes, cnSkillRes] = await Promise.all([
+    fetch('https://ddragon.leagueoflegends.com/api/versions.json')
+      .then((r) => r.json() as Promise<string[]>)
+      .catch(() => ['16.24.1']),
     fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js')
       .then((r) => r.json() as Promise<{ equipList?: CnEquipRaw[] | Record<string, CnEquipRaw> }>)
       .catch(() => ({ equipList: [] })),
@@ -919,26 +1093,84 @@ export async function buildGameEncyclopedia(params: {
       .catch(() => ({ skillList: [] })),
   ]);
 
+  const ddVer = versionsRes[0] ?? '16.24.1';
+  const [zhDdItems, viDdItems] = await Promise.all([
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_CN/item.json`)
+      .then((r) => r.json() as Promise<{ data: Record<string, DDragonItemDetailRaw> }>)
+      .catch(() => ({ data: {} as Record<string, DDragonItemDetailRaw> })),
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/vi_VN/item.json`)
+      .then((r) => r.json() as Promise<{ data: Record<string, DDragonItemDetailRaw> }>)
+      .catch(() => ({ data: {} as Record<string, DDragonItemDetailRaw> })),
+  ]);
+
+  const zhNameToViDesc = new Map<string, string>();
+  const viNameToViDesc = new Map<string, string>();
+  for (const [ddId, zh] of Object.entries(zhDdItems.data ?? {})) {
+    const vi = viDdItems.data?.[ddId];
+    if (!vi?.description) continue;
+    if (zh.name) zhNameToViDesc.set(zh.name.trim(), vi.description);
+    if (vi.name) viNameToViDesc.set(vi.name.trim().toLowerCase(), vi.description);
+  }
+
   const rawEquips: CnEquipRaw[] = Array.isArray(cnEquipRes.equipList)
     ? cnEquipRes.equipList
     : Object.values(cnEquipRes.equipList ?? {});
   const equipByIcon = new Map<string, CnEquipRaw>();
   for (const e of rawEquips) {
-    if (e.iconPath && !equipByIcon.has(e.iconPath)) {
+    if (e.iconPath && Number(e.equipId) < 3000 && !equipByIcon.has(e.iconPath)) {
       equipByIcon.set(e.iconPath, e);
     }
   }
+
+  // Bản đồ equipId (CN) -> itemId (HALODAE WR) để giải công thức ghép đồ from[] -> buildFromIds
+  const equipIdToItemId = new Map<string, string>();
+  const fpByIcon = new Map(itemFingerprints.items.map((fp) => [fp.iconUrl, fp.itemId]));
+  for (const e of rawEquips) {
+    if (Number(e.equipId) < 3000 && e.iconPath) {
+      const mappedId = fpByIcon.get(e.iconPath);
+      if (mappedId) equipIdToItemId.set(String(e.equipId), mappedId);
+    }
+  }
+
   const curatedById = new Map(curatedItems.map((i) => [i.id, i]));
 
-  // 1. Toàn bộ ~193 trang bị Tốc Chiến (100% Tiếng Việt + ảnh chính hãng)
+  // 1. Toàn bộ ~193 trang bị Tốc Chiến (100% Tiếng Việt + ảnh + công thức ghép + mô tả chi tiết)
   const items: EncyclopediaItem[] = itemFingerprints.items.map((fp) => {
     const curated = curatedById.get(fp.itemId);
     const raw = equipByIcon.get(fp.iconUrl);
     const wikiExtra = EXTRA_WIKI_ITEM_INFO[fp.itemId];
     const cost = curated?.cost ?? wikiExtra?.cost ?? (Number(raw?.price ?? 0) || 1000);
-    const group = wikiExtra?.group ?? resolveItemGroup(fp.tier, curated, raw);
+    const group = wikiExtra?.group ?? resolveItemGroup(fp.itemId, fp.tier, curated, raw);
     const statsSummaryVi =
       curated?.statsSummaryVi ?? wikiExtra?.statsSummaryVi ?? formatEquipmentStatsVi(raw);
+
+    const buildFromIds: string[] = wikiExtra?.buildFromIds
+      ? [...wikiExtra.buildFromIds]
+      : (raw?.from ?? [])
+          .map((cnEquipId) => equipIdToItemId.get(String(cnEquipId)))
+          .filter((id): id is string => Boolean(id) && id !== fp.itemId);
+
+    const ddHtml =
+      (raw?.name ? zhNameToViDesc.get(raw.name.trim()) : undefined) ??
+      viNameToViDesc.get(fp.nameVi.trim().toLowerCase());
+    const parsedDdPassives = parseDDragonPassivesVi(ddHtml);
+    const explicitPassives = WR_ITEM_PASSIVES_VI[fp.itemId];
+
+    let passivesVi: string[];
+    if (explicitPassives && explicitPassives.length > 0) {
+      passivesVi = explicitPassives;
+    } else if (parsedDdPassives.length > 0) {
+      passivesVi = parsedDdPassives;
+    } else if (fp.tier === 'component') {
+      passivesVi = [
+        'Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới.',
+      ];
+    } else {
+      passivesVi = [
+        curated?.counterTipVi ??
+          `Trang bị ${fp.nameVi} giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: ${statsSummaryVi}.`,
+      ];
+    }
 
     return {
       itemId: fp.itemId,
@@ -950,8 +1182,28 @@ export async function buildGameEncyclopedia(params: {
       statsSummaryVi,
       ...(curated?.counterTipVi ? { counterTipVi: curated.counterTipVi } : {}),
       enemyThreatSignals: fp.enemyThreatSignals,
+      buildFromIds,
+      buildsIntoIds: [],
+      passivesVi,
     };
   });
+
+  // Tính ngược buildsIntoIds (món này ghép lên được những món nào) & combineCost (vàng hợp thành)
+  const itemCostMap = new Map(items.map((it) => [it.itemId, it.cost]));
+  const intoMap = new Map<string, Set<string>>();
+  for (const it of items) {
+    if (it.buildFromIds.length > 0) {
+      const compCostSum = it.buildFromIds.reduce((s, cid) => s + (itemCostMap.get(cid) ?? 0), 0);
+      it.combineCost = Math.max(0, it.cost - compCostSum);
+      for (const compId of it.buildFromIds) {
+        if (!intoMap.has(compId)) intoMap.set(compId, new Set());
+        intoMap.get(compId)!.add(it.itemId);
+      }
+    }
+  }
+  for (const it of items) {
+    it.buildsIntoIds = Array.from(intoMap.get(it.itemId) ?? []);
+  }
 
   const tierRank: Record<EncyclopediaItem['tier'], number> = {
     completed: 0,

@@ -1,14 +1,19 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
+  ArrowLeft,
   BookMarked,
+  ChevronRight,
   Flame,
   Search,
   Shield,
   Sparkles,
   Swords,
+  X,
   Zap,
 } from 'lucide-react';
 import type {
+  EncyclopediaItem,
   EncyclopediaItemGroup,
   EncyclopediaRuneTree,
 } from '../../core/types/encyclopedia.ts';
@@ -67,18 +72,68 @@ const TIER_BADGE_VI: Record<ItemFingerprintTier, { label: string; cls: string }>
   component: { label: 'Mảnh ghép', cls: 'border-slate-700 bg-slate-900 text-slate-300' },
 };
 
+const GROUP_LABEL_VI: Record<EncyclopediaItemGroup, string> = {
+  physical: 'Vật lý (SMCK)',
+  magic: 'Phép (SMPT)',
+  defense: 'Chống chịu',
+  support: 'Hỗ trợ',
+  boots_enchant: 'Giày & Phù phép',
+};
+
 export const EncyclopediaPage: React.FC = () => {
   const { encyclopedia } = useAppData();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [tab, setTab] = useState<EncyclopediaTab>('items');
   const [itemTier, setItemTier] = useState<ItemFingerprintTier | 'all'>('completed');
   const [itemGroup, setItemGroup] = useState<EncyclopediaItemGroup | 'all'>('all');
   const [itemQuery, setItemQuery] = useState('');
+  const [itemHistory, setItemHistory] = useState<string[]>([]);
 
   const [runeTree, setRuneTree] = useState<EncyclopediaRuneTree | 'all'>('all');
   const [runeQuery, setRuneQuery] = useState('');
 
   const [spellQuery, setSpellQuery] = useState('');
+
+  const itemById = useMemo(
+    () => new Map((encyclopedia?.items ?? []).map((it) => [it.itemId, it])),
+    [encyclopedia],
+  );
+
+  const selectedItemId = searchParams.get('item');
+  const selectedItem: EncyclopediaItem | null = selectedItemId
+    ? itemById.get(selectedItemId) ?? null
+    : null;
+
+  useEffect(() => {
+    if (selectedItemId && itemById.has(selectedItemId)) {
+      setTab('items');
+    }
+  }, [selectedItemId, itemById]);
+
+  const openItemDetail = (nextId: string, pushPrev = false) => {
+    if (pushPrev && selectedItemId && selectedItemId !== nextId) {
+      setItemHistory((prev) => [...prev.slice(-6), selectedItemId]);
+    } else if (!pushPrev) {
+      setItemHistory([]);
+    }
+    setSearchParams({ item: nextId });
+  };
+
+  const closeItemDetail = () => {
+    setItemHistory([]);
+    setSearchParams({});
+  };
+
+  const goBackItem = () => {
+    if (itemHistory.length === 0) {
+      closeItemDetail();
+      return;
+    }
+    const prevId = itemHistory[itemHistory.length - 1];
+    setItemHistory((prev) => prev.slice(0, -1));
+    setSearchParams({ item: prevId });
+  };
 
   const filteredItems = useMemo(() => {
     if (!encyclopedia) return [];
@@ -218,11 +273,13 @@ export const EncyclopediaPage: React.FC = () => {
             {filteredItems.map((it) => {
               const tb = TIER_BADGE_VI[it.tier];
               return (
-                <div
+                <button
                   key={it.itemId}
-                  className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-800 bg-[#0d1526] p-3.5 transition hover:border-amber-400/40"
+                  type="button"
+                  onClick={() => openItemDetail(it.itemId, false)}
+                  className="group flex flex-col justify-between gap-2 rounded-2xl border border-slate-800 bg-[#0d1526] p-3.5 text-left transition hover:border-amber-400/55 hover:bg-[#111b31] active:scale-[0.99]"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex w-full items-start gap-3">
                     <img
                       src={it.iconUrl}
                       alt={it.nameVi}
@@ -231,27 +288,41 @@ export const EncyclopediaPage: React.FC = () => {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-extrabold text-white">{it.nameVi}</h3>
+                        <h3 className="text-sm font-extrabold text-white group-hover:text-amber-200">
+                          {it.nameVi}
+                        </h3>
                         <span className="shrink-0 rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-extrabold text-amber-300">
                           {it.cost}g
                         </span>
                       </div>
-                      <span
-                        className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${tb.cls}`}
-                      >
-                        {tb.label}
-                      </span>
+                      <div className="mt-1 flex flex-wrap items-center gap-1">
+                        <span
+                          className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${tb.cls}`}
+                        >
+                          {tb.label}
+                        </span>
+                        <span className="inline-block rounded border border-slate-700/80 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">
+                          {GROUP_LABEL_VI[it.group]}
+                        </span>
+                      </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-teal-200/90">
                         {it.statsSummaryVi}
                       </p>
                     </div>
                   </div>
-                  {it.counterTipVi && (
-                    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-2.5 py-1.5 text-[11px] text-amber-100/90">
-                      <strong className="text-amber-300">Mẹo dùng:</strong> {it.counterTipVi}
-                    </div>
-                  )}
-                </div>
+                  <div className="flex w-full items-center justify-between border-t border-slate-800/80 pt-2 text-[11px] text-slate-400">
+                    <span>
+                      {it.buildFromIds.length > 0
+                        ? `Ghép từ ${it.buildFromIds.length} mảnh`
+                        : it.buildsIntoIds.length > 0
+                          ? `Ghép lên ${it.buildsIntoIds.length} trang bị`
+                          : 'Xem mô tả chi tiết'}
+                    </span>
+                    <span className="inline-flex items-center gap-0.5 font-bold text-amber-300 group-hover:translate-x-0.5 transition">
+                      Chi tiết <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
               );
             })}
           </div>
@@ -450,6 +521,188 @@ export const EncyclopediaPage: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+      )}
+      {/* Modal Chi Tiết Trang Bị: Mô tả nội tại & Công thức ghép đồ tương tác */}
+      {selectedItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+          onClick={closeItemDetail}
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-400/40 bg-[#0d1527] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header Modal */}
+            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+              <div className="flex items-center gap-2">
+                {itemHistory.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={goBackItem}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-300 hover:text-white"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Quay lại
+                  </button>
+                )}
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  Chi Tiết &amp; Công Thức Trang Bị
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={closeItemDetail}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                aria-label="Đóng"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Thân Modal cuộn mượt */}
+            <div className="space-y-4 overflow-y-auto p-4">
+              {/* Tổng quan trang bị */}
+              <div className="flex items-start gap-3.5">
+                <img
+                  src={selectedItem.iconUrl}
+                  alt={selectedItem.nameVi}
+                  className="h-16 w-16 shrink-0 rounded-2xl border-2 border-amber-400/50 bg-slate-950 object-cover shadow-md"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-lg font-extrabold text-white">{selectedItem.nameVi}</h2>
+                    <span className="rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-sm font-extrabold text-amber-300">
+                      {selectedItem.cost} vàng
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${
+                        TIER_BADGE_VI[selectedItem.tier].cls
+                      }`}
+                    >
+                      {TIER_BADGE_VI[selectedItem.tier].label}
+                    </span>
+                    <span className="rounded-md border border-teal-400/35 bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-200">
+                      Hệ: {GROUP_LABEL_VI[selectedItem.group]}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Chỉ số cộng thêm */}
+              <div className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-3">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+                  Chỉ số cộng thêm
+                </div>
+                <p className="mt-1 text-sm font-bold text-white">{selectedItem.statsSummaryVi}</p>
+              </div>
+
+              {/* Nội tại & Mô tả chi tiết */}
+              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                  Nội tại &amp; Mô tả chi tiết
+                </div>
+                <ul className="space-y-2 text-xs leading-relaxed text-slate-200">
+                  {selectedItem.passivesVi.map((line, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                {selectedItem.counterTipVi && (
+                  <div className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-100">
+                    <strong className="text-amber-300">Mẹo khắc chế:</strong>{' '}
+                    {selectedItem.counterTipVi}
+                  </div>
+                )}
+              </div>
+
+              {/* Công thức ghép từ các mảnh */}
+              {selectedItem.buildFromIds.length > 0 && (
+                <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
+                      Công thức ghép đồ (Chạm từng mảnh để xem tiếp)
+                    </span>
+                    {typeof selectedItem.combineCost === 'number' && (
+                      <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                        Tiền hợp thành: {selectedItem.combineCost} vàng
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selectedItem.buildFromIds.map((compId, idx) => {
+                      const comp = itemById.get(compId);
+                      if (!comp) return null;
+                      return (
+                        <React.Fragment key={`${compId}-${idx}`}>
+                          <button
+                            type="button"
+                            onClick={() => openItemDetail(comp.itemId, true)}
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-left transition hover:border-amber-400 hover:bg-slate-800"
+                          >
+                            <img
+                              src={comp.iconUrl}
+                              alt={comp.nameVi}
+                              className="h-9 w-9 rounded-lg border border-amber-400/35 object-cover"
+                            />
+                            <div>
+                              <div className="text-xs font-bold text-white">{comp.nameVi}</div>
+                              <div className="text-[10px] font-semibold text-amber-300">
+                                {comp.cost} vàng
+                              </div>
+                            </div>
+                          </button>
+                          {idx < selectedItem.buildFromIds.length - 1 && (
+                            <span className="text-sm font-extrabold text-slate-500">+</span>
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Có thể ghép lên thành các trang bị lớn hơn */}
+              {selectedItem.buildsIntoIds.length > 0 && (
+                <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                    Có thể ghép lên thành ({selectedItem.buildsIntoIds.length} trang bị)
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {selectedItem.buildsIntoIds.map((upId) => {
+                      const up = itemById.get(upId);
+                      if (!up) return null;
+                      return (
+                        <button
+                          key={up.itemId}
+                          type="button"
+                          onClick={() => openItemDetail(up.itemId, true)}
+                          className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-left transition hover:border-sky-400/60 hover:bg-slate-800"
+                        >
+                          <img
+                            src={up.iconUrl}
+                            alt={up.nameVi}
+                            className="h-9 w-9 shrink-0 rounded-lg border border-amber-400/35 object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-xs font-bold text-white">
+                              {up.nameVi}
+                            </div>
+                            <div className="text-[10px] font-semibold text-amber-300">
+                              {up.cost} vàng · {GROUP_LABEL_VI[up.group]}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "patch": "7.0c",
-  "updatedAt": "2026-12-29T18:22:13.088Z",
+  "updatedAt": "2026-12-29T18:37:10.348Z",
   "items": [
     {
       "itemId": "diamond-tipped-spear",
@@ -11,7 +11,13 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+30% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tiếp Cận Vũ Khí: Tăng tầm đánh của bạn thêm 75.",
+        "Nội tại — Trúng Phóc: Gây thêm tối đa 30% sát thương từ Đòn Đánh và 50% sát thương từ Kỹ Năng dựa trên khoảng cách giữa mục tiêu và bạn. Sát thương đạt tối đa ở khoảng cách 700."
+      ]
     },
     {
       "itemId": "hubris",
@@ -23,7 +29,17 @@
       "statsSummaryVi": "+65 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Nổi Tiếng: Khi một tướng bị hạ gục trong vòng 3 giây sau khi nhận sát thương từ bạn, tăng 0 Sức Mạnh Công Kích cho đến hết vòng đấu, hoặc đến khi bị hạ gục. Sức Mạnh Công Kích từ Nổi Tiếng vĩnh viễn tăng thêm 0 với mỗi lần hiệu ứng này kích hoạt."
+      ],
+      "combineCost": 688
     },
     {
       "itemId": "divine-sunderer",
@@ -37,7 +53,17 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "sheen",
+        "kindlegem",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Kiếm Phép: Sau khi sử dụng một Kỹ Năng, cường hóa Đòn Đánh tiếp theo, gây thêm sát thương. Nếu mục tiêu là tướng, đồng thời hồi lại máu."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "rabadon-deathcap",
@@ -49,7 +75,16 @@
       "statsSummaryVi": "+100 SMPT, +7% Xuyên kháng phép, Khuếch đại tổng SMPT cực lớn",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "needlessly-large-rod",
+        "needlessly-large-rod"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tuyệt Tác Ma Pháp: Tăng Sức Mạnh Phép Thuật thêm 30%."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "infinity-edge",
@@ -61,7 +96,17 @@
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Khuếch đại mạnh sát thương chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "brawler-s-gloves",
+        "b-f-sword",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tinh Chuẩn Vô Tận: Đòn Chí Mạng gây 250% sát thương thay vì 200%."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "trinity-force",
@@ -71,7 +116,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "sheen",
+        "hearthbound-axe",
+        "phage"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nộ: Đòn Đánh Thường cho 20 Tốc Độ Di Chuyển trong 2 giây khi đánh trúng. Hạ gục cho 60 Tốc Độ Di Chuyển trong 2 giây. Kiếm Phép Sát Thương Khủng: Sau khi sử dụng kỹ năng, Đòn Đánh Thường tiếp theo gây thêm sát thương vật lý bằng 200% Sức Mạnh Công Kích cơ bản khi đánh trúng (2 giây hồi chiêu)."
+      ],
+      "combineCost": 333
     },
     {
       "itemId": "bloodthirster",
@@ -84,7 +139,16 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "vampiric-scepter",
+        "b-f-sword"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Huyết Kiếm: Nhận 1 Sức Mạnh Công Kích và 0.2% Hút Máu mỗi cộng dồn (tối đa 30 Sức Mạnh Công Kích và 6% Hút Máu). Nhận 1 cộng dồn mỗi khi tiêu diệt một đơn vị (tối đa 30 cộng dồn). Một nửa số cộng dồn sẽ bị mất khi bị hạ gục."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "lord-dominik-s-regards",
@@ -96,7 +160,16 @@
       "statsSummaryVi": "+35 SMCK, +25% Chí mạng, +35% Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "last-whisper",
+        "noonquiver"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Nỏ Thần Dominik giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMCK, +25% Chí mạng, +35% Xuyên giáp."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "amaranths-twinguard",
@@ -110,7 +183,17 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "negatron-cloak",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "blade-of-the-ruined-king",
@@ -124,7 +207,17 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "recurve-bow",
+        "vampiric-scepter",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đại Suy Vong: Đòn Đánh Thường gây thêm sát thương vật lý bằng 5% Máu hiện tại của mục tiêu khi đánh trúng. (Tối đa 60 lên Lính và Quái)Kích Hoạt 90 giây Gây sát thương bằng 15% Máu tối đa lên tướng chỉ định (Tối thiểu 100 Sát Thương) và đánh cắp 30% Tốc Độ Di Chuyển của tướng đó trong 3 giây."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "overlord-s-bloodmail",
@@ -136,7 +229,17 @@
       "statsSummaryVi": "+30 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "jaurims-fist",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bạo Quyền: Nhận 0 SMCK bằng với 3% Máu Cộng Thêm.",
+        "Nội tại — Báo Oán: Nhận tối đa 17.5% SMCK tăng thêm dựa trên phần trăm Máu đã mất."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "axiom-arc",
@@ -148,7 +251,16 @@
       "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Cách Chú: Chiêu Cuối của bạn gây thêm 20% sát thương."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "immortal-shieldbow",
@@ -163,7 +275,17 @@
         "heavy_shield",
         "heavy_heal",
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "brawler-s-gloves",
+        "noonquiver"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bảo Hiểm Ma Pháp: Khi nhận sát thương khiến Máu tụt xuống dưới 30%, nhận Lá Chắn trong 3 giây."
+      ],
+      "combineCost": 900
     },
     {
       "itemId": "riftmaker",
@@ -177,7 +299,17 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "fiendish-codex",
+        "haunting-guise"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tha Hóa Hư Không: Mỗi giây trong giao tranh với tướng địch, gây thêm 2% sát thương, tối đa 8%. Ở mức sức mạnh tối đa, nhận thêm Hút Máu Toàn Phần.",
+        "Nội tại — Dung Hợp Hư Không: Chuyển hóa 2% Máu cộng thêm thành Sức Mạnh Phép Thuật."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "dusk-and-dawn",
@@ -187,7 +319,17 @@
       "tier": "completed",
       "group": "magic",
       "statsSummaryVi": "+60 SMPT, +300 Máu, +20% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "sheen",
+        "blasting-wand",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Kiếm Phép: (0 giây) Sau khi dùng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây thêm 0 sát thương phép, đồng thời hồi lại 0 máu cho bạn, Khi Đánh Trúng và áp dụng các hiệu ứng Khi Đánh Trúng một lần nữa."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "hullbreaker",
@@ -199,7 +341,17 @@
       "statsSummaryVi": "+50 SMCK, +400 Máu, +5% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "jaurims-fist",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Thuyền Trưởng: Mỗi Đòn Đánh thứ 5 lên tướng và quái khủng gây thêm 0 sát thương vật lý, tăng thành 0 nếu tác động lên công trình.",
+        "Nội tại — Độc Tấu: Khi không có tướng đồng minh trong phạm vi 1500 xung quanh, bạn nhận 0 Giáp và Kháng Phép."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "goredrinker",
@@ -211,7 +363,18 @@
       "statsSummaryVi": "+45 SMCK, +400 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "ring-of-revelation",
+        "phage",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Kích hoạt -:",
+        "Kích hoạt — Khát Máu: Gây sát thương lên những kẻ địch gần đó. Hồi Máu với mỗi tướng địch trúng chiêu."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "stridebreaker",
@@ -223,7 +386,18 @@
       "statsSummaryVi": "+40 SMCK, +400 Máu, +25% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "phage",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Sát Thương Lan: Đòn đánh gây sát thương vật lý lên kẻ địch ở gần.",
+        "Kích hoạt — Sóng Đột Phá: Gây sát thương vật lý và Làm Chậm những kẻ địch ở gần đi 40%. Nhận 40% Tốc Độ Di Chuyển giảm dần với mỗi tướng địch trúng chiêu trong 3 giây."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "galeforce",
@@ -235,7 +409,17 @@
       "statsSummaryVi": "+60 SMCK, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "noonquiver",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Giông Tố II: Lướt về hướng chỉ định, có thể lướt xuyên địa hình, bắn ra 3 luồng đạn vào kẻ địch thấp máu nhất ở gần điểm đến. Gây sát thương vật lý, tăng thêm sát thương đối với mục tiêu thấp Máu."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "mercurial-scimitar",
@@ -247,7 +431,17 @@
       "statsSummaryVi": "+45 SMCK, +40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "vampiric-scepter",
+        "enchant-quicksilver"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích Hoạt 90 giây Xóa bỏ tất cả hiệu ứng bất lợi, và nếu là tướng cận chiến, nhận 50% Tốc Độ Di Chuyển cộng thêm trong 1 giây."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "guardian-angel",
@@ -260,7 +454,16 @@
       "counterTipVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi.",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "b-f-sword",
+        "chain-vest"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Bất Tử Hộ Thân: Khi nhận sát thương chí tử, hồi lại 30% Máu và Năng Lượng tối đa sau 4 giây ngưng đọng (hồi chiêu 5 phút)."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "spear-of-shojin",
@@ -272,7 +475,17 @@
       "statsSummaryVi": "+40 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "jaurims-fist",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Long Lực: Nhận 25 Điểm Hồi Kỹ Năng Cơ Bản.",
+        "Nội tại — Tâm Lực: Gây sát thương bằng Kỹ Năng sẽ tăng sát thương từ Kỹ Năng và Nội Tại từ Tướng của bạn thêm 3% trong 6 giây (cộng dồn 4 lần)."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "serylda-grudge",
@@ -283,7 +496,16 @@
       "group": "physical",
       "statsSummaryVi": "+40 SMCK, +15 Điểm hồi kỹ năng, +30% Xuyên giáp, Làm chậm kỹ năng",
       "counterTipVi": "Rất mạnh cho tướng vật lý tung chiêu nhiều để xuyên giáp và thả diều.",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "last-whisper"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Giá Lạnh: Kỹ Năng gây sát thương sẽ Làm Chậm kẻ địch còn dưới 60% Máu đi 50% trong 1 giây."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "malignance",
@@ -295,7 +517,17 @@
       "statsSummaryVi": "+75 SMPT, +400 Năng lượng, Giảm hồi Chiêu cuối & đốt vùng giảm kháng phép địch",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "blasting-wand",
+        "lost-chapter"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Ai Oán: Chiêu Cuối của bạn nhận Điểm Hồi Kỹ Năng.",
+        "Nội tại — Màn Sương Căm Hận: Gây sát thương lên một tướng bằng Chiêu Cuối sẽ Thiêu Cháy vùng đất bên dưới chúng, gây sát thương và giảm Kháng Phép của chúng."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "edge-of-night",
@@ -308,7 +540,18 @@
       "counterTipVi": "Chặn đứng chiêu khống chế mở giao tranh đầu tiên của địch khi lao vào.",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "serrated-dirk",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tiêu Trừ: (0 giây) Nhận một Khiên Phép chặn Kỹ năng tiếp theo của kẻ địch.",
+        "Thời gian hồi trang bị sẽ đặt lại từ đầu khi chịu sát thương trước khi nó hồi xong."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "unending-despair",
@@ -321,7 +564,17 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "kindlegem",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Đau Đớn: Sau mỗi 4 giây trong khi giao tranh với tướng, gây sát thương phép lên các tướng địch ở gần, hồi máu bằng 250% sát thương gây ra."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "perplexity",
@@ -333,7 +586,17 @@
       "statsSummaryVi": "+85 SMPT, +7% Chí mạng",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "aether-wisp",
+        "blasting-wand"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Diệt Khổng Lồ: Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân.",
+        "Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000."
+      ],
+      "combineCost": 1250
     },
     {
       "itemId": "maw-of-malmortius",
@@ -346,7 +609,16 @@
       "counterTipVi": "Sống sót qua combo dồn sát thương phép của Pháp sư/Sát thủ phép địch.",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "hexdrinker",
+        "hexdrinker"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Say Mồi: Nhận thêm 1 Sức Mạnh Công Kích cho mỗi 2% Máu đã mất, tối đa 35 Sức Mạnh Công Kích. Bảo Hiểm Ma Pháp: Nếu phải chịu sát thương phép khiến Máu của bạn xuống dưới 30%, bạn sẽ nhận được Lá Chắn hấp thụ 400 sát thương phép trong 5 giây (90 giây hồi chiêu)."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "terminus",
@@ -356,7 +628,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+35 SMCK, +35% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "recurve-bow",
+        "hearthbound-axe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bóng Tối: Đòn đánh gây 0 sát thương phép cộng thêm Khi Đánh Trúng.",
+        "Nội tại — Đối Nghịch: Chuyển đổi qua lại giữa Ánh Sáng và Bóng Tối trên đòn đánh khi tấn công tướng địch: • Đòn đánh Ánh Sáng cho Giáp và Kháng Phép trong 5 giây. • Đòn đánh Bóng Tối cho 8% Xuyên Giáp và Xuyên Kháng Phép trong 5 giây."
+      ],
+      "combineCost": 900
     },
     {
       "itemId": "guinsoo-s-rageblade",
@@ -366,7 +648,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+35 SMCK, +30 SMPT, +25% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "recurve-bow",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cuồng Nộ Tăng Tiến: Khi tung Đòn Đánh Thường và sử dụng kỹ năng, tăng 4% Tốc Độ Đánh và 4 Sức Mạnh Phép Thuật trong 8 giây (cộng dồn tối đa 8 lần). Nổi Khùng: Khi Máu giảm xuống dưới 50%, nhận 20% Tốc Độ Đánh, 10% Hút Máu và 10% Hút Máu Phép cho đến khi rời khỏi giao tranh (30 giây hồi chiêu)."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "duskblade-of-draktharr",
@@ -378,7 +670,16 @@
       "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Thợ Săn Đêm: Kỹ Năng của bạn sẽ gây thêm phần trăm sát thương dựa trên lượng máu đã mất của mục tiêu. Khi một tướng bạn đã gây sát thương trong vòng 3 giây bị hạ gục, bạn trở nên Không Thể Bị Chỉ Định bởi các đơn vị không phải công trình trong 1,5 giây (0 giây)."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "banshee-s-veil",
@@ -391,7 +692,16 @@
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "blasting-wand",
+        "verdant-barrier"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Vô Hình: Tạo một Khiên Phép giúp chặn kỹ năng tiếp theo của kẻ địch. Khiên Phép này sẽ được làm mới sau khi không nhận sát thương từ tướng địch trong 25 giây. Hắc Ám Hồi Phục: Tăng 45 Hồi Máu mỗi 5 giây trong tối đa 10 giây sau khi nhận sát thương từ tướng địch hoặc khi Khiên Phép bị phá."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "rapid-firecannon",
@@ -403,7 +713,17 @@
       "statsSummaryVi": "+35% Tốc đánh, +25% Chí mạng, Tăng tầm đánh đòn tích điện",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "zeal",
+        "kircheis-shard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tích Điện: Di chuyển và Tấn công sẽ tích tụ 1 Đòn Đánh Tích Điện.",
+        "Nội tại — Thiện Xạ: Đòn Đánh Tích Điện gây 200 sát thương phép cộng thêm. Ngoài ra, đòn đánh Tích Điện nhận thêm 35% Tầm Đánh."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "cosmic-drive",
@@ -413,7 +733,17 @@
       "tier": "completed",
       "group": "magic",
       "statsSummaryVi": "+70 SMPT, +300 Máu, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "aether-wisp",
+        "fiendish-codex",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng sẽ cho 0 Tốc Độ Di Chuyển trong 4 giây."
+      ],
+      "combineCost": 150
     },
     {
       "itemId": "blackfire-torch",
@@ -425,7 +755,18 @@
       "statsSummaryVi": "+80 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Thiêu đốt diện rộng & tăng SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "lost-chapter",
+        "fated-ashes"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Ngọn Lửa Xui Rùi: Gây sát thương bằng Kỹ Năng sẽ thiêu đốt kẻ địch. Sát thương này tăng lên trên Quái.",
+        "Nội tại — Lửa Đen: Với mỗi tướng địch, Quái Khủng và Quái Rừng Lớn bị ảnh hưởng bởi",
+        "Nội tại — Ngọn Lửa Xui Rủi: của bạn, tăng Sức Mạnh Phép Thuật."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "iceborn-gauntlet",
@@ -437,7 +778,17 @@
       "statsSummaryVi": "+300 Máu, +50 Giáp, +250 Năng lượng",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "sheen",
+        "glacial-shroud",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kiếm Phép Chân Băng: Sau khi sử dụng một kỹ năng, Đòn Đánh Thường tiếp theo (khi đánh trúng) gây thêm sát thương vật lý bằng 125% Sức Mạnh Công Kích cơ bản lên kẻ địch gần mục tiêu, đồng thời tạo ra một vùng quanh mục tiêu trong 2 giây, làm chậm Tốc Độ Di Chuyển của kẻ địch đi 30% (2 giây hồi chiêu, vùng hiệu ứng nhỏ hơn nếu là tướng đánh xa)."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "cryptbloom",
@@ -449,7 +800,17 @@
       "statsSummaryVi": "+75 SMPT, +30% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "fiendish-codex",
+        "void-amethyst"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Trở Lại Từ Cõi Chết: Khi tướng địch bị tiêu diệt trong vòng 3 giây kể từ nhận sát thương từ bạn, một vùng hào quang lan tỏa từ xác của chúng và giúp hồi Máu."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "experimental-hexplate",
@@ -461,7 +822,18 @@
       "statsSummaryVi": "+35 SMCK, +400 Máu, +20% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "phage",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bùng Nổ Hextech: Nhận 30 Điểm Hồi Chiêu Cuối.",
+        "Nội tại — Quá Tải: Sau khi sử dụng Chiêu Cuối, nhận 0% Tốc Độ Đánh và 0% Tốc Độ Di Chuyển trong 8 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "youmuus-ghostblade",
@@ -473,7 +845,16 @@
       "statsSummaryVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Lưỡi Dao Linh Hồn: 20 Sát LựcKích Hoạt 45 giây Nhận 20% Tốc Độ Di Chuyển và 40% Tốc Độ Đánh (kéo dài 6 giây đối với tướng cận chiến, 4 giây đối với tướng đánh xa)."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "hysteria-blade",
@@ -485,7 +866,16 @@
       "statsSummaryVi": "+40 SMCK, +25% Tốc đánh, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "hearthbound-axe",
+        "noonquiver"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Linh Thống giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +40 SMCK, +25% Tốc đánh, +25% Chí mạng."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "mortal-reminder",
@@ -498,7 +888,19 @@
       "counterTipVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh.",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "brawler-s-gloves",
+        "last-whisper",
+        "executioners-calling"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây.",
+        "Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu.",
+        "Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "solari-chargeblade",
@@ -511,7 +913,16 @@
       "enemyThreatSignals": [
         "heavy_crit_as",
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "stinger",
+        "cloak-of-agility"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Quang Năng: Dùng kỹ năng tích cộng dồn Ánh Sáng (tối đa 3), tăng mạnh tỉ lệ chí mạng; đòn đánh chí mạng tiêu thụ cộng dồn gây thêm sát thương phép."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "essence-reaver",
@@ -523,7 +934,17 @@
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "sheen",
+        "brawler-s-gloves",
+        "caulfield-s-warhammer"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Kiếm Phép: Sau khi sử dụng một Kỹ Năng, Đòn Đánh tiếp theo gây thêm sát thương vật lý và tăng Năng Lượng Khi Đánh Trúng."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "phantom-dancer",
@@ -535,7 +956,17 @@
       "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +25% Chí mạng, Tốc chạy thả diều",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "dagger",
+        "zeal"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Vũ Điệu Ma Quái: Tướng có thể di chuyển xuyên qua các đơn vị."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "liandrys-torment",
@@ -546,7 +977,16 @@
       "group": "magic",
       "statsSummaryVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
       "counterTipVi": "Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu.",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "haunting-guise",
+        "fated-ashes"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+      ],
+      "combineCost": 900
     },
     {
       "itemId": "steraks-gage",
@@ -554,12 +994,22 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png",
       "cost": 3000,
       "tier": "completed",
-      "group": "physical",
+      "group": "defense",
       "statsSummaryVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
       "counterTipVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương.",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "b-f-sword",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Vuốt Nhọn: Nhận 0 Sức Mạnh Công Kích cộng thêm.",
+        "Nội tại — Bảo Hiểm Ma Pháp: (0 giây) Khi nhận sát thương khiến Máu giảm xuống dưới 30%, nhận 0 Lá Chắn giảm dần trong 4.5 giây."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "yun-tal-wildarrows",
@@ -569,7 +1019,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+50 SMCK, +35% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "b-f-sword",
+        "kircheis-shard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Chí Mạng Tay Quen: Khi tung đòn đánh, nhận vĩnh viễn Tỉ Lệ Chí Mạng, tối đa 25%.",
+        "Nội tại — Loạn Đả: Khi tung đòn đánh lên tướng địch, nhận 30% Tốc Độ Đánh trong 6 giây (30 giây hồi chiêu). Đòn đánh sẽ làm giảm hồi chiêu này đi 1 giây, tăng thành 2 giây nếu Chí Mạng."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "nashors-tooth",
@@ -581,7 +1041,17 @@
       "statsSummaryVi": "+45% Tốc đánh, +20 Điểm hồi kỹ năng, Sát thương thích ứng trên đòn đánh",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "fiendish-codex",
+        "blasting-wand",
+        "recurve-bow"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Nanh Nashor giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +45% Tốc đánh, +20 Điểm hồi kỹ năng, Sát thương thích ứng trên đòn đánh."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "stormrazor",
@@ -593,7 +1063,19 @@
       "statsSummaryVi": "+50 SMCK, +20% Tốc đánh, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "brawler-s-gloves",
+        "b-f-sword",
+        "kircheis-shard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tích Điện: Di chuyển và Tấn công sẽ tích tụ 1 Đòn Đánh Tích Điện.",
+        "Nội tại — Điện Xẹt: Đòn Đánh Tích Điện gây thêm 0 sát thương phép và cho 45% Tốc Độ Di Chuyển trong 2 giây.",
+        "Tích Điện sẽ cộng dồn nhanh gấp đôi trong Võ Đài."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "seraph-s-embrace",
@@ -603,7 +1085,15 @@
       "tier": "completed",
       "group": "magic",
       "statsSummaryVi": "+60 SMPT, +1200 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "archangels-staff"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Thấu Thị: Nhận Sức Mạnh Phép Thuật bằng 3% Năng Lượng tối đa. Kích Hoạt 120 giây Tiêu hao 20% Năng Lượng hiện tại để tạo một Lá Chắn trong 3 giây, hấp thụ sát thương bằng 150 cộng với số Năng Lượng đã tiêu hao (120 giây hồi chiêu)."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "archangels-staff",
@@ -613,7 +1103,19 @@
       "tier": "completed",
       "group": "magic",
       "statsSummaryVi": "+500 Năng lượng, +35 SMPT, +20 Điểm hồi kỹ năng, Tích năng lượng & tạo khiên",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "fiendish-codex",
+        "tear-of-the-goddess",
+        "lost-chapter"
+      ],
+      "buildsIntoIds": [
+        "seraph-s-embrace"
+      ],
+      "passivesVi": [
+        "Thấu Thị: Nhận Sức Mạnh Phép Thuật bằng 3% Năng Lượng tối đa. Cộng Dồn Năng Lượng: Nhận +8 Năng Lượng tối đa (tối đa 750 Năng Lượng) mỗi khi sử dụng kỹ năng và tiêu hao Năng Lượng (kích hoạt tối đa 2 lần mỗi 4 giây). Biến đổi thành Quyền Trượng Đại Thiên Sứ khi đạt +750 Năng Lượng."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "titanic-hydra",
@@ -625,7 +1127,20 @@
       "statsSummaryVi": "+40 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "pickaxe",
+        "ruby-crystal",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Khổng Nhân: Nhận thêm Sức Mạnh Công Kích theo Máu tối đa. •",
+        "Nội tại — Sát Thương Lan: Đòn đánh gây thêm sát thương Khi Đánh Trúng, và tạo một sóng năng lượng hình nón gây sát thương lên những kẻ địch phía sau mục tiêu.",
+        "Kích hoạt — Bán Nguyệt Đại Mãng Xà: Cường hóa đòn đánh",
+        "Nội tại — Sát Thương Lan: kế tiếp, gây thêm sát thương vật lý Khi Đánh Trúng và gây thêm sát thương vật lý lên những kẻ địch phía sau mục tiêu."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "black-cleaver",
@@ -638,7 +1153,17 @@
       "counterTipVi": "Giảm giáp mục tiêu giúp cả bạn lẫn Xạ thủ đồng minh bắn đau hơn hẳn.",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "phage",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Lưỡi Rìu Tàn Độc: 10 Sát Lực Chém Xuyên Phá: Gây sát thương vật lý lên tướng địch sẽ giảm Giáp của tướng đó đi 5% trong 4 giây (cộng dồn tối đa 5 lần, tối đa 25%)."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "hellfire-hatchet",
@@ -648,7 +1173,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+55 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Đốt Thành Tro: (0 giây) mỗi mục tiêu Kỹ Năng tiếp theo trúng đích sẽ Thiêu Đốt kẻ địch, gây sát thương vật lý tương đương 0 - 0 Máu hiện tại trong 4 giây, tùy theo lượng Máu tối đa chúng có nhiều hơn bạn.",
+        "Sát thương cộng thêm sẽ đạt tối đa khi chênh lệch 3000 máu"
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "void-staff",
@@ -660,7 +1195,16 @@
       "statsSummaryVi": "+95 SMPT, +40% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "needlessly-large-rod",
+        "void-amethyst"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Hư Không Gõ Cửa: Sát thương phép bỏ qua 35% Kháng Phép của mục tiêu."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "ludens-echo",
@@ -672,7 +1216,16 @@
       "statsSummaryVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "lost-chapter",
+        "hextech-alternator"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Vọng Âm: Các Kỹ Năng gây sát thương sẽ tiêu hao tất cả tích trữ để gây thêm sát thương phép lên mục tiêu và 1 mục tiêu khác gần đó với mỗi tích trữ. Nếu không có đủ mục tiêu ở gần đó, với mỗi tích trữ đạn còn lại, gây sát thương lặp lại trên mục tiêu chính."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "deaths-dance",
@@ -686,7 +1239,19 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "pickaxe",
+        "chain-vest"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Chịu Đòn: Sát thương gây ra lên bản thân được chuyển thành sát thương theo thời gian.",
+        "Nội tại — Thách Thức: Tham gia hạ gục tướng xóa sát thương còn lại từ",
+        "Nội tại — Chịu Đòn: và hồi lại Máu theo thời gian."
+      ],
+      "combineCost": 100
     },
     {
       "itemId": "lich-bane",
@@ -698,7 +1263,17 @@
       "statsSummaryVi": "+80 SMPT, +5% Tốc chạy, +10 Điểm hồi kỹ năng, Kiếm Phép SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "aether-wisp",
+        "sheen"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kiếm Phép Ma Thuật: Sau khi sử dụng một kỹ năng, Đòn Đánh Thường tiếp theo gây 0 sát thương phép cộng thêm khi đánh trúng (2 giây hồi chiêu)."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "statikk-shiv",
@@ -708,7 +1283,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+40 SMCK, +40 SMPT, +30% Tốc đánh, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "aether-wisp",
+        "kircheis-shard",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Dao Điện Statikk: Nhận Điện Tích khi di chuyển hoặc tung Đòn Đánh. Khi đạt 100 Điện Tích, Đòn Đánh tiêu hao toàn bộ Điện Tích để gây 100 sát thương phép cộng thêm lên tối đa 4 mục tiêu khi đánh trúng (sát thương này có thể chí mạng)."
+      ],
+      "combineCost": 350
     },
     {
       "itemId": "sundered-sky",
@@ -720,7 +1305,16 @@
       "statsSummaryVi": "+40 SMCK, +350 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Đòn Thánh Khiên: Đòn Đánh đầu tiên lên tướng địch sẽ Chí Mạng và hồi lại Máu."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "sunfire-aegis",
@@ -733,7 +1327,16 @@
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "bami-s-cinder"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hiến Tế: Khi nhận hoặc gây sát thương, gây 0 sát thương phép mỗi giây lên kẻ địch ở gần trong 3 giây."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "bloodletter-s-curse",
@@ -745,7 +1348,16 @@
       "statsSummaryVi": "+65 SMPT, +350 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "fiendish-codex",
+        "haunting-guise"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Mục Rữa Đáng Sợ: Gây sát thương phép bằng kỹ năng hoặc nội tại lên tướng sẽ giảm Kháng Phép của kẻ đó đi 7.5% trong 6 giây. (Cộng dồn 4 lần)."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "kraken-slayer",
@@ -755,7 +1367,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+45 SMCK, +35% Tốc đánh, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "recurve-bow",
+        "hearthbound-axe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bắn Hạ: Mỗi Đòn Đánh thứ ba sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng, gia tăng theo Máu đã mất của chúng."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "infinity-orb",
@@ -767,7 +1389,16 @@
       "statsSummaryVi": "+85 SMPT, +15 Xuyên kháng phép, Chí mạng kỹ năng lên mục tiêu dưới 35% máu",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "needlessly-large-rod",
+        "hextech-alternator"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Kết Liễu: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương lên mục tiêu còn dưới 35% máu."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "eclipse",
@@ -780,7 +1411,16 @@
       "enemyThreatSignals": [
         "heavy_shield",
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "caulfield-s-warhammer"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Ánh Trăng Công Kích: Tấn công tướng địch bằng 2 Đòn Đánh hoặc Kỹ Năng riêng biệt trong 2 giây sẽ cho bạn Lá Chắn trong 2 giây."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "crystalline-reflector",
@@ -792,7 +1432,16 @@
       "statsSummaryVi": "+60 SMPT, +45 Giáp, +15 Điểm hồi kỹ năng, tạo mảnh gương chặn và phản sát thương vật lý",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "seeker-s-armguard",
+        "fiendish-codex"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Mảnh Gương: Tung kỹ năng tạo mảnh gương (tối đa 3). Mỗi mảnh chặn sát thương vật lý từ tướng địch và phản lại sát thương phép theo SMPT."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "hexoptics-c44",
@@ -804,7 +1453,18 @@
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "noonquiver",
+        "pickaxe"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Phóng Đại: Gây thêm tối đa 10% sát thương từ Đòn Đánh, dựa trên khoảng cách giữa bạn và kẻ địch (gây sát thương tối đa ở khoảng cách 500).",
+        "Nội tại — Xạ Pháp Thuật: Khi một tướng đã nhận sát thương từ bạn trong vòng 3 giây bị hạ gục, bạn được tăng 150 tầm đánh trong 15 giây."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "stormsurge",
@@ -816,7 +1476,19 @@
       "statsSummaryVi": "+90 SMPT, +15 Xuyên kháng phép, +6% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "aether-wisp",
+        "hextech-alternator"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Đột Kích Bão Tố: Gây sát thương bằng 25% Máu tối đa của một tướng trong vòng 2.5 giây sẽ gây hiệu ứng",
+        "Nội tại — Gió Giật: lên tướng đó và cho 25% Tốc Độ Di Chuyển trong 1.5 giây.",
+        "Nội tại — Gió Giật: Sau 2 giây, gây sát thương phép. Nếu mục tiêu bị tiêu diệt trước khi",
+        "Nội tại — Gió Giật: kích hoạt, gây sát thương lên những kẻ địch ở gần và cho bạn 25% Tốc Độ Di Chuyển trong 1.5 giây."
+      ],
+      "combineCost": 850
     },
     {
       "itemId": "the-collector",
@@ -829,7 +1501,17 @@
       "enemyThreatSignals": [
         "heavy_burst",
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "serrated-dirk",
+        "noonquiver"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Về Với Cát Bụi: Gây sát thương sẽ kết liễu tướng dưới ngưỡng 5% Máu.",
+        "Nội tại — Lợi Tức: Hạ gục tướng sẽ cho 25 vàng cộng thêm."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "warmogs-armor",
@@ -837,12 +1519,21 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png",
       "cost": 2850,
       "tier": "completed",
-      "group": "support",
+      "group": "defense",
       "statsSummaryVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_heal"
-      ]
+      ],
+      "buildFromIds": [
+        "kindlegem",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội Tại: Vĩnh viễn nhận 3.5 Máu và 0.1 Hồi Máu mỗi 5 giây với mỗi cộng dồn. Nhận 1 cộng dồn mỗi khi tiêu diệt lính hoặc quái và nhận 10 cộng dồn mỗi khi Tham Gia Hạ Gục. Thưởng tối đa: 0 Máu và 0 Hồi Máu mỗi 5 giây."
+      ],
+      "combineCost": 850
     },
     {
       "itemId": "force-of-nature",
@@ -856,7 +1547,17 @@
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "negatron-cloak",
+        "winged-moonplate"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kiên Định: Hồi thêm 0 máu mỗi 5 giây."
+      ],
+      "combineCost": 550
     },
     {
       "itemId": "hollow-radiance",
@@ -869,7 +1570,17 @@
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "bami-s-cinder",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hiến Tế: Sau khi nhận hoặc gây sát thương, gây sát thương phép mỗi giây lên kẻ địch ở gần trong 3 giây.",
+        "Nội tại — Tàn Phá: Tiêu diệt một kẻ địch sẽ gây sát thương phép ra xung quanh chúng."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "chempunk-chainsword",
@@ -882,7 +1593,18 @@
       "counterTipVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý.",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "executioners-calling"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây.",
+        "Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%.",
+        "Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "dead-man-s-plate",
@@ -895,7 +1617,18 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "chain-vest",
+        "winged-moonplate"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Nhịp Độ Đáy Sâu: Khi di chuyển, cộng dồn Tốc Độ Di Chuyển. Đòn đánh tiếp theo sử dụng cộng dồn Tốc Độ Di Chuyển để gây sát thương. Nếu đòn đánh gây ra bởi tướng Cận Chiến ở tốc độ tối đa, Đòn Đánh sẽ Làm Chậm mục tiêu.",
+        "Nội tại — Không Thể Nhấn Chìm: Hiệu quả của các hiệu ứng làm chậm tốc độ di chuyển bị giảm bớt."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "randuins-omen",
@@ -909,7 +1642,16 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "giant-s-belt",
+        "warden-s-mail"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
+      ],
+      "combineCost": 750
     },
     {
       "itemId": "serpents-fang",
@@ -922,7 +1664,17 @@
       "counterTipVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi).",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng.",
+        "Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "muramana",
@@ -932,7 +1684,17 @@
       "tier": "completed",
       "group": "physical",
       "statsSummaryVi": "+25 SMCK, +1000 Năng lượng, Chuyển hóa năng lượng thành sát thương cộng thêm",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "tear-of-the-goddess",
+        "long-sword",
+        "caulfield-s-warhammer"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Sáng Suốt: Nhận thêm Sức Mạnh Công Kích bằng 2% Năng Lượng tối đa. Cộng Dồn Năng Lượng: Nhận 4 Năng Lượng tối đa (tối đa 750 Năng Lượng) mỗi khi tung Đòn Đánh Thường, dùng kỹ năng hoặc tiêu hao Năng Lượng (kích hoạt tối đa 2 lần mỗi 8 giây). Biến đổi thành Thần Kiếm Muramana khi đạt 750 Năng Lượng."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "heartsteel",
@@ -944,7 +1706,18 @@
       "statsSummaryVi": "+700 Máu, +150% Hồi máu cơ bản, Cộng dồn Máu tối đa vĩnh viễn theo mỗi cú đập",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "kindlegem",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hấp Thụ Khổng Lồ: (0 giây) mỗi mục tiêu Tích tụ một đòn đánh cực mạnh lên tướng địch theo thời gian khi ở gần chúng. Đòn đánh tích tụ gây thêm sát thương vật lý, đồng thời cho Máu tối đa vĩnh viễn.",
+        "Nội tại — Khổng Lồ: Tăng kích thước dựa trên Tổng Máu."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "kaenic-rookern",
@@ -957,7 +1730,16 @@
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "negatron-cloak",
+        "spectre-s-cowl"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Chống Pháp Sư: Sau khi không nhận sát thương phép trong 10 giây, nhận một lớp lá chắn phép."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "searing-crown",
@@ -971,7 +1753,16 @@
         "heavy_armor",
         "heavy_hp",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "spectre-s-cowl"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Thiêu Cháy: Đòn đánh hoặc kỹ năng thiêu đốt mục tiêu gây sát thương phép theo % máu tối đa mỗi giây trong 3 giây."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "wits-end",
@@ -984,7 +1775,17 @@
       "counterTipVi": "Lựa chọn công thủ toàn diện cho tướng đánh tay khi gặp đội hình nhiều sát thương phép.",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "recurve-bow",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Vòng Lặp Phản Hồi: Đòn Đánh Thường gây 42 sát thương phép cộng thêm khi đánh trúng và tăng Kháng Phép thêm 5 trong 5 giây (cộng dồn tối đa 4 lần.)"
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "thornmail",
@@ -997,7 +1798,16 @@
       "counterTipVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh.",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "bramble-vest"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "horizon-focus",
@@ -1009,7 +1819,19 @@
       "statsSummaryVi": "+80 SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "fiendish-codex",
+        "fiendish-codex"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bộc Phát: Gây sát thương Kỹ Năng lên tướng ở khoảng cách 600 hoặc xa hơn sẽ làm Lộ Diện chúng trong 6 giây.",
+        "Nội tại — Tập Trung: Khi",
+        "Nội tại — Bộc Phát: được kích hoạt, làm Lộ Diện tất cả tướng địch khác trong phạm vi 1400 xung quanh chúng trong 3 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "dawncore",
@@ -1017,9 +1839,18 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmhx.png",
       "cost": 2700,
       "tier": "completed",
-      "group": "magic",
+      "group": "support",
       "statsSummaryVi": "+70 SMPT, +400 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "lost-chapter",
+        "lost-chapter"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Nhất Quang: Tăng 2% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "protectors-vow",
@@ -1032,7 +1863,17 @@
       "enemyThreatSignals": [
         "heavy_shield",
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hy Sinh: Khi ở gần đồng minh Xứng Đáng, chịu 14% sát thương họ nhận vào và hồi máu bằng 12% sát thương họ gây ra lên tướng.",
+        "Kích hoạt — Thệ Ước: (0 giây) Chỉ định một đồng minh Xứng Đáng."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "frozen-heart",
@@ -1040,12 +1881,21 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png",
       "cost": 2700,
       "tier": "completed",
-      "group": "support",
+      "group": "defense",
       "statsSummaryVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
       "counterTipVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh.",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "glacial-shroud",
+        "warden-s-mail"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+      ],
+      "combineCost": 650
     },
     {
       "itemId": "rylais-crystal-scepter",
@@ -1057,7 +1907,17 @@
       "statsSummaryVi": "+70 SMPT, +350 Máu, Kỹ năng gây sát thương sẽ làm chậm địch 30%",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "blasting-wand",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Pha Lê Băng Giá: Gây sát thương phép Làm Chậm Tốc Độ Di Chuyển của mục tiêu đi 35% trong 1.5 giây (15% đối với kỹ năng đa mục tiêu và kỹ năng gây sát thương theo thời gian)."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "harmonic-echo",
@@ -1069,7 +1929,16 @@
       "statsSummaryVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
       "enemyThreatSignals": [
         "heavy_heal"
-      ]
+      ],
+      "buildFromIds": [
+        "bandleglass-mirror",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "fiendhunter-bolts",
@@ -1081,7 +1950,17 @@
       "statsSummaryVi": "+45% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "zeal",
+        "kircheis-shard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Gác Đêm: Nhận 30 Điểm Hồi Chiêu Cuối.",
+        "Nội tại — Mưa Đạn Mở Màn: (0 giây) Sau khi thi triển Chiêu Cuối, 3 đòn đánh thường tiếp theo của bạn trong vòng 8 giây được tăng 50% Tốc Độ Đánh và chắc chắn Chí Mạng gây 75% sát thương Chí Mạng thông thường của bạn. Nếu một đòn đánh vốn dĩ sẽ gây Chí Mạng, nó gây Sát Thương Chí Mạng thông thường và đồng thời gây 10% sát thương chuẩn cộng thêm."
+      ],
+      "combineCost": 450
     },
     {
       "itemId": "runaan-s-hurricane",
@@ -1093,7 +1972,16 @@
       "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "zeal",
+        "kircheis-shard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tán Xạ Cuồng Phong: Khi tung Đòn Đánh, các tia đạn sẽ bắn vào tối đa 2 kẻ địch gần mục tiêu, mỗi tia gây 0 sát thương vật lý. Tia năng lượng áp dụng hiệu ứng đòn đánh."
+      ],
+      "combineCost": 450
     },
     {
       "itemId": "navori-quickblades",
@@ -1105,7 +1993,17 @@
       "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "dagger",
+        "zeal"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Đoản Đao Navori giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy."
+      ],
+      "combineCost": 450
     },
     {
       "itemId": "radiant-virtue",
@@ -1118,7 +2016,18 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor",
+        "null-magic-mantle",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Phán Quyết: Nhận 30 Điểm Hồi Chiêu Cuối.",
+        "Nội tại — Ánh Lửa Soi Rọi: Tiến vào trạng thái Siêu Phàm khi sử dụng Chiêu Cuối, tăng Máu Tối Đa thêm 0 trong 9 giây. Ở trạng thái Siêu Phàm, bạn và đồng minh trong phạm vi 5000 được hồi 0 () máu trong thời gian hiệu lực (0 giây)."
+      ],
+      "combineCost": 650
     },
     {
       "itemId": "winters-approach",
@@ -1131,7 +2040,20 @@
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_shield"
-      ]
+      ],
+      "buildFromIds": [
+        "tear-of-the-goddess",
+        "kindlegem",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [
+        "fimbulwinter"
+      ],
+      "passivesVi": [
+        "Nội tại — Tuyệt: Nhận 0 Máu.",
+        "Nội tại — Dòng Chảy Năng Lượng: (8 giây, tối đa 4 tích trữ) Dùng Đòn Đánh và Kỹ Năng trúng đích sẽ cho 6.5 Năng Lượng tối đa (gấp đôi với tướng). Biến đổi thành Băng Giáp Vĩnh Cửu khi đạt 360 Năng Lượng tối đa."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "redemption",
@@ -1139,11 +2061,20 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_jsss.png",
       "cost": 2600,
       "tier": "completed",
-      "group": "defense",
+      "group": "support",
       "statsSummaryVi": "+400 Máu, +300 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "catalyst-of-aeons",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "oceanids-trident",
@@ -1156,7 +2087,17 @@
       "counterTipVi": "Cực kỳ lợi hại cho Pháp sư khi team địch spam lá chắn liên tục.",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "fiendish-codex",
+        "blasting-wand",
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "fimbulwinter",
@@ -1169,7 +2110,15 @@
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_shield"
-      ]
+      ],
+      "buildFromIds": [
+        "winters-approach"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Giáp Băng Fimbulwinter giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +500 Máu, +1200 Năng lượng."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "ardent-censer",
@@ -1181,7 +2130,16 @@
       "statsSummaryVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
       "enemyThreatSignals": [
         "heavy_shield"
-      ]
+      ],
+      "buildFromIds": [
+        "aether-wisp",
+        "forbidden-idol"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn."
+      ],
+      "combineCost": 950
     },
     {
       "itemId": "imperial-mandate",
@@ -1189,9 +2147,19 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dgzl.png",
       "cost": 2600,
       "tier": "completed",
-      "group": "magic",
+      "group": "support",
       "statsSummaryVi": "+60 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "blasting-wand",
+        "bandleglass-mirror"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động.",
+        "Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+      ],
+      "combineCost": 900
     },
     {
       "itemId": "rod-of-ages",
@@ -1203,7 +2171,16 @@
       "statsSummaryVi": "+50 SMPT, +350 Máu, +400 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "blasting-wand",
+        "catalyst-of-aeons"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Gừng Càng Già Càng Cay: Nhận 20 Máu, 20 Năng Lượng và 2 Sức Mạnh Phép Thuật mỗi cộng dồn (tối đa 200 Máu, 200 Năng Lượng và 20 Sức Mạnh Phép Thuật). Nhận 1 cộng dồn mỗi phút (tối đa 10 cộng dồn). Suy Ngẫm: Khi lên cấp, hồi lại 150 Máu và 200 Năng Lượng trong 8 giây."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "mantle-twelfth-hour",
@@ -1218,7 +2195,16 @@
         "heavy_mr",
         "heavy_heal",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "kindlegem",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Bảo Hiểm Hoàng Hôn: Khi nhận sát thương khiến máu tụt dưới 35%, hồi mạnh máu theo Máu cộng thêm và tăng tốc chạy cùng kháng làm chậm trong 3 giây."
+      ],
+      "combineCost": 550
     },
     {
       "itemId": "mikael-s-blessing",
@@ -1228,7 +2214,16 @@
       "tier": "completed",
       "group": "support",
       "statsSummaryVi": "+300 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "forbidden-idol",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "tycoons-plate",
@@ -1241,7 +2236,16 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Giáp Tài Phiệt giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +400 Máu, +40 Giáp."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "morellonomicon",
@@ -1254,7 +2258,18 @@
       "counterTipVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép.",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "oblivion-orb",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Hận Thù Của Morello: Gây sát thương phép lên tướng địch còn dưới 40% Máu sẽ áp dụng hiệu ứng Vết Thương Sâu trong 4 giây.",
+        "(Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+      ],
+      "combineCost": 100
     },
     {
       "itemId": "shurelya-s-battlesong",
@@ -1264,7 +2279,16 @@
       "tier": "completed",
       "group": "support",
       "statsSummaryVi": "+55 SMPT, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "aether-wisp",
+        "bandleglass-mirror"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Lời Nói Truyền Lửa: Tăng cho các đồng minh ở gần 30% Tốc Độ Di Chuyển trong 4 giây."
+      ],
+      "combineCost": 650
     },
     {
       "itemId": "yordle-trap",
@@ -1277,7 +2301,17 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor",
+        "null-magic-mantle",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Cạm Bẫy Yordle: Kéo hoặc khống chế cứng tướng địch sẽ làm lộ diện, giảm mạnh Giáp và Kháng Phép của mục tiêu đồng thời thưởng thêm vàng cho bạn và đồng minh khi hạ gục."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "abyssal-mask",
@@ -1290,7 +2324,16 @@
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "kindlegem",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hủy Hoại: Tướng địch xung quanh sẽ chịu thêm 12% sát thương phép."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "staff-of-flowing-water",
@@ -1300,7 +2343,16 @@
       "tier": "completed",
       "group": "support",
       "statsSummaryVi": "+50 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "fiendish-codex",
+        "forbidden-idol"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Nước Sủi Bọt: Hồi Máu và Tạo Lá Chắn cho đồng minh sẽ cho cả hai 40 Sức Mạnh Phép Thuật và 15 Điểm Hồi Kỹ Năng trong 6 giây."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "zeke-s-convergence",
@@ -1308,9 +2360,19 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jkdjh.png",
       "cost": 2400,
       "tier": "completed",
-      "group": "defense",
+      "group": "support",
       "statsSummaryVi": "+300 Máu, +25 Giáp, +25 Kháng phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "cloth-armor",
+        "null-magic-mantle",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Băng Hỏa Cuồng Nộ: Sử dụng Chiêu Cuối sẽ triệu hồi một cơn bão quanh bạn trong 5 giây. Cơn bão này gây 30 sát thương phép mỗi giây lên tướng địch và Làm Chậm chúng đi 30%."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "echoes-of-helia",
@@ -1318,9 +2380,18 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hlydhx.png",
       "cost": 2400,
       "tier": "completed",
-      "group": "physical",
+      "group": "support",
       "statsSummaryVi": "+40 SMPT, +200 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "bandleglass-mirror",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "whispering-circlet",
@@ -1328,9 +2399,22 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_eyth.png",
       "cost": 2400,
       "tier": "completed",
-      "group": "magic",
+      "group": "support",
       "statsSummaryVi": "+200 Máu, +500 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "forbidden-idol",
+        "tear-of-the-goddess",
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "diadem-of-songs"
+      ],
+      "passivesVi": [
+        "Nội tại — Hòa Điệu: Nhận 0% Sức Mạnh Hồi Máu & Lá Chắn.",
+        "Nội tại — Dòng Chảy Năng Lượng: (8 giây, tối đa 5 tích trữ) Các Đòn Đánh và Kỹ Năng khi trúng đích sẽ cho 4 Năng Lượng tối đa (gấp đôi với tướng). Biến đổi thành Vương Miện Khúc Ca khi đạt 360 Năng Lượng tối đa."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "diadem-of-songs",
@@ -1338,9 +2422,18 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gzqg.png",
       "cost": 2400,
       "tier": "completed",
-      "group": "magic",
+      "group": "defense",
       "statsSummaryVi": "+200 Máu, +1200 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "whispering-circlet"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hòa Điệu: Nhận 0% Sức Mạnh Hồi Máu & Lá Chắn.",
+        "Nội tại — Đồng Âm: Khi bạn hoặc bất kỳ đồng minh nào nhận được hồi máu hoặc lá chắn từ bạn trong 3 giây gần nhất đang ở trong giao tranh với tướng địch, mỗi giây, hồi lại máu cho tướng đồng minh thấp máu nhất ở gần."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "golden-spatula",
@@ -1353,6 +2446,11 @@
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Làm Gì Đó: Bạn vĩnh viễn Bốc Lửa!"
       ]
     },
     {
@@ -1363,7 +2461,17 @@
       "tier": "completed",
       "group": "support",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "spectral-sickle"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính.",
+        "Kích hoạt — KÍCH HOẠT:",
+        "Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "bulwark-of-the-mountain",
@@ -1373,7 +2481,17 @@
       "tier": "completed",
       "group": "support",
       "statsSummaryVi": "+175 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "relic-shield"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính.",
+        "Kích hoạt — KÍCH HOẠT:",
+        "Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "boots-armored-advance",
@@ -1385,7 +2503,16 @@
       "statsSummaryVi": "+150 Máu, +30 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-plated-steelcaps"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Giáp Cốt: Giảm sát thương nhận vào từ Đòn Đánh đi 10%.",
+        "Nội tại — Sức Bền Noxus: (0 giây) Sau khi nhận sát thương vật lý từ Tướng, nhận một 0 lá chắn vật lý trong 5 giây."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "boots-gunmetal",
@@ -1397,7 +2524,15 @@
       "statsSummaryVi": "+45% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-berserkers"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Giày Đồng Pháo giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +45% Tốc đánh."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "boots-armor-breaker",
@@ -1409,7 +2544,15 @@
       "statsSummaryVi": "+20 SMCK, +10 Xuyên giáp, +6% Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-of-dynamism"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Giày Phá Giáp giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +20 SMCK, +10 Xuyên giáp, +6% Xuyên giáp."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "boots-spellslinger",
@@ -1421,7 +2564,15 @@
       "statsSummaryVi": "+35 SMPT, +18 Xuyên kháng phép, +8% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-of-mana"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị Giày Tâm Linh giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMPT, +18 Xuyên kháng phép, +8% Xuyên kháng phép."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "boots-chainlaced",
@@ -1433,7 +2584,15 @@
       "statsSummaryVi": "+150 Máu, +30 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-mercury-treads"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Sức Bền Noxus: (0 giây) Sau khi nhận sát thương phép từ Tướng, nhận một 0 lá chắn phép trong 5 giây."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "boots-immortal",
@@ -1445,7 +2604,17 @@
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [
         "heavy_heal"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-gluttonous"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Hạ Gục: Nhận 0.6% Hút Máu Toàn Phần khi tham gia hạ gục Tướng, cộng dồn tối đa 10 lần.",
+        "Nội tại — Bây Giờ Và Mãi Mãi: Khi còn trên nửa lượng Máu, gây thêm 4% sát thương.",
+        "Khi còn dưới một nửa lượng Máu, nhận thêm 12% hồi máu, lá chắn và hồi phục."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "boots-crimson-lucidity",
@@ -1455,7 +2624,17 @@
       "tier": "boots",
       "group": "boots_enchant",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "boots-lucidity"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Tinh Túy Ionia: Nhận 20 Điểm Hồi Phép Bổ Trợ.",
+        "Nội tại — Noxus Thần Tốc: Cường hóa hoặc bảo vệ đồng minh bằng kỹ năng, gây sát thương lên Tướng địch bằng kỹ năng, hoặc sử dụng Phép Bổ Trợ sẽ cho 0 Tốc Độ Di Chuyển trong 4 giây.",
+        "Noxus Thần Tốc chỉ có thể được kích hoạt một lần cho mỗi lần thi triển Kỹ Năng."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "boots-berserkers",
@@ -1467,7 +2646,18 @@
       "statsSummaryVi": "+45 Tốc chạy, +20 SMCK, +35% Tốc độ đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-gunmetal"
+      ],
+      "passivesVi": [
+        "Nội tại — Cuồng Nộ: Cung cấp tốc độ đánh và SMCK vượt trội ở đầu trận cho Xạ thủ và tướng đánh tay."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "boots-lucidity",
@@ -1477,7 +2667,18 @@
       "tier": "boots",
       "group": "boots_enchant",
       "statsSummaryVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ring-of-revelation",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-crimson-lucidity"
+      ],
+      "passivesVi": [
+        "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "boots-of-mana",
@@ -1489,7 +2690,18 @@
       "statsSummaryVi": "+45 Tốc chạy, +55 SMPT, +8 Xuyên kháng phép, Hồi năng lượng",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-spellslinger"
+      ],
+      "passivesVi": [
+        "Nội tại — Hồi Phục: Cộng thêm tốc độ hồi năng lượng cơ bản và xuyên kháng phép phẳng cho Pháp sư."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "boots-gluttonous",
@@ -1501,7 +2713,17 @@
       "statsSummaryVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
       "enemyThreatSignals": [
         "heavy_heal"
-      ]
+      ],
+      "buildFromIds": [
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-immortal"
+      ],
+      "passivesVi": [
+        "Nội tại — Phàm Ăn: Cung cấp Hút Máu Toàn Phần giúp trụ đường và giao tranh bền bỉ cho Đấu sĩ/Sát thủ."
+      ],
+      "combineCost": 1000
     },
     {
       "itemId": "boots-plated-steelcaps",
@@ -1513,7 +2735,18 @@
       "statsSummaryVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-armored-advance"
+      ],
+      "passivesVi": [
+        "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "boots-mercury-treads",
@@ -1525,7 +2758,18 @@
       "statsSummaryVi": "+45 Tốc chạy, +35 Kháng phép, +35% Kháng hiệu ứng khống chế",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-chainlaced"
+      ],
+      "passivesVi": [
+        "Nội tại — Kháng Phép & Khống Chế: Giảm sát thương phép nhận vào và rút ngắn thời gian chịu hiệu ứng khống chế cứng."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "boots-of-dynamism",
@@ -1537,7 +2781,18 @@
       "statsSummaryVi": "+15 SMCK, +10 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "boots-of-speed"
+      ],
+      "buildsIntoIds": [
+        "boots-armor-breaker"
+      ],
+      "passivesVi": [
+        "Nội tại — Bộc Phát: Cung cấp Xuyên Giáp phẳng sớm giúp Sát thủ vật lý dồn sát thương chủ lực máu giấy cực đau."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "boots-of-speed",
@@ -1547,7 +2802,21 @@
       "tier": "boots",
       "group": "boots_enchant",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "boots-berserkers",
+        "boots-mercury-treads",
+        "boots-plated-steelcaps",
+        "boots-lucidity",
+        "boots-gluttonous",
+        "boots-of-mana",
+        "boots-of-dynamism"
+      ],
+      "passivesVi": [
+        "Giới hạn là 1.",
+        "Cường Hóa Di Chuyển: 25 Tốc Độ Di Chuyển"
+      ]
     },
     {
       "itemId": "enchant-stasis",
@@ -1561,7 +2830,16 @@
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "needlessly-large-rod",
+        "seeker-s-armguard"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Ngưng Đọng: Hóa vàng bất tử không thể bị chọn làm mục tiêu trong 2.5 giây nhưng không thể di chuyển hay hành động."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "enchant-quicksilver",
@@ -1574,7 +2852,17 @@
       "counterTipVi": "Cực kỳ bắt buộc khi gặp Ashe, Morgana, Lissandra, Leona, TF.",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "null-magic-mantle"
+      ],
+      "buildsIntoIds": [
+        "mercurial-scimitar"
+      ],
+      "passivesVi": [
+        "Kích hoạt — Khăn Giải Thuật: Hóa giải ngay lập tức mọi hiệu ứng khống chế cứng đang dính trên người và nhận thêm tốc chạy + kháng hiệu ứng thoáng chốc."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "enchant-locket",
@@ -1589,7 +2877,17 @@
         "heavy_shield",
         "heavy_armor",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor",
+        "null-magic-mantle",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "enchant-protobelt",
@@ -1601,7 +2899,17 @@
       "statsSummaryVi": "Lướt nhanh về phía trước và bắn tên lửa mở góc bắt chủ lực",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome",
+        "hextech-alternator",
+        "kindlegem"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Đai Lưng Hextech: Lướt nhanh một đoạn về phía trước và bắn chùm tên lửa phép gây sát thương."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "enchant-gargoyle",
@@ -1616,7 +2924,17 @@
         "heavy_shield",
         "heavy_armor",
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "ruby-crystal",
+        "chain-vest",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
+      ],
+      "combineCost": 0
     },
     {
       "itemId": "mejai-s-soulstealer",
@@ -1626,7 +2944,15 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+25 SMPT, +70 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Thu Hồn: Nhận 8 Sức Mạnh Phép Thuật mỗi cộng dồn. Nhận 2 cộng dồn cho mỗi mạng hạ gục hoặc 1 cộng dồn cho mỗi lần hỗ trợ (tối đa 20 cộng dồn). Một phần ba số cộng dồn sẽ bị mất khi bị hạ gục. Khi đạt 20 cộng dồn, nhận 15% Giảm Hồi chiêu."
+      ],
+      "combineCost": 1300
     },
     {
       "itemId": "verdant-barrier",
@@ -1636,7 +2962,18 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+40 SMPT, +25 Kháng phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "null-magic-mantle"
+      ],
+      "buildsIntoIds": [
+        "banshee-s-veil"
+      ],
+      "passivesVi": [
+        "Nội tại — Hóa Giải: Tạo 1 Khiên Phép chặn kỹ năng tiếp theo của kẻ địch."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "b-f-sword",
@@ -1646,7 +2983,23 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+40 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "yun-tal-wildarrows",
+        "bloodthirster",
+        "infinity-edge",
+        "guardian-angel",
+        "stormrazor",
+        "steraks-gage"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "needlessly-large-rod",
@@ -1656,7 +3009,20 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+65 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "void-staff",
+        "rabadon-deathcap",
+        "infinity-orb",
+        "enchant-stasis"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 900
     },
     {
       "itemId": "seeker-s-armguard",
@@ -1666,7 +3032,19 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+35 SMPT, +20 Giáp",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "cloth-armor"
+      ],
+      "buildsIntoIds": [
+        "enchant-stasis",
+        "crystalline-reflector"
+      ],
+      "passivesVi": [
+        "Thấu Thị Truy Tìm: Tiêu diệt một đơn vị sẽ cho 0.5 Giáp và Sức Mạnh Phép Thuật cộng thêm. Chỉ số thưởng này có thể cộng dồn tối đa 30 lần."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "zeal",
@@ -1676,7 +3054,22 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+15% Tốc đánh, +15% Chí mạng, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "brawler-s-gloves",
+        "dagger"
+      ],
+      "buildsIntoIds": [
+        "fiendhunter-bolts",
+        "rapid-firecannon",
+        "runaan-s-hurricane",
+        "phantom-dancer",
+        "navori-quickblades"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "noonquiver",
@@ -1686,7 +3079,23 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20 SMCK, +15% Chí mạng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "brawler-s-gloves"
+      ],
+      "buildsIntoIds": [
+        "hexoptics-c44",
+        "lord-dominik-s-regards",
+        "immortal-shieldbow",
+        "the-collector",
+        "galeforce",
+        "hysteria-blade"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "haunting-guise",
@@ -1696,7 +3105,20 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+30 SMPT, +200 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "liandrys-torment",
+        "riftmaker",
+        "bloodletter-s-curse"
+      ],
+      "passivesVi": [
+        "Đau Mắt: 15 Xuyên Kháng Phép"
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "lost-chapter",
@@ -1706,7 +3128,22 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+35 SMPT, +200 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "ring-of-revelation"
+      ],
+      "buildsIntoIds": [
+        "archangels-staff",
+        "ludens-echo",
+        "malignance",
+        "dawncore",
+        "blackfire-torch"
+      ],
+      "passivesVi": [
+        "Nội tại — Khai Sáng: Khi tăng cấp, hồi lại 20% Năng Lượng tối đa trong 3 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "caulfield-s-warhammer",
@@ -1716,7 +3153,30 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+25 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "chempunk-chainsword",
+        "youmuus-ghostblade",
+        "duskblade-of-draktharr",
+        "deaths-dance",
+        "muramana",
+        "essence-reaver",
+        "serylda-grudge",
+        "serpents-fang",
+        "eclipse",
+        "sundered-sky",
+        "hubris",
+        "axiom-arc",
+        "hellfire-hatchet"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "last-whisper",
@@ -1726,7 +3186,19 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+15 SMCK, +15% Xuyên giáp",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "mortal-reminder",
+        "serylda-grudge",
+        "lord-dominik-s-regards"
+      ],
+      "passivesVi": [
+        "Xuyên Phá Tiễn: Bạn bỏ qua 35% Giáp của đối thủ."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "vampiric-scepter",
@@ -1738,7 +3210,19 @@
       "statsSummaryVi": "+20 SMCK",
       "enemyThreatSignals": [
         "heavy_heal"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "blade-of-the-ruined-king",
+        "bloodthirster",
+        "mercurial-scimitar"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 700
     },
     {
       "itemId": "stinger",
@@ -1750,7 +3234,17 @@
       "statsSummaryVi": "+35% Tốc độ đánh, +10 Điểm hồi kỹ năng (mảnh ghép Tam Hợp Kiếm)",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger"
+      ],
+      "buildsIntoIds": [
+        "solari-chargeblade"
+      ],
+      "passivesVi": [
+        "Mảnh trung cấp cộng mạnh Tốc Độ Đánh và Điểm Hồi Kỹ Năng, dùng để ghép lên Tam Hợp Kiếm hoặc Lưỡi Gươm Solari."
+      ],
+      "combineCost": 800
     },
     {
       "itemId": "hexdrinker",
@@ -1760,7 +3254,18 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20 SMCK, +20 Kháng phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "null-magic-mantle"
+      ],
+      "buildsIntoIds": [
+        "maw-of-malmortius"
+      ],
+      "passivesVi": [
+        "Bảo Hiểm Ma Pháp: Nếu phải chịu sát thương phép khiến bạn còn dưới 30% Máu, bạn sẽ nhận được Lá Chắn hấp thụ 250 sát thương phép trong 5 giây (90 giây hồi chiêu)."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "jaurims-fist",
@@ -1772,7 +3277,28 @@
       "statsSummaryVi": "+15 SMCK, +200 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
-      ]
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "edge-of-night",
+        "divine-sunderer",
+        "spear-of-shojin",
+        "sundered-sky",
+        "stridebreaker",
+        "goredrinker",
+        "steraks-gage",
+        "titanic-hydra",
+        "hullbreaker",
+        "overlord-s-bloodmail",
+        "experimental-hexplate"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 200
     },
     {
       "itemId": "hearthbound-axe",
@@ -1782,7 +3308,21 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20 SMCK, +15% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword",
+        "dagger"
+      ],
+      "buildsIntoIds": [
+        "trinity-force",
+        "terminus",
+        "kraken-slayer",
+        "hysteria-blade"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "bami-s-cinder",
@@ -1792,7 +3332,19 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+250 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ring-of-revelation",
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "hollow-radiance",
+        "sunfire-aegis"
+      ],
+      "passivesVi": [
+        "Nội tại — Hiến Tế: Sau khi nhận hoặc gây sát thương, gây sát thương phép lên kẻ địch ở gần trong 3 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "spectre-s-cowl",
@@ -1802,7 +3354,18 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+175 Máu, +20 Kháng phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "null-magic-mantle"
+      ],
+      "buildsIntoIds": [
+        "searing-crown",
+        "kaenic-rookern"
+      ],
+      "passivesVi": [
+        "Hắc Ám Hồi Phục: Tăng 15 Hồi Máu mỗi 5 giây trong tối đa 10 giây sau khi nhận sát thương từ tướng địch."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "catalyst-of-aeons",
@@ -1810,9 +3373,20 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wschs.png",
       "cost": 1100,
       "tier": "component",
-      "group": "magic",
+      "group": "defense",
       "statsSummaryVi": "+200 Máu, +300 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "rod-of-ages",
+        "redemption"
+      ],
+      "passivesVi": [
+        "Nội tại — Vĩnh Hằng: Hồi lại Năng Lượng tương đương 10% sát thương nhận phải từ tướng địch. Dùng kỹ năng sẽ hồi máu tương đương 25% Năng Lượng đã dùng."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "hextech-alternator",
@@ -1822,7 +3396,20 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+45 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "ludens-echo",
+        "infinity-orb",
+        "enchant-protobelt",
+        "stormsurge"
+      ],
+      "passivesVi": [
+        "Nội tại — Căng Ga: Gây sát thương lên tướng sẽ gây sát thương phép cộng thêm."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "warden-s-mail",
@@ -1834,7 +3421,18 @@
       "statsSummaryVi": "+35 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor"
+      ],
+      "buildsIntoIds": [
+        "randuins-omen",
+        "frozen-heart"
+      ],
+      "passivesVi": [
+        "Thép Lạnh: Nếu trúng Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% trong 1 giây."
+      ],
+      "combineCost": 550
     },
     {
       "itemId": "bramble-vest",
@@ -1846,7 +3444,17 @@
       "statsSummaryVi": "+30 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor"
+      ],
+      "buildsIntoIds": [
+        "thornmail"
+      ],
+      "passivesVi": [
+        "Nội tại — Gai: Khi bị trúng Đòn Đánh, gây 0 sát thương phép ngược lại lên kẻ tấn công và đặt 40% Vết Thương Sâu trong 3 giây nếu đó là tướng."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "cloak-of-agility",
@@ -1858,6 +3466,13 @@
       "statsSummaryVi": "+15% Tỉ lệ chí mạng (mảnh ghép trang bị chí mạng)",
       "enemyThreatSignals": [
         "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "solari-chargeblade"
+      ],
+      "passivesVi": [
+        "Mảnh chí mạng (+15% Tỉ lệ chí mạng), dùng để ghép lên các trang bị chủ lực như Vô Cực Kiếm, Lời Nhắc Tử Vong, Súng Hải Tặc."
       ]
     },
     {
@@ -1868,7 +3483,21 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+15 SMCK, +150 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "trinity-force",
+        "black-cleaver",
+        "stridebreaker",
+        "goredrinker",
+        "experimental-hexplate"
+      ],
+      "passivesVi": [
+        "Nộ: Đòn Đánh Thường cho 20 Tốc Độ Di Chuyển trong 2 giây khi đánh trúng. Hạ gục cho 60 Tốc Độ Di Chuyển trong 2 giây."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "serrated-dirk",
@@ -1878,7 +3507,24 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20 SMCK, +8 Xuyên giáp",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "edge-of-night",
+        "youmuus-ghostblade",
+        "duskblade-of-draktharr",
+        "serpents-fang",
+        "the-collector",
+        "hubris",
+        "axiom-arc",
+        "hellfire-hatchet"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "giant-s-belt",
@@ -1888,7 +3534,25 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+300 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "rylais-crystal-scepter",
+        "warmogs-armor",
+        "randuins-omen",
+        "winters-approach",
+        "amaranths-twinguard",
+        "mantle-twelfth-hour",
+        "heartsteel",
+        "radiant-virtue",
+        "tycoons-plate"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "kindlegem",
@@ -1896,9 +3560,39 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rsbs.png",
       "cost": 1000,
       "tier": "component",
-      "group": "physical",
+      "group": "defense",
       "statsSummaryVi": "+175 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "morellonomicon",
+        "iceborn-gauntlet",
+        "harmonic-echo",
+        "cosmic-drive",
+        "redemption",
+        "dusk-and-dawn",
+        "echoes-of-helia",
+        "divine-sunderer",
+        "black-cleaver",
+        "warmogs-armor",
+        "winters-approach",
+        "mantle-twelfth-hour",
+        "heartsteel",
+        "zeke-s-convergence",
+        "yordle-trap",
+        "protectors-vow",
+        "enchant-locket",
+        "enchant-protobelt",
+        "mikael-s-blessing",
+        "abyssal-mask",
+        "unending-despair"
+      ],
+      "passivesVi": [
+        "Tia Lửa Bốc Cháy: 10% Giảm Hồi Chiêu"
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "glacial-shroud",
@@ -1908,7 +3602,18 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+20 Giáp, +150 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "cloth-armor"
+      ],
+      "buildsIntoIds": [
+        "iceborn-gauntlet",
+        "frozen-heart"
+      ],
+      "passivesVi": [
+        "Điềm Tĩnh: 10% Giảm Hồi Chiêu"
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "void-amethyst",
@@ -1920,7 +3625,18 @@
       "statsSummaryVi": "+20 SMPT, +10% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
-      ]
+      ],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "void-staff",
+        "cryptbloom"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "aether-wisp",
@@ -1930,7 +3646,23 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+35 SMPT, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "lich-bane",
+        "cosmic-drive",
+        "statikk-shiv",
+        "ardent-censer",
+        "shurelya-s-battlesong",
+        "stormsurge",
+        "perplexity"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 450
     },
     {
       "itemId": "negatron-cloak",
@@ -1942,7 +3674,24 @@
       "statsSummaryVi": "+40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
-      ]
+      ],
+      "buildFromIds": [
+        "null-magic-mantle"
+      ],
+      "buildsIntoIds": [
+        "hollow-radiance",
+        "wits-end",
+        "force-of-nature",
+        "amaranths-twinguard",
+        "kaenic-rookern",
+        "enchant-gargoyle",
+        "abyssal-mask",
+        "unending-despair"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "recurve-bow",
@@ -1952,7 +3701,22 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "dagger"
+      ],
+      "buildsIntoIds": [
+        "nashors-tooth",
+        "blade-of-the-ruined-king",
+        "wits-end",
+        "terminus",
+        "guinsoo-s-rageblade",
+        "kraken-slayer"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "winged-moonplate",
@@ -1962,7 +3726,18 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+150 Máu, +4% Tốc chạy",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ruby-crystal"
+      ],
+      "buildsIntoIds": [
+        "dead-man-s-plate",
+        "force-of-nature"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "chain-vest",
@@ -1974,7 +3749,27 @@
       "statsSummaryVi": "+40 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
-      ]
+      ],
+      "buildFromIds": [
+        "cloth-armor"
+      ],
+      "buildsIntoIds": [
+        "deaths-dance",
+        "guardian-angel",
+        "sunfire-aegis",
+        "dead-man-s-plate",
+        "thornmail",
+        "searing-crown",
+        "amaranths-twinguard",
+        "protectors-vow",
+        "enchant-gargoyle",
+        "unending-despair",
+        "tycoons-plate"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "bandleglass-mirror",
@@ -1982,9 +3777,23 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bdeblj.png",
       "cost": 900,
       "tier": "component",
-      "group": "magic",
+      "group": "support",
       "statsSummaryVi": "+20 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome",
+        "ring-of-revelation"
+      ],
+      "buildsIntoIds": [
+        "harmonic-echo",
+        "imperial-mandate",
+        "echoes-of-helia",
+        "shurelya-s-battlesong"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 100
     },
     {
       "itemId": "oblivion-orb",
@@ -1994,7 +3803,17 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+35 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "morellonomicon"
+      ],
+      "passivesVi": [
+        "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "fiendish-codex",
@@ -2004,7 +3823,26 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+25 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "archangels-staff",
+        "nashors-tooth",
+        "staff-of-flowing-water",
+        "cosmic-drive",
+        "riftmaker",
+        "oceanids-trident",
+        "horizon-focus",
+        "cryptbloom",
+        "bloodletter-s-curse",
+        "crystalline-reflector"
+      ],
+      "passivesVi": [
+        "Quỷ Biến: 10% Giảm Hồi Chiêu"
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "pickaxe",
@@ -2014,7 +3852,24 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+20 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "hexoptics-c44",
+        "statikk-shiv",
+        "blade-of-the-ruined-king",
+        "infinity-edge",
+        "deaths-dance",
+        "guinsoo-s-rageblade",
+        "galeforce",
+        "titanic-hydra"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "blasting-wand",
@@ -2024,7 +3879,25 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+40 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "rylais-crystal-scepter",
+        "rod-of-ages",
+        "nashors-tooth",
+        "imperial-mandate",
+        "oceanids-trident",
+        "malignance",
+        "dusk-and-dawn",
+        "banshee-s-veil",
+        "perplexity"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "executioners-calling",
@@ -2034,7 +3907,19 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+15 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "long-sword"
+      ],
+      "buildsIntoIds": [
+        "mortal-reminder",
+        "chempunk-chainsword"
+      ],
+      "passivesVi": [
+        "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng.",
+        "(Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "kircheis-shard",
@@ -2046,7 +3931,22 @@
       "statsSummaryVi": "+20% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
-      ]
+      ],
+      "buildFromIds": [
+        "dagger"
+      ],
+      "buildsIntoIds": [
+        "yun-tal-wildarrows",
+        "fiendhunter-bolts",
+        "statikk-shiv",
+        "rapid-firecannon",
+        "runaan-s-hurricane",
+        "stormrazor"
+      ],
+      "passivesVi": [
+        "Nội tại — Sốc Điện: Đòn Đánh Tích Điện gây thêm 50 sát thương phép."
+      ],
+      "combineCost": 400
     },
     {
       "itemId": "nashors-talon",
@@ -2056,7 +3956,12 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+20 SMCK hoặc +40 SMPT thích ứng (mảnh ghép Nanh Nashor)",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "sheen",
@@ -2066,7 +3971,22 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "ring-of-revelation"
+      ],
+      "buildsIntoIds": [
+        "lich-bane",
+        "iceborn-gauntlet",
+        "dusk-and-dawn",
+        "trinity-force",
+        "essence-reaver",
+        "divine-sunderer"
+      ],
+      "passivesVi": [
+        "Kiếm Phép: Sau khi sử dụng một kỹ năng, Đòn Đánh Thường kế tiếp của bạn gây thêm sát thương vật lý bằng Sức Mạnh Công Kích cơ bản khi đánh trúng (2 giây hồi chiêu)."
+      ],
+      "combineCost": 500
     },
     {
       "itemId": "fated-ashes",
@@ -2076,7 +3996,18 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+30 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "amplifying-tome"
+      ],
+      "buildsIntoIds": [
+        "liandrys-torment",
+        "blackfire-torch"
+      ],
+      "passivesVi": [
+        "Nội tại — Tàn Lửa: Kỹ Năng gây sát thương sẽ gây 15 sát thương phép cộng thêm trong 3 giây. Gây thêm 45 sát thương phép lên quái."
+      ],
+      "combineCost": 300
     },
     {
       "itemId": "forbidden-idol",
@@ -2084,9 +4015,19 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjdx.png",
       "cost": 700,
       "tier": "component",
-      "group": "magic",
+      "group": "support",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "whispering-circlet",
+        "staff-of-flowing-water",
+        "ardent-censer",
+        "mikael-s-blessing"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "null-magic-mantle",
@@ -2096,7 +4037,22 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+20 Kháng phép",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "verdant-barrier",
+        "hexdrinker",
+        "enchant-quicksilver",
+        "negatron-cloak",
+        "spectre-s-cowl",
+        "zeke-s-convergence",
+        "yordle-trap",
+        "radiant-virtue",
+        "enchant-locket"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "ancient-coin",
@@ -2106,7 +4062,12 @@
       "tier": "component",
       "group": "support",
       "statsSummaryVi": "+80 Máu, +5 Điểm hồi kỹ năng, nội tại Hỗ trợ nhặt đồng xu nhận vàng & hồi năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "brawler-s-gloves",
@@ -2116,7 +4077,20 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+10% Chí mạng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "zeal",
+        "noonquiver",
+        "infinity-edge",
+        "mortal-reminder",
+        "essence-reaver",
+        "immortal-shieldbow",
+        "stormrazor"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "cloth-armor",
@@ -2126,7 +4100,22 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+20 Giáp",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "glacial-shroud",
+        "seeker-s-armguard",
+        "chain-vest",
+        "warden-s-mail",
+        "bramble-vest",
+        "zeke-s-convergence",
+        "yordle-trap",
+        "radiant-virtue",
+        "enchant-locket"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "ruby-crystal",
@@ -2134,9 +4123,31 @@
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsj.png",
       "cost": 500,
       "tier": "component",
-      "group": "magic",
+      "group": "defense",
       "statsSummaryVi": "+150 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "whispering-circlet",
+        "haunting-guise",
+        "catalyst-of-aeons",
+        "oceanids-trident",
+        "kindlegem",
+        "bami-s-cinder",
+        "giant-s-belt",
+        "jaurims-fist",
+        "winged-moonplate",
+        "dead-man-s-plate",
+        "force-of-nature",
+        "heartsteel",
+        "titanic-hydra",
+        "enchant-gargoyle",
+        "boots-mercury-treads",
+        "boots-plated-steelcaps"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "relic-shield",
@@ -2146,7 +4157,17 @@
       "tier": "component",
       "group": "support",
       "statsSummaryVi": "+125 Máu",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "bulwark-of-the-mountain"
+      ],
+      "passivesVi": [
+        "{{ Item_Support_Spoils_Of_War_01 }} •",
+        "Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lá Chắn Targon, nhận được {{ Item_Active_Named_NoBullet }}",
+        "Kích hoạt — Cắm Mắt: .",
+        "{{ Item_Support_Minion_Warning }}"
+      ]
     },
     {
       "itemId": "long-sword",
@@ -2156,7 +4177,34 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+12 SMCK",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "edge-of-night",
+        "caulfield-s-warhammer",
+        "serrated-dirk",
+        "hearthbound-axe",
+        "vampiric-scepter",
+        "b-f-sword",
+        "last-whisper",
+        "hexdrinker",
+        "phage",
+        "executioners-calling",
+        "noonquiver",
+        "pickaxe",
+        "hexoptics-c44",
+        "muramana",
+        "immortal-shieldbow",
+        "black-cleaver",
+        "kraken-slayer",
+        "galeforce",
+        "mercurial-scimitar",
+        "jaurims-fist",
+        "boots-of-dynamism"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "sapphire-crystal",
@@ -2166,7 +4214,12 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+300 Năng lượng tối đa",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "spectral-sickle",
@@ -2176,7 +4229,17 @@
       "tier": "component",
       "group": "support",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "black-mist-scythe"
+      ],
+      "passivesVi": [
+        "Nội tại — Cống Phẩm: Khi ở gần một tướng đồng minh, Đòn Đánh hoặc Kỹ Năng trúng tướng địch hoặc công trình sẽ cho 20 vàng. Hiệu ứng này có thể kích hoạt tối đa 3 lần mỗi 36 giây. •",
+        "Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lưỡi Hái U Linh, nhận được",
+        "Kích hoạt — Kích hoạt -:",
+        "Kích hoạt — Cắm Mắt: ."
+      ]
     },
     {
       "itemId": "amplifying-tome",
@@ -2186,7 +4249,35 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "+20 SMPT",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "aether-wisp",
+        "fiendish-codex",
+        "haunting-guise",
+        "needlessly-large-rod",
+        "blasting-wand",
+        "lost-chapter",
+        "void-amethyst",
+        "seeker-s-armguard",
+        "hextech-alternator",
+        "fated-ashes",
+        "verdant-barrier",
+        "lich-bane",
+        "rylais-crystal-scepter",
+        "morellonomicon",
+        "oblivion-orb",
+        "mejai-s-soulstealer",
+        "horizon-focus",
+        "cryptbloom",
+        "bandleglass-mirror",
+        "guinsoo-s-rageblade",
+        "enchant-protobelt",
+        "boots-of-mana"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "shimmering-spark",
@@ -2196,7 +4287,12 @@
       "tier": "component",
       "group": "defense",
       "statsSummaryVi": "+50 Máu, hiệu ứng cộng dồn sức mạnh phòng thủ cơ bản",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "dagger",
@@ -2206,7 +4302,24 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+12% Tốc đánh",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "recurve-bow",
+        "hearthbound-axe",
+        "zeal",
+        "kircheis-shard",
+        "phantom-dancer",
+        "wits-end",
+        "navori-quickblades",
+        "stridebreaker",
+        "boots-berserkers",
+        "experimental-hexplate",
+        "stinger"
+      ],
+      "passivesVi": [
+        "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      ]
     },
     {
       "itemId": "tear-of-the-goddess",
@@ -2216,7 +4329,17 @@
       "tier": "component",
       "group": "physical",
       "statsSummaryVi": "+200 Năng lượng",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "whispering-circlet",
+        "archangels-staff",
+        "muramana",
+        "winters-approach"
+      ],
+      "passivesVi": [
+        "Cộng Dồn Năng Lượng: Nhận 4 Năng Lượng tối đa (tối đa 750 Năng Lượng) mỗi khi thi triển kỹ năng và tiêu hao Năng Lượng (kích hoạt tối đa 2 lần mỗi 4 giây)."
+      ]
     },
     {
       "itemId": "ring-of-revelation",
@@ -2226,7 +4349,19 @@
       "tier": "component",
       "group": "magic",
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
-      "enemyThreatSignals": []
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [
+        "sheen",
+        "lost-chapter",
+        "bandleglass-mirror",
+        "goredrinker",
+        "bami-s-cinder",
+        "boots-lucidity"
+      ],
+      "passivesVi": [
+        "Mảnh khởi đầu đặc trưng Tốc Chiến (+10 Điểm hồi kỹ năng), dùng để ghép lên Thủy Kiếm và các trang bị phép."
+      ]
     }
   ],
   "runes": [

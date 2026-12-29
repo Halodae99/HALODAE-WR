@@ -18,6 +18,10 @@ export interface EncyclopediaItem {
   statsSummaryVi: string;
   counterTipVi?: string;
   enemyThreatSignals: ThreatTag[];
+  buildFromIds: string[];
+  buildsIntoIds: string[];
+  combineCost?: number;
+  passivesVi: string[];
 }
 
 export type EncyclopediaRuneTree =
