@@ -15,7 +15,8 @@ import {
 import { buildScoreboardScanResultFromOcr } from './ocr-parser.ts';
 import {
   computeEnemyItemSlotBoxes,
-  matchItemRgbVector,
+  isEmptyItemSlot,
+  matchItemRgbSamples,
   summarizeDetectedEnemyItems,
 } from './item-matcher.ts';
 
@@ -151,14 +152,40 @@ function scanEnemyItemsOnScoreboard(params: {
   tinyCanvas.height = ITEM_GRID_SIZE;
   const ctx = tinyCanvas.getContext('2d', { willReadFrequently: true });
 
+  // Dịch vi mô ±2 pixel quanh tâm ô để chống lệch viền giữa các đời iPad / điện thoại
+  const MICRO_SHIFTS: ReadonlyArray<[number, number]> = [
+    [0, 0],
+    [-0.0018, 0],
+    [0.0018, 0],
+    [0, -0.0024],
+    [0, 0.0024],
+    [-0.0018, -0.0024],
+  ];
+
   const enemyItemRows: ScannedEnemyItemRow[] = [];
   try {
     if (ctx && itemFingerprints.length > 0) {
       for (let r = 0; r < 5; r++) {
         const items: ScannedEnemyItemEntry[] = [];
         for (let s = 0; s < 6; s++) {
-          const rgb = extractSquareBoxRgb8x8(ctx, img, grid[r][s]);
-          const matched = matchItemRgbVector(rgb, itemFingerprints, s);
+          const baseBox = grid[r][s];
+          const centerRgb = extractSquareBoxRgb8x8(ctx, img, baseBox);
+          if (isEmptyItemSlot(centerRgb)) continue;
+
+          const samples: number[][] = [centerRgb];
+          for (let k = 1; k < MICRO_SHIFTS.length; k++) {
+            const [dx, dy] = MICRO_SHIFTS[k];
+            samples.push(
+              extractSquareBoxRgb8x8(ctx, img, {
+                x: Math.max(0, Math.min(1 - baseBox.w, baseBox.x + dx)),
+                y: Math.max(0, Math.min(1 - baseBox.h, baseBox.y + dy)),
+                w: baseBox.w,
+                h: baseBox.h,
+              }),
+            );
+          }
+
+          const matched = matchItemRgbSamples(samples, itemFingerprints, s);
           if (!matched.isEmpty && matched.itemId && matched.nameVi && matched.tier) {
             items.push({
               slotIndex: s,

@@ -116,8 +116,19 @@ function scoreRgbSimilarity(a: number[], b: number[]): number {
   const len = Math.min(a.length, b.length);
   if (len < 12) return 0;
 
-  let sumA = 0;
+  let rawSumA = 0;
   let sumB = 0;
+  for (let i = 0; i < len; i++) {
+    rawSumA += a[i];
+    sumB += b[i];
+  }
+
+  // Bù sáng tự động cho tướng địch đang đứng trong Sương Mù (Fog of War làm mờ tối icon ~35%)
+  const rawMeanA = rawSumA / len;
+  const meanB = sumB / len;
+  const gain = clamp(meanB / Math.max(10, rawMeanA), 0.55, 2.2);
+
+  let sumA = 0;
   let l1Sum = 0;
   let meanRa = 0;
   let meanGa = 0;
@@ -126,19 +137,20 @@ function scoreRgbSimilarity(a: number[], b: number[]): number {
   let meanGb = 0;
   let meanBb = 0;
 
+  const adjA = new Array<number>(len);
   for (let i = 0; i < len; i++) {
-    const va = a[i];
+    const va = Math.min(255, a[i] * gain);
     const vb = b[i];
+    adjA[i] = va;
     sumA += va;
-    sumB += vb;
     l1Sum += Math.abs(va - vb);
   }
 
   const pixels = Math.floor(len / 3);
   for (let p = 0; p < pixels; p++) {
-    meanRa += a[p * 3];
-    meanGa += a[p * 3 + 1];
-    meanBa += a[p * 3 + 2];
+    meanRa += adjA[p * 3];
+    meanGa += adjA[p * 3 + 1];
+    meanBa += adjA[p * 3 + 2];
     meanRb += b[p * 3];
     meanGb += b[p * 3 + 1];
     meanBb += b[p * 3 + 2];
@@ -151,13 +163,13 @@ function scoreRgbSimilarity(a: number[], b: number[]): number {
   meanBb /= pixels;
 
   const avgA = sumA / len;
-  const avgB = sumB / len;
+  const avgB = meanB;
 
   let cov = 0;
   let varA = 0;
   let varB = 0;
   for (let i = 0; i < len; i++) {
-    const da = a[i] - avgA;
+    const da = adjA[i] - avgA;
     const db = b[i] - avgB;
     cov += da * db;
     varA += da * da;
@@ -173,7 +185,7 @@ function scoreRgbSimilarity(a: number[], b: number[]): number {
     3;
   const meanColorScore = clamp((1 - meanColorDiff / 255) * 100, 0, 100);
 
-  return 0.62 * znccScore + 0.28 * rawRgbScore + 0.1 * meanColorScore;
+  return 0.6 * znccScore + 0.3 * rawRgbScore + 0.1 * meanColorScore;
 }
 
 export interface ItemSlotMatchResult {
@@ -186,13 +198,13 @@ export interface ItemSlotMatchResult {
   topCandidates: Array<{ itemId: string; nameVi: string; score: number }>;
 }
 
-export function matchItemRgbVector(
-  sampleRgb: number[],
+export function matchItemRgbSamples(
+  samples: number[][],
   fingerprints: ItemVisualFingerprint[],
   slotIndex: number,
   minConfidence = 54,
 ): ItemSlotMatchResult {
-  if (isEmptyItemSlot(sampleRgb) || fingerprints.length === 0) {
+  if (samples.length === 0 || isEmptyItemSlot(samples[0]) || fingerprints.length === 0) {
     return {
       isEmpty: true,
       itemId: null,
@@ -204,7 +216,11 @@ export function matchItemRgbVector(
   }
 
   const scored = fingerprints.map((fp) => {
-    let score = scoreRgbSimilarity(sampleRgb, fp.rgb8x8);
+    let score = 0;
+    for (const smp of samples) {
+      const s = scoreRgbSimilarity(smp, fp.rgb8x8);
+      if (s > score) score = s;
+    }
     // Quy tắc UI Tốc Chiến (0% AI): Ô thứ 6 (index 5) CHỈ chứa Giày hoặc Phù Phép; ô 0..4 là trang bị thường
     if (slotIndex === 5) {
       if (fp.tier === 'boots') score += 10;
@@ -247,6 +263,15 @@ export function matchItemRgbVector(
     confidence: best.score,
     topCandidates,
   };
+}
+
+export function matchItemRgbVector(
+  sampleRgb: number[],
+  fingerprints: ItemVisualFingerprint[],
+  slotIndex: number,
+  minConfidence = 54,
+): ItemSlotMatchResult {
+  return matchItemRgbSamples([sampleRgb], fingerprints, slotIndex, minConfidence);
 }
 
 export function summarizeDetectedEnemyItems(
