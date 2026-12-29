@@ -2,21 +2,36 @@ import React, { useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Cloud,
   Download,
   ExternalLink,
   KeyRound,
   RefreshCw,
   Upload,
 } from 'lucide-react';
-import { useAppData } from '../../shared/DataContext.tsx';
+import { buildTelemetrySummary } from '../../core/storage/match-history.ts';
+import { GITHUB_TOKEN_STORAGE_KEY, useAppData } from '../../shared/DataContext.tsx';
 
-const TOKEN_STORAGE_KEY = 'halodae_wr_github_pat_local';
+const TOKEN_STORAGE_KEY = GITHUB_TOKEN_STORAGE_KEY;
 const GITHUB_OWNER = 'Halodae99';
 const GITHUB_REPO = 'HALODAE-WR';
 const WORKFLOW_FILE = 'sync-data.yml';
 
 export const SyncCenterPage: React.FC = () => {
-  const { syncStatus, personalLab, exportBackupJson, importBackupJson, reloadData } = useAppData();
+  const {
+    syncStatus,
+    personalLab,
+    telemetryStore,
+    pendingTelemetryCount,
+    telemetrySyncing,
+    lastTelemetrySyncVi,
+    flushTelemetryNow,
+    exportBackupJson,
+    importBackupJson,
+    reloadData,
+  } = useAppData();
+
+  const telemetrySummary = buildTelemetrySummary(telemetryStore);
 
   const [githubToken, setGithubToken] = useState<string>(
     () => window.localStorage.getItem(TOKEN_STORAGE_KEY) ?? '',
@@ -193,22 +208,90 @@ export const SyncCenterPage: React.FC = () => {
         </div>
       )}
 
-      {/* Cấu hình Token cục bộ (tùy chọn) để kích hoạt GitHub Actions 1 chạm ngay trên điện thoại */}
-      <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
-        <div className="flex items-center gap-2 text-sm font-bold text-white">
-          <KeyRound className="h-4 w-4 text-amber-400" />
-          <span>Kết nối 1 chạm nút "Đồng bộ ngay" (Tùy chọn)</span>
+      {/* Cấu hình Token cục bộ (1 lần duy nhất cho iPad/PC: tự gửi Data trận về Antigravity + Đồng bộ ngay) */}
+      <div className="space-y-3 rounded-2xl border border-teal-500/35 bg-[#0d1627] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-white">
+            <Cloud className="h-5 w-5 text-teal-400" />
+            <span>Tự Động Gửi Data iPad & Góp Ý Về Antigravity (Kho Private)</span>
+          </div>
+          <button
+            type="button"
+            disabled={telemetrySyncing || pendingTelemetryCount === 0}
+            onClick={() => void flushTelemetryNow()}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${telemetrySyncing ? 'animate-spin' : ''}`} />
+            <span>
+              {pendingTelemetryCount > 0
+                ? `Đẩy ngay (${pendingTelemetryCount} mục chờ)`
+                : 'Tất cả đã đồng bộ'}
+            </span>
+          </button>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
-          Nếu muốn bấm "Đồng bộ ngay" chạy thẳng GitHub Actions từ điện thoại/máy tính, dán GitHub Fine-grained Token (quyền Actions: Read & Write) vào đây. Token chỉ lưu cục bộ trên trình duyệt của bạn, tuyệt đối không gửi lên kho mã nguồn.
-        </p>
-        <input
-          type="password"
-          value={githubToken}
-          onChange={(e) => handleSaveToken(e.target.value)}
-          placeholder="github_pat_... (không bắt buộc)"
-          className="mt-2.5 w-full max-w-md rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
-        />
+
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-center text-xs">
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
+            <div className="text-[11px] text-slate-400">Trận đã lưu</div>
+            <div className="mt-0.5 text-lg font-extrabold text-white">
+              {telemetrySummary.totalMatches}
+            </div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
+            <div className="text-[11px] text-slate-400">Góp ý cuối trận</div>
+            <div className="mt-0.5 text-lg font-extrabold text-indigo-300">
+              {telemetrySummary.totalFeedbacks}
+            </div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
+            <div className="text-[11px] text-slate-400">Độ chuẩn quét</div>
+            <div className="mt-0.5 text-lg font-extrabold text-emerald-300">
+              {telemetrySummary.estimatedScanAccuracyPercent}%
+            </div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
+            <div className="text-[11px] text-slate-400">Chờ gửi bù</div>
+            <div className="mt-0.5 text-lg font-extrabold text-amber-300">
+              {pendingTelemetryCount}
+            </div>
+          </div>
+        </div>
+
+        {lastTelemetrySyncVi && (
+          <div className="rounded-xl border border-teal-400/30 bg-teal-500/10 px-3 py-2 text-xs text-teal-100">
+            {lastTelemetrySyncVi}
+          </div>
+        )}
+
+        <div className="border-t border-slate-800 pt-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
+            <KeyRound className="h-4 w-4 text-amber-400" />
+            <span>Dán 1 lần duy nhất mã GitHub Token trên iPad / máy tính</span>
+          </div>
+          <p className="mt-1 text-xs text-slate-400">
+            Tạo 1 Fine-grained Token chỉ cấp quyền: <strong>Contents: Read &amp; Write</strong> cho kho riêng tư{' '}
+            <code className="rounded bg-slate-900 px-1 text-teal-300">Halodae99/HALODAE-WR-DATA</code> (và tùy chọn{' '}
+            <strong>Actions: Read &amp; Write</strong> cho <code className="rounded bg-slate-900 px-1 text-amber-200">HALODAE-WR</code>). Dán 1 lần duy nhất vào ô bên dưới — từ đó về sau mọi trận quét &amp; góp ý sẽ <strong>tự động gửi ngầm 24/7</strong> để Antigravity đọc thẳng!
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <input
+              type="password"
+              value={githubToken}
+              onChange={(e) => handleSaveToken(e.target.value)}
+              placeholder="github_pat_... (chỉ lưu cục bộ trong trình duyệt máy này)"
+              className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
+            />
+            <a
+              href="https://github.com/settings/personal-access-tokens/new"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/25"
+            >
+              <span>Tạo Token 30 giây</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Sao lưu & chuyển dữ liệu cá nhân Máy tính <-> Điện thoại (A5) */}

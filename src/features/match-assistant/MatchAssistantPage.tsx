@@ -15,7 +15,19 @@ import {
 import type { ChampionRole, LaneId, ThreatTag } from '../../core/types/index.ts';
 import { isChampionTaken, recommendDraftPicks } from '../../core/draft-engine/index.ts';
 import { recommendInGameCounters } from '../../core/counter-engine/index.ts';
+import { evaluateStaticMatchScorecard } from '../../core/static-scorer/index.ts';
+import { detectDeviceKind } from '../../core/storage/match-history.ts';
 import { searchChampions, searchItems } from '../../core/search/index.ts';
+import type {
+  DevicePresetId,
+  GridCalibration,
+  MatchTelemetryRecord,
+  ScanCorrectionEntry,
+  ScreenshotScanResult,
+} from '../../core/types/scanner.ts';
+import { ScreenshotScannerPanel } from './ScreenshotScannerPanel.tsx';
+import { StaticScorecardView } from './StaticScorecardView.tsx';
+import { PostMatchFeedbackBox } from './PostMatchFeedbackBox.tsx';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import {
@@ -37,9 +49,14 @@ export const MatchAssistantPage: React.FC = () => {
     itemMap,
     activeMatchChampionId,
     setActiveMatchChampionId,
+    telemetryStore,
+    recordMatchTelemetry,
+    recordMatchCorrection,
   } = useAppData();
 
   const [tab, setTab] = useState<AssistantTab>('draft');
+  const [currentMatchId, setCurrentMatchId] = useState<string | undefined>(undefined);
+  const [activePresetId, setActivePresetId] = useState<DevicePresetId>('ipad_landscape');
 
   // === TRẠNG THÁI CẤM / CHỌN ===
   const [userLane, setUserLane] = useState<LaneId>('mid');
@@ -76,6 +93,100 @@ export const MatchAssistantPage: React.FC = () => {
   const activeChampion = activeMatchChampionId
     ? championMap.get(activeMatchChampionId) ?? null
     : null;
+
+  const staticScorecard = useMemo(() => {
+    if (!dictionary || !metaCn || !builds) return null;
+    const fullAllies =
+      activeMatchChampionId && !allyIds.includes(activeMatchChampionId) && allyIds.length < 5
+        ? [activeMatchChampionId, ...allyIds]
+        : allyIds;
+    return evaluateStaticMatchScorecard({
+      allyChampionIds: fullAllies,
+      enemyChampionIds: enemyIds,
+      champions: dictionary.champions,
+      metaCn,
+      builds,
+      rankTier: 'diamond_plus',
+    });
+  }, [dictionary, metaCn, builds, allyIds, enemyIds, activeMatchChampionId]);
+
+  const handleScanApplied = ({
+    result,
+    calibration,
+  }: {
+    result: ScreenshotScanResult;
+    calibration: GridCalibration;
+  }) => {
+    setActivePresetId(calibration.presetId);
+    const scannedAllies =
+      result.screenMode === 'champ_select'
+        ? result.allyChampionIds.slice(0, 4)
+        : result.allyChampionIds.slice(0, 5);
+    const scannedEnemies = result.enemyChampionIds.slice(0, 5);
+    setAllyIds(scannedAllies);
+    setEnemyIds(scannedEnemies);
+
+    if (result.screenMode === 'scoreboard' && result.allyChampionIds[0]) {
+      setActiveMatchChampionId(result.allyChampionIds[0]);
+    }
+
+    if (dictionary && metaCn && builds) {
+      const card = evaluateStaticMatchScorecard({
+        allyChampionIds: result.allyChampionIds,
+        enemyChampionIds: scannedEnemies,
+        champions: dictionary.champions,
+        metaCn,
+        builds,
+      });
+
+      if (card.inferredEnemyThreats.length > 0) {
+        setSelectedThreats((prev) =>
+          Array.from(new Set([...prev, ...card.inferredEnemyThreats])),
+        );
+      }
+
+      const nowIso = new Date().toISOString();
+      const matchId = `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setCurrentMatchId(matchId);
+
+      const record: MatchTelemetryRecord = {
+        id: matchId,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        patch: dictionary.patch,
+        testerName: telemetryStore.testerName || 'HaloDae',
+        deviceKind: detectDeviceKind(navigator.userAgent, navigator.maxTouchPoints ?? 0),
+        screenResolution: `${window.screen.width}x${window.screen.height}`,
+        screenMode: result.screenMode,
+        calibration,
+        userLane,
+        userChampionId: activeMatchChampionId ?? result.allyChampionIds[0] ?? null,
+        rawScannedAllyIds: result.allyChampionIds,
+        rawScannedEnemyIds: scannedEnemies,
+        allyChampionIds: result.allyChampionIds,
+        enemyChampionIds: scannedEnemies,
+        enemyItemIds,
+        scanCorrections: [],
+        averageScanConfidence: result.averageConfidence,
+        scorecard: card,
+        matchOutcome: 'unknown',
+        syncState: 'pending',
+      };
+      recordMatchTelemetry(record);
+    }
+  };
+
+  const handleSlotManualCorrected = (
+    correction: ScanCorrectionEntry,
+    nextAllyIds: string[],
+    nextEnemyIds: string[],
+  ) => {
+    setAllyIds(nextAllyIds);
+    setEnemyIds(nextEnemyIds);
+    if (currentMatchId) {
+      recordMatchCorrection(currentMatchId, correction);
+    }
+  };
 
   const counterResult = useMemo(() => {
     if (!dictionary) return null;
@@ -188,6 +299,22 @@ export const MatchAssistantPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Khung Quét Ảnh Không AI (iPad / PC) + Bảng Chấm Điểm Tĩnh 5 Trục */}
+      <ScreenshotScannerPanel
+        onScanApplied={handleScanApplied}
+        onSlotManualCorrected={handleSlotManualCorrected}
+      />
+
+      {staticScorecard && (allyIds.length > 0 || enemyIds.length > 0) && (
+        <StaticScorecardView
+          scorecard={staticScorecard}
+          onApplyThreatsToCounter={(threats) => {
+            setSelectedThreats((prev) => Array.from(new Set([...prev, ...threats])));
+            setTab('ingame');
+          }}
+        />
+      )}
 
       {/* ========================================================= */}
       {/* TAB 1: CẤM / CHỌN                                         */}
@@ -769,6 +896,12 @@ export const MatchAssistantPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Ô Gửi Đóng Góp Ý Kiến Cuối Trận (Hỗ trợ đa thiết bị & tự gửi Antigravity) */}
+      <PostMatchFeedbackBox
+        currentMatchId={currentMatchId}
+        presetId={activePresetId}
+      />
 
       {/* Modal chọn tướng siêu tốc (chống chọn trùng C1) */}
       {pickerTarget && (

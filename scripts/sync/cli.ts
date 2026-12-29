@@ -15,7 +15,9 @@ import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
 import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
 import { fetchWrMetaBuilds } from './adapters/wrmeta-adapter.ts';
 import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
+import type { VisualFingerprintsData } from '../../src/core/types/scanner.ts';
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
+import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -81,6 +83,15 @@ async function main(): Promise<void> {
     );
   }
 
+  const prevFingerprints = await readJsonSafe<VisualFingerprintsData>(
+    'visual-fingerprints.json',
+  );
+  const fingerprints = await buildChampionVisualFingerprints({
+    champions: result.dictionary.champions,
+    patch: result.syncStatus.patch,
+    previous: prevFingerprints,
+  });
+
   await Promise.all([
     writeJson('dictionary.json', result.dictionary),
     writeJson('meta-cn.json', result.metaCn),
@@ -88,11 +99,13 @@ async function main(): Promise<void> {
     writeJson('mechanics-wiki.json', result.mechanics),
     writeJson('quick-guides.json', result.quickGuides),
     writeJson('sync-status.json', result.syncStatus),
+    writeJson('visual-fingerprints.json', fingerprints),
   ]);
 
   console.log('[HALODAE WR] Đồng bộ hoàn tất!');
   console.log(`- Phiên bản: ${result.syncStatus.patch}`);
   console.log(`- Tổng số tướng: ${result.dictionary.champions.length}`);
+  console.log(`- Dấu vân tay hình ảnh (không AI): ${fingerprints.champions.length} tướng`);
   console.log(`- Tổng số dòng thống kê rank CN: ${result.metaCn.rows.length}`);
   console.log(`- WRChina / CN: ${result.syncStatus.sources.cn.status} — ${result.syncStatus.sources.cn.messageVi}`);
   console.log(`- WR-Meta: ${result.syncStatus.sources.wrmeta.status} — ${result.syncStatus.sources.wrmeta.messageVi}`);

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {
   BuildsWrMetaData,
   Champion,
@@ -14,6 +14,13 @@ import type {
   SummonerSpell,
   SyncStatusData,
 } from '../core/types/index.ts';
+import type {
+  GridCalibration,
+  MatchTelemetryRecord,
+  PostMatchFeedback,
+  ScanCorrectionEntry,
+  VisualFingerprintsData,
+} from '../core/types/scanner.ts';
 import {
   deletePlaybook,
   exportPersonalBackup,
@@ -24,6 +31,21 @@ import {
   savePlaybook,
   type ImportResult,
 } from '../core/storage/index.ts';
+import {
+  applyMatchCorrection,
+  loadTelemetryStore,
+  saveDeviceCalibration,
+  saveTesterName,
+  submitPostMatchFeedback,
+  upsertMatchTelemetry,
+  type TelemetryStoreState,
+} from '../core/storage/match-history.ts';
+import {
+  flushPendingTelemetryToGitHub,
+  type TelemetrySyncSummary,
+} from '../core/storage/github-telemetry-sync.ts';
+
+export const GITHUB_TOKEN_STORAGE_KEY = 'halodae_wr_github_pat_local';
 
 export interface AppDataContextValue {
   loading: boolean;
@@ -34,11 +56,16 @@ export interface AppDataContextValue {
   mechanics: MechanicsWikiData | null;
   quickGuides: QuickGuidesData | null;
   syncStatus: SyncStatusData | null;
+  visualFingerprints: VisualFingerprintsData | null;
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
   runeMap: Map<string, Rune>;
   spellMap: Map<string, SummonerSpell>;
   personalLab: PersonalLabState;
+  telemetryStore: TelemetryStoreState;
+  pendingTelemetryCount: number;
+  telemetrySyncing: boolean;
+  lastTelemetrySyncVi: string | null;
   activeMatchChampionId: string | null;
   setActiveMatchChampionId: (id: string | null) => void;
   upsertPlaybook: (pb: PersonalPlaybook) => void;
@@ -47,6 +74,14 @@ export interface AppDataContextValue {
   restoreOriginalGuide: (championId: string) => void;
   exportBackupJson: () => string;
   importBackupJson: (raw: string) => ImportResult;
+  updateTesterName: (name: string) => void;
+  saveCalibration: (cal: GridCalibration) => void;
+  recordMatchTelemetry: (record: MatchTelemetryRecord) => void;
+  recordMatchCorrection: (matchId: string, correction: ScanCorrectionEntry) => void;
+  sendPostMatchFeedback: (
+    input: Omit<PostMatchFeedback, 'id' | 'submittedAt' | 'syncState'>,
+  ) => { ok: boolean; errorVi?: string; feedback?: PostMatchFeedback };
+  flushTelemetryNow: () => Promise<TelemetrySyncSummary>;
   reloadData: () => Promise<void>;
 }
 
@@ -61,9 +96,15 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [mechanics, setMechanics] = useState<MechanicsWikiData | null>(null);
   const [quickGuides, setQuickGuides] = useState<QuickGuidesData | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatusData | null>(null);
+  const [visualFingerprints, setVisualFingerprints] = useState<VisualFingerprintsData | null>(null);
   const [personalLab, setPersonalLab] = useState<PersonalLabState>(() =>
     loadPersonalLab(window.localStorage),
   );
+  const [telemetryStore, setTelemetryStore] = useState<TelemetryStoreState>(() =>
+    loadTelemetryStore(window.localStorage),
+  );
+  const [telemetrySyncing, setTelemetrySyncing] = useState(false);
+  const [lastTelemetrySyncVi, setLastTelemetrySyncVi] = useState<string | null>(null);
   const [activeMatchChampionId, setActiveMatchChampionId] = useState<string | null>(null);
 
   const reloadData = async () => {
@@ -72,13 +113,16 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const base = import.meta.env.BASE_URL;
     const cacheBust = `?t=${Date.now()}`;
     try {
-      const [dict, meta, blds, mech, guides, status] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`).then((r) => r.json() as Promise<BuildsWrMetaData>),
         fetch(`${base}data/mechanics-wiki.json${cacheBust}`).then((r) => r.json() as Promise<MechanicsWikiData>),
         fetch(`${base}data/quick-guides.json${cacheBust}`).then((r) => r.json() as Promise<QuickGuidesData>),
         fetch(`${base}data/sync-status.json${cacheBust}`).then((r) => r.json() as Promise<SyncStatusData>),
+        fetch(`${base}data/visual-fingerprints.json${cacheBust}`)
+          .then((r) => (r.ok ? (r.json() as Promise<VisualFingerprintsData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -86,6 +130,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setMechanics(mech);
       setQuickGuides(guides);
       setSyncStatus(status);
+      setVisualFingerprints(fps);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -95,9 +140,42 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   };
 
+  const flushTelemetryNow = useCallback(async (): Promise<TelemetrySyncSummary> => {
+    const token = window.localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) ?? '';
+    if (!token.trim()) {
+      return { pushedMatches: 0, pushedFeedbacks: 0, failedCount: 0, skippedNoToken: true };
+    }
+    setTelemetrySyncing(true);
+    try {
+      const res = await flushPendingTelemetryToGitHub({
+        storage: window.localStorage,
+        token,
+      });
+      setTelemetryStore(loadTelemetryStore(window.localStorage));
+      if (res.pushedMatches > 0 || res.pushedFeedbacks > 0) {
+        setLastTelemetrySyncVi(
+          `Đã tự động gửi ${res.pushedMatches} trận & ${res.pushedFeedbacks} góp ý về kho riêng tư Antigravity.`,
+        );
+      } else if (res.failedCount > 0) {
+        setLastTelemetrySyncVi(
+          `Tạm chưa gửi được ${res.failedCount} mục (sẽ tự gửi bù khi có mạng/Token hợp lệ).`,
+        );
+      }
+      return res;
+    } finally {
+      setTelemetrySyncing(false);
+    }
+  }, []);
+
   useEffect(() => {
     void reloadData();
-  }, []);
+    void flushTelemetryNow();
+    const onOnline = () => {
+      void flushTelemetryNow();
+    };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [flushTelemetryNow]);
 
   const championMap = useMemo(
     () => new Map((dictionary?.champions ?? []).map((c) => [c.id, c])),
@@ -116,6 +194,12 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [dictionary],
   );
 
+  const pendingTelemetryCount = useMemo(() => {
+    const pm = telemetryStore.matches.filter((m) => m.syncState !== 'synced').length;
+    const pf = telemetryStore.feedbacks.filter((f) => f.syncState !== 'synced').length;
+    return pm + pf;
+  }, [telemetryStore]);
+
   const value: AppDataContextValue = {
     loading,
     errorVi,
@@ -125,11 +209,16 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     mechanics,
     quickGuides,
     syncStatus,
+    visualFingerprints,
     championMap,
     itemMap,
     runeMap,
     spellMap,
     personalLab,
+    telemetryStore,
+    pendingTelemetryCount,
+    telemetrySyncing,
+    lastTelemetrySyncVi,
     activeMatchChampionId,
     setActiveMatchChampionId,
     upsertPlaybook: (pb) => setPersonalLab(savePlaybook(window.localStorage, pb)),
@@ -145,6 +234,28 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       }
       return res;
     },
+    updateTesterName: (name) =>
+      setTelemetryStore(saveTesterName(window.localStorage, name)),
+    saveCalibration: (cal) =>
+      setTelemetryStore(saveDeviceCalibration(window.localStorage, cal)),
+    recordMatchTelemetry: (record) => {
+      setTelemetryStore(upsertMatchTelemetry(window.localStorage, record));
+      void flushTelemetryNow();
+    },
+    recordMatchCorrection: (matchId, correction) => {
+      applyMatchCorrection(window.localStorage, matchId, correction);
+      setTelemetryStore(loadTelemetryStore(window.localStorage));
+      void flushTelemetryNow();
+    },
+    sendPostMatchFeedback: (input) => {
+      const res = submitPostMatchFeedback(window.localStorage, input);
+      if (res.ok) {
+        setTelemetryStore(loadTelemetryStore(window.localStorage));
+        void flushTelemetryNow();
+      }
+      return res;
+    },
+    flushTelemetryNow,
     reloadData,
   };
 

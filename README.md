@@ -43,7 +43,8 @@ Dự án được xây dựng chuẩn **Spec-Driven Development** (không Vibe C
 - **Bước 6 — ANALYZE:** [docs/tasks/001-foundation-analyze.md](docs/tasks/001-foundation-analyze.md) *(0 sai lệch ✓)*
 - **Bước 7 — TEST LOCK:** [docs/tasks/001-test-lock-manifest.md](docs/tasks/001-test-lock-manifest.md) *(32/32 test khóa SHA-256 ✓)*
 - **Bước 8 — IMPLEMENT:** Hoàn tất lõi nghiệp vụ + 3 bộ đồng bộ sống + giao diện PWA PC & Mobile ✓
-- **Bước 9 — CONVERGE:** [docs/tasks/001-foundation-converge.md](docs/tasks/001-foundation-converge.md) *(Khớp 100% Spec ✓)*
+- **Bước 9 — CONVERGE (Đợt 1):** [docs/tasks/001-foundation-converge.md](docs/tasks/001-foundation-converge.md) *(Khớp 100% Spec 001 ✓)*
+- **Tính năng 002 — Quét Ảnh Cục Bộ iPad (0% AI), Chấm Điểm Tĩnh 5 Trục, Tự Gửi Data Private Về Antigravity & Góp Ý Cuối Trận:** [docs/specs/002-screenshot-vision-spec.md](docs/specs/002-screenshot-vision-spec.md) · [docs/tasks/002-screenshot-vision-converge.md](docs/tasks/002-screenshot-vision-converge.md) *(47/47 test khóa SHA-256 XANH ✓)*
 
 ---
 
