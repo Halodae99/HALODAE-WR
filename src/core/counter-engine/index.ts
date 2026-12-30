@@ -157,8 +157,14 @@ export function recommendInGameCounters(
   );
   const primaryClass = isUnscoped ? undefined : targetClasses[0];
 
-  const completedItems = items.filter((i) => i.category === 'completed');
-  const enchantItems = items.filter((i) => i.category === 'enchant');
+  // Spec 012 (H3): Khi chạy trên dữ liệu thật (có iconUrl), tự chặn mọi món thiếu iconUrl hợp lệ
+  const hasRealIcons = items.some((i) => /^https?:\/\//.test(i.iconUrl ?? ''));
+  const eligibleItems = hasRealIcons
+    ? items.filter((i) => /^https?:\/\//.test(i.iconUrl ?? ''))
+    : items;
+
+  const completedItems = eligibleItems.filter((i) => i.category === 'completed');
+  const enchantItems = eligibleItems.filter((i) => i.category === 'enchant');
 
   const recommendedItems = completedItems
     .filter((item) => item.forClasses.some((c) => targetClasses.includes(c)))

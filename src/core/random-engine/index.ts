@@ -160,14 +160,20 @@ export function rollRandomBuild(params: {
     secondaryRune = pickRandom(secondaryPool, rng);
   }
 
+  // Spec 012 (H3): Khi chạy trên dữ liệu thật (có iconUrl), chỉ quay trong nhóm đồ có ảnh thật hợp lệ
+  const hasRealIcons = dictionary.items.some((i) => /^https?:\/\//.test(i.iconUrl ?? ''));
+  const eligibleItems = hasRealIcons
+    ? dictionary.items.filter((i) => /^https?:\/\//.test(i.iconUrl ?? ''))
+    : dictionary.items;
+
   // 5. Boots & Enchant
-  const bootsPool = dictionary.items.filter((i) => i.category === 'boots');
-  const enchantPool = dictionary.items.filter((i) => i.category === 'enchant');
+  const bootsPool = eligibleItems.filter((i) => i.category === 'boots');
+  const enchantPool = eligibleItems.filter((i) => i.category === 'enchant');
   const boots = locks.boots && previous ? previous.boots : pickRandom(bootsPool, rng);
   const enchant = locks.enchant && previous ? previous.enchant : pickRandom(enchantPool, rng);
 
   // 6. 5 Completed Items (respect locks + uniquePassiveGroups + mana check in playable mode)
-  const completedPool = dictionary.items.filter((i) => i.category === 'completed');
+  const completedPool = eligibleItems.filter((i) => i.category === 'completed');
   const itemSlotsLock = locks.itemSlots ?? [false, false, false, false, false];
   const resultItems: (Item | null)[] = [null, null, null, null, null];
   const usedIds = new Set<string>();

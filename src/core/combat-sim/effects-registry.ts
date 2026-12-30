@@ -28,6 +28,10 @@ export interface PassiveFlags {
   hasGargoyleEnchant: boolean; // Phù Phép Thú Tượng: khi máu < 50% tạo lá chắn lớn theo máu tối đa
   hasPlatedSteelcaps: boolean; // Giày Thép Gai: giảm 12% sát thương đòn đánh tay nhận vào
   hasMercuryTreads: boolean; // Giày Thủy Ngân: giảm 12% ST phép nhận vào & giảm 35% thời gian CC cứng
+  // Trang bị Xếp Hạng bản 7.0–7.2 (Spec 012 — H5)
+  hasBansheeVeil: boolean; // Dây Chuyền Chữ Thập: Khiên Phép Vô Hình chặn kỹ năng đầu + hồi máu
+  hasKaenicRookern: boolean; // Vòng Sắt Cổ Tự: Khiên Phép 15% máu tối đa khởi giao tranh
+  hasSearingCrown: boolean; // Áo Choàng Nhật Thực: Đốt % máu tối đa ST phép quanh thân
 }
 
 export const GRIEVOUS_WOUNDS_ITEMS = new Set([
@@ -153,11 +157,15 @@ export function extractPassiveFlags(itemIds: string[]): PassiveFlags {
     hasCollector: set.has('the-collector'),
     hasSunderedSky: set.has('sundered-sky'),
     hasHeartsteel: set.has('heartsteel'),
-    hasSunfireBurn: set.has('sunfire-aegis') || set.has('searing-crown'),
+    hasSunfireBurn:
+      set.has('sunfire-aegis') || set.has('hollow-radiance') || set.has('searing-crown'),
     hasDivineSunderer: set.has('divine-sunderer'),
     hasGargoyleEnchant: itemIds.some((id) => GARGOYLE_ENCHANT_ITEMS.has(id)),
     hasPlatedSteelcaps: set.has('boots-plated-steelcaps'),
     hasMercuryTreads: itemIds.some((id) => MERCURY_TREADS_ITEMS.has(id)),
+    hasBansheeVeil: set.has('banshee-s-veil'),
+    hasKaenicRookern: set.has('kaenic-rookern'),
+    hasSearingCrown: set.has('searing-crown'),
   };
 }
 
@@ -192,6 +200,9 @@ export function describeActiveEffectsVi(
   if (flags.hasGargoyleEnchant) out.push('Thú Tượng Thạch Giáp (Khiên lớn)');
   if (flags.hasPlatedSteelcaps) out.push('Giày Thép Gai (-12% ST đánh tay)');
   if (flags.hasMercuryTreads) out.push('Giày Thủy Ngân (-12% ST phép & -35% CC)');
+  if (flags.hasBansheeVeil) out.push('Dây Chuyền Chữ Thập (Khiên Phép Vô Hình)');
+  if (flags.hasKaenicRookern) out.push('Vòng Sắt Cổ Tự (Khiên Phép 15% Máu)');
+  if (flags.hasSearingCrown) out.push('Áo Choàng Nhật Thực (Đốt % Máu)');
   if (keystoneId && KEYSTONE_LABEL_VI[keystoneId]) {
     out.push(`Ngọc: ${KEYSTONE_LABEL_VI[keystoneId]}`);
   }

@@ -351,16 +351,17 @@ export const WR_ITEMS_VI: Item[] = [
     counterTipVi: 'Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu.',
   },
   {
-    id: 'crown-shattered-queen',
-    enSlug: 'crown-of-the-shattered-queen',
-    nameVi: 'Vương Miện Hậu Vương Tan Vỡ',
+    id: 'banshee-s-veil',
+    enSlug: 'banshees-veil',
+    nameVi: 'Dây Chuyền Chữ Thập',
     cost: 3000,
     category: 'completed',
     forClasses: ['magic'],
-    uniquePassiveGroups: ['safeguard'],
-    statsSummaryVi: '+60 SMPT, +200 Năng lượng, +20 Điểm hồi kỹ năng, Khiên chặn kỹ năng & giảm mạnh sốc sát thương',
-    counterThreats: ['heavy_burst', 'heavy_cc'],
-    counterTipVi: 'Lớp giáp chống sốc cực mạnh giúp Pháp sư không bị bốc hơi khi bị sát thủ bắt lẻ.',
+    uniquePassiveGroups: ['annul'],
+    statsSummaryVi: '+105 SMPT, +40 Kháng phép, Khiên Phép chặn 1 kỹ năng địch & hồi máu khi vỡ khiên',
+    counterThreats: ['heavy_burst', 'heavy_cc', 'heavy_mr'],
+    enemyThreatSignals: ['heavy_mr', 'heavy_burst'],
+    counterTipVi: 'Lớp Khiên Phép Vô Hình cực mạnh giúp Pháp sư chống bắt lẻ, chặn kỹ năng mở giao tranh & sốc phép.',
   },
   {
     id: 'rabadon-deathcap',
@@ -398,15 +399,17 @@ export const WR_ITEMS_VI: Item[] = [
     counterThreats: [],
   },
   {
-    id: 'blackfire-torch',
-    enSlug: 'blackfire-torch',
-    nameVi: 'Đuốc Lửa Đen',
+    id: 'sundered-sky',
+    enSlug: 'sundered-sky',
+    nameVi: 'Giáo Thiên Ly',
     cost: 3000,
     category: 'completed',
-    forClasses: ['magic'],
-    uniquePassiveGroups: ['blackfire'],
-    statsSummaryVi: '+80 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Thiêu đốt diện rộng & tăng SMPT',
-    counterThreats: ['heavy_hp'],
+    forClasses: ['physical'],
+    uniquePassiveGroups: ['lightshield_strike'],
+    statsSummaryVi: '+300 Máu, +40 SMCK, +15 Điểm hồi kỹ năng, Đòn đánh đầu lên mỗi địch tự chí mạng & hồi máu',
+    counterThreats: ['heavy_hp', 'heavy_burst'],
+    enemyThreatSignals: ['heavy_heal', 'heavy_hp'],
+    counterTipVi: 'Cực khỏe cho Đấu sĩ giao tranh dài nhờ đòn đánh đầu tự chí mạng kèm hồi phục theo máu đã mất.',
   },
   {
     id: 'lich-bane',
@@ -557,16 +560,43 @@ export const WR_ITEMS_VI: Item[] = [
     enemyThreatSignals: ['heavy_hp'],
   },
   {
-    id: 'spirit-visage',
-    enSlug: 'spirit-visage',
-    nameVi: 'Giáp Tâm Linh',
+    id: 'kaenic-rookern',
+    enSlug: 'kaenic-rookern',
+    nameVi: 'Vòng Sắt Cổ Tự',
     cost: 2800,
     category: 'completed',
     forClasses: ['tank'],
-    uniquePassiveGroups: ['blessed'],
-    statsSummaryVi: '+350 Máu, +50 Kháng phép, +20 Điểm hồi kỹ năng, Tăng 30% mọi hồi máu & lá chắn',
-    counterThreats: ['heavy_burst'],
-    enemyThreatSignals: ['heavy_heal', 'heavy_mr'],
+    uniquePassiveGroups: ['magebane'],
+    statsSummaryVi: '+350 Máu, +80 Kháng phép, Tạo lớp Khiên Phép dày hấp thụ sát thương phép',
+    counterThreats: ['heavy_mr', 'heavy_burst'],
+    enemyThreatSignals: ['heavy_mr', 'heavy_hp'],
+    counterTipVi: 'Lớp Khiên Phép & +80 Kháng phép khắc chế triệt để đội hình 2–3 Pháp sư sốc sát thương phép.',
+  },
+  {
+    id: 'hollow-radiance',
+    enSlug: 'hollow-radiance',
+    nameVi: 'Áo Choàng Hắc Quang',
+    cost: 2800,
+    category: 'completed',
+    forClasses: ['tank'],
+    uniquePassiveGroups: ['immolate'],
+    statsSummaryVi: '+400 Máu, +40 Kháng phép, Thiêu đốt phép diện rộng xung quanh bản thân',
+    counterThreats: ['heavy_mr', 'heavy_hp'],
+    enemyThreatSignals: ['heavy_mr', 'heavy_hp'],
+    counterTipVi: 'Vừa chống phép vừa đẩy lính và gây sát thương đốt phép diện rộng ổn định trong giao tranh.',
+  },
+  {
+    id: 'searing-crown',
+    enSlug: 'searing-crown',
+    nameVi: 'Áo Choàng Nhật Thực',
+    cost: 2700,
+    category: 'completed',
+    forClasses: ['tank'],
+    uniquePassiveGroups: ['fiery_touch'],
+    statsSummaryVi: '+250 Máu, +50 Giáp, +30 Kháng phép, Đốt sát thương phép theo % máu tối đa địch',
+    counterThreats: ['heavy_hp', 'heavy_armor', 'heavy_mr'],
+    enemyThreatSignals: ['heavy_armor', 'heavy_hp', 'heavy_mr'],
+    counterTipVi: 'Bổ sung đồng đều cả Giáp lẫn Kháng phép kèm sát thương đốt % máu cực mạnh vào tuyến đầu địch.',
   },
   {
     id: 'warmogs-armor',
@@ -757,18 +787,27 @@ export const WR_ITEMS_VI: Item[] = [
     statsSummaryVi: 'Lướt nhanh về phía trước và bắn tên lửa mở góc bắt chủ lực',
     counterThreats: ['heavy_armor', 'heavy_mr'],
   },
-  {
-    id: 'enchant-repulsor',
-    enSlug: 'repulsor-enchant',
-    nameVi: 'Phù Phép: Đẩy Lùi',
-    cost: 500,
-    category: 'enchant',
-    forClasses: ['support', 'magic', 'physical'],
-    uniquePassiveGroups: ['enchant'],
-    statsSummaryVi: 'Đẩy văng kẻ địch áp sát xung quanh ra xa và ngắt chiêu lao vào',
-    counterThreats: ['heavy_burst', 'heavy_cc'],
-  },
 ];
+
+/** Bảng ánh xạ chuẩn các trang bị cũ đã bị Riot gỡ khỏi Xếp Hạng sang món thay thế hiện hành (Spec 012) */
+export const REMOVED_ITEM_REPLACEMENTS: Record<string, string> = {
+  'crown-shattered-queen': 'banshee-s-veil',
+  'spirit-visage': 'kaenic-rookern',
+  'enchant-repulsor': 'enchant-gargoyle',
+  'blackfire-torch': 'liandrys-torment',
+};
+
+export function sanitizeItemIdList(ids: string[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of ids) {
+    const mapped = REMOVED_ITEM_REPLACEMENTS[raw] ?? raw;
+    if (!mapped || seen.has(mapped)) continue;
+    seen.add(mapped);
+    out.push(mapped);
+  }
+  return out;
+}
 
 export const WR_RUNES_VI: Rune[] = [
   // Keystones

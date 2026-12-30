@@ -36,6 +36,10 @@ import {
 } from './normalizer/skill-icons-builder.ts';
 import { buildGameEncyclopedia } from './normalizer/encyclopedia-builder.ts';
 import { buildRuneSpellFingerprints } from './normalizer/rune-spell-fingerprint-builder.ts';
+import {
+  REMOVED_ITEM_REPLACEMENTS,
+  sanitizeItemIdList,
+} from './normalizer/catalog-vi.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -159,13 +163,30 @@ async function main(): Promise<void> {
     itemFingerprints: itemFpRes.itemFingerprints,
   });
 
-  // Gắn iconUrl trang bị, bảng ngọc & phép bổ trợ chính hãng vào dictionary
+  // Gắn iconUrl chính hãng & lọc chặt: 100% trang bị trong dictionary.items phải tồn tại ở Xếp Hạng (game-encyclopedia.json) và có iconUrl hợp lệ (Spec 012 — H1)
+  const rankedEncIds = new Set(
+    encyclopedia.items
+      .filter((it) => Array.isArray(it.gameModes) && it.gameModes.includes('ranked'))
+      .map((it) => it.itemId),
+  );
+  const encIconById = new Map(
+    encyclopedia.items.map((it) => [it.itemId, it.iconUrl]),
+  );
+
   result.dictionary = {
     ...result.dictionary,
-    items: result.dictionary.items.map((it) => ({
-      ...it,
-      iconUrl: itemFpRes.iconUrlByItemId[it.id] ?? it.iconUrl,
-    })),
+    items: result.dictionary.items
+      .map((it) => ({
+        ...it,
+        iconUrl:
+          itemFpRes.iconUrlByItemId[it.id] ?? encIconById.get(it.id) ?? it.iconUrl,
+      }))
+      .filter(
+        (it) =>
+          rankedEncIds.has(it.id) &&
+          typeof it.iconUrl === 'string' &&
+          /^https?:\/\//.test(it.iconUrl),
+      ),
     runes: result.dictionary.runes.map((r) => ({
       ...r,
       iconUrl: runeIconById[r.id] ?? r.iconUrl,
@@ -175,6 +196,19 @@ async function main(): Promise<void> {
       iconUrl: spellIconById[s.id] ?? s.iconUrl,
     })),
   };
+
+  // Ánh xạ sạch mọi món đã bị Riot xóa khỏi builds-wrmeta.json (Spec 012 — H2)
+  const cleanedBuilds: BuildsWrMetaData['builds'] = {};
+  for (const [cid, b] of Object.entries(result.builds.builds)) {
+    cleanedBuilds[cid] = {
+      ...b,
+      coreItemIds: sanitizeItemIdList(b.coreItemIds ?? []),
+      situationalItemIds: sanitizeItemIdList(b.situationalItemIds ?? []),
+      bootId: REMOVED_ITEM_REPLACEMENTS[b.bootId] ?? b.bootId,
+      enchantId: REMOVED_ITEM_REPLACEMENTS[b.enchantId] ?? b.enchantId,
+    };
+  }
+  result.builds = { ...result.builds, builds: cleanedBuilds };
 
   const prevRuneSpellFps = await readJsonSafe<RuneSpellFingerprintsData>(
     'rune-spell-fingerprints.json',

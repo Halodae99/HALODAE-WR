@@ -6,9 +6,11 @@ import type {
   WrMetaBuild,
 } from '../../../src/core/types/index.ts';
 import {
+  REMOVED_ITEM_REPLACEMENTS,
   matchItemByEnglishName,
   matchRuneByEnglishName,
   matchSpellByEnglishName,
+  sanitizeItemIdList,
 } from '../normalizer/catalog-vi.ts';
 
 const UA = 'Mozilla/5.0 (compatible; HalodaeWR/1.0; +https://github.com/Halodae99)';
@@ -58,7 +60,7 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
       championId: champ.id,
       lane,
       coreItemIds: ['ludens-echo', 'rabadon-deathcap', 'infinity-orb'],
-      situationalItemIds: ['morellonomicon', 'crown-shattered-queen', 'oceanids-trident'],
+      situationalItemIds: ['morellonomicon', 'banshee-s-veil', 'oceanids-trident'],
       bootId: 'boots-of-mana',
       enchantId: 'enchant-stasis',
       keystoneId: role === 'support' ? 'aery' : 'electrocute',
@@ -412,6 +414,11 @@ export async function fetchWrMetaBuilds(
     // A5 & M2: Giữ TẤT CẢ các kèo thật — bỏ giới hạn cắt .slice(0, 6)!
     b.strongAgainstIds = Array.from(sSet);
     b.weakAgainstIds = Array.from(wSet);
+    // Spec 012 (H2): Ánh xạ sạch mọi đồ đã bị Riot xóa sang món thay thế bản 7.0–7.2
+    b.coreItemIds = sanitizeItemIdList(b.coreItemIds ?? []);
+    b.situationalItemIds = sanitizeItemIdList(b.situationalItemIds ?? []);
+    b.bootId = REMOVED_ITEM_REPLACEMENTS[b.bootId] ?? b.bootId;
+    b.enchantId = REMOVED_ITEM_REPLACEMENTS[b.enchantId] ?? b.enchantId;
   }
 
   return {

@@ -26,25 +26,27 @@ const THREAT_COUNTER_ITEM_IDS: Record<ThreatTag, string[]> = {
   heavy_heal: ['mortal-reminder', 'chempunk-chainsword', 'morellonomicon', 'thornmail'],
   heavy_shield: ['serpents-fang', 'oceanids-trident'],
   heavy_mr: [
+    'kaenic-rookern',
     'force-of-nature',
     'maw-of-malmortius',
-    'spirit-visage',
+    'banshee-s-veil',
+    'hollow-radiance',
     'wits-end',
-    'crown-shattered-queen',
     'amaranths-twinguard',
     'enchant-stasis',
   ],
-  heavy_armor: ['black-cleaver', 'mortal-reminder', 'seryldas-grudge', 'void-staff'],
-  heavy_hp: ['blade-ruined-king', 'liandrys-torment', 'divine-sunderer', 'mortal-reminder'],
+  heavy_armor: ['black-cleaver', 'mortal-reminder', 'serylda-grudge', 'void-staff'],
+  heavy_hp: ['blade-of-the-ruined-king', 'liandrys-torment', 'divine-sunderer', 'searing-crown', 'sundered-sky'],
   heavy_burst: [
     'guardian-angel',
     'enchant-stasis',
+    'banshee-s-veil',
     'steraks-gage',
-    'crown-shattered-queen',
     'immortal-shieldbow',
     'deaths-dance',
+    'kaenic-rookern',
   ],
-  heavy_cc: ['enchant-quicksilver', 'edge-of-night', 'crown-shattered-queen', 'steraks-gage'],
+  heavy_cc: ['enchant-quicksilver', 'banshee-s-veil', 'edge-of-night', 'steraks-gage'],
   heavy_crit_as: ['randuins-omen', 'frozen-heart', 'thornmail', 'guardian-angel'],
 };
 
@@ -159,13 +161,25 @@ function selectCandidateTestItems(params: {
   focusPlayer: ScannedPlayerStats;
   champions: Champion[];
   items: Item[];
+  encyclopediaItems?: EncyclopediaItemEntry[];
   enemyProfile: EnemyAdaptationProfile;
 }): Array<{ item: Item; counterReasonVi: string }> {
-  const { focusPlayer, champions, items, enemyProfile } = params;
+  const { focusPlayer, champions, items, encyclopediaItems = [], enemyProfile } = params;
   const champ = focusPlayer.championId
     ? champions.find((c) => c.id === focusPlayer.championId)
     : undefined;
   const itemMap = new Map(items.map((it) => [it.id, it]));
+
+  // Spec 012 (H3): Khi chạy trên dữ liệu thật (có iconUrl), tự chặn mọi món thiếu iconUrl hoặc không thuộc Xếp Hạng
+  const hasRealIcons = items.some((it) => /^https?:\/\//.test(it.iconUrl ?? ''));
+  const rankedEncIds =
+    encyclopediaItems.length > 0 && encyclopediaItems.some((e) => Array.isArray(e.gameModes))
+      ? new Set(
+          encyclopediaItems
+            .filter((e) => Array.isArray(e.gameModes) && e.gameModes.includes('ranked'))
+            .map((e) => e.itemId ?? e.id ?? ''),
+        )
+      : null;
 
   // C3: Thu thập toàn bộ nhóm nội tại duy nhất mà tướng đang cầm để TUYỆT ĐỐI không đề xuất trùng!
   const heldIds = new Set(focusPlayer.itemIds);
@@ -187,6 +201,8 @@ function selectCandidateTestItems(params: {
 
   const candidates = items.filter((it) => {
     if (it.category !== 'completed' && it.category !== 'enchant') return false;
+    if (hasRealIcons && !/^https?:\/\//.test(it.iconUrl ?? '')) return false;
+    if (rankedEncIds && !rankedEncIds.has(it.id)) return false;
     if (heldIds.has(it.id)) return false;
     // C3: Loại ngay nếu trùng bất kỳ nhóm nội tại duy nhất nào
     if (it.uniquePassiveGroups.some((g) => heldUniqueGroups.has(g))) return false;
@@ -207,8 +223,13 @@ function selectCandidateTestItems(params: {
     'chempunk-chainsword',
     'serpents-fang',
     'oceanids-trident',
+    'kaenic-rookern',
     'force-of-nature',
     'maw-of-malmortius',
+    'banshee-s-veil',
+    'hollow-radiance',
+    'searing-crown',
+    'sundered-sky',
     'thornmail',
     'randuins-omen',
     'rabadon-deathcap',
@@ -216,7 +237,6 @@ function selectCandidateTestItems(params: {
     'bloodthirster',
     'black-cleaver',
     'liandrys-torment',
-    'crown-shattered-queen',
   ]);
 
   const scored = candidates.map((it) => {
@@ -406,6 +426,7 @@ export function runAutoTestMatrix(params: {
       focusPlayer: focusAlly,
       champions,
       items,
+      encyclopediaItems,
       enemyProfile,
     });
     const bestTacticalSc: TacticalScenarioId = enemyProfile.recommendedTacticalScenario;

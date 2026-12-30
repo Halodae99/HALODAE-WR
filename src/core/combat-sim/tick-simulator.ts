@@ -93,8 +93,10 @@ interface SimUnit {
   ddBleedPool: number; // Vũ Điệu Tử Thần: ST vật lý trì hoãn 3s
   ddBleedSource: SimUnit | null;
   fonStacks: number; // Giáp Thiên Nhiên: tối đa 6 tầng (-25% ST phép)
-  crownReady: boolean; // Vương Miện Suy Vong
+  crownReady: boolean; // Vương Miện Suy Vong (tương thích ngược)
   crownActiveSec: number;
+  bansheeShieldReady: boolean; // Dây Chuyền Chữ Thập: Khiên Phép chặn chiêu đầu
+  kaenicShieldApplied: boolean; // Vòng Sắt Cổ Tự: Khiên Phép 15% máu tối đa
   sunderedSkyCd: number;
   heartsteelTimer: number;
   heartsteelUsed: boolean;
@@ -330,7 +332,7 @@ function snapshotUnitFrame(u: SimUnit): CombatUnitFrame {
     windwall: u.windwallRemainingSec > 0,
     armorShredPct: shredPct,
     empowerVulnerable: u.empowerVulnerableSec > 0,
-    crownShield: u.crownReady || u.crownActiveSec > 0,
+    crownShield: u.crownReady || u.crownActiveSec > 0 || u.bansheeShieldReady,
   };
 }
 
@@ -627,6 +629,34 @@ function dealDamage(params: {
 
   let raw = params.rawAmount;
   if (!Number.isFinite(raw) || raw <= 0) return 0;
+
+  // Khiên Phép Dây Chuyền Chữ Thập (chặn kỹ năng đầu tiên đánh trúng + hồi máu)
+  if (
+    !isAutoAttack &&
+    !isBleedTick &&
+    target.bansheeShieldReady &&
+    (actionKind === 'skill' || actionKind === 'ult')
+  ) {
+    target.bansheeShieldReady = false;
+    target.triggeredEffects.add('Dây Chuyền Chữ Thập');
+    if (recorder) {
+      recorder.actions.push({
+        kind: 'shield',
+        vfxKind: 'shield_dome',
+        labelVi: 'Dây Chuyền Chữ Thập',
+        fromTeam: target.stats.team,
+        fromSlot: target.stats.slotIndex,
+        toTeam: target.stats.team,
+        toSlot: target.stats.slotIndex,
+        fromX: target.x,
+        fromY: target.y,
+        toX: target.x,
+        toY: target.y,
+      });
+    }
+    applyHeal(target, target, 60 + target.stats.level * 5, 'Dây Chuyền Chữ Thập', timeSec, events, recorder);
+    return 0;
+  }
 
   // Khiên Chống Phép Sivir (chặn kỹ năng đầu tiên)
   if (
@@ -1198,6 +1228,8 @@ function createSimUnit(
     fonStacks: 0,
     crownReady: flags.hasCrownShield,
     crownActiveSec: 0,
+    bansheeShieldReady: flags.hasBansheeVeil,
+    kaenicShieldApplied: false,
     sunderedSkyCd: 0,
     heartsteelTimer: 0,
     heartsteelUsed: false,
@@ -1488,16 +1520,19 @@ export function runCombatSimulation(params: {
         });
       }
 
-      // Khiên Thái Dương / Áo Choàng Lửa đốt phép quanh thân mỗi 1s
-      if (u.alive && u.flags.hasSunfireBurn && u.sunfireTimer <= 0) {
+      // Khiên Thái Dương / Áo Choàng Hắc Quang / Áo Choàng Nhật Thực đốt phép quanh thân mỗi 1s
+      if (u.alive && (u.flags.hasSunfireBurn || u.flags.hasSearingCrown) && u.sunfireTimer <= 0) {
         u.sunfireTimer = 1.0;
         const closeEnemies = uEnemies.filter(
-          (e) => e.alive && e.stasisRemainingSec <= 0 && Math.hypot(e.x - u.x, e.y - u.y) <= 260,
+          (e) => e.alive && e.stasisRemainingSec <= 0 && Math.hypot(e.x - u.x, e.y - u.y) <= 280,
         );
         if (closeEnemies.length > 0) {
-          u.triggeredEffects.add('Khiên Thái Dương');
-          const burnDmg = 20 + u.stats.maxHp * 0.015;
+          const burnLabel = u.flags.hasSearingCrown ? 'Áo Choàng Nhật Thực' : 'Khiên Thái Dương';
+          u.triggeredEffects.add(burnLabel);
           for (const ce of closeEnemies) {
+            const burnDmg = u.flags.hasSearingCrown
+              ? 24 + ce.stats.maxHp * 0.015
+              : 20 + u.stats.maxHp * 0.015;
             dealDamage({
               attacker: u,
               target: ce,
@@ -1509,7 +1544,7 @@ export function runCombatSimulation(params: {
               enemiesOfTarget: uAllies,
               actionKind: 'skill',
               vfxKind: 'aoe_ring',
-              labelVi: 'Khiên Thái Dương',
+              labelVi: burnLabel,
               recorder,
             });
           }
@@ -1540,6 +1575,22 @@ export function runCombatSimulation(params: {
         u.hp / u.stats.maxHp <= 0.22
       ) {
         tryTriggerUndyingUlt(u, timeSec, events, recorder);
+      }
+
+      // Vòng Sắt Cổ Tự: Khiên Phép khởi giao tranh 15% máu tối đa (Spec 012 — H5)
+      if (!u.kaenicShieldApplied && u.flags.hasKaenicRookern) {
+        u.kaenicShieldApplied = true;
+        addShield(
+          u,
+          u,
+          u.stats.maxHp * 0.15,
+          6.0,
+          'Vòng Sắt Cổ Tự',
+          timeSec,
+          events,
+          enemyHasShieldReaver,
+          recorder,
+        );
       }
 
       // Khiên nội tại khởi giao tranh (Yasuo, Yone, Malphite, Blitzcrank, Nautilus, Garen...)
