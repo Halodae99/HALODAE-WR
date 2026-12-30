@@ -1,37 +1,38 @@
 {
   "patch": "7.0c",
-  "updatedAt": "2026-12-30T12:34:43.611Z",
+  "updatedAt": "2026-12-30T14:14:13.445Z",
   "builds": {
     "aatrox": {
       "championId": "aatrox",
       "lane": "baron",
       "coreItemIds": [
         "eclipse",
-        "warmogs-armor",
-        "steraks-gage"
+        "deaths-dance",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
-        "deaths-dance",
+        "sundered-sky",
+        "steraks-gage",
         "amaranths-twinguard",
         "youmuus-ghostblade"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "bone-plating"
+        "colossus",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "sion",
@@ -99,12 +100,12 @@
       "championId": "ahri",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
-        "lich-bane"
+        "ludens-echo",
+        "lich-bane",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "void-staff",
         "warmogs-armor",
         "infinity-orb"
       ],
@@ -112,14 +113,14 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "scorch"
+        "empowered-attack",
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "coup-de-grace",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "ignite",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -181,31 +182,32 @@
       "championId": "akali",
       "lane": "mid",
       "coreItemIds": [
-        "lich-bane",
         "infinity-orb",
-        "rabadon-deathcap"
+        "rabadon-deathcap",
+        "void-staff"
       ],
       "situationalItemIds": [
+        "seeker-s-armguard",
+        "banshee-s-veil",
         "muramana",
-        "warmogs-armor",
-        "oceanids-trident"
+        "warmogs-armor"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "chain-assault",
+        "eyeball-collector"
       ],
       "secondaryRuneId": "second-wind",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -285,30 +287,31 @@
       "coreItemIds": [
         "the-collector",
         "infinity-edge",
-        "rapid-firecannon"
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "mortal-reminder",
+        "stormrazor",
         "muramana",
-        "warmogs-armor",
-        "randuins-omen"
+        "warmogs-armor"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "empowerment",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -350,27 +353,28 @@
       "championId": "alistar",
       "lane": "support",
       "coreItemIds": [
-        "warmogs-armor",
-        "amaranths-twinguard",
-        "muramana"
+        "bulwark-of-the-mountain",
+        "zeke-s-convergence",
+        "radiant-virtue"
       ],
       "situationalItemIds": [
-        "mortal-reminder",
-        "chempunk-chainsword",
-        "morellonomicon"
+        "frozen-heart",
+        "force-of-nature",
+        "thornmail",
+        "mortal-reminder"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "phase-rush",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "second-wind",
-        "overgrowth"
+        "steadfast-bulwark",
+        "bone-plating",
+        "perseverance"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "hexflash",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -427,26 +431,27 @@
       "lane": "baron",
       "coreItemIds": [
         "eclipse",
-        "warmogs-armor",
-        "black-cleaver"
+        "serylda-grudge",
+        "deaths-dance"
       ],
       "situationalItemIds": [
+        "spear-of-shojin",
+        "guardian-angel",
         "steraks-gage",
-        "deaths-dance",
         "amaranths-twinguard"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -601,32 +606,31 @@
       "championId": "amumu",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "sunfire-aegis",
-        "liandrys-torment"
+        "radiant-virtue",
+        "thornmail",
+        "mantle-twelfth-hour"
       ],
       "situationalItemIds": [
-        "thornmail",
         "amaranths-twinguard",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "aftershock",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "steadfast-bulwark",
+        "second-wind",
+        "perseverance"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "strongAgainstIds": [
         "diana",
@@ -736,12 +740,11 @@
       "championId": "annie",
       "lane": "mid",
       "coreItemIds": [
-        "malignance",
-        "muramana",
-        "infinity-orb"
+        "ludens-echo",
+        "enchant-protobelt",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
         "warmogs-armor",
         "force-of-nature"
       ],
@@ -751,12 +754,12 @@
       "primaryRuneIds": [
         "hexflash",
         "transcendence",
-        "scorch"
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -814,9 +817,9 @@
       "championId": "ashe",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-edge",
-        "bloodthirster"
+        "stormrazor",
+        "yun-tal-wildarrows",
+        "infinity-edge"
       ],
       "situationalItemIds": [
         "muramana",
@@ -827,18 +830,18 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "cleanse"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -897,32 +900,32 @@
       "championId": "aurelionsol",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
-        "rylais-crystal-scepter"
+        "rylais-crystal-scepter",
+        "infinity-orb",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "void-staff",
         "liandrys-torment",
-        "warmogs-armor",
-        "rabadon-deathcap"
+        "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
-        "scorch",
-        "bone-plating"
+        "manaflow-band",
+        "transcendence",
+        "scorch"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "exhaust"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -984,11 +987,12 @@
       "championId": "aurora",
       "lane": "baron",
       "coreItemIds": [
-        "infinity-orb",
         "rabadon-deathcap",
-        "warmogs-armor"
+        "infinity-orb",
+        "void-staff"
       ],
       "situationalItemIds": [
+        "banshee-s-veil",
         "muramana",
         "force-of-nature",
         "maw-of-malmortius"
@@ -997,19 +1001,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "jayce",
@@ -1118,32 +1122,33 @@
       "championId": "bard",
       "lane": "support",
       "coreItemIds": [
+        "black-mist-scythe",
         "lich-bane",
-        "oceanids-trident",
-        "amaranths-twinguard"
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "imperial-mandate",
+        "banshee-s-veil",
         "warmogs-armor",
-        "muramana",
-        "force-of-nature"
+        "muramana"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "perseverance"
+        "cheap-shot",
+        "chain-assault",
+        "zombie-ward"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "ignite",
+        "flash",
         "heal"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "hwei",
@@ -1223,27 +1228,28 @@
       "championId": "blitzcrank",
       "lane": "support",
       "coreItemIds": [
-        "muramana",
-        "warmogs-armor",
+        "bulwark-of-the-mountain",
+        "radiant-virtue",
         "amaranths-twinguard"
       ],
       "situationalItemIds": [
+        "warmogs-armor",
         "mortal-reminder",
         "serylda-grudge",
         "divine-sunderer"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "font-of-life",
-        "second-wind"
+        "colossus",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "hexflash",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -1300,11 +1306,10 @@
       "lane": "mid",
       "coreItemIds": [
         "liandrys-torment",
-        "muramana",
-        "rylais-crystal-scepter"
+        "infinity-orb",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "liandrys-torment",
         "warmogs-armor",
         "morellonomicon"
       ],
@@ -1312,19 +1317,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "scorch"
+        "gathering-precision",
+        "giant-slayer",
+        "legend-bloodline"
       ],
       "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -1439,9 +1444,9 @@
       "championId": "braum",
       "lane": "support",
       "coreItemIds": [
-        "warmogs-armor",
-        "amaranths-twinguard",
-        "guardian-angel"
+        "bulwark-of-the-mountain",
+        "radiant-virtue",
+        "warmogs-armor"
       ],
       "situationalItemIds": [
         "muramana",
@@ -1450,16 +1455,16 @@
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "guardian",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "second-wind"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
-        "ignite"
+        "ignite",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -1522,32 +1527,33 @@
       "championId": "caitlyn",
       "lane": "baron",
       "coreItemIds": [
-        "the-collector",
-        "infinity-edge",
-        "rapid-firecannon"
+        "yun-tal-wildarrows",
+        "hexoptics-c44",
+        "infinity-edge"
       ],
       "situationalItemIds": [
+        "the-collector",
+        "blade-of-the-ruined-king",
         "bloodthirster",
-        "muramana",
-        "warmogs-armor"
+        "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "exhaust",
+        "flash",
         "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "zeri",
@@ -1599,32 +1605,31 @@
       "championId": "camille",
       "lane": "baron",
       "coreItemIds": [
-        "divine-sunderer",
-        "warmogs-armor",
-        "deaths-dance"
+        "trinity-force",
+        "hullbreaker",
+        "serpents-fang"
       ],
       "situationalItemIds": [
         "steraks-gage",
-        "amaranths-twinguard",
-        "trinity-force"
+        "amaranths-twinguard"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "scorch",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "yasuo",
@@ -1712,9 +1717,9 @@
       "championId": "chogath",
       "lane": "baron",
       "coreItemIds": [
-        "heartsteel",
-        "warmogs-armor",
-        "thornmail"
+        "thornmail",
+        "cosmic-drive",
+        "riftmaker"
       ],
       "situationalItemIds": [
         "force-of-nature",
@@ -1725,18 +1730,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "steadfast-bulwark",
+        "second-wind",
+        "revitalize"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [],
@@ -1762,32 +1767,33 @@
       "championId": "corki",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "the-collector",
-        "infinity-edge"
+        "essence-reaver",
+        "stormrazor",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "guardian-angel",
         "bloodthirster",
         "muramana",
         "trinity-force"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "first-strike",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "janna",
@@ -1900,27 +1906,27 @@
       "championId": "darius",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "divine-sunderer",
-        "warmogs-armor"
+        "stridebreaker",
+        "steraks-gage",
+        "sundered-sky"
       ],
       "situationalItemIds": [
-        "steraks-gage",
+        "galeforce",
         "amaranths-twinguard",
         "trinity-force"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "phase-rush",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "bone-plating"
+        "triumph",
+        "last-stand",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "nimbus-cloak",
       "spellIds": [
-        "heal",
-        "smite"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -1994,27 +2000,28 @@
       "championId": "diana",
       "lane": "mid",
       "coreItemIds": [
+        "lich-bane",
         "infinity-orb",
-        "warmogs-armor",
         "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "void-staff",
         "nashors-tooth",
         "muramana",
         "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -2109,27 +2116,27 @@
       "championId": "drmundo",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
         "heartsteel",
-        "sunfire-aegis"
+        "sunfire-aegis",
+        "thornmail"
       ],
       "situationalItemIds": [
+        "force-of-nature",
         "amaranths-twinguard",
-        "youmuus-ghostblade",
-        "thornmail"
+        "youmuus-ghostblade"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
+        "demolish",
         "second-wind",
         "overgrowth"
       ],
-      "secondaryRuneId": "demolish",
+      "secondaryRuneId": "last-stand",
       "spellIds": [
-        "heal",
-        "smite"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -2199,32 +2206,33 @@
       "championId": "draven",
       "lane": "baron",
       "coreItemIds": [
-        "bloodthirster",
         "the-collector",
-        "infinity-edge"
+        "essence-reaver",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "bloodthirster",
+        "hexoptics-c44",
         "rapid-firecannon",
-        "muramana",
-        "warmogs-armor"
+        "muramana"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "exhaust",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "zeri",
@@ -2301,27 +2309,28 @@
       "championId": "ekko",
       "lane": "mid",
       "coreItemIds": [
-        "infinity-orb",
-        "rabadon-deathcap",
-        "warmogs-armor"
+        "dusk-and-dawn",
+        "nashors-tooth",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "void-staff",
+        "infinity-orb",
         "muramana",
-        "force-of-nature",
-        "maw-of-malmortius"
+        "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "mark-of-the-weak",
+        "eyeball-collector"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -2450,32 +2459,32 @@
       "championId": "evelynn",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "lich-bane",
+        "rabadon-deathcap",
         "infinity-orb"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "void-staff",
         "muramana",
         "force-of-nature"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "electrocute",
+      "keystoneId": "first-strike",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "transcendence"
+        "tyrant",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
-        "1",
+        "3",
         "2",
-        "3"
+        "1"
       ],
       "strongAgainstIds": [
         "diana",
@@ -2533,26 +2542,27 @@
       "lane": "baron",
       "coreItemIds": [
         "muramana",
-        "trinity-force",
-        "serylda-grudge"
+        "essence-reaver",
+        "hexoptics-c44"
       ],
       "situationalItemIds": [
-        "riftmaker",
+        "mortal-reminder",
         "blade-of-the-ruined-king",
+        "riftmaker",
         "lich-bane"
       ],
       "bootId": "boots-gluttonous",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "empowerment",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "exhaust",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -2619,32 +2629,31 @@
       "championId": "fiddlesticks",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "malignance",
-        "muramana"
+        "enchant-protobelt",
+        "liandrys-torment",
+        "thornmail"
       ],
       "situationalItemIds": [
-        "liandrys-torment",
         "infinity-orb",
         "rabadon-deathcap"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "overgrowth"
+        "axiom-arcanist",
+        "absolute-focus",
+        "gathering-storm"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "nunu",
@@ -2722,9 +2731,9 @@
       "championId": "fiora",
       "lane": "baron",
       "coreItemIds": [
+        "eclipse",
         "trinity-force",
-        "warmogs-armor",
-        "deaths-dance"
+        "hullbreaker"
       ],
       "situationalItemIds": [
         "steraks-gage",
@@ -2733,16 +2742,16 @@
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -2819,30 +2828,31 @@
       "lane": "mid",
       "coreItemIds": [
         "lich-bane",
-        "infinity-orb",
-        "rabadon-deathcap"
+        "rabadon-deathcap",
+        "void-staff"
       ],
       "situationalItemIds": [
+        "infinity-orb",
         "warmogs-armor",
         "muramana",
         "nashors-tooth"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "electrocute",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "tyrant",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-bloodline",
       "spellIds": [
-        "ignite",
-        "smite"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -2913,9 +2923,9 @@
       "championId": "galio",
       "lane": "mid",
       "coreItemIds": [
-        "mortal-reminder",
-        "muramana",
-        "infinity-orb"
+        "thornmail",
+        "hollow-radiance",
+        "riftmaker"
       ],
       "situationalItemIds": [
         "rabadon-deathcap",
@@ -2924,21 +2934,21 @@
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "electrocute",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "bone-plating"
+        "colossus",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
-        "barrier"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "akali",
@@ -3029,11 +3039,12 @@
       "championId": "garen",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
         "black-cleaver",
-        "divine-sunderer"
+        "hullbreaker",
+        "dead-man-s-plate"
       ],
       "situationalItemIds": [
+        "force-of-nature",
         "steraks-gage",
         "amaranths-twinguard",
         "muramana"
@@ -3042,18 +3053,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "pathfinder",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -3126,31 +3137,31 @@
       "lane": "baron",
       "coreItemIds": [
         "trinity-force",
-        "warmogs-armor",
-        "black-cleaver"
+        "black-cleaver",
+        "steraks-gage"
       ],
       "situationalItemIds": [
-        "steraks-gage",
+        "guardian-angel",
         "thornmail",
         "amaranths-twinguard"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "bone-plating"
+        "brutal",
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "teleport"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "shen",
@@ -3218,32 +3229,33 @@
       "championId": "gragas",
       "lane": "jungle",
       "coreItemIds": [
-        "lich-bane",
-        "infinity-orb",
-        "rabadon-deathcap"
+        "heartsteel",
+        "iceborn-gauntlet",
+        "imperial-mandate"
       ],
       "situationalItemIds": [
+        "cryptbloom",
+        "void-staff",
         "warmogs-armor",
-        "muramana",
-        "amaranths-twinguard"
+        "muramana"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "electrocute",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "bone-plating"
+        "colossus",
+        "second-wind",
+        "overgrowth"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -3404,27 +3416,28 @@
       "championId": "graves",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "the-collector",
-        "mortal-reminder"
+        "stormrazor",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "serpents-fang",
         "infinity-edge",
         "black-cleaver",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "triumph",
+        "coup-de-grace",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -3514,27 +3527,27 @@
       "championId": "gwen",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "nashors-tooth",
-        "riftmaker"
+        "riftmaker",
+        "dusk-and-dawn",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "nashors-tooth",
         "warmogs-armor",
         "lich-bane"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "bone-plating"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "last-stand",
       "spellIds": [
-        "heal",
-        "smite"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -3689,27 +3702,27 @@
       "championId": "hecarim",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "youmuus-ghostblade",
-        "trinity-force"
+        "deaths-dance",
+        "muramana",
+        "black-cleaver"
       ],
       "situationalItemIds": [
-        "muramana",
-        "serylda-grudge",
-        "deaths-dance"
+        "spear-of-shojin",
+        "mercurial-scimitar",
+        "serylda-grudge"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "coup-de-grace",
-        "legend-bloodline",
-        "legend-alacrity"
+        "axiom-arcanist",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
-        "smite"
+        "smite",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -3780,7 +3793,6 @@
         "muramana"
       ],
       "situationalItemIds": [
-        "liandrys-torment",
         "rabadon-deathcap",
         "rylais-crystal-scepter"
       ],
@@ -3788,19 +3800,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "first-strike",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "scorch"
+        "cheap-shot",
+        "mark-of-the-weak",
+        "zombie-ward"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "tristana",
@@ -3905,9 +3917,9 @@
       "championId": "hwei",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "liandrys-torment",
-        "muramana"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "void-staff"
       ],
       "situationalItemIds": [
         "infinity-orb",
@@ -3918,13 +3930,13 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
+        "manaflow-band",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
+        "flash",
         "barrier"
       ],
       "skillOrder": [
@@ -3968,12 +3980,11 @@
       "championId": "irelia",
       "lane": "mid",
       "coreItemIds": [
+        "trinity-force",
         "blade-of-the-ruined-king",
-        "warmogs-armor",
-        "wits-end"
+        "deaths-dance"
       ],
       "situationalItemIds": [
-        "deaths-dance",
         "guardian-angel",
         "muramana"
       ],
@@ -3981,14 +3992,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "bone-plating"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "last-stand",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -4098,11 +4109,12 @@
       "championId": "janna",
       "lane": "support",
       "coreItemIds": [
-        "harmonic-echo",
-        "ardent-censer",
-        "muramana"
+        "black-mist-scythe",
+        "diadem-of-songs",
+        "ardent-censer"
       ],
       "situationalItemIds": [
+        "whispering-circlet",
         "warmogs-armor",
         "force-of-nature",
         "maw-of-malmortius"
@@ -4111,19 +4123,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
-        "1",
+        "3",
         "2",
-        "3"
+        "1"
       ],
       "strongAgainstIds": [
         "hwei",
@@ -4189,9 +4201,9 @@
       "championId": "jarvaniv",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "trinity-force",
-        "black-cleaver"
+        "radiant-virtue",
+        "force-of-nature"
       ],
       "situationalItemIds": [
         "steraks-gage",
@@ -4202,13 +4214,13 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
+        "steadfast-bulwark",
         "bone-plating",
-        "overgrowth"
+        "perseverance"
       ],
       "secondaryRuneId": "triumph",
       "spellIds": [
-        "heal",
+        "flash",
         "smite"
       ],
       "skillOrder": [
@@ -4307,31 +4319,31 @@
       "championId": "jax",
       "lane": "jungle",
       "coreItemIds": [
-        "trinity-force",
-        "warmogs-armor",
-        "deaths-dance"
+        "dusk-and-dawn",
+        "blade-of-the-ruined-king",
+        "hullbreaker"
       ],
       "situationalItemIds": [
+        "nashors-tooth",
         "steraks-gage",
-        "blade-of-the-ruined-king",
         "guardian-angel"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "brutal",
+        "last-stand",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "second-wind",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -4461,12 +4473,12 @@
       "championId": "jayce",
       "lane": "baron",
       "coreItemIds": [
-        "muramana",
-        "youmuus-ghostblade",
+        "eclipse",
+        "serpents-fang",
         "serylda-grudge"
       ],
       "situationalItemIds": [
-        "serpents-fang",
+        "guardian-angel",
         "edge-of-night",
         "warmogs-armor"
       ],
@@ -4474,14 +4486,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "demolish",
+        "bone-plating",
+        "overgrowth"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -4571,30 +4583,31 @@
       "lane": "baron",
       "coreItemIds": [
         "the-collector",
-        "infinity-edge",
-        "rapid-firecannon"
+        "stormrazor",
+        "infinity-edge"
       ],
       "situationalItemIds": [
+        "rapid-firecannon",
+        "hexoptics-c44",
         "muramana",
-        "warmogs-armor",
-        "randuins-omen"
+        "warmogs-armor"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "fleet-footwork",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "gathering-precision",
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "pathfinder",
       "spellIds": [
-        "exhaust",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -4660,31 +4673,32 @@
       "championId": "jinx",
       "lane": "baron",
       "coreItemIds": [
-        "mortal-reminder",
-        "youmuus-ghostblade",
-        "infinity-edge"
+        "yun-tal-wildarrows",
+        "infinity-edge",
+        "runaan-s-hurricane"
       ],
       "situationalItemIds": [
+        "lord-dominik-s-regards",
+        "stormrazor",
         "muramana",
-        "warmogs-armor",
-        "randuins-omen"
+        "warmogs-armor"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "cleanse"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -4764,27 +4778,26 @@
       "championId": "ksante",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
-        "muramana",
-        "amaranths-twinguard"
+        "thornmail",
+        "iceborn-gauntlet",
+        "warmogs-armor"
       ],
       "situationalItemIds": [
-        "thornmail",
         "mortal-reminder",
         "chempunk-chainsword"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "fleet-footwork",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
+        "steadfast-bulwark",
         "second-wind",
-        "overgrowth"
+        "perseverance"
       ],
-      "secondaryRuneId": "demolish",
+      "secondaryRuneId": "last-stand",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "teleport"
       ],
       "skillOrder": [
         "1",
@@ -4811,24 +4824,25 @@
       "championId": "kaisa",
       "lane": "baron",
       "coreItemIds": [
-        "mortal-reminder",
-        "youmuus-ghostblade",
-        "nashors-tooth"
+        "kraken-slayer",
+        "guinsoo-s-rageblade",
+        "terminus"
       ],
       "situationalItemIds": [
+        "runaan-s-hurricane",
+        "blade-of-the-ruined-king",
         "warmogs-armor",
-        "rabadon-deathcap",
-        "blade-of-the-ruined-king"
+        "rabadon-deathcap"
       ],
       "bootId": "boots-gluttonous",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
         "flash",
         "ghost"
@@ -4908,9 +4922,9 @@
       "championId": "kalista",
       "lane": "baron",
       "coreItemIds": [
-        "wits-end",
         "blade-of-the-ruined-king",
-        "warmogs-armor"
+        "guinsoo-s-rageblade",
+        "runaan-s-hurricane"
       ],
       "situationalItemIds": [
         "amaranths-twinguard",
@@ -4921,19 +4935,19 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "cleanse"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "zeri",
@@ -5014,26 +5028,27 @@
       "championId": "karma",
       "lane": "support",
       "coreItemIds": [
-        "ludens-echo",
-        "muramana",
-        "malignance"
+        "black-mist-scythe",
+        "echoes-of-helia",
+        "ardent-censer"
       ],
       "situationalItemIds": [
+        "oceanids-trident",
         "infinity-orb",
         "rabadon-deathcap",
         "harmonic-echo"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "aery",
+      "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
+        "manaflow-band",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "zombie-ward",
       "spellIds": [
-        "barrier",
+        "flash",
         "heal"
       ],
       "skillOrder": [
@@ -5157,32 +5172,33 @@
       "championId": "kassadin",
       "lane": "mid",
       "coreItemIds": [
-        "muramana",
-        "rabadon-deathcap",
-        "malignance"
+        "rod-of-ages",
+        "seraph-s-embrace",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "void-staff",
+        "seeker-s-armguard",
         "warmogs-armor",
-        "archangels-staff",
-        "force-of-nature"
+        "archangels-staff"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "phase-rush",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "nimbus-cloak",
-        "sudden-impact"
+        "manaflow-band",
+        "transcendence",
+        "gathering-storm"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -5268,32 +5284,32 @@
       "championId": "katarina",
       "lane": "mid",
       "coreItemIds": [
-        "lich-bane",
+        "rabadon-deathcap",
         "infinity-orb",
-        "warmogs-armor"
+        "void-staff"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "banshee-s-veil",
         "muramana",
         "force-of-nature"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "mark-of-the-weak",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -5384,30 +5400,31 @@
       "lane": "baron",
       "coreItemIds": [
         "nashors-tooth",
-        "rabadon-deathcap",
-        "infinity-orb"
+        "dusk-and-dawn",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "infinity-orb",
+        "lich-bane",
         "muramana",
-        "warmogs-armor",
-        "force-of-nature"
+        "warmogs-armor"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "empowerment",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -5509,32 +5526,33 @@
       "championId": "kayn",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "youmuus-ghostblade",
-        "eclipse"
+        "serpents-fang",
+        "eclipse",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
-        "serylda-grudge",
+        "muramana",
+        "youmuus-ghostblade",
         "edge-of-night",
         "black-cleaver"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "overgrowth"
+        "axiom-arcanist",
+        "absolute-focus",
+        "nimbus-cloak"
       ],
       "secondaryRuneId": "perseverance",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "taliyah",
@@ -5617,9 +5635,9 @@
       "championId": "kennen",
       "lane": "baron",
       "coreItemIds": [
-        "infinity-orb",
-        "warmogs-armor",
-        "rabadon-deathcap"
+        "kraken-slayer",
+        "blade-of-the-ruined-king",
+        "terminus"
       ],
       "situationalItemIds": [
         "muramana",
@@ -5628,21 +5646,21 @@
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "electrocute",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-haste"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "gnar",
@@ -5805,27 +5823,27 @@
       "championId": "khazix",
       "lane": "jungle",
       "coreItemIds": [
-        "mortal-reminder",
-        "warmogs-armor",
-        "youmuus-ghostblade"
+        "youmuus-ghostblade",
+        "serpents-fang",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
+        "duskblade-of-draktharr",
         "eclipse",
-        "serylda-grudge",
         "edge-of-night"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "transcendence"
+        "tyrant",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "nimbus-cloak",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -5915,9 +5933,9 @@
       "championId": "kindred",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "the-collector",
-        "infinity-edge"
+        "essence-reaver",
+        "stormrazor",
+        "mortal-reminder"
       ],
       "situationalItemIds": [
         "guardian-angel",
@@ -5926,21 +5944,21 @@
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "empowerment",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "monkeyking",
@@ -6047,32 +6065,33 @@
       "championId": "kogmaw",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "blade-of-the-ruined-king",
-        "wits-end"
+        "guinsoo-s-rageblade",
+        "navori-quickblades",
+        "runaan-s-hurricane"
       ],
       "situationalItemIds": [
+        "blade-of-the-ruined-king",
+        "terminus",
         "infinity-orb",
-        "rabadon-deathcap",
-        "warmogs-armor"
+        "rabadon-deathcap"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
-        "3"
+        "3",
+        "1"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -6092,11 +6111,12 @@
       "championId": "leesin",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "youmuus-ghostblade",
-        "trinity-force"
+        "eclipse",
+        "sundered-sky",
+        "mortal-reminder"
       ],
       "situationalItemIds": [
+        "serpents-fang",
         "serylda-grudge",
         "deaths-dance",
         "guardian-angel"
@@ -6105,14 +6125,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "coup-de-grace",
+        "gathering-precision",
+        "giant-slayer",
         "legend-alacrity"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -6199,9 +6219,9 @@
       "championId": "leona",
       "lane": "support",
       "coreItemIds": [
-        "warmogs-armor",
-        "amaranths-twinguard",
-        "eclipse"
+        "bulwark-of-the-mountain",
+        "heartsteel",
+        "radiant-virtue"
       ],
       "situationalItemIds": [
         "muramana",
@@ -6212,18 +6232,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
+        "steadfast-bulwark",
         "second-wind",
-        "overgrowth"
+        "perseverance"
       ],
-      "secondaryRuneId": "font-of-life",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -6297,27 +6317,26 @@
       "championId": "lillia",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "liandrys-torment",
+        "rabadon-deathcap",
         "riftmaker"
       ],
       "situationalItemIds": [
         "rylais-crystal-scepter",
-        "rabadon-deathcap",
         "muramana"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "coup-de-grace",
-        "legend-bloodline"
+        "gathering-precision",
+        "giant-slayer",
+        "legend-haste"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -6389,27 +6408,27 @@
       "championId": "lissandra",
       "lane": "mid",
       "coreItemIds": [
-        "malignance",
-        "muramana",
-        "infinity-orb"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "void-staff"
       ],
       "situationalItemIds": [
+        "imperial-mandate",
         "warmogs-armor",
-        "rabadon-deathcap",
         "force-of-nature"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "scorch",
-        "bone-plating"
+        "axiom-arcanist",
+        "transcendence",
+        "gathering-storm"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -6499,11 +6518,12 @@
       "championId": "lucian",
       "lane": "baron",
       "coreItemIds": [
-        "infinity-edge",
-        "bloodthirster",
-        "muramana"
+        "stormrazor",
+        "essence-reaver",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "blade-of-the-ruined-king",
         "warmogs-armor",
         "randuins-omen",
         "thornmail"
@@ -6512,14 +6532,14 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "empowerment",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "exhaust",
-        "ignite"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -6690,11 +6710,12 @@
       "championId": "lulu",
       "lane": "support",
       "coreItemIds": [
+        "black-mist-scythe",
         "ardent-censer",
-        "harmonic-echo",
-        "muramana"
+        "harmonic-echo"
       ],
       "situationalItemIds": [
+        "radiant-virtue",
         "warmogs-armor",
         "maw-of-malmortius",
         "mortal-reminder"
@@ -6703,19 +6724,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "empowered-attack",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "seraphine",
@@ -6788,31 +6809,31 @@
       "lane": "support",
       "coreItemIds": [
         "ludens-echo",
-        "muramana",
-        "infinity-orb"
+        "infinity-orb",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "horizon-focus",
         "warmogs-armor",
         "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-stasis",
-      "keystoneId": "arcane-comet",
+      "keystoneId": "first-strike",
       "primaryRuneIds": [
-        "hexflash",
         "cheap-shot",
-        "transcendence"
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "barrier"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "swain",
@@ -6926,31 +6947,31 @@
       "championId": "malphite",
       "lane": "support",
       "coreItemIds": [
-        "warmogs-armor",
-        "muramana",
-        "thornmail"
+        "thornmail",
+        "iceborn-gauntlet",
+        "frozen-heart"
       ],
       "situationalItemIds": [
+        "force-of-nature",
         "amaranths-twinguard",
-        "frozen-heart",
         "malignance"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "aery",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "steadfast-bulwark",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "empowered-attack",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -7107,32 +7128,33 @@
       "championId": "maokai",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "liandrys-torment",
-        "frozen-heart"
+        "bulwark-of-the-mountain",
+        "fimbulwinter",
+        "radiant-virtue"
       ],
       "situationalItemIds": [
+        "thornmail",
         "muramana",
         "amaranths-twinguard",
         "heartsteel"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "colossus",
+        "second-wind",
+        "perseverance"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "smite"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "strongAgainstIds": [
         "warwick",
@@ -7251,9 +7273,9 @@
       "championId": "masteryi",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "the-collector",
-        "infinity-edge"
+        "kraken-slayer",
+        "guinsoo-s-rageblade",
+        "blade-of-the-ruined-king"
       ],
       "situationalItemIds": [
         "immortal-shieldbow",
@@ -7264,14 +7286,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "overgrowth",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -7369,32 +7391,32 @@
       "championId": "mel",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
-        "infinity-orb"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "cryptbloom"
       ],
       "situationalItemIds": [
+        "liandrys-torment",
         "warmogs-armor",
-        "rabadon-deathcap",
         "eclipse"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
+        "manaflow-band",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [],
@@ -7407,9 +7429,9 @@
       "championId": "milio",
       "lane": "support",
       "coreItemIds": [
+        "black-mist-scythe",
         "ardent-censer",
-        "harmonic-echo",
-        "muramana"
+        "harmonic-echo"
       ],
       "situationalItemIds": [
         "warmogs-armor",
@@ -7420,19 +7442,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "empowered-attack",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
-        "1",
         "2",
-        "3"
+        "3",
+        "1"
       ],
       "strongAgainstIds": [
         "swain",
@@ -7499,27 +7521,27 @@
       "championId": "missfortune",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "the-collector",
-        "bloodthirster"
+        "essence-reaver",
+        "infinity-edge"
       ],
       "situationalItemIds": [
-        "infinity-edge",
+        "duskblade-of-draktharr",
         "rapid-firecannon",
         "muramana"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "empowerment",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "heal",
-        "exhaust"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -7596,9 +7618,9 @@
       "championId": "mordekaiser",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
-        "rylais-crystal-scepter",
-        "riftmaker"
+        "riftmaker",
+        "dusk-and-dawn",
+        "void-staff"
       ],
       "situationalItemIds": [
         "liandrys-torment",
@@ -7607,21 +7629,21 @@
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-stasis",
-      "keystoneId": "grasp",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "warwick",
@@ -7755,30 +7777,31 @@
       "championId": "morgana",
       "lane": "support",
       "coreItemIds": [
+        "rylais-crystal-scepter",
         "liandrys-torment",
-        "muramana"
+        "black-mist-scythe"
       ],
       "situationalItemIds": [
+        "oceanids-trident",
         "warmogs-armor",
-        "rylais-crystal-scepter",
         "rabadon-deathcap"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "aery",
+      "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
+        "manaflow-band",
         "transcendence",
         "scorch"
       ],
       "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -7909,27 +7932,28 @@
       "championId": "nami",
       "lane": "support",
       "coreItemIds": [
-        "ardent-censer",
-        "muramana",
-        "harmonic-echo"
+        "black-mist-scythe",
+        "diadem-of-songs",
+        "echoes-of-helia"
       ],
       "situationalItemIds": [
+        "harmonic-echo",
+        "staff-of-flowing-water",
         "warmogs-armor",
-        "maw-of-malmortius",
-        "mortal-reminder"
+        "maw-of-malmortius"
       ],
       "bootId": "boots-lucidity",
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
-        "font-of-life",
-        "bone-plating"
+        "manaflow-band",
+        "transcendence",
+        "scorch"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -8005,27 +8029,28 @@
       "championId": "nasus",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "divine-sunderer",
-        "warmogs-armor"
+        "sundered-sky",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
+        "force-of-nature",
         "frozen-heart",
         "muramana",
         "amaranths-twinguard"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "steadfast-bulwark",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -8109,27 +8134,26 @@
       "championId": "nautilus",
       "lane": "support",
       "coreItemIds": [
-        "warmogs-armor",
-        "thornmail",
-        "amaranths-twinguard"
+        "lich-bane",
+        "rabadon-deathcap",
+        "infinity-orb"
       ],
       "situationalItemIds": [
-        "muramana",
-        "lich-bane",
-        "rabadon-deathcap"
+        "radiant-virtue",
+        "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
         "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "second-wind",
+      "secondaryRuneId": "legend-alacrity",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -8329,27 +8353,28 @@
       "championId": "monkeyking",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
+        "sunfire-aegis",
         "divine-sunderer",
-        "black-cleaver"
+        "thornmail"
       ],
       "situationalItemIds": [
+        "eclipse",
         "amaranths-twinguard",
         "trinity-force",
         "steraks-gage"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "steadfast-bulwark",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
-        "barrier"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -8438,32 +8463,32 @@
       "championId": "nidalee",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "lich-bane",
+        "infinity-orb",
         "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "infinity-orb",
+        "void-staff",
         "muramana",
         "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "overgrowth"
+        "mark-of-the-weak",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -8488,11 +8513,12 @@
       "championId": "nilah",
       "lane": "jungle",
       "coreItemIds": [
+        "essence-reaver",
         "the-collector",
-        "infinity-edge",
-        "immortal-shieldbow"
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "mercurial-scimitar",
         "deaths-dance",
         "warmogs-armor",
         "muramana"
@@ -8501,19 +8527,19 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "barrier",
+        "flash",
         "smite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "ashe",
@@ -8572,27 +8598,28 @@
       "championId": "nocturne",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "trinity-force",
-        "serylda-grudge"
+        "duskblade-of-draktharr",
+        "the-collector",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "essence-reaver",
         "serpents-fang",
         "guardian-angel",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "bone-plating"
+        "axiom-arcanist",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -8671,32 +8698,33 @@
       "championId": "norra",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "ludens-echo",
-        "muramana"
+        "liandrys-torment",
+        "void-staff"
       ],
       "situationalItemIds": [
+        "horizon-focus",
         "infinity-orb",
         "rabadon-deathcap",
         "malignance"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
+        "axiom-arcanist",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "giant-slayer",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [],
@@ -8709,32 +8737,33 @@
       "championId": "nunu",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "sunfire-aegis",
-        "thornmail"
+        "heartsteel",
+        "radiant-virtue",
+        "frozen-heart"
       ],
       "situationalItemIds": [
+        "randuins-omen",
         "amaranths-twinguard",
         "muramana",
         "force-of-nature"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "second-wind",
-        "overgrowth"
+        "axiom-arcanist",
+        "pathfinder",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
+        "flash",
         "smite"
       ],
       "skillOrder": [
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "strongAgainstIds": [
         "shyvana",
@@ -8815,11 +8844,12 @@
       "championId": "olaf",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "steraks-gage",
-        "deaths-dance"
+        "trinity-force",
+        "zeke-s-convergence",
+        "hullbreaker"
       ],
       "situationalItemIds": [
+        "steraks-gage",
         "amaranths-twinguard",
         "muramana",
         "randuins-omen"
@@ -8828,18 +8858,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "triumph",
-        "legend-alacrity"
+        "demolish",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "nimbus-cloak",
       "spellIds": [
         "smite",
-        "heal"
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -8952,27 +8982,27 @@
       "championId": "orianna",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
+        "rabadon-deathcap",
+        "seraph-s-embrace",
         "infinity-orb"
       ],
       "situationalItemIds": [
+        "void-staff",
         "warmogs-armor",
-        "rabadon-deathcap",
         "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-stasis",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
+        "sweet-tooth",
         "transcendence",
         "nimbus-cloak"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -9078,32 +9108,32 @@
       "championId": "ornn",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
         "heartsteel",
-        "sunfire-aegis"
+        "sunfire-aegis",
+        "thornmail"
       ],
       "situationalItemIds": [
-        "amaranths-twinguard",
         "force-of-nature",
+        "amaranths-twinguard",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "colossus",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "nimbus-cloak",
       "spellIds": [
-        "heal",
-        "barrier"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "maokai",
@@ -9221,27 +9251,28 @@
       "championId": "pantheon",
       "lane": "baron",
       "coreItemIds": [
-        "mortal-reminder",
-        "warmogs-armor",
-        "blade-of-the-ruined-king"
+        "youmuus-ghostblade",
+        "eclipse",
+        "mortal-reminder"
       ],
       "situationalItemIds": [
+        "lord-dominik-s-regards",
         "serylda-grudge",
         "the-collector",
         "edge-of-night"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
         "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -9378,12 +9409,11 @@
       "championId": "poppy",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
         "heartsteel",
-        "sunfire-aegis"
+        "sunfire-aegis",
+        "thornmail"
       ],
       "situationalItemIds": [
-        "thornmail",
         "amaranths-twinguard",
         "muramana"
       ],
@@ -9391,18 +9421,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
+        "demolish",
         "second-wind",
-        "overgrowth"
+        "perseverance"
       ],
-      "secondaryRuneId": "demolish",
+      "secondaryRuneId": "scorch",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -9527,31 +9557,32 @@
       "championId": "pyke",
       "lane": "support",
       "coreItemIds": [
+        "black-mist-scythe",
         "youmuus-ghostblade",
-        "serpents-fang",
-        "edge-of-night"
+        "serpents-fang"
       ],
       "situationalItemIds": [
+        "deaths-dance",
         "guardian-angel",
         "warmogs-armor",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "fleet-footwork",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "bone-plating"
+        "steadfast-bulwark",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "second-wind",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ghost"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -9645,31 +9676,32 @@
       "championId": "rakan",
       "lane": "support",
       "coreItemIds": [
-        "mortal-reminder",
-        "warmogs-armor",
-        "oceanids-trident"
+        "bulwark-of-the-mountain",
+        "zeke-s-convergence",
+        "warmogs-armor"
       ],
       "situationalItemIds": [
+        "banshee-s-veil",
         "muramana",
         "maw-of-malmortius",
         "chempunk-chainsword"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-stasis",
-      "keystoneId": "aery",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
+        "steadfast-bulwark",
         "bone-plating",
-        "overgrowth"
+        "perseverance"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -9760,9 +9792,9 @@
       "championId": "rammus",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "sunfire-aegis",
-        "thornmail"
+        "thornmail",
+        "searing-crown",
+        "iceborn-gauntlet"
       ],
       "situationalItemIds": [
         "muramana",
@@ -9771,16 +9803,16 @@
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "steadfast-bulwark",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "second-wind",
+      "secondaryRuneId": "pathfinder",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -9886,26 +9918,27 @@
       "championId": "reksai",
       "lane": "jungle",
       "coreItemIds": [
+        "hollow-radiance",
         "warmogs-armor",
-        "deaths-dance",
-        "maw-of-malmortius"
+        "radiant-virtue"
       ],
       "situationalItemIds": [
+        "lord-dominik-s-regards",
+        "immortal-shieldbow",
         "guardian-angel",
-        "muramana",
-        "steraks-gage"
+        "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "triumph",
-        "coup-de-grace"
+        "sudden-impact",
+        "chain-assault",
+        "eyeball-collector"
       ],
       "secondaryRuneId": "legend-alacrity",
       "spellIds": [
-        "heal",
+        "flash",
         "smite"
       ],
       "skillOrder": [
@@ -9929,9 +9962,9 @@
       "championId": "rell",
       "lane": "support",
       "coreItemIds": [
-        "morellonomicon",
-        "warmogs-armor",
-        "amaranths-twinguard"
+        "bulwark-of-the-mountain",
+        "zeke-s-convergence",
+        "radiant-virtue"
       ],
       "situationalItemIds": [
         "muramana",
@@ -9940,21 +9973,21 @@
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "font-of-life",
-        "bone-plating"
+        "steadfast-bulwark",
+        "bone-plating",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "hexflash",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -9974,32 +10007,32 @@
       "championId": "renekton",
       "lane": "baron",
       "coreItemIds": [
-        "blade-of-the-ruined-king",
-        "warmogs-armor",
-        "trinity-force"
+        "hullbreaker",
+        "radiant-virtue",
+        "amaranths-twinguard"
       ],
       "situationalItemIds": [
+        "mortal-reminder",
         "steraks-gage",
-        "amaranths-twinguard",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "maokai",
@@ -10095,27 +10128,28 @@
       "championId": "rengar",
       "lane": "jungle",
       "coreItemIds": [
-        "mortal-reminder",
-        "warmogs-armor",
-        "bloodthirster"
+        "essence-reaver",
+        "lord-dominik-s-regards",
+        "infinity-edge"
       ],
       "situationalItemIds": [
-        "infinity-edge",
+        "duskblade-of-draktharr",
+        "galeforce",
         "guardian-angel",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-haste"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -10207,32 +10241,32 @@
       "championId": "riven",
       "lane": "baron",
       "coreItemIds": [
-        "mortal-reminder",
         "eclipse",
-        "warmogs-armor"
+        "deaths-dance",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
-        "serylda-grudge",
         "guardian-angel",
+        "sundered-sky",
         "trinity-force"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "bone-plating"
+        "gathering-precision",
+        "last-stand",
+        "legend-haste"
       ],
-      "secondaryRuneId": "perseverance",
+      "secondaryRuneId": "second-wind",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "yasuo",
@@ -10305,31 +10339,30 @@
       "lane": "baron",
       "coreItemIds": [
         "liandrys-torment",
-        "warmogs-armor",
+        "infinity-orb",
         "rabadon-deathcap"
       ],
       "situationalItemIds": [
         "riftmaker",
-        "infinity-orb",
         "morellonomicon"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "axiom-arcanist",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -10494,32 +10527,33 @@
       "championId": "ryze",
       "lane": "mid",
       "coreItemIds": [
-        "muramana",
-        "rabadon-deathcap",
-        "warmogs-armor"
+        "seraph-s-embrace",
+        "rod-of-ages",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
+        "void-staff",
+        "infinity-orb",
         "force-of-nature",
-        "maw-of-malmortius",
-        "edge-of-night"
+        "maw-of-malmortius"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "scorch",
-        "bone-plating"
+        "manaflow-band",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -10629,30 +10663,31 @@
       "coreItemIds": [
         "the-collector",
         "infinity-edge",
-        "immortal-shieldbow"
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "guardian-angel",
+        "galeforce",
         "bloodthirster",
-        "muramana",
-        "warmogs-armor"
+        "muramana"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "sudden-impact",
+        "tyrant",
+        "eyeball-collector"
       ],
       "secondaryRuneId": "legend-bloodline",
       "spellIds": [
-        "exhaust",
-        "heal"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "zeri",
@@ -10742,27 +10777,28 @@
       "championId": "senna",
       "lane": "support",
       "coreItemIds": [
-        "mortal-reminder",
-        "black-cleaver",
-        "rapid-firecannon"
+        "black-mist-scythe",
+        "stormrazor",
+        "hexoptics-c44"
       ],
       "situationalItemIds": [
+        "rapid-firecannon",
+        "iceborn-gauntlet",
         "chempunk-chainsword",
-        "muramana",
-        "infinity-edge"
+        "muramana"
       ],
       "bootId": "boots-gluttonous",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "grasp",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
+        "font-of-life",
         "bone-plating",
-        "second-wind"
+        "perseverance"
       ],
       "secondaryRuneId": "brutal",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -10875,27 +10911,28 @@
       "championId": "seraphine",
       "lane": "support",
       "coreItemIds": [
-        "ardent-censer",
-        "liandrys-torment",
-        "muramana"
+        "black-mist-scythe",
+        "echoes-of-helia",
+        "ardent-censer"
       ],
       "situationalItemIds": [
+        "bulwark-of-the-mountain",
         "infinity-orb",
         "rabadon-deathcap",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -11013,32 +11050,33 @@
       "championId": "sett",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
-        "black-cleaver",
-        "amaranths-twinguard"
+        "stridebreaker",
+        "hullbreaker",
+        "overlord-s-bloodmail"
       ],
       "situationalItemIds": [
+        "spear-of-shojin",
         "divine-sunderer",
         "muramana",
         "randuins-omen"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "brutal",
+        "last-stand",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "second-wind",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "strongAgainstIds": [
         "rengar",
@@ -11151,10 +11189,11 @@
       "lane": "baron",
       "coreItemIds": [
         "heartsteel",
-        "warmogs-armor",
-        "sunfire-aegis"
+        "sunfire-aegis",
+        "mantle-twelfth-hour"
       ],
       "situationalItemIds": [
+        "randuins-omen",
         "thornmail",
         "force-of-nature",
         "amaranths-twinguard"
@@ -11163,18 +11202,18 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "second-wind"
+        "colossus",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "teleport"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -11274,9 +11313,9 @@
       "championId": "shyvana",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
         "trinity-force",
-        "blade-of-the-ruined-king"
+        "blade-of-the-ruined-king",
+        "deaths-dance"
       ],
       "situationalItemIds": [
         "wits-end",
@@ -11285,16 +11324,16 @@
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "triumph",
-        "coup-de-grace"
+        "steadfast-bulwark",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
         "smite",
-        "heal"
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -11408,12 +11447,11 @@
       "championId": "singed",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
-        "youmuus-ghostblade",
-        "liandrys-torment"
+        "liandrys-torment",
+        "dead-man-s-plate",
+        "rylais-crystal-scepter"
       ],
       "situationalItemIds": [
-        "rylais-crystal-scepter",
         "riftmaker",
         "muramana"
       ],
@@ -11421,14 +11459,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
+        "sweet-tooth",
+        "pathfinder",
         "nimbus-cloak"
       ],
       "secondaryRuneId": "second-wind",
       "spellIds": [
-        "heal",
-        "exhaust"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -11523,27 +11561,26 @@
       "championId": "sion",
       "lane": "baron",
       "coreItemIds": [
+        "thornmail",
         "warmogs-armor",
-        "youmuus-ghostblade",
-        "heartsteel"
+        "hollow-radiance"
       ],
       "situationalItemIds": [
         "sunfire-aegis",
-        "thornmail",
         "amaranths-twinguard"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "revitalize"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "manaflow-band",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "teleport"
       ],
       "skillOrder": [
         "1",
@@ -11651,27 +11688,28 @@
       "championId": "sivir",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-edge",
-        "bloodthirster"
+        "the-collector",
+        "navori-quickblades",
+        "mortal-reminder"
       ],
       "situationalItemIds": [
+        "yun-tal-wildarrows",
+        "bloodthirster",
         "muramana",
-        "warmogs-armor",
-        "randuins-omen"
+        "warmogs-armor"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-bloodline",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "exhaust"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -11764,21 +11802,21 @@
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "steadfast-bulwark",
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "nimbus-cloak",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
-        "smite"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -11798,26 +11836,27 @@
       "championId": "smolder",
       "lane": "baron",
       "coreItemIds": [
-        "black-cleaver",
-        "rapid-firecannon",
-        "infinity-edge"
+        "muramana",
+        "spear-of-shojin",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
-        "muramana",
+        "trinity-force",
+        "stormrazor",
         "immortal-shieldbow",
         "warmogs-armor"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "grasp",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "gathering-precision",
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
+        "flash",
         "barrier"
       ],
       "skillOrder": [
@@ -11888,32 +11927,33 @@
       "championId": "sona",
       "lane": "support",
       "coreItemIds": [
-        "ardent-censer",
-        "harmonic-echo",
-        "muramana"
+        "black-mist-scythe",
+        "diadem-of-songs",
+        "staff-of-flowing-water"
       ],
       "situationalItemIds": [
+        "harmonic-echo",
+        "echoes-of-helia",
         "warmogs-armor",
-        "force-of-nature",
-        "mortal-reminder"
+        "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "aery",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "font-of-life",
-        "bone-plating"
+        "manaflow-band",
+        "transcendence",
+        "scorch"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "hwei",
@@ -11987,11 +12027,12 @@
       "championId": "soraka",
       "lane": "support",
       "coreItemIds": [
-        "harmonic-echo",
-        "ardent-censer",
-        "muramana"
+        "black-mist-scythe",
+        "diadem-of-songs",
+        "ardent-censer"
       ],
       "situationalItemIds": [
+        "whispering-circlet",
         "warmogs-armor",
         "mortal-reminder",
         "chempunk-chainsword"
@@ -12000,14 +12041,14 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
-      "secondaryRuneId": "transcendence",
+      "secondaryRuneId": "nimbus-cloak",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -12088,32 +12129,31 @@
       "championId": "swain",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "liandrys-torment",
-        "muramana"
+        "thornmail",
+        "force-of-nature",
+        "liandrys-torment"
       ],
       "situationalItemIds": [
         "rylais-crystal-scepter",
-        "warmogs-armor",
-        "liandrys-torment"
+        "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "phase-rush",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
+        "axiom-arcanist",
         "transcendence",
         "nimbus-cloak"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
-        "3"
+        "3",
+        "1"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -12258,12 +12298,12 @@
       "championId": "sylas",
       "lane": "mid",
       "coreItemIds": [
+        "lich-bane",
         "infinity-orb",
-        "warmogs-armor",
         "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "lich-bane",
+        "void-staff",
         "muramana",
         "riftmaker"
       ],
@@ -12271,14 +12311,14 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "transcendence"
+        "colossus",
+        "bone-plating",
+        "overgrowth"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -12306,32 +12346,32 @@
       "championId": "syndra",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
-        "infinity-orb"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "void-staff"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "oceanids-trident",
         "warmogs-armor",
         "force-of-nature"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
         "hexflash",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -12424,32 +12464,32 @@
       "championId": "taliyah",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "ludens-echo",
-        "muramana"
+        "infinity-orb",
+        "rabadon-deathcap"
       ],
       "situationalItemIds": [
-        "infinity-orb",
-        "rabadon-deathcap",
+        "banshee-s-veil",
+        "cryptbloom",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "electrocute",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "scorch"
+        "cheap-shot",
+        "mark-of-the-weak",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -12477,31 +12517,32 @@
       "lane": "mid",
       "coreItemIds": [
         "youmuus-ghostblade",
-        "serylda-grudge",
-        "edge-of-night"
+        "serpents-fang",
+        "serylda-grudge"
       ],
       "situationalItemIds": [
+        "edge-of-night",
+        "eclipse",
         "guardian-angel",
-        "warmogs-armor",
-        "serpents-fang"
+        "warmogs-armor"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "perseverance",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -12596,27 +12637,27 @@
       "championId": "teemo",
       "lane": "baron",
       "coreItemIds": [
-        "nashors-tooth",
         "liandrys-torment",
-        "malignance"
+        "nashors-tooth",
+        "cryptbloom"
       ],
       "situationalItemIds": [
-        "muramana",
+        "rabadon-deathcap",
         "infinity-orb",
-        "rabadon-deathcap"
+        "muramana"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "coup-de-grace",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "barrier",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -12757,27 +12798,28 @@
       "championId": "thresh",
       "lane": "support",
       "coreItemIds": [
+        "bulwark-of-the-mountain",
         "warmogs-armor",
-        "frozen-heart",
-        "muramana"
+        "randuins-omen"
       ],
       "situationalItemIds": [
+        "radiant-virtue",
         "amaranths-twinguard",
         "thornmail",
         "mortal-reminder"
       ],
       "bootId": "boots-mercury-treads",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "grasp",
+      "keystoneId": "glacial-augment",
       "primaryRuneIds": [
-        "hexflash",
-        "font-of-life",
-        "bone-plating"
+        "colossus",
+        "bone-plating",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "flash"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -12858,32 +12900,33 @@
       "championId": "tristana",
       "lane": "baron",
       "coreItemIds": [
-        "infinity-edge",
-        "bloodthirster",
-        "rapid-firecannon"
+        "kraken-slayer",
+        "blade-of-the-ruined-king",
+        "stormrazor"
       ],
       "situationalItemIds": [
+        "hexoptics-c44",
+        "bloodthirster",
         "muramana",
-        "warmogs-armor",
-        "randuins-omen"
+        "warmogs-armor"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "barrier",
-        "ignite"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "zeri",
@@ -12994,31 +13037,32 @@
       "championId": "tryndamere",
       "lane": "jungle",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "blade-of-the-ruined-king",
-        "infinity-edge"
+        "mortal-reminder",
+        "stormrazor"
       ],
       "situationalItemIds": [
+        "infinity-edge",
         "warmogs-armor",
         "guardian-angel",
         "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "lethal-tempo",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "last-stand",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "second-wind",
       "spellIds": [
-        "smite",
-        "heal"
+        "ignite",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "3",
+        "1",
         "2"
       ],
       "strongAgainstIds": [
@@ -13116,11 +13160,12 @@
       "championId": "twistedfate",
       "lane": "mid",
       "coreItemIds": [
-        "mortal-reminder",
-        "muramana",
-        "lich-bane"
+        "nashors-tooth",
+        "lich-bane",
+        "rapid-firecannon"
       ],
       "situationalItemIds": [
+        "void-staff",
         "warmogs-armor",
         "rabadon-deathcap",
         "force-of-nature"
@@ -13129,14 +13174,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "manaflow-band",
+        "absolute-focus",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -13216,32 +13261,33 @@
       "championId": "twitch",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "the-collector",
-        "infinity-edge"
+        "runaan-s-hurricane",
+        "blade-of-the-ruined-king"
       ],
       "situationalItemIds": [
+        "lord-dominik-s-regards",
         "bloodthirster",
         "warmogs-armor",
         "nashors-tooth"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "lethal-tempo",
+      "keystoneId": "empowerment",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "sudden-impact",
+        "tyrant",
+        "zombie-ward"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
+        "3",
         "2",
-        "3"
+        "1"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -13340,11 +13386,10 @@
       "lane": "baron",
       "coreItemIds": [
         "black-cleaver",
-        "warmogs-armor",
-        "steraks-gage"
+        "thornmail",
+        "enchant-gargoyle"
       ],
       "situationalItemIds": [
-        "thornmail",
         "amaranths-twinguard",
         "muramana"
       ],
@@ -13352,19 +13397,19 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "empowerment",
       "primaryRuneIds": [
-        "hexflash",
-        "demolish",
-        "bone-plating"
+        "steadfast-bulwark",
+        "second-wind",
+        "overgrowth"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "brutal",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "singed",
@@ -13449,11 +13494,12 @@
       "championId": "varus",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "warmogs-armor",
-        "nashors-tooth"
+        "blade-of-the-ruined-king",
+        "guinsoo-s-rageblade",
+        "terminus"
       ],
       "situationalItemIds": [
+        "nashors-tooth",
         "riftmaker",
         "rabadon-deathcap",
         "muramana"
@@ -13462,14 +13508,14 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "cleanse"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -13545,11 +13591,12 @@
       "championId": "vayne",
       "lane": "baron",
       "coreItemIds": [
+        "phantom-dancer",
         "blade-of-the-ruined-king",
-        "mortal-reminder",
-        "guardian-angel"
+        "terminus"
       ],
       "situationalItemIds": [
+        "guinsoo-s-rageblade",
         "warmogs-armor",
         "muramana",
         "randuins-omen"
@@ -13558,18 +13605,18 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "cleanse",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -13696,27 +13743,27 @@
       "championId": "veigar",
       "lane": "mid",
       "coreItemIds": [
-        "ludens-echo",
-        "muramana",
-        "rabadon-deathcap"
+        "rabadon-deathcap",
+        "cryptbloom",
+        "banshee-s-veil"
       ],
       "situationalItemIds": [
-        "warmogs-armor",
         "infinity-orb",
+        "warmogs-armor",
         "force-of-nature"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
+        "axiom-arcanist",
         "transcendence",
-        "scorch"
+        "gathering-storm"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -13853,27 +13900,27 @@
       "championId": "velkoz",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "liandrys-torment",
-        "muramana"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "void-staff"
       ],
       "situationalItemIds": [
-        "infinity-orb",
-        "rabadon-deathcap",
+        "ludens-echo",
+        "morellonomicon",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
+        "axiom-arcanist",
         "transcendence",
-        "scorch"
+        "gathering-storm"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
         "flash",
-        "ignite"
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -14013,12 +14060,11 @@
       "championId": "vex",
       "lane": "mid",
       "coreItemIds": [
-        "ludens-echo",
-        "muramana",
-        "infinity-orb"
+        "rabadon-deathcap",
+        "infinity-orb",
+        "cryptbloom"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
         "warmogs-armor",
         "force-of-nature"
       ],
@@ -14026,14 +14072,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "electrocute",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "transcendence"
+        "cheap-shot",
+        "chain-assault",
+        "eyeball-collector"
       ],
-      "secondaryRuneId": "cheap-shot",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -14136,26 +14182,25 @@
       "championId": "vi",
       "lane": "jungle",
       "coreItemIds": [
-        "divine-sunderer",
-        "warmogs-armor",
-        "trinity-force"
+        "trinity-force",
+        "sundered-sky",
+        "deaths-dance"
       ],
       "situationalItemIds": [
         "steraks-gage",
-        "deaths-dance",
         "guardian-angel"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "steadfast-bulwark",
+        "bone-plating",
+        "perseverance"
       ],
-      "secondaryRuneId": "overgrowth",
+      "secondaryRuneId": "sudden-impact",
       "spellIds": [
-        "heal",
+        "flash",
         "smite"
       ],
       "skillOrder": [
@@ -14265,11 +14310,12 @@
       "championId": "viego",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
+        "essence-reaver",
         "the-collector",
-        "immortal-shieldbow"
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "bloodthirster",
         "guardian-angel",
         "blade-of-the-ruined-king",
         "muramana"
@@ -14278,14 +14324,14 @@
       "enchantId": "enchant-gargoyle",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
@@ -14402,32 +14448,32 @@
       "championId": "viktor",
       "lane": "mid",
       "coreItemIds": [
-        "liandrys-torment",
-        "muramana",
+        "rabadon-deathcap",
+        "infinity-orb",
         "lich-bane"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "void-staff",
         "warmogs-armor",
         "ludens-echo"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "arcane-comet",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "bone-plating"
+        "manaflow-band",
+        "absolute-focus",
+        "scorch"
       ],
-      "secondaryRuneId": "scorch",
+      "secondaryRuneId": "giant-slayer",
       "spellIds": [
-        "ignite",
-        "flash"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "smolder",
@@ -14520,9 +14566,9 @@
       "championId": "vladimir",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-orb",
-        "rabadon-deathcap"
+        "rabadon-deathcap",
+        "cosmic-drive",
+        "infinity-orb"
       ],
       "situationalItemIds": [
         "warmogs-armor",
@@ -14533,19 +14579,19 @@
       "enchantId": "enchant-stasis",
       "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "transcendence",
-        "scorch"
+        "gathering-precision",
+        "last-stand",
+        "legend-haste"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -14566,32 +14612,31 @@
       "championId": "volibear",
       "lane": "baron",
       "coreItemIds": [
-        "warmogs-armor",
-        "thornmail",
-        "amaranths-twinguard"
+        "heartsteel",
+        "dusk-and-dawn",
+        "riftmaker"
       ],
       "situationalItemIds": [
-        "riftmaker",
         "muramana",
         "rabadon-deathcap"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
         "demolish",
-        "second-wind"
+        "second-wind",
+        "perseverance"
       ],
-      "secondaryRuneId": "perseverance",
+      "secondaryRuneId": "last-stand",
       "spellIds": [
-        "heal",
+        "flash",
         "ignite"
       ],
       "skillOrder": [
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "strongAgainstIds": [
         "nasus",
@@ -14707,27 +14752,28 @@
       "championId": "warwick",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
+        "kraken-slayer",
         "blade-of-the-ruined-king",
-        "deaths-dance"
+        "dusk-and-dawn"
       ],
       "situationalItemIds": [
+        "terminus",
+        "hullbreaker",
         "maw-of-malmortius",
-        "amaranths-twinguard",
-        "thornmail"
+        "amaranths-twinguard"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "empowerment",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "axiom-arcanist",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "legend-bloodline",
       "spellIds": [
-        "heal",
-        "smite"
+        "smite",
+        "ghost"
       ],
       "skillOrder": [
         "1",
@@ -14869,32 +14915,33 @@
       "championId": "xayah",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-edge",
-        "guardian-angel"
+        "essence-reaver",
+        "yun-tal-wildarrows",
+        "infinity-edge"
       ],
       "situationalItemIds": [
+        "lord-dominik-s-regards",
+        "mortal-reminder",
         "warmogs-armor",
-        "muramana",
-        "randuins-omen"
+        "muramana"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-quicksilver",
       "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-alacrity"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "exhaust"
+        "flash",
+        "ghost"
       ],
       "skillOrder": [
+        "3",
         "1",
-        "2",
-        "3"
+        "2"
       ],
       "strongAgainstIds": [
         "zeri"
@@ -14966,32 +15013,33 @@
       "championId": "xinzhao",
       "lane": "jungle",
       "coreItemIds": [
-        "warmogs-armor",
-        "trinity-force",
-        "black-cleaver"
+        "eclipse",
+        "serpents-fang",
+        "deaths-dance"
       ],
       "situationalItemIds": [
+        "youmuus-ghostblade",
+        "edge-of-night",
         "steraks-gage",
-        "guardian-angel",
-        "muramana"
+        "guardian-angel"
       ],
       "bootId": "boots-plated-steelcaps",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "conqueror",
+      "keystoneId": "phase-rush",
       "primaryRuneIds": [
-        "hexflash",
-        "bone-plating",
-        "overgrowth"
+        "triumph",
+        "coup-de-grace",
+        "legend-haste"
       ],
-      "secondaryRuneId": "sudden-impact",
+      "secondaryRuneId": "absolute-focus",
       "spellIds": [
-        "smite",
-        "heal"
+        "flash",
+        "smite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [
         "diana",
@@ -15097,8 +15145,8 @@
       "lane": "mid",
       "coreItemIds": [
         "blade-of-the-ruined-king",
-        "immortal-shieldbow",
-        "infinity-edge"
+        "essence-reaver",
+        "mortal-reminder"
       ],
       "situationalItemIds": [
         "deaths-dance",
@@ -15107,16 +15155,16 @@
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "lethal-tempo",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "colossus",
+        "second-wind",
+        "perseverance"
       ],
       "secondaryRuneId": "legend-alacrity",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -15166,8 +15214,8 @@
       "lane": "mid",
       "coreItemIds": [
         "blade-of-the-ruined-king",
-        "immortal-shieldbow",
-        "infinity-edge"
+        "navori-quickblades",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
         "guardian-angel",
@@ -15176,21 +15224,21 @@
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "lethal-tempo",
+      "keystoneId": "grasp",
       "primaryRuneIds": [
-        "hexflash",
-        "brutal",
-        "coup-de-grace"
+        "demolish",
+        "second-wind",
+        "overgrowth"
       ],
       "secondaryRuneId": "legend-alacrity",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [
@@ -15219,11 +15267,12 @@
       "championId": "yunara",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-edge",
-        "immortal-shieldbow"
+        "kraken-slayer",
+        "runaan-s-hurricane",
+        "infinity-edge"
       ],
       "situationalItemIds": [
+        "hexoptics-c44",
         "muramana",
         "warmogs-armor",
         "randuins-omen"
@@ -15232,14 +15281,14 @@
       "enchantId": "enchant-quicksilver",
       "keystoneId": "lethal-tempo",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "bone-plating",
       "spellIds": [
-        "heal",
-        "exhaust"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
         "1",
@@ -15257,27 +15306,28 @@
       "championId": "yuumi",
       "lane": "support",
       "coreItemIds": [
-        "ardent-censer",
-        "muramana",
-        "warmogs-armor"
+        "black-mist-scythe",
+        "diadem-of-songs",
+        "ardent-censer"
       ],
       "situationalItemIds": [
+        "whispering-circlet",
+        "staff-of-flowing-water",
         "mortal-reminder",
-        "chempunk-chainsword",
-        "morellonomicon"
+        "chempunk-chainsword"
       ],
       "bootId": "boots-gluttonous",
       "enchantId": "enchant-gargoyle",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
+        "manaflow-band",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "revitalize",
       "spellIds": [
-        "heal",
-        "ignite"
+        "ignite",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -15372,27 +15422,28 @@
       "championId": "zed",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
         "eclipse",
+        "serpents-fang",
         "serylda-grudge"
       ],
       "situationalItemIds": [
-        "serpents-fang",
+        "youmuus-ghostblade",
+        "guardian-angel",
         "edge-of-night",
         "warmogs-armor"
       ],
       "bootId": "boots-lucidity",
       "enchantId": "enchant-gargoyle",
-      "keystoneId": "first-strike",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
-        "sudden-impact",
-        "transcendence"
+        "gathering-precision",
+        "giant-slayer",
+        "legend-haste"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "transcendence",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
@@ -15426,31 +15477,32 @@
       "championId": "zeri",
       "lane": "baron",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "infinity-edge",
-        "guardian-angel"
+        "essence-reaver",
+        "runaan-s-hurricane",
+        "lord-dominik-s-regards"
       ],
       "situationalItemIds": [
+        "guardian-angel",
         "warmogs-armor",
         "muramana",
         "randuins-omen"
       ],
       "bootId": "boots-berserkers",
       "enchantId": "enchant-quicksilver",
-      "keystoneId": "lethal-tempo",
+      "keystoneId": "conqueror",
       "primaryRuneIds": [
-        "hexflash",
         "brutal",
-        "coup-de-grace"
+        "giant-slayer",
+        "legend-bloodline"
       ],
-      "secondaryRuneId": "legend-alacrity",
+      "secondaryRuneId": "axiom-arcanist",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "barrier"
       ],
       "skillOrder": [
-        "1",
         "2",
+        "1",
         "3"
       ],
       "strongAgainstIds": [
@@ -15543,32 +15595,31 @@
       "championId": "ziggs",
       "lane": "mid",
       "coreItemIds": [
-        "youmuus-ghostblade",
-        "ludens-echo",
-        "muramana"
+        "rabadon-deathcap",
+        "horizon-focus",
+        "infinity-orb"
       ],
       "situationalItemIds": [
-        "infinity-orb",
-        "rabadon-deathcap",
+        "ludens-echo",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "first-strike",
+      "keystoneId": "dark-harvest",
       "primaryRuneIds": [
-        "hexflash",
+        "axiom-arcanist",
         "transcendence",
         "scorch"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
         "flash",
-        "ignite"
+        "barrier"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "aurora"
@@ -15591,27 +15642,28 @@
       "championId": "zilean",
       "lane": "support",
       "coreItemIds": [
-        "harmonic-echo",
-        "ardent-censer",
-        "oceanids-trident"
+        "black-mist-scythe",
+        "ludens-echo",
+        "horizon-focus"
       ],
       "situationalItemIds": [
+        "imperial-mandate",
+        "cryptbloom",
         "muramana",
-        "rabadon-deathcap",
-        "infinity-orb"
+        "rabadon-deathcap"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
       "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
         "font-of-life",
-        "bone-plating"
+        "bone-plating",
+        "revitalize"
       ],
       "secondaryRuneId": "transcendence",
       "spellIds": [
-        "heal",
-        "ignite"
+        "flash",
+        "heal"
       ],
       "skillOrder": [
         "1",
@@ -15745,32 +15797,32 @@
       "championId": "zoe",
       "lane": "mid",
       "coreItemIds": [
-        "ludens-echo",
-        "muramana",
-        "lich-bane"
+        "lich-bane",
+        "rabadon-deathcap",
+        "cryptbloom"
       ],
       "situationalItemIds": [
-        "rabadon-deathcap",
+        "banshee-s-veil",
         "infinity-orb",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "electrocute",
+      "keystoneId": "fleet-footwork",
       "primaryRuneIds": [
-        "hexflash",
         "sudden-impact",
-        "bone-plating"
+        "chain-assault",
+        "eyeball-collector"
       ],
       "secondaryRuneId": "nimbus-cloak",
       "spellIds": [
-        "ignite",
-        "heal"
+        "flash",
+        "ignite"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [
         "aurora"
@@ -15788,30 +15840,30 @@
       "lane": "support",
       "coreItemIds": [
         "liandrys-torment",
-        "muramana"
+        "rylais-crystal-scepter",
+        "cryptbloom"
       ],
       "situationalItemIds": [
-        "rylais-crystal-scepter",
         "rabadon-deathcap",
         "warmogs-armor"
       ],
       "bootId": "boots-of-mana",
       "enchantId": "enchant-stasis",
-      "keystoneId": "grasp",
+      "keystoneId": "aery",
       "primaryRuneIds": [
-        "hexflash",
-        "cheap-shot",
-        "transcendence"
+        "manaflow-band",
+        "transcendence",
+        "nimbus-cloak"
       ],
-      "secondaryRuneId": "bone-plating",
+      "secondaryRuneId": "legend-haste",
       "spellIds": [
-        "ignite",
+        "flash",
         "heal"
       ],
       "skillOrder": [
         "1",
-        "2",
-        "3"
+        "3",
+        "2"
       ],
       "strongAgainstIds": [],
       "weakAgainstIds": [

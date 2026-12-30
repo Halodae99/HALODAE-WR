@@ -27,6 +27,8 @@ import type { RuneSpellFingerprintsData } from '../../src/core/types/tactics.ts'
 import type { MatchupsData } from '../../src/core/types/matchups.ts';
 import { fetchWrChinaCounterMatchups } from './adapters/wrchina-counter-adapter.ts';
 import { buildMatchupsDataset } from './normalizer/matchups-builder.ts';
+import { fetchAllWrChinaDeepGuides } from './adapters/wrchina-guide-adapter.ts';
+import { buildDeepGuidesDataset } from './normalizer/deep-guides-builder.ts';
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
 import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
 import { buildItemVisualFingerprints } from './normalizer/item-fingerprint-builder.ts';
@@ -214,13 +216,31 @@ async function main(): Promise<void> {
     'rune-spell-fingerprints.json',
   );
   const prevMatchups = await readJsonSafe<MatchupsData>('matchups.json');
-  const [runeSpellFingerprints, wrChinaCounters] = await Promise.all([
+  const [runeSpellFingerprints, wrChinaCounters, wrChinaDeepRaw] = await Promise.all([
     buildRuneSpellFingerprints({
       encyclopedia,
       previous: prevRuneSpellFps,
     }),
     fetchWrChinaCounterMatchups(result.dictionary.champions),
+    fetchAllWrChinaDeepGuides({
+      dictionary: result.dictionary,
+      encyclopedia,
+    }),
   ]);
+
+  const deepFusion = buildDeepGuidesDataset({
+    patch: result.syncStatus.patch,
+    dictionary: result.dictionary,
+    metaCn: result.metaCn,
+    builds: result.builds,
+    mechanics: result.mechanics,
+    quickGuides: result.quickGuides,
+    encyclopedia,
+    wrchinaRawByChamp: wrChinaDeepRaw,
+  });
+  result.dictionary = deepFusion.updatedDictionary;
+  result.builds = deepFusion.updatedBuilds;
+  result.quickGuides = deepFusion.updatedQuickGuides;
 
   const matchupsData = buildMatchupsDataset({
     patch: result.syncStatus.patch,
@@ -243,6 +263,7 @@ async function main(): Promise<void> {
     writeJson('game-encyclopedia.json', encyclopedia),
     writeJson('rune-spell-fingerprints.json', runeSpellFingerprints),
     writeJson('matchups.json', matchupsData, true),
+    writeJson('deep-guides.json', deepFusion.deepGuides, true),
   ]);
 
   const totalMatchupEdges = Object.values(matchupsData.champions).reduce(

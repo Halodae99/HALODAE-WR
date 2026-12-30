@@ -181,11 +181,9 @@ async function parseWrMetaChampionPage(
   if (!html) return base;
   const $ = cheerio.load(html);
 
-  const imgAlts = $('img[alt]')
-    .map((_, el) => $(el).attr('alt')?.trim() ?? '')
-    .get()
-    .filter(Boolean);
-
+  // Spec 013 (G2): Khoanh chính xác vùng Official Build (#wrm2-guide-panel-build .wrm2-legacy-build)
+  // thay vì quét toàn trang $('img[alt]') gây nhầm lẫn với tab Counter Items / Patch Changes!
+  const officialBuild = $('#wrm2-guide-panel-build .wrm2-legacy-build').first();
   const matchedCompleted: string[] = [];
   let matchedBoot = base.bootId;
   let matchedEnchant = base.enchantId;
@@ -193,9 +191,38 @@ async function parseWrMetaChampionPage(
   const matchedMinorRunes: string[] = [];
   const matchedSpells: string[] = [];
 
-  for (const alt of imgAlts) {
-    const it = matchItemByEnglishName(alt);
-    if (it) {
+  if (officialBuild.length > 0) {
+    const extractStageLabels = (stageHeadingRe: RegExp): string[] => {
+      const labels: string[] = [];
+      officialBuild.find('.wrm2-legacy-item-stage').each((_, stEl) => {
+        const heading = $(stEl).find('h4, h3').first().text().trim();
+        if (!stageHeadingRe.test(heading)) return;
+        $(stEl)
+          .find('.wrm2-game-icon__label')
+          .each((__, lbl) => {
+            const t = $(lbl).text().trim();
+            if (t) labels.push(t);
+          });
+      });
+      return labels;
+    };
+
+    const spellLabels = extractStageLabels(/^SUMMONER SPELLS$/i);
+    for (const lbl of spellLabels) {
+      const sp = matchSpellByEnglishName(lbl);
+      if (sp && !matchedSpells.includes(sp.id) && matchedSpells.length < 2) {
+        matchedSpells.push(sp.id);
+      }
+    }
+
+    const itemLabels = [
+      ...extractStageLabels(/^CORE$/i),
+      ...extractStageLabels(/^EXAMPLE BUILD$/i),
+      ...extractStageLabels(/^BOOTS$/i),
+    ];
+    for (const lbl of itemLabels) {
+      const it = matchItemByEnglishName(lbl);
+      if (!it) continue;
       if (it.category === 'completed' && !matchedCompleted.includes(it.id)) {
         matchedCompleted.push(it.id);
       } else if (it.category === 'boots' && matchedBoot === base.bootId) {
@@ -203,20 +230,52 @@ async function parseWrMetaChampionPage(
       } else if (it.category === 'enchant' && matchedEnchant === base.enchantId) {
         matchedEnchant = it.id;
       }
-      continue;
     }
-    const rune = matchRuneByEnglishName(alt);
-    if (rune) {
-      if (rune.slot === 'keystone' && matchedKeystone === base.keystoneId) {
-        matchedKeystone = rune.id;
-      } else if (rune.slot !== 'keystone' && !matchedMinorRunes.includes(rune.id)) {
-        matchedMinorRunes.push(rune.id);
+
+    const runeLabels = officialBuild
+      .find('.wrm2-legacy-runes .wrm2-game-icon__label')
+      .map((_, el) => $(el).text().trim())
+      .get()
+      .filter(Boolean);
+    for (const lbl of runeLabels) {
+      const rn = matchRuneByEnglishName(lbl);
+      if (!rn) continue;
+      if (rn.slot === 'keystone' && matchedKeystone === base.keystoneId) {
+        matchedKeystone = rn.id;
+      } else if (rn.slot !== 'keystone' && !matchedMinorRunes.includes(rn.id)) {
+        matchedMinorRunes.push(rn.id);
       }
-      continue;
     }
-    const spell = matchSpellByEnglishName(alt);
-    if (spell && !matchedSpells.includes(spell.id) && matchedSpells.length < 2) {
-      matchedSpells.push(spell.id);
+  } else {
+    const imgAlts = $('img[alt]')
+      .map((_, el) => $(el).attr('alt')?.trim() ?? '')
+      .get()
+      .filter(Boolean);
+    for (const alt of imgAlts) {
+      const it = matchItemByEnglishName(alt);
+      if (it) {
+        if (it.category === 'completed' && !matchedCompleted.includes(it.id)) {
+          matchedCompleted.push(it.id);
+        } else if (it.category === 'boots' && matchedBoot === base.bootId) {
+          matchedBoot = it.id;
+        } else if (it.category === 'enchant' && matchedEnchant === base.enchantId) {
+          matchedEnchant = it.id;
+        }
+        continue;
+      }
+      const rune = matchRuneByEnglishName(alt);
+      if (rune) {
+        if (rune.slot === 'keystone' && matchedKeystone === base.keystoneId) {
+          matchedKeystone = rune.id;
+        } else if (rune.slot !== 'keystone' && !matchedMinorRunes.includes(rune.id)) {
+          matchedMinorRunes.push(rune.id);
+        }
+        continue;
+      }
+      const spell = matchSpellByEnglishName(alt);
+      if (spell && !matchedSpells.includes(spell.id) && matchedSpells.length < 2) {
+        matchedSpells.push(spell.id);
+      }
     }
   }
 
@@ -262,14 +321,16 @@ async function parseWrMetaChampionPage(
     }
   }
 
-  // Thử trích thứ tự nâng chiêu Q/W/E (1/2/3) từ trang wr-meta nếu có
+  // Thử trích thứ tự nâng chiêu Q/W/E (1/2/3) từ bảng Ability Order chuẩn của wr-meta
   let skillOrder = base.skillOrder;
-  const skillOrderText = $('[class*="skill-order"], [class*="ability-order"], [data-wrm2-skill-order]')
+  const maxOrderText = $(
+    '.champ-max-order, [class*="skill-order"], [class*="ability-order"], [data-wrm2-skill-order]',
+  )
     .first()
     .text();
-  if (skillOrderText) {
+  if (maxOrderText) {
     const seq: ('1' | '2' | '3')[] = [];
-    for (const ch of skillOrderText.toUpperCase()) {
+    for (const ch of maxOrderText.toUpperCase()) {
       const mapped = ch === 'Q' || ch === '1' ? '1' : ch === 'W' || ch === '2' ? '2' : ch === 'E' || ch === '3' ? '3' : null;
       if (mapped && !seq.includes(mapped)) seq.push(mapped);
     }

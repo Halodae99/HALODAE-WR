@@ -1,0 +1,15 @@
+# TASKS 013 — Danh Sách Công Việc Triển Khai Theo Thứ Tự Phụ Thuộc (Bước 5/9 — TASKS)
+
+- **Dựa trên:** [Spec 013](../specs/013-deep-champion-guide-wrchina-wrmeta-fusion.md), [Plan 013](../plans/013-deep-champion-guide-wrchina-wrmeta-fusion-plan.md), [Checklist 013](../checklists/013-deep-champion-guide-wrchina-wrmeta-fusion-checklist.md) (**Đã duyệt Cổng 1–4/5**).
+
+---
+
+| Mã Task | Giai đoạn | Tệp đích | Nội dung kỹ thuật | Tiêu chí xong |
+|---|---|---|---|---|
+| **T13.1** | P13.1 | `src/core/types/deep-guide.ts` | Định nghĩa đầy đủ schema `DeepGuidesData`, `DeepChampionGuide`, `DeepCoreItemCombo`, `DeepRunePage`, `DeepTopPlayerBuild`, `DeepSkillBreakdown`, `DeepDetailedCounter`, `DeepLaneSynergyEntry`, `DeepCounterItemGroup`, `DeepPatchDetail`. | `G4`, `G5` |
+| **T13.2** | P13.2 | `scripts/sync/adapters/wrchina-guide-adapter.ts` | Tạo bộ kéo lô song song (`concurrency = 6`, có retry) tải `wrchina.gg/vi/c/<slug>/` (`div#ssr`), `api/build/<cnId>.json` (và `_2/_3/_4` 4 bậc rank) & `api/champion/<cnId>.json` (độ khó + 4 chỉ số thật `1..3`); ánh xạ 100% đồ/ngọc qua `game-encyclopedia.json` + khử sạch `0` chữ Trung Quốc (kể cả tên cao thủ Top 30). | `G1`, `G3`, `G5` |
+| **T13.3** | P13.3 | `scripts/sync/adapters/wrmeta-adapter.ts`, `scripts/sync/adapters/wiki-adapter.ts` | Khoanh đúng DOM vùng Official Build trên `wr-meta.com` (hết cào nhầm Warmog / Barrier+Heal của Fiora), bóc `levelGrid` `1→15`, `starterItemIds`, `exampleBuildSlots`, `counterItemsAgainstMe` và chi tiết Buff/Nerf thật qua các bản vá. | `G2`, `G4`, `G6` |
+| **T13.4** | P13.4 | `scripts/sync/normalizer/deep-guides-builder.ts`, `scripts/sync/cli.ts`, `public/data/deep-guides.json`, `dictionary.json`, `builds-wrmeta.json`, `quick-guides.json` | Hợp nhất 3 nguồn → xuất `public/data/deep-guides.json` (`144/144` tướng, nén gọn `< 2.5 MB`, `0` chữ Trung, `0` đồ đã bị xóa), đồng thời cập nhật độ khó thật (`difficulty`), build/phép chuẩn và giáo trình/combo chuẩn sang `dictionary.json`, `builds-wrmeta.json` & `quick-guides.json`. | `G1–G6`, `tests/17` & `tests/21` giữ nguyên PASS |
+| **T13.5** | P13.5 | `src/shared/DataContext.tsx` | Tải `public/data/deep-guides.json` an toàn vào `AppDataContextValue` (`deepGuides`). | `G7` |
+| **T13.6** | P13.6 | `src/features/champion-guide/ChampionDeepBuildSection.tsx`, `ChampionGameplayGuideSection.tsx`, `ChampionCounterAndSynergySection.tsx`, `ChampionDetailPage.tsx` | Dựng 3 component mới + nâng cấp `ChampionDetailPage.tsx` sang bố cục **4 Tab mượt cho iPad/PC (`Q1=A`)** kèm bảng 4 bậc rank + `#X/N`, Top 5 đồ & Top 3 ngọc `WR%/% dùng`, Top 30 cao thủ mở rộng (`Q2=A`), lưới nâng chiêu `1→15`, 5 thẻ chiêu đủ số liệu, giáo trình 7 mục, kèo phân tích sâu, đồng minh 4 đường, đồ khắc chế ngược lại tướng và lịch sử bản vá chi tiết. | `G6`, `G7`, `G8` |
+| **T13.7** | Bước 9 | Toàn dự án & `docs/tasks/013-deep-champion-guide-wrchina-wrmeta-fusion-converge.md` | Chạy `npx tsc --noEmit`, `npm test` (**27/27 PASS**), `npm run build`, quét `0` chữ Trung trên `12/12` JSON, `0` `"0% AI"` trên `src/**/*.tsx`, xác minh **`23/23` mã băm SHA-256**, viết `CONVERGE 013`, commit & push `origin main`. | `G8`, `G9` |
