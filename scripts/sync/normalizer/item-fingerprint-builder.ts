@@ -10,6 +10,11 @@ import {
   containsChineseCharacters,
   normalizeVietnamese,
 } from '../../../src/core/search/index.ts';
+import {
+  ARAM_EXCLUSIVE_CN_ITEMS,
+  isAramExclusiveCnEquip,
+  isIgnoredCnEquip,
+} from './item-mode-catalog.ts';
 
 interface CnEquipRaw {
   equipId: string;
@@ -305,14 +310,29 @@ export async function buildItemVisualFingerprints(params: {
     ),
   ]);
 
-  const zhToDd = new Map<string, { viName: string; enName: string }>();
+  const zhToDd = new Map<string, { ddId: string; viName: string; enName: string }>();
   for (const [ddId, zh] of Object.entries(zhItemsRes.data)) {
     const vi = viItemsRes.data[ddId];
     const en = enItemsRes.data[ddId];
     if (vi && en) {
-      zhToDd.set(zh.name.trim(), { viName: vi.name.trim(), enName: en.name.trim() });
+      const key = zh.name.replace(/<[^>]+>/g, '').trim();
+      if (!zhToDd.has(key)) {
+        zhToDd.set(key, {
+          ddId,
+          viName: vi.name.replace(/<[^>]+>/g, '').trim(),
+          enName: en.name.replace(/<[^>]+>/g, '').trim(),
+        });
+      }
     }
   }
+
+  // Fallback icon Riot Data Dragon cho các món 34xx mà Tencent CDN trả 404 và tên hơi lệch DDragon
+  const MANUAL_DDRAGON_ICON_ID: Record<string, string> = {
+    '3436': '223193', // Giáp Thạch Thần (Gargoyle Stoneplate)
+    '3440': '226671', // Quyền Năng Cuồng Phong (Galeforce)
+    '3444': '3152', // Thiết Bị Triệu Hồi Hextech
+    '3477': '1001', // Giày Võ Đài
+  };
 
   const curatedByNormVi = new Map<string, Item>();
   const curatedByNormEn = new Map<string, Item>();
@@ -329,21 +349,24 @@ export async function buildItemVisualFingerprints(params: {
     ? cnEquipRes.equipList
     : Object.values(cnEquipRes.equipList ?? {});
 
-  // Chỉ giữ trang bị xếp hạng/Summoner's Rift (equipId < 3000, loại Arena/Arcade/Thuốc)
-  const rankedEquip = rawList.filter((e) => {
+  // Giữ đủ cả đồ Xếp Hạng lẫn đồ ARAM / AAA ARAM (kể cả 46 món 34xx), loại sạch Recommend/Arcade/Medicine (E6)
+  const validEquip = rawList.filter((e) => {
     const numId = Number(e.equipId);
-    if (!Number.isFinite(numId) || numId >= 3000) return false;
+    if (!Number.isFinite(numId)) return false;
     if (!e.iconPath) return false;
-    if (e.type === 'Arcade' || e.type === 'Medicine' || e.type === 'Recommend') return false;
+    if (isIgnoredCnEquip(String(e.equipId), e.type, e.price)) return false;
     return true;
   });
 
-  // Khử trùng lặp theo iconPath & ưu tiên bản chuẩn
+  // Khử trùng lặp theo iconPath & gắn chính xác chế độ Xếp Hạng vs ARAM / AAA ARAM
   interface ResolvedItemCandidate {
     itemId: string;
     nameVi: string;
     iconUrl: string;
+    fallbackIconUrl?: string;
     tier: ItemFingerprintTier;
+    gameModes: ('ranked' | 'aram')[];
+    aramExclusive: boolean;
     enemyThreatSignals: ThreatTag[];
   }
 
@@ -352,26 +375,37 @@ export async function buildItemVisualFingerprints(params: {
   const resolvedList: ResolvedItemCandidate[] = [];
   const iconUrlByItemId: Record<string, string> = {};
 
-  for (const raw of rankedEquip) {
+  for (const raw of validEquip) {
     const iconUrl = raw.iconPath!;
     if (seenIconUrl.has(iconUrl)) continue;
 
+    const aramMeta = ARAM_EXCLUSIVE_CN_ITEMS[String(raw.equipId)];
     const override = CN_EQUIP_OVERRIDES[raw.equipId];
-    const ddHit = zhToDd.get((raw.name || '').trim());
+    const ddHit = zhToDd.get((raw.name || '').replace(/<[^>]+>/g, '').trim());
+    const aramExclusive = isAramExclusiveCnEquip(String(raw.equipId));
+    const gameModes: ('ranked' | 'aram')[] = aramExclusive ? ['aram'] : ['ranked', 'aram'];
+
+    const fallbackDdId = ddHit?.ddId ?? MANUAL_DDRAGON_ICON_ID[String(raw.equipId)];
+    const fallbackIconUrl = fallbackDdId
+      ? `https://ddragon.leagueoflegends.com/cdn/${ddVer}/img/item/${fallbackDdId}.png`
+      : undefined;
 
     let curated: Item | undefined;
-    if (override) {
-      curated = curatedById.get(override.itemId);
-    } else if (ddHit) {
-      curated =
-        curatedByNormVi.get(normalizeVietnamese(ddHit.viName)) ??
-        curatedByNormEn.get(normalizeVietnamese(ddHit.enName));
+    if (!aramExclusive) {
+      if (override) {
+        curated = curatedById.get(override.itemId);
+      } else if (ddHit) {
+        curated =
+          curatedByNormVi.get(normalizeVietnamese(ddHit.viName)) ??
+          curatedByNormEn.get(normalizeVietnamese(ddHit.enName));
+      }
     }
 
-    const nameVi = curated?.nameVi ?? override?.nameVi ?? ddHit?.viName ?? '';
+    const nameVi = aramMeta?.nameVi ?? curated?.nameVi ?? override?.nameVi ?? ddHit?.viName ?? '';
     if (!nameVi || containsChineseCharacters(nameVi)) continue;
 
     const itemId =
+      aramMeta?.itemId ??
       curated?.id ??
       override?.itemId ??
       toKebabSlug(ddHit?.enName || nameVi) ??
@@ -380,6 +414,7 @@ export async function buildItemVisualFingerprints(params: {
     if (seenItemId.has(itemId)) continue;
 
     const tier: ItemFingerprintTier =
+      aramMeta?.tier ??
       override?.tier ??
       (curated?.category === 'boots'
         ? 'boots'
@@ -387,14 +422,14 @@ export async function buildItemVisualFingerprints(params: {
           ? 'enchant'
           : raw.type === 'Active'
             ? 'boots'
-            : raw.level === '高级'
+            : raw.level === '高级' || Number(raw.equipId) >= 2700
               ? 'completed'
               : 'component');
 
     const enemyThreatSignals = inferThreatSignalsFromRaw(
       raw,
       curated,
-      override?.extraThreats,
+      aramMeta?.extraThreats ?? override?.extraThreats,
     );
 
     seenIconUrl.add(iconUrl);
@@ -404,7 +439,10 @@ export async function buildItemVisualFingerprints(params: {
       itemId,
       nameVi,
       iconUrl,
+      fallbackIconUrl,
       tier,
+      gameModes,
+      aramExclusive,
       enemyThreatSignals,
     });
   }
@@ -418,6 +456,8 @@ export async function buildItemVisualFingerprints(params: {
       nameVi: extra.nameVi,
       iconUrl: extra.iconUrl,
       tier: extra.tier,
+      gameModes: ['ranked', 'aram'],
+      aramExclusive: false,
       enemyThreatSignals: extra.enemyThreatSignals,
     });
   }
@@ -429,36 +469,45 @@ export async function buildItemVisualFingerprints(params: {
     const slice = resolvedList.slice(i, i + CONCURRENCY);
     const batch = await Promise.all(
       slice.map(async (entry): Promise<ItemVisualFingerprint | null> => {
-        try {
-          const res = await fetch(entry.iconUrl, {
-            headers: {
-              'User-Agent': 'HalodaeWR/1.0 (personal-study; +https://github.com/Halodae99)',
-            },
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const buf = Buffer.from(await res.arrayBuffer());
-          const rgb8x8 = extractSquareRgb8x8FromPng(buf);
-          return {
-            itemId: entry.itemId,
-            nameVi: entry.nameVi,
-            iconUrl: entry.iconUrl,
-            tier: entry.tier,
-            enemyThreatSignals: entry.enemyThreatSignals,
-            rgb8x8,
-          };
-        } catch {
-          const prev = prevByIcon.get(entry.iconUrl);
-          if (prev) {
+        const urlsToTry = [entry.iconUrl, ...(entry.fallbackIconUrl ? [entry.fallbackIconUrl] : [])];
+        for (const tryUrl of urlsToTry) {
+          try {
+            const res = await fetch(tryUrl, {
+              headers: {
+                'User-Agent': 'HalodaeWR/1.0 (personal-study; +https://github.com/Halodae99)',
+              },
+            });
+            if (!res.ok) continue;
+            const buf = Buffer.from(await res.arrayBuffer());
+            const rgb8x8 = extractSquareRgb8x8FromPng(buf);
+            iconUrlByItemId[entry.itemId] = tryUrl;
             return {
-              ...prev,
               itemId: entry.itemId,
               nameVi: entry.nameVi,
+              iconUrl: tryUrl,
               tier: entry.tier,
+              gameModes: entry.gameModes,
+              ...(entry.aramExclusive ? { aramExclusive: true } : {}),
               enemyThreatSignals: entry.enemyThreatSignals,
+              rgb8x8,
             };
+          } catch {
+            // Thử URL dự phòng kế tiếp
           }
-          return null;
         }
+        const prev = prevByIcon.get(entry.iconUrl) ?? (entry.fallbackIconUrl ? prevByIcon.get(entry.fallbackIconUrl) : undefined);
+        if (prev) {
+          return {
+            ...prev,
+            itemId: entry.itemId,
+            nameVi: entry.nameVi,
+            tier: entry.tier,
+            gameModes: entry.gameModes,
+            ...(entry.aramExclusive ? { aramExclusive: true } : {}),
+            enemyThreatSignals: entry.enemyThreatSignals,
+          };
+        }
+        return null;
       }),
     );
 

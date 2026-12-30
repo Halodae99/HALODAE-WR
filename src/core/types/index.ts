@@ -151,6 +151,7 @@ export interface WrMetaBuild {
   skillOrder: ('1' | '2' | '3')[];
   strongAgainstIds: string[];
   weakAgainstIds: string[];
+  synergyIds?: string[];
   sourceUrl: string;
 }
 

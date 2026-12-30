@@ -13,6 +13,32 @@ import {
 
 const UA = 'Mozilla/5.0 (compatible; HalodaeWR/1.0; +https://github.com/Halodae99)';
 
+// Bảng alias khắc phục khác biệt slug trên wr-meta.com (E4: VD vejgar -> veigar, wukong -> monkeyking)
+const WRMETA_SLUG_ALIASES: Record<string, string> = {
+  vejgar: 'veigar',
+  wukong: 'monkeyking',
+  nunuwillump: 'nunu',
+  nunuandwillump: 'nunu',
+  renataglasc: 'renata',
+  kaisa: 'kaisa',
+  khazix: 'khazix',
+  reksai: 'reksai',
+  ksante: 'ksante',
+  belveth: 'belveth',
+  chogath: 'chogath',
+  kogmaw: 'kogmaw',
+  velkoz: 'velkoz',
+  drmundo: 'drmundo',
+  jarvaniv: 'jarvaniv',
+  leesin: 'leesin',
+  masteryi: 'masteryi',
+  missfortune: 'missfortune',
+  aurelionsol: 'aurelionsol',
+  tahmkench: 'tahmkench',
+  twistedfate: 'twistedfate',
+  xinzhao: 'xinzhao',
+};
+
 function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuild {
   const role = champ.roles[0] ?? 'fighter';
   const lane = champ.primaryLanes[0] ?? 'baron';
@@ -40,6 +66,7 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
       skillOrder: ['1', '2', '3'],
       strongAgainstIds: [],
       weakAgainstIds: [],
+      synergyIds: [],
       sourceUrl,
     };
   }
@@ -58,6 +85,7 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
       skillOrder: ['1', '3', '2'],
       strongAgainstIds: [],
       weakAgainstIds: [],
+      synergyIds: [],
       sourceUrl,
     };
   }
@@ -76,6 +104,7 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
       skillOrder: ['1', '2', '3'],
       strongAgainstIds: [],
       weakAgainstIds: [],
+      synergyIds: [],
       sourceUrl,
     };
   }
@@ -93,23 +122,59 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
     skillOrder: ['1', '3', '2'],
     strongAgainstIds: [],
     weakAgainstIds: [],
+    synergyIds: [],
     sourceUrl,
   };
 }
 
 function normalizeSlugKey(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const k = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return WRMETA_SLUG_ALIASES[k] ?? k;
+}
+
+async function fetchHtmlWithRetry(url: string): Promise<string | null> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (res.ok) return await res.text();
+    } catch {
+      // Thử lại 1 lần nếu nghẽn mạng tạm thời (E3)
+    }
+    if (attempt === 0) {
+      await new Promise((r) => setTimeout(r, 350));
+    }
+  }
+  return null;
+}
+
+function extractMatchupIdsFromPanel(
+  $: cheerio.CheerioAPI,
+  selector: string,
+  selfId: string,
+  allChampsByKey: Map<string, Champion>,
+  limit: number,
+): string[] {
+  const ids: string[] = [];
+  $(selector).each((_, el) => {
+    const href = $(el).attr('href') ?? '';
+    const m = href.match(/wr-meta\.com\/\d+-([a-z0-9-]+)\.html/i);
+    if (!m) return;
+    const other = allChampsByKey.get(normalizeSlugKey(m[1]));
+    if (!other || other.id === selfId || ids.includes(other.id)) return;
+    if (ids.length < limit) ids.push(other.id);
+  });
+  return ids;
 }
 
 async function parseWrMetaChampionPage(
   champ: Champion,
   url: string,
   allChampsByKey: Map<string, Champion>,
+  previousBuild?: WrMetaBuild,
 ): Promise<WrMetaBuild> {
-  const base = defaultBuildForChampion(champ, url);
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) return base;
-  const html = await res.text();
+  const base = previousBuild ? { ...previousBuild, sourceUrl: url } : defaultBuildForChampion(champ, url);
+  const html = await fetchHtmlWithRetry(url);
+  if (!html) return base;
   const $ = cheerio.load(html);
 
   const imgAlts = $('img[alt]')
@@ -151,26 +216,44 @@ async function parseWrMetaChampionPage(
     }
   }
 
-  // Trích xuất kèo khắc chế từ các link tướng trong phần Counter/Matchup nếu có
-  const weakAgainstIds: string[] = [];
-  const strongAgainstIds: string[] = [];
-  $('a[href*="wr-meta.com/"]').each((_, el) => {
-    const href = $(el).attr('href') ?? '';
-    const m = href.match(/wr-meta\.com\/\d+-([a-z0-9-]+)\.html/i);
-    if (!m) return;
-    const other = allChampsByKey.get(normalizeSlugKey(m[1]));
-    if (!other || other.id === champ.id) return;
-    const ctxText = $(el).closest('section, div').text().toLowerCase();
-    if (ctxText.includes('weak') || ctxText.includes('counter')) {
-      if (!weakAgainstIds.includes(other.id) && weakAgainstIds.length < 5) {
-        weakAgainstIds.push(other.id);
-      }
-    } else if (ctxText.includes('strong') || ctxText.includes('good against')) {
-      if (!strongAgainstIds.includes(other.id) && strongAgainstIds.length < 5) {
-        strongAgainstIds.push(other.id);
-      }
+  // Parser DOM wrm2 chính xác cho kèo Khắc chế (threats) và Đồng minh hợp rơ (synergies)
+  const strongAgainstIds = extractMatchupIdsFromPanel(
+    $,
+    'section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="minor"] a[href*="wr-meta.com/"]',
+    champ.id,
+    allChampsByKey,
+    6,
+  );
+  const weakAgainstMajor = extractMatchupIdsFromPanel(
+    $,
+    'section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="major"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="extreme"] a[href*="wr-meta.com/"]',
+    champ.id,
+    allChampsByKey,
+    6,
+  );
+  const synergyIds = extractMatchupIdsFromPanel(
+    $,
+    'section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="ideal"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="strong"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="ok"] a[href*="wr-meta.com/"]',
+    champ.id,
+    allChampsByKey,
+    5,
+  );
+
+  // Thử trích thứ tự nâng chiêu Q/W/E (1/2/3) từ trang wr-meta nếu có
+  let skillOrder = base.skillOrder;
+  const skillOrderText = $('[class*="skill-order"], [class*="ability-order"], [data-wrm2-skill-order]')
+    .first()
+    .text();
+  if (skillOrderText) {
+    const seq: ('1' | '2' | '3')[] = [];
+    for (const ch of skillOrderText.toUpperCase()) {
+      const mapped = ch === 'Q' || ch === '1' ? '1' : ch === 'W' || ch === '2' ? '2' : ch === 'E' || ch === '3' ? '3' : null;
+      if (mapped && !seq.includes(mapped)) seq.push(mapped);
     }
-  });
+    if (seq.length === 3) {
+      skillOrder = seq;
+    }
+  }
 
   return {
     ...base,
@@ -188,15 +271,18 @@ async function parseWrMetaChampionPage(
       matchedSpells.length === 2
         ? [matchedSpells[0], matchedSpells[1]]
         : base.spellIds,
-    strongAgainstIds,
-    weakAgainstIds,
+    skillOrder,
+    strongAgainstIds: strongAgainstIds.length > 0 ? strongAgainstIds : base.strongAgainstIds,
+    weakAgainstIds: weakAgainstMajor.length > 0 ? weakAgainstMajor : base.weakAgainstIds,
+    synergyIds: synergyIds.length > 0 ? synergyIds : base.synergyIds ?? [],
     sourceUrl: url,
   };
 }
 
 export async function fetchWrMetaBuilds(
   dictionary: DictionaryData,
-  maxLivePages = 24,
+  maxLivePages = 200,
+  previousBuilds?: Record<string, WrMetaBuild>,
 ): Promise<BuildsWrMetaData> {
   const nowIso = new Date().toISOString();
   const homeRes = await fetch('https://wr-meta.com/', {
@@ -212,48 +298,51 @@ export async function fetchWrMetaBuilds(
   const linkRegex = /https:\/\/wr-meta\.com\/\d+-([a-z0-9-]+)\.html/gi;
   let match: RegExpExecArray | null;
   while ((match = linkRegex.exec(homeHtml)) !== null) {
-    urlMap.set(normalizeSlugKey(match[1]), match[0]);
+    const key = normalizeSlugKey(match[1]);
+    if (!urlMap.has(key)) {
+      urlMap.set(key, match[0]);
+    }
   }
 
   const allChampsByKey = new Map<string, Champion>();
   for (const c of dictionary.champions) {
     allChampsByKey.set(normalizeSlugKey(c.enSlug), c);
     allChampsByKey.set(normalizeSlugKey(c.id), c);
+    allChampsByKey.set(normalizeSlugKey(c.nameVi), c);
   }
 
   const builds: Record<string, WrMetaBuild> = {};
-
-  // Khởi tạo baseline chuẩn cho toàn bộ tướng khớp URL wr-meta.com
   const liveTargets: Array<{ champ: Champion; url: string }> = [];
+
   for (const champ of dictionary.champions) {
     const url =
       urlMap.get(normalizeSlugKey(champ.enSlug)) ??
-      urlMap.get(normalizeSlugKey(champ.id));
+      urlMap.get(normalizeSlugKey(champ.id)) ??
+      urlMap.get(normalizeSlugKey(champ.nameVi));
     if (url) {
-      builds[champ.id] = defaultBuildForChampion(champ, url);
+      builds[champ.id] = previousBuilds?.[champ.id]
+        ? { ...previousBuilds[champ.id], sourceUrl: url }
+        : defaultBuildForChampion(champ, url);
       liveTargets.push({ champ, url });
+    } else {
+      builds[champ.id] =
+        previousBuilds?.[champ.id] ??
+        defaultBuildForChampion(champ, 'https://wr-meta.com/');
     }
   }
 
-  // Kéo chi tiết sống trực tiếp từ các trang tướng wr-meta.com theo batch lịch sự (4 trang song song)
-  const priorityIds = new Set([
-    'ahri', 'aatrox', 'garen', 'malphite', 'leesin', 'yasuo', 'yone', 'jinx',
-    'ezreal', 'kaisa', 'lulu', 'lux', 'orianna', 'darius', 'camille', 'ambessa',
-    'syndra', 'zed', 'caitlyn', 'xayah', 'thresh', 'nami', 'viego', 'kayn',
-  ]);
-  const ordered = [
-    ...liveTargets.filter((t) => priorityIds.has(t.champ.id)),
-    ...liveTargets.filter((t) => !priorityIds.has(t.champ.id)),
-  ].slice(0, maxLivePages);
-
-  const CONCURRENCY = 4;
+  const ordered = liveTargets.slice(0, maxLivePages);
+  const CONCURRENCY = 6;
   for (let i = 0; i < ordered.length; i += CONCURRENCY) {
     const slice = ordered.slice(i, i + CONCURRENCY);
     const parsed = await Promise.all(
       slice.map((t) =>
-        parseWrMetaChampionPage(t.champ, t.url, allChampsByKey).catch(() =>
-          defaultBuildForChampion(t.champ, t.url),
-        ),
+        parseWrMetaChampionPage(
+          t.champ,
+          t.url,
+          allChampsByKey,
+          previousBuilds?.[t.champ.id],
+        ).catch(() => previousBuilds?.[t.champ.id] ?? defaultBuildForChampion(t.champ, t.url)),
       ),
     );
     for (const b of parsed) {
@@ -261,20 +350,43 @@ export async function fetchWrMetaBuilds(
     }
   }
 
-  // Đảo chiều đối xứng strongAgainst / weakAgainst để dữ liệu khắc chế dày hơn
+  // Đảo chiều đối xứng toàn cục trên đủ 144 tướng để sinh weakAgainstIds thật từ strongAgainstIds
+  const strongSets = new Map<string, Set<string>>();
+  const weakSets = new Map<string, Set<string>>();
   for (const [id, b] of Object.entries(builds)) {
-    for (const weakId of b.weakAgainstIds) {
-      const enemyBuild = builds[weakId];
-      if (enemyBuild && !enemyBuild.strongAgainstIds.includes(id)) {
-        enemyBuild.strongAgainstIds.push(id);
+    strongSets.set(id, new Set(b.strongAgainstIds.filter((x) => x !== id)));
+    weakSets.set(id, new Set(b.weakAgainstIds.filter((x) => x !== id)));
+  }
+
+  for (const [id, b] of Object.entries(builds)) {
+    for (const strongTarget of b.strongAgainstIds) {
+      if (strongTarget !== id && weakSets.has(strongTarget)) {
+        weakSets.get(strongTarget)!.add(id);
       }
     }
-    for (const strongId of b.strongAgainstIds) {
-      const enemyBuild = builds[strongId];
-      if (enemyBuild && !enemyBuild.weakAgainstIds.includes(id)) {
-        enemyBuild.weakAgainstIds.push(id);
+    for (const weakTarget of b.weakAgainstIds) {
+      if (weakTarget !== id && strongSets.has(weakTarget)) {
+        strongSets.get(weakTarget)!.add(id);
       }
     }
+  }
+
+  // E5: Khử tuyệt đối tự khắc chế & xung đột (1 đối thủ không thể vừa strong vừa weak)
+  for (const [id, b] of Object.entries(builds)) {
+    const sSet = strongSets.get(id) ?? new Set<string>();
+    const wSet = weakSets.get(id) ?? new Set<string>();
+    const conflicts: string[] = [];
+    for (const x of sSet) {
+      if (wSet.has(x)) conflicts.push(x);
+    }
+    for (const c of conflicts) {
+      sSet.delete(c);
+      wSet.delete(c);
+    }
+    sSet.delete(id);
+    wSet.delete(id);
+    b.strongAgainstIds = Array.from(sSet).slice(0, 6);
+    b.weakAgainstIds = Array.from(wSet).slice(0, 6);
   }
 
   return {

@@ -372,6 +372,22 @@ export function matchItemRgbSamples(
   };
 }
 
+export function filterItemFingerprintsByMode(
+  fingerprints: ItemVisualFingerprint[],
+  mode: 'ranked' | 'aram' = 'ranked',
+): ItemVisualFingerprint[] {
+  return fingerprints.filter((fp) => {
+    const modes = fp.gameModes;
+    if (!modes || modes.length === 0) {
+      return mode === 'ranked' ? !fp.aramExclusive : true;
+    }
+    if (mode === 'ranked') {
+      return modes.includes('ranked') && fp.aramExclusive !== true;
+    }
+    return modes.includes('aram');
+  });
+}
+
 export function matchItemRgbVector(
   sampleRgb: number[],
   fingerprints: ItemVisualFingerprint[],

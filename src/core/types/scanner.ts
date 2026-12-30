@@ -44,6 +44,8 @@ export interface ItemVisualFingerprint {
   nameVi: string;
   iconUrl: string;
   tier: ItemFingerprintTier;
+  gameModes?: ('ranked' | 'aram')[];
+  aramExclusive?: boolean;
   enemyThreatSignals: ThreatTag[];
   /** 8x8 RGB flattened (192 values 0..255) từ vùng lõi 82% hình vuông icon trang bị */
   rgb8x8: number[];

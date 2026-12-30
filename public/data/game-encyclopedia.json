@@ -1,31 +1,40 @@
 {
   "version": 1,
   "patch": "7.0c",
-  "updatedAt": "2026-12-29T23:59:03.227Z",
+  "updatedAt": "2026-12-30T07:56:14.098Z",
   "items": [
     {
-      "itemId": "diamond-tipped-spear",
-      "nameVi": "Mũi Giáo Kim Cương",
+      "itemId": "drill-lance-aram",
+      "nameVi": "Thương Mũi Khoan",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ztcm.png",
       "cost": 4000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+30% Tốc đánh",
-      "enemyThreatSignals": [],
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
       "buildFromIds": [],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Tiếp Cận Vũ Khí: Tăng tầm đánh của bạn thêm 75.",
-        "Nội tại — Trúng Phóc: Gây thêm tối đa 30% sát thương từ Đòn Đánh và 50% sát thương từ Kỹ Năng dựa trên khoảng cách giữa mục tiêu và bạn. Sát thương đạt tối đa ở khoảng cách 700."
+        "Trang bị xuyên phá đặc biệt giúp đục giáp và dồn sát thương xuyên tuyến đầu địch."
       ]
     },
     {
-      "itemId": "hubris",
-      "nameVi": "Nguyệt Quế Cao Ngạo",
+      "itemId": "hubris-aram",
+      "nameVi": "Ngạo Mạn",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kw.png",
       "cost": 3888,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+65 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -37,7 +46,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Nổi Tiếng: Khi một tướng bị hạ gục trong vòng 3 giây sau khi nhận sát thương từ bạn, tăng 0 Sức Mạnh Công Kích cho đến hết vòng đấu, hoặc đến khi bị hạ gục. Sức Mạnh Công Kích từ Nổi Tiếng vĩnh viễn tăng thêm 0 với mỗi lần hiệu ứng này kích hoạt."
+        "Tham gia hạ gục tướng địch cộng dồn tượng chiến công tăng vĩnh viễn lượng lớn SMCK trong giao tranh."
       ],
       "combineCost": 688
     },
@@ -48,6 +57,10 @@
       "cost": 3400,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMCK, +400 Máu, +20 Điểm hồi kỹ năng, Kiếm Phép % Máu & Hồi phục",
       "counterTipVi": "Vừa đánh theo % máu tối đa vừa hồi máu lớn khi tay đôi với Đỡ đòn.",
       "enemyThreatSignals": [
@@ -72,6 +85,10 @@
       "cost": 3400,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+100 SMPT, +7% Xuyên kháng phép, Khuếch đại tổng SMPT cực lớn",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -93,6 +110,10 @@
       "cost": 3400,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Khuếch đại mạnh sát thương chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -115,6 +136,10 @@
       "cost": 3333,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -135,6 +160,10 @@
       "cost": 3300,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Hút máu mạnh & tạo khiên ảo",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -157,6 +186,10 @@
       "cost": 3300,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMCK, +25% Chí mạng, +35% Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -178,6 +211,10 @@
       "cost": 3200,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
       "counterTipVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài.",
       "enemyThreatSignals": [
@@ -202,6 +239,10 @@
       "cost": 3200,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +10% Hút máu, Sát thương theo % máu hiện tại",
       "counterTipVi": "Bào máu cực nhanh các tướng siêu nhiều máu như Mundo, Sion, Heartsteel.",
       "enemyThreatSignals": [
@@ -226,6 +267,10 @@
       "cost": 3200,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -242,12 +287,16 @@
       "combineCost": 800
     },
     {
-      "itemId": "axiom-arc",
+      "itemId": "axiom-arc-aram",
       "nameVi": "Nguyên Tố Luân",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_glyh.png",
       "cost": 3200,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -258,7 +307,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Cách Chú: Chiêu Cuối của bạn gây thêm 20% sát thương."
+        "Tham gia hạ gục tướng địch hoàn trả ngay một phần lớn thời gian hồi Chiêu cuối."
       ],
       "combineCost": 1000
     },
@@ -269,6 +318,10 @@
       "cost": 3200,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +15% Tốc đánh, Khiên bảo hiểm khi thấp máu",
       "counterTipVi": "Giúp Xạ thủ sống sót khi sát thủ địch lao vào dồn sát thương.",
       "enemyThreatSignals": [
@@ -294,6 +347,10 @@
       "cost": 3200,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài",
       "counterTipVi": "Chuyển hóa thành sát thương chuẩn xuyên qua lớp kháng phép dày của địch.",
       "enemyThreatSignals": [
@@ -312,12 +369,41 @@
       "combineCost": 1000
     },
     {
+      "itemId": "ravenous-hydra",
+      "nameVi": "Rìu Mãng Xà",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2517.png",
+      "cost": 3200,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+65 SMCK",
+      "enemyThreatSignals": [
+        "heavy_heal"
+      ],
+      "buildFromIds": [
+        "vampiric-scepter",
+        "b-f-sword"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đòn đánh và kỹ năng lan sát thương diện rộng xung quanh mục tiêu kèm khả năng hút máu mạnh."
+      ],
+      "combineCost": 500
+    },
+    {
       "itemId": "dusk-and-dawn",
       "nameVi": "Bình Minh & Hoàng Hôn",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hhylm.png",
       "cost": 3100,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMPT, +300 Máu, +20% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -338,6 +424,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMCK, +400 Máu, +5% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -360,6 +450,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +400 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -383,6 +477,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +400 Máu, +25% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -406,6 +504,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMCK, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -428,6 +530,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -450,6 +556,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
       "counterTipVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi.",
       "enemyThreatSignals": [
@@ -472,6 +582,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -494,6 +608,10 @@
       "cost": 3100,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +15 Điểm hồi kỹ năng, +30% Xuyên giáp, Làm chậm kỹ năng",
       "counterTipVi": "Rất mạnh cho tướng vật lý tung chiêu nhiều để xuyên giáp và thả diều.",
       "enemyThreatSignals": [],
@@ -514,6 +632,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+75 SMPT, +400 Năng lượng, Giảm hồi Chiêu cuối & đốt vùng giảm kháng phép địch",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -536,6 +658,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMCK, +250 Máu, Xuyên giáp phẳng, Khiên chặn 1 kỹ năng địch",
       "counterTipVi": "Chặn đứng chiêu khống chế mở giao tranh đầu tiên của địch khi lao vào.",
       "enemyThreatSignals": [
@@ -554,49 +680,29 @@
       "combineCost": 300
     },
     {
-      "itemId": "unending-despair",
-      "nameVi": "Áo Choàng Diệt Vong",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
-      "cost": 3000,
-      "tier": "completed",
-      "group": "defense",
-      "statsSummaryVi": "+300 Máu, +40 Giáp, +40 Kháng phép",
-      "enemyThreatSignals": [
-        "heavy_armor",
-        "heavy_mr"
-      ],
-      "buildFromIds": [
-        "chain-vest",
-        "kindlegem",
-        "negatron-cloak"
-      ],
-      "buildsIntoIds": [],
-      "passivesVi": [
-        "Nội tại — Đau Đớn: Sau mỗi 4 giây trong khi giao tranh với tướng, gây sát thương phép lên các tướng địch ở gần, hồi máu bằng 250% sát thương gây ra."
-      ],
-      "combineCost": 200
-    },
-    {
-      "itemId": "perplexity",
-      "nameVi": "Cầu Xuyên Phá",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kh.png",
+      "itemId": "reality-bender-aram",
+      "nameVi": "Bộ Thực Thi",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2522.png",
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
-      "statsSummaryVi": "+85 SMPT, +7% Chí mạng",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+80 SMPT, +400 Năng lượng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
       "buildFromIds": [
-        "aether-wisp",
-        "blasting-wand"
+        "blasting-wand",
+        "lost-chapter"
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Diệt Khổng Lồ: Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân.",
-        "Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000."
+        "Tăng cường SMPT và hiệu ứng khuếch đại kỹ năng diện rộng trong giao tranh tổng ARAM."
       ],
-      "combineCost": 1250
+      "combineCost": 1000
     },
     {
       "itemId": "maw-of-malmortius",
@@ -605,6 +711,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +45 Kháng phép, Tạo khiên phép chặn sốc sát thương SMPT",
       "counterTipVi": "Sống sót qua combo dồn sát thương phép của Pháp sư/Sát thủ phép địch.",
       "enemyThreatSignals": [
@@ -627,6 +737,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMCK, +35% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -647,6 +761,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMCK, +30 SMPT, +25% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -667,6 +785,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -688,6 +810,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+105 SMPT, +40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -710,6 +836,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35% Tốc đánh, +25% Chí mạng, Tăng tầm đánh đòn tích điện",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -726,12 +856,42 @@
       "combineCost": 800
     },
     {
+      "itemId": "spectral-cutlass",
+      "nameVi": "Đao Bóng Ma",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4004.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+55 SMCK, +20 Xuyên giáp",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [
+        "long-sword",
+        "long-sword",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đánh dấu vị trí đứng hiện tại và tự động dịch chuyển ngược về sau vài giây giúp Sát thủ lao vào an toàn."
+      ],
+      "combineCost": 1000
+    },
+    {
       "itemId": "cosmic-drive",
       "nameVi": "Động Cơ Vũ Trụ",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xjqc.png",
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+70 SMPT, +300 Máu, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -746,35 +906,16 @@
       "combineCost": 150
     },
     {
-      "itemId": "blackfire-torch",
-      "nameVi": "Đuốc Lửa Đen",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
-      "cost": 3000,
-      "tier": "completed",
-      "group": "magic",
-      "statsSummaryVi": "+80 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Thiêu đốt diện rộng & tăng SMPT",
-      "enemyThreatSignals": [
-        "heavy_burst"
-      ],
-      "buildFromIds": [
-        "lost-chapter",
-        "fated-ashes"
-      ],
-      "buildsIntoIds": [],
-      "passivesVi": [
-        "Nội tại — Ngọn Lửa Xui Rùi: Gây sát thương bằng Kỹ Năng sẽ thiêu đốt kẻ địch. Sát thương này tăng lên trên Quái.",
-        "Nội tại — Lửa Đen: Với mỗi tướng địch, Quái Khủng và Quái Rừng Lớn bị ảnh hưởng bởi",
-        "Nội tại — Ngọn Lửa Xui Rủi: của bạn, tăng Sức Mạnh Phép Thuật."
-      ],
-      "combineCost": 1000
-    },
-    {
       "itemId": "iceborn-gauntlet",
       "nameVi": "Găng Tay Băng Giá",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png",
       "cost": 3000,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Máu, +50 Giáp, +250 Năng lượng",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -791,12 +932,43 @@
       "combineCost": 200
     },
     {
+      "itemId": "experimental-hexplate-aram",
+      "nameVi": "Giáp Hextech Tăng Lực",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlgb.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+35 SMCK, +400 Máu, +20% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [
+        "dagger",
+        "phage",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Giảm hồi Chiêu cuối; sau khi tung Chiêu cuối nhận bùng nổ tốc đánh và tốc chạy trong 8 giây."
+      ],
+      "combineCost": 400
+    },
+    {
       "itemId": "cryptbloom",
       "nameVi": "Hoa Tử Linh",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png",
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+75 SMPT, +30% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -813,27 +985,29 @@
       "combineCost": 600
     },
     {
-      "itemId": "experimental-hexplate",
-      "nameVi": "Khiên Hextech Thử Nghiệm",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlgb.png",
+      "itemId": "perplexity-aram",
+      "nameVi": "Hoang Mang",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kh.png",
       "cost": 3000,
       "tier": "completed",
-      "group": "physical",
-      "statsSummaryVi": "+35 SMCK, +400 Máu, +20% Tốc đánh",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+85 SMPT, +7% Chí mạng",
       "enemyThreatSignals": [
-        "heavy_hp"
+        "heavy_burst"
       ],
       "buildFromIds": [
-        "dagger",
-        "phage",
-        "jaurims-fist"
+        "aether-wisp",
+        "blasting-wand"
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Bùng Nổ Hextech: Nhận 30 Điểm Hồi Chiêu Cuối.",
-        "Nội tại — Quá Tải: Sau khi sử dụng Chiêu Cuối, nhận 0% Tốc Độ Đánh và 0% Tốc Độ Di Chuyển trong 8 giây."
+        "Tăng SMPT và xuyên kháng phép theo phần trăm, gây thêm sát thương lên mục tiêu nhiều máu hơn bạn."
       ],
-      "combineCost": 400
+      "combineCost": 1250
     },
     {
       "itemId": "youmuus-ghostblade",
@@ -842,6 +1016,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -863,6 +1041,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+40 SMCK, +25% Tốc đánh, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -873,7 +1055,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Trang bị Linh Thống giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +40 SMCK, +25% Tốc đánh, +25% Chí mạng."
+        "Cường hóa tốc độ đánh và sát thương duy trì liên tục trong các pha giao tranh kéo dài ở ARAM."
       ],
       "combineCost": 500
     },
@@ -884,6 +1066,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
       "counterTipVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh.",
       "enemyThreatSignals": [
@@ -909,6 +1095,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30% Tốc đánh, +25% Chí mạng, +20 Điểm hồi kỹ năng, tích tụ sát thương phép chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as",
@@ -931,6 +1121,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -953,6 +1147,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +25% Chí mạng, Tốc chạy thả diều",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -975,6 +1173,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
       "counterTipVi": "Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu.",
       "enemyThreatSignals": [],
@@ -995,6 +1197,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
       "counterTipVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương.",
       "enemyThreatSignals": [
@@ -1018,6 +1224,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMCK, +35% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1038,6 +1248,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45% Tốc đánh, +20 Điểm hồi kỹ năng, Sát thương thích ứng trên đòn đánh",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1054,12 +1268,44 @@
       "combineCost": 400
     },
     {
+      "itemId": "rite-of-ruin",
+      "nameVi": "Nghi Thức Hủy Diệt",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3430.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +25% Chí mạng",
+      "enemyThreatSignals": [
+        "heavy_shield",
+        "heavy_burst",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [
+        "fiendish-codex",
+        "fiendish-codex",
+        "brawler-s-gloves"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tung kỹ năng tăng tỉ lệ chí mạng kỹ năng và có khả năng tạo lá chắn bảo vệ bản thân hoặc đồng minh."
+      ],
+      "combineCost": 700
+    },
+    {
       "itemId": "stormrazor",
       "nameVi": "Phong Thần Kiếm",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lq.png",
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMCK, +20% Tốc đánh, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -1084,6 +1330,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMPT, +1200 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1102,6 +1352,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+500 Năng lượng, +35 SMPT, +20 Điểm hồi kỹ năng, Tích năng lượng & tạo khiên",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1124,6 +1378,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +450 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1149,6 +1407,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +350 Máu, +20 Điểm hồi kỹ năng, Trừ giáp cả đội địch",
       "counterTipVi": "Giảm giáp mục tiêu giúp cả bạn lẫn Xạ thủ đồng minh bắn đau hơn hẳn.",
       "enemyThreatSignals": [
@@ -1166,22 +1428,53 @@
       "combineCost": 500
     },
     {
-      "itemId": "hellfire-hatchet",
-      "nameVi": "Rìu Hỏa Ngục",
+      "itemId": "hellfire-hatchet-aram",
+      "nameVi": "Rìu Lửa Ác",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ehxf.png",
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+55 SMCK",
-      "enemyThreatSignals": [],
+      "enemyThreatSignals": [
+        "heavy_burst",
+        "heavy_heal"
+      ],
       "buildFromIds": [
         "caulfield-s-warhammer",
         "serrated-dirk"
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Đốt Thành Tro: (0 giây) mỗi mục tiêu Kỹ Năng tiếp theo trúng đích sẽ Thiêu Đốt kẻ địch, gây sát thương vật lý tương đương 0 - 0 Máu hiện tại trong 4 giây, tùy theo lượng Máu tối đa chúng có nhiều hơn bạn.",
-        "Sát thương cộng thêm sẽ đạt tối đa khi chênh lệch 3000 máu"
+        "Đánh trúng tướng thiêu đốt theo phần trăm máu hiện tại và hồi phục máu cho chủ sở hữu."
+      ],
+      "combineCost": 800
+    },
+    {
+      "itemId": "profane-hydra",
+      "nameVi": "Rìu Tà Ác",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6698.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "serrated-dirk"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Chém lan sát lực gây sát thương kết liễu cực lớn lên mục tiêu dưới 50% máu."
       ],
       "combineCost": 800
     },
@@ -1192,6 +1485,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+95 SMPT, +40% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1207,12 +1504,44 @@
       "combineCost": 600
     },
     {
+      "itemId": "unending-despair-aram",
+      "nameVi": "Tuyệt Vọng Vô Tận",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu, +40 Giáp, +40 Kháng phép",
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_mr",
+        "heavy_heal"
+      ],
+      "buildFromIds": [
+        "chain-vest",
+        "kindlegem",
+        "negatron-cloak"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Khi ở gần tướng địch định kỳ hút sinh lực diện rộng gây sát thương phép và tự hồi lượng máu lớn."
+      ],
+      "combineCost": 200
+    },
+    {
       "itemId": "ludens-echo",
       "nameVi": "Vọng Âm Luden",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldhs.png",
       "cost": 3000,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1234,6 +1563,10 @@
       "cost": 3000,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +40 Giáp, Trì hoãn sát thương nhận vào & hồi máu khi hạ gục",
       "counterTipVi": "Tránh bị bốc hơi tức thì trước sát thủ vật lý và lật kèo nhờ hồi máu khi tham gia hạ gục.",
       "enemyThreatSignals": [
@@ -1260,6 +1593,10 @@
       "cost": 2950,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 SMPT, +5% Tốc chạy, +10 Điểm hồi kỹ năng, Kiếm Phép SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1282,6 +1619,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +40 SMPT, +30% Tốc đánh, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1302,6 +1643,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK, +350 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1323,6 +1668,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+500 Máu, +15 Điểm hồi kỹ năng, Thiêu đốt diện rộng theo Máu tối đa",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -1339,15 +1688,20 @@
       "combineCost": 800
     },
     {
-      "itemId": "bloodletter-s-curse",
-      "nameVi": "Lời Nguyền Huyết Tự",
+      "itemId": "bloodletters-curse-aram",
+      "nameVi": "Lời Nguyền Huyết Sư",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
       "cost": 2900,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+65 SMPT, +350 Máu",
       "enemyThreatSignals": [
-        "heavy_hp"
+        "heavy_hp",
+        "heavy_burst"
       ],
       "buildFromIds": [
         "fiendish-codex",
@@ -1355,7 +1709,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Mục Rữa Đáng Sợ: Gây sát thương phép bằng kỹ năng hoặc nội tại lên tướng sẽ giảm Kháng Phép của kẻ đó đi 7.5% trong 6 giây. (Cộng dồn 4 lần)."
+        "Gây sát thương phép lên tướng địch giảm dần kháng phép của chúng theo cộng dồn cho cả đội hưởng lợi."
       ],
       "combineCost": 700
     },
@@ -1366,6 +1720,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +35% Tốc đánh, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1386,6 +1744,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+85 SMPT, +15 Xuyên kháng phép, Chí mạng kỹ năng lên mục tiêu dưới 35% máu",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1407,6 +1769,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
       "enemyThreatSignals": [
         "heavy_shield",
@@ -1429,6 +1795,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMPT, +45 Giáp, +15 Điểm hồi kỹ năng, tạo mảnh gương chặn và phản sát thương vật lý",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -1450,6 +1820,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -1467,12 +1841,16 @@
       "combineCost": 300
     },
     {
-      "itemId": "stormsurge",
+      "itemId": "stormsurge-aram",
       "nameVi": "Quyền Trượng Bão Tố",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbky.png",
       "cost": 2900,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+90 SMPT, +15 Xuyên kháng phép, +6% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1483,10 +1861,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Đột Kích Bão Tố: Gây sát thương bằng 25% Máu tối đa của một tướng trong vòng 2.5 giây sẽ gây hiệu ứng",
-        "Nội tại — Gió Giật: lên tướng đó và cho 25% Tốc Độ Di Chuyển trong 1.5 giây.",
-        "Nội tại — Gió Giật: Sau 2 giây, gây sát thương phép. Nếu mục tiêu bị tiêu diệt trước khi",
-        "Nội tại — Gió Giật: kích hoạt, gây sát thương lên những kẻ địch ở gần và cho bạn 25% Tốc Độ Di Chuyển trong 1.5 giây."
+        "Gây sát thương lớn trong thời gian ngắn gọi sét đánh nổ diện rộng và tăng tốc chạy bùng nổ."
       ],
       "combineCost": 850
     },
@@ -1497,6 +1872,10 @@
       "cost": 2900,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +25% Chí mạng, Xuyên giáp phẳng, Kết liễu địch dưới 5% máu",
       "enemyThreatSignals": [
         "heavy_burst",
@@ -1520,6 +1899,10 @@
       "cost": 2850,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -1542,6 +1925,10 @@
       "cost": 2850,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+350 Máu, +50 Kháng phép, +5% Tốc chạy, Giảm tới 25% sát thương phép nhận vào",
       "counterTipVi": "Trang bị kháng phép mạnh nhất cho tướng chống chịu khi gặp đội hình 2+ sát thương phép.",
       "enemyThreatSignals": [
@@ -1566,6 +1953,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+400 Máu, +40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -1589,6 +1980,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
       "counterTipVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý.",
       "enemyThreatSignals": [
@@ -1607,12 +2002,41 @@
       "combineCost": 800
     },
     {
+      "itemId": "blackfire-torch-aram",
+      "nameVi": "Đuốc Lửa Đen",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
+      "cost": 2800,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+80 SMPT, +500 Năng lượng",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [
+        "lost-chapter",
+        "fated-ashes"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kỹ năng thiêu đốt kẻ địch theo giây và cộng thêm % SMPT theo số tướng địch đang bị đốt."
+      ],
+      "combineCost": 800
+    },
+    {
       "itemId": "dead-man-s-plate",
       "nameVi": "Giáp Liệt Sĩ",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png",
       "cost": 2800,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+350 Máu, +70 Giáp, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -1637,6 +2061,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
       "counterTipVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng.",
       "enemyThreatSignals": [
@@ -1660,6 +2088,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
       "counterTipVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi).",
       "enemyThreatSignals": [
@@ -1683,6 +2115,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMCK, +1000 Năng lượng, Chuyển hóa năng lượng thành sát thương cộng thêm",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1703,6 +2139,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+700 Máu, +150% Hồi máu cơ bản, Cộng dồn Máu tối đa vĩnh viễn theo mỗi cú đập",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1726,6 +2166,10 @@
       "cost": 2800,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+350 Máu, +80 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -1748,6 +2192,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+250 Máu, +50 Giáp, +30 Kháng phép",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -1771,6 +2219,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45% Tốc đánh, +50 Kháng phép, Sát thương phép trên đòn đánh & hồi phục",
       "counterTipVi": "Lựa chọn công thủ toàn diện cho tướng đánh tay khi gặp đội hình nhiều sát thương phép.",
       "enemyThreatSignals": [
@@ -1794,6 +2246,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
       "counterTipVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh.",
       "enemyThreatSignals": [
@@ -1816,6 +2272,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -1834,21 +2294,28 @@
       "combineCost": 400
     },
     {
-      "itemId": "dawncore",
+      "itemId": "dawncore-aram",
       "nameVi": "Lõi Bình Minh",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmhx.png",
       "cost": 2700,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+70 SMPT, +400 Năng lượng",
-      "enemyThreatSignals": [],
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_shield"
+      ],
       "buildFromIds": [
         "lost-chapter",
         "lost-chapter"
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Nhất Quang: Tăng 2% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản."
+        "Chuyển hóa tốc độ hồi năng lượng thành thêm SMPT và sức mạnh hồi máu, tạo lá chắn."
       ],
       "combineCost": 300
     },
@@ -1859,6 +2326,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+400 Máu, +40 Giáp, +10 Điểm hồi kỹ năng, Tạo lá chắn bảo kê đồng minh gần nhất",
       "enemyThreatSignals": [
         "heavy_shield",
@@ -1882,6 +2353,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
       "counterTipVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh.",
       "enemyThreatSignals": [
@@ -1904,6 +2379,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+70 SMPT, +350 Máu, Kỹ năng gây sát thương sẽ làm chậm địch 30%",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1926,6 +2405,10 @@
       "cost": 2700,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
       "enemyThreatSignals": [
         "heavy_heal"
@@ -1947,6 +2430,10 @@
       "cost": 2650,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -1969,6 +2456,10 @@
       "cost": 2650,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -1990,6 +2481,10 @@
       "cost": 2650,
       "tier": "completed",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -2012,6 +2507,10 @@
       "cost": 2650,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Máu, +30 Giáp, +30 Kháng phép",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2036,6 +2535,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+500 Máu, +500 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -2062,6 +2565,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+400 Máu, +300 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -2083,6 +2590,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
       "counterTipVi": "Cực kỳ lợi hại cho Pháp sư khi team địch spam lá chắn liên tục.",
       "enemyThreatSignals": [
@@ -2106,6 +2617,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+500 Máu, +1200 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -2127,6 +2642,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
       "enemyThreatSignals": [
         "heavy_shield"
@@ -2148,6 +2667,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+60 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2168,6 +2691,10 @@
       "cost": 2600,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMPT, +350 Máu, +400 Năng lượng",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -2189,6 +2716,10 @@
       "cost": 2550,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+600 Máu",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2213,6 +2744,10 @@
       "cost": 2500,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2232,6 +2767,10 @@
       "cost": 2500,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+400 Máu, +40 Giáp",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2243,7 +2782,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Trang bị Giáp Tài Phiệt giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +400 Máu, +40 Giáp."
+        "Cộng lượng máu và giáp lớn kèm hiệu ứng chống chịu đặc thù trong chế độ giải trí."
       ],
       "combineCost": 600
     },
@@ -2254,6 +2793,10 @@
       "cost": 2500,
       "tier": "completed",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+70 SMPT, +150 Máu, +20 Điểm hồi kỹ năng, Vết Thương Sâu",
       "counterTipVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép.",
       "enemyThreatSignals": [
@@ -2278,6 +2821,10 @@
       "cost": 2500,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+55 SMPT, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2297,6 +2844,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+200 Máu, +20 Giáp, +20 Kháng phép",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2314,12 +2865,16 @@
       "combineCost": 400
     },
     {
-      "itemId": "abyssal-mask",
+      "itemId": "abyssal-mask-aram",
       "nameVi": "Mặt Nạ Vực Thẳm",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_symj_new.png",
       "cost": 2400,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+350 Máu, +45 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -2331,7 +2886,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Hủy Hoại: Tướng địch xung quanh sẽ chịu thêm 12% sát thương phép."
+        "Nguyền rủa kẻ địch lân cận khiến chúng bị trừ kháng phép, khuếch đại sát thương phép cho cả đội."
       ],
       "combineCost": 500
     },
@@ -2342,6 +2897,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2361,6 +2920,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Máu, +25 Giáp, +25 Kháng phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2381,6 +2944,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMPT, +200 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2400,6 +2967,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+200 Máu, +500 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2423,6 +2994,10 @@
       "cost": 2400,
       "tier": "completed",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+200 Máu, +1200 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2436,13 +3011,341 @@
       "combineCost": 0
     },
     {
-      "itemId": "golden-spatula",
-      "nameVi": "Xẻng Vàng",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcc.png",
+      "itemId": "cloak-of-starry-night",
+      "nameVi": "Áo Choàng Đêm Sao",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443059.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+200 Máu, +75 Kháng phép",
+      "enemyThreatSignals": [
+        "heavy_mr",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng lượng Kháng phép cực lớn, giảm mạnh sát thương từ kỹ năng phép và sát thương diện rộng."
+      ]
+    },
+    {
+      "itemId": "pyromancers-cloak",
+      "nameVi": "Áo Choàng Hỏa Thuật Sư",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447118.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tạo vùng lửa cháy dưới chân kẻ địch bị thiêu đốt, tăng mạnh tốc chạy và hút máu toàn phần theo số vùng cháy."
+      ]
+    },
+    {
+      "itemId": "everfrost-prismatic",
+      "nameVi": "Băng Trượng Vĩnh Cửu",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6656.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+70 SMPT, +250 Máu, +600 Năng lượng",
+      "enemyThreatSignals": [
+        "heavy_cc",
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Bắn luồng băng hình nón làm chậm diện rộng và trói chân toàn bộ kẻ địch ở chính giữa luồng băng."
+      ]
+    },
+    {
+      "itemId": "deathfire-grasp",
+      "nameVi": "Bùa Đầu Lâu",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3128.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt gây ngay 15% máu tối đa thành sát thương phép và khuếch đại toàn bộ sát thương phép lên mục tiêu đó."
+      ]
+    },
+    {
+      "itemId": "innervating-locket",
+      "nameVi": "Dây Chuyền Khai Sáng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4402.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +250 Máu",
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mỗi khi tung kỹ năng tự hồi lại lượng lớn Máu và Năng lượng theo giây."
+      ]
+    },
+    {
+      "itemId": "decapitator",
+      "nameVi": "Đao Chém Đầu",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447107.png",
       "cost": 2000,
       "tier": "completed",
       "group": "physical",
-      "statsSummaryVi": "+20 SMCK, +40 SMPT, +100 Máu, +20 Giáp, +20 Kháng phép, +20% Tốc đánh, +20% Chí mạng, +100 Năng lượng, +7% Xuyên giáp, +7% Xuyên kháng phép, +10% Hút máu",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+35% Tốc đánh, +5% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tăng mạnh sát thương Chiêu cuối và tự động hồi lại thời gian chờ Chiêu cuối cực nhanh."
+      ]
+    },
+    {
+      "itemId": "hamstringer",
+      "nameVi": "Đao Chém Gân",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443069.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+20 SMCK, +20% Tốc đánh, +25% Chí mạng",
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đòn đánh chí mạng làm kẻ địch chảy máu gây sát thương vật lý theo giây cộng dồn liên tục."
+      ]
+    },
+    {
+      "itemId": "regicide",
+      "nameVi": "Đồ Vương",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447115.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+45 SMCK, +18 Xuyên giáp, +8% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Gây thêm sát thương lớn lên kẻ địch có lượng hạ gục cao nhất bên địch và cộng vĩnh viễn SMCK khi hạ gục chúng."
+      ]
+    },
+    {
+      "itemId": "black-hole-gauntlet",
+      "nameVi": "Găng Tay Hố Đen",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447122.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+600 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_cc"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tạo hố đen hút dần kẻ địch vào tâm gây sát thương phép theo giây và làm chậm cực mạnh."
+      ]
+    },
+    {
+      "itemId": "turbo-chemtank",
+      "nameVi": "Giáp Gia Tốc Hóa Kỹ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443079.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+400 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_cc"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kích hoạt tăng tốc độ chạy cực lớn lao thẳng vào địch rồi tỏa sóng xung kích làm chậm diện rộng."
+      ]
+    },
+    {
+      "itemId": "gargoyle-stoneplate-prismatic",
+      "nameVi": "Giáp Thạch Thần",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/223193.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+55 Giáp, +55 Kháng phép",
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_mr",
+        "heavy_shield"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng cả Giáp và Kháng phép cực cao; kích hoạt tạo lớp lá chắn khổng lồ tỉ lệ theo máu cộng thêm."
+      ]
+    },
+    {
+      "itemId": "puppeteer",
+      "nameVi": "Kẻ Điều Khiển Rối",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447123.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+25% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_cc"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đánh đủ cộng dồn khiến kẻ địch hóa điên tự tấn công chính đồng đội của chúng trong thoáng chốc."
+      ]
+    },
+    {
+      "itemId": "runecarver",
+      "nameVi": "Khắc Ấn Cổ Ngữ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447108.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+8% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kỹ năng tích năng lượng phóng ra sóng cổ ngữ gây sát thương thích ứng diện rộng liên tục."
+      ]
+    },
+    {
+      "itemId": "molten-stone-shield",
+      "nameVi": "Khiên Dung Nham",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443058.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+200 Máu, +75 Giáp",
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng lượng Giáp cực lớn, giảm sát thương vật lý và đốt sát thương kẻ địch đứng gần."
+      ]
+    },
+    {
+      "itemId": "sword-of-the-divine",
+      "nameVi": "Kiếm Của Thánh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3131.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+25% Chí mạng",
+      "enemyThreatSignals": [
+        "heavy_crit_as",
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cho phép đòn đánh và kỹ năng chí mạng với sát thương chí mạng ngẫu nhiên bùng nổ cực lớn."
+      ]
+    },
+    {
+      "itemId": "sword-of-blossoming-dawn",
+      "nameVi": "Kiếm Hoa Bình Minh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4011.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+30 SMPT, +200 Máu",
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_crit_as"
@@ -2450,7 +3353,620 @@
       "buildFromIds": [],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Làm Gì Đó: Bạn vĩnh viễn Bốc Lửa!"
+        "Tăng tốc đánh dựa trên sức mạnh hồi máu/lá chắn; mỗi đòn đánh tay sẽ tự hồi máu cho đồng minh thấp máu nhất."
+      ]
+    },
+    {
+      "itemId": "moonflair-spellblade",
+      "nameVi": "Kiếm Phép Ánh Trăng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447110.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +300 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đòn đánh thường giảm thời gian hồi các kỹ năng cơ bản, giúp tung combo phép liên hoàn không ngừng."
+      ]
+    },
+    {
+      "itemId": "eleisas-miracle",
+      "nameVi": "Kỳ Tích Của Eleisa",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443063.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+200 Máu, +40% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tăng mạnh sức mạnh hồi máu, lá chắn và cộng dồn máu tối đa cùng điểm hồi kỹ năng qua thời gian."
+      ]
+    },
+    {
+      "itemId": "reapers-toll",
+      "nameVi": "Lệ Phí Thần Chết",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443090.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40% Tốc đánh, +8% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tăng tốc đánh vượt giới hạn; mỗi đòn đánh giảm vĩnh viễn máu tối đa của mục tiêu trong pha giao tranh đó."
+      ]
+    },
+    {
+      "itemId": "sanguine-gift",
+      "nameVi": "Lễ Vật Huyết Sắc",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443062.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT",
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_shield"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Chuyển hóa sát thương gây ra thành lượng hồi máu hoặc lá chắn lớn cho đồng minh đứng gần nhất."
+      ]
+    },
+    {
+      "itemId": "fulmination",
+      "nameVi": "Lôi Đình Bùng Nổ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443055.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+30 SMCK, +35% Tốc đánh, +5% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tích năng lượng cực nhanh khi di chuyển, bắn tia sét gây sát thương lớn theo % máu tối đa mục tiêu."
+      ]
+    },
+    {
+      "itemId": "empyrean-promise",
+      "nameVi": "Lời Hứa Tối Thượng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447105.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT",
+      "enemyThreatSignals": [
+        "heavy_shield"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Lướt ngay tới bên đồng minh chỉ định và tạo lớp lá chắn lớn bảo vệ cả hai trong giao tranh."
+      ]
+    },
+    {
+      "itemId": "twilights-edge",
+      "nameVi": "Lưỡi Đao Hoàng Hôn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447121.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40 SMCK, +70 SMPT",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng đồng thời SMCK và SMPT rất lớn; tự động khuếch đại thêm chỉ số trội hơn của chủ sở hữu."
+      ]
+    },
+    {
+      "itemId": "night-harvester-prismatic",
+      "nameVi": "Lưỡi Hái Bóng Đêm",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4636.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40 SMPT, +200 Máu",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Gây sát thương lên mỗi tướng địch lần đầu nổ thêm sát thương phép và tăng tốc chạy tức thì."
+      ]
+    },
+    {
+      "itemId": "mirage-blade",
+      "nameVi": "Lưỡi Kiếm Ảo Ảnh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447100.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40% Tốc đánh, +8% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mỗi đòn đánh giảm mạnh hồi chiêu các kỹ năng lướt và cơ động, giúp liên tục áp sát hoặc thả diều."
+      ]
+    },
+    {
+      "itemId": "reverberation",
+      "nameVi": "Lưỡi Kiếm Cộng Hưởng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447114.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+35 Giáp, +35 Kháng phép, +30% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_cc",
+        "heavy_armor",
+        "heavy_mr"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Khi khống chế cứng kẻ địch sẽ kích hoạt toàn bộ hiệu ứng đòn đánh nhiều lần liên tiếp."
+      ]
+    },
+    {
+      "itemId": "twin-mask",
+      "nameVi": "Mặt Nạ Song Sinh",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443080.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "support",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Chia sẻ một phần chỉ số chiến đấu (SMCK, SMPT, Giáp, Kháng phép, Máu) giữa bạn và đồng minh mạnh nhất."
+      ]
+    },
+    {
+      "itemId": "prowlers-claw",
+      "nameVi": "Móng Vuốt Ám Muội",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6693.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+45 SMCK, +15 Xuyên giáp",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Sau khi lướt hoặc tàng hình, đòn đánh kế tiếp gây thêm sát thương vật lý cực lớn và làm chậm nặng mục tiêu."
+      ]
+    },
+    {
+      "itemId": "darksteel-talons",
+      "nameVi": "Móng Vuốt Thép Tối",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443054.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40 Giáp, +40% Tốc đánh, +8% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đòn đánh thường gây thêm sát thương chuẩn tỉ lệ theo tổng lượng Giáp bạn đang sở hữu."
+      ]
+    },
+    {
+      "itemId": "hemomancers-helm",
+      "nameVi": "Mũ Huyết Thuật Sư",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447103.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+40 SMCK",
+      "enemyThreatSignals": [
+        "heavy_heal"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Hút máu toàn phần cực cao và liên tục rút máu kẻ địch đứng gần để hồi phục cho bản thân."
+      ]
+    },
+    {
+      "itemId": "demonic-embrace-prismatic",
+      "nameVi": "Mũ Trụ Nguyền Rủa",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4637.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+500 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kỹ năng đốt % máu tối đa của kẻ địch và chuyển hóa một phần Máu cộng thêm của bạn thành SMPT."
+      ]
+    },
+    {
+      "itemId": "detonation-orb",
+      "nameVi": "Quả Cầu Bùng Nổ",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447113.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +400 Năng lượng, +12 Xuyên kháng phép",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Lưu trữ một phần sát thương bạn gây ra lên mục tiêu rồi kích nổ gây sát thương phép kết liễu."
+      ]
+    },
+    {
+      "itemId": "typhoon-force",
+      "nameVi": "Quyền Năng Cuồng Phong",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/226671.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+30 SMCK, +30% Tốc đánh, +5% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_crit_as",
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Lướt nhanh về hướng chỉ định và bắn 3 luồng đạn kết liễu kẻ địch thấp máu gần nhất."
+      ]
+    },
+    {
+      "itemId": "force-of-entropy",
+      "nameVi": "Quyền Năng Hỗn Mang",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443061.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu, +25% Chí mạng",
+      "enemyThreatSignals": [
+        "heavy_cc",
+        "heavy_hp",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Kéo dài thời gian khống chế cứng bạn gây ra và cho phép hiệu ứng khống chế gây sát thương chí mạng."
+      ]
+    },
+    {
+      "itemId": "flesheater",
+      "nameVi": "Rìu Phàm Thịt",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447112.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+400 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_heal"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Đánh trúng kẻ địch trừ Giáp & Kháng phép cộng dồn và hồi máu mạnh khi tham gia hạ gục."
+      ]
+    },
+    {
+      "itemId": "hextech-bolt-pistol",
+      "nameVi": "Súng Đạn Hextech",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443081.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+400 Máu, +40% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Bắn loạt đạn năng lượng Hextech gây thêm sát thương hỗn hợp và làm chậm mục tiêu."
+      ]
+    },
+    {
+      "itemId": "cruelty",
+      "nameVi": "Tàn Nhẫn",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447109.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +30 Giáp, +30 Kháng phép",
+      "enemyThreatSignals": [
+        "heavy_cc",
+        "heavy_burst",
+        "heavy_armor",
+        "heavy_mr"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Mỗi khi làm bất động kẻ địch sẽ triệu hồi thiên thạch rơi xuống gây sát thương phép lớn diện rộng."
+      ]
+    },
+    {
+      "itemId": "atmas-reckoning",
+      "nameVi": "Thanh Trừng Của Atma",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3039.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+500 Máu, +25% Chí mạng",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_crit_as"
+      ],
+      "buildFromIds": [
+        "brawler-s-gloves",
+        "brawler-s-gloves",
+        "giant-s-belt"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng lượng máu rất lớn và chuyển hóa tổng Máu cộng thêm thành tỉ lệ Chí mạng cực cao."
+      ],
+      "combineCost": 0
+    },
+    {
+      "itemId": "kinkou-jitte",
+      "nameVi": "Thập Thủ Cân Bằng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447116.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu",
+      "enemyThreatSignals": [
+        "heavy_hp",
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Tạo điểm yếu quanh kẻ địch; đánh trúng điểm yếu gây thêm sát thương chuẩn theo % máu tối đa và tăng tốc chạy."
+      ]
+    },
+    {
+      "itemId": "hextech-summoner",
+      "nameVi": "Thiết Bị Triệu Hồi Hextech",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3152.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "magic",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+60 SMPT, +300 Máu, +30% Tốc đánh",
+      "enemyThreatSignals": [
+        "heavy_burst",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Cộng SMPT & Máu, triệu hồi luồng năng lượng Hextech tự động tấn công kẻ địch lân cận."
+      ]
+    },
+    {
+      "itemId": "dragonheart",
+      "nameVi": "Trái Tim Rồng",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447106.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "enemyThreatSignals": [
+        "heavy_burst",
+        "heavy_hp"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nhận dần các Bùa Lợi Linh Hồn Rồng nguyên tố và tăng % toàn bộ chỉ số sức mạnh theo thời gian trận đấu."
+      ]
+    },
+    {
+      "itemId": "lightning-rod",
+      "nameVi": "Trượng Sấm Sét",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447119.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "defense",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+300 Máu, +30 Giáp, +30 Kháng phép, +5% Tốc chạy",
+      "enemyThreatSignals": [
+        "heavy_armor",
+        "heavy_mr",
+        "heavy_shield"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Định kỳ giật sét xung quanh và tự tạo lá chắn chống chịu lớn cho tướng đỡ đòn giữa giao tranh."
+      ]
+    },
+    {
+      "itemId": "demon-kings-crown",
+      "nameVi": "Vương Miện Quỷ Vương",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/443056.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "enemyThreatSignals": [
+        "heavy_burst"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Khuếch đại phần trăm toàn bộ chỉ số cơ bản và cộng dồn sức mạnh mạnh mẽ sau mỗi lần thắng giao tranh."
+      ]
+    },
+    {
+      "itemId": "golden-spatula-aram",
+      "nameVi": "Xẻng Vàng",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcc.png",
+      "cost": 2000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+20 SMCK, +40 SMPT, +100 Máu, +20 Giáp, +20 Kháng phép, +20% Tốc đánh, +20% Chí mạng, +100 Năng lượng, +7% Xuyên giáp, +7% Xuyên kháng phép, +10% Hút máu",
+      "enemyThreatSignals": [
+        "heavy_burst",
+        "heavy_crit_as",
+        "heavy_heal"
+      ],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Trang bị thưởng đặc biệt cộng toàn diện mọi chỉ số chiến đấu (SMCK, SMPT, Máu, Giáp, Kháng phép, Tốc đánh)."
       ]
     },
     {
@@ -2460,6 +3976,10 @@
       "cost": 500,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2480,6 +4000,10 @@
       "cost": 500,
       "tier": "completed",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+175 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2500,6 +4024,10 @@
       "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+150 Máu, +30 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -2509,8 +4037,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Giáp Cốt: Giảm sát thương nhận vào từ Đòn Đánh đi 10%.",
-        "Nội tại — Sức Bền Noxus: (0 giây) Sau khi nhận sát thương vật lý từ Tướng, nhận một 0 lá chắn vật lý trong 5 giây."
+        "Giày nâng cấp chế độ đặc biệt: cộng máu, giáp cao và giảm mạnh sát thương đòn đánh thường."
       ],
       "combineCost": 800
     },
@@ -2521,6 +4048,10 @@
       "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+45% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -2530,7 +4061,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Trang bị Giày Đồng Pháo giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +45% Tốc đánh."
+        "Giày nâng cấp chế độ đặc biệt: tăng mạnh tốc độ đánh và cường hóa đòn đánh tay liên tiếp."
       ],
       "combineCost": 800
     },
@@ -2541,6 +4072,10 @@
       "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+20 SMCK, +10 Xuyên giáp, +6% Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2550,7 +4085,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Trang bị Giày Phá Giáp giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +20 SMCK, +10 Xuyên giáp, +6% Xuyên giáp."
+        "Giày nâng cấp chế độ đặc biệt: cộng SMCK và xuyên giáp cao cho Sát thủ và Đấu sĩ vật lý."
       ],
       "combineCost": 1000
     },
@@ -2561,6 +4096,10 @@
       "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+35 SMPT, +18 Xuyên kháng phép, +8% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2570,7 +4109,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Trang bị Giày Tâm Linh giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMPT, +18 Xuyên kháng phép, +8% Xuyên kháng phép."
+        "Giày nâng cấp chế độ đặc biệt: cộng thêm SMPT và xuyên kháng phép lớn giúp dồn sát thương phép cực mạnh."
       ],
       "combineCost": 800
     },
@@ -2581,6 +4120,10 @@
       "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "+150 Máu, +30 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -2590,7 +4133,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Sức Bền Noxus: (0 giây) Sau khi nhận sát thương phép từ Tướng, nhận một 0 lá chắn phép trong 5 giây."
+        "Giày nâng cấp chế độ đặc biệt: cộng máu, kháng phép cao và tạo lá chắn chống sát thương phép."
       ],
       "combineCost": 800
     },
@@ -2601,6 +4144,10 @@
       "cost": 2000,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [
         "heavy_heal"
@@ -2610,9 +4157,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Hạ Gục: Nhận 0.6% Hút Máu Toàn Phần khi tham gia hạ gục Tướng, cộng dồn tối đa 10 lần.",
-        "Nội tại — Bây Giờ Và Mãi Mãi: Khi còn trên nửa lượng Máu, gây thêm 4% sát thương.",
-        "Khi còn dưới một nửa lượng Máu, nhận thêm 12% hồi máu, lá chắn và hồi phục."
+        "Giày nâng cấp chế độ đặc biệt: tăng mạnh hút máu toàn phần và khả năng trụ giao tranh liên tục."
       ],
       "combineCost": 600
     },
@@ -2623,6 +4168,10 @@
       "cost": 2000,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2630,9 +4179,7 @@
       ],
       "buildsIntoIds": [],
       "passivesVi": [
-        "Nội tại — Tinh Túy Ionia: Nhận 20 Điểm Hồi Phép Bổ Trợ.",
-        "Nội tại — Noxus Thần Tốc: Cường hóa hoặc bảo vệ đồng minh bằng kỹ năng, gây sát thương lên Tướng địch bằng kỹ năng, hoặc sử dụng Phép Bổ Trợ sẽ cho 0 Tốc Độ Di Chuyển trong 4 giây.",
-        "Noxus Thần Tốc chỉ có thể được kích hoạt một lần cho mỗi lần thi triển Kỹ Năng."
+        "Giày nâng cấp chế độ đặc biệt: giảm sâu hồi chiêu kỹ năng và phép bổ trợ, tăng tốc chạy khi tung chiêu."
       ],
       "combineCost": 600
     },
@@ -2643,6 +4190,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +20 SMCK, +35% Tốc độ đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -2666,6 +4217,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2687,6 +4242,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +55 SMPT, +8 Xuyên kháng phép, Hồi năng lượng",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2710,6 +4269,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
       "enemyThreatSignals": [
         "heavy_heal"
@@ -2732,6 +4295,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -2755,6 +4322,10 @@
       "cost": 1400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 Tốc chạy, +35 Kháng phép, +35% Kháng hiệu ứng khống chế",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -2778,6 +4349,10 @@
       "cost": 1200,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15 SMCK, +10 Xuyên giáp",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2801,6 +4376,10 @@
       "cost": 400,
       "tier": "boots",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -2819,12 +4398,35 @@
       ]
     },
     {
+      "itemId": "arena-boots",
+      "nameVi": "Giày Võ Đài",
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1001.png",
+      "cost": 250,
+      "tier": "boots",
+      "group": "boots_enchant",
+      "gameModes": [
+        "aram"
+      ],
+      "aramExclusive": true,
+      "statsSummaryVi": "+50 Máu, +10 Giáp, +10 Kháng phép, +10% Tốc đánh",
+      "enemyThreatSignals": [],
+      "buildFromIds": [],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Giày cơ động đặc biệt dành riêng cho chế độ giải trí, cộng máu, giáp, kháng phép và tốc chạy."
+      ]
+    },
+    {
       "itemId": "enchant-stasis",
       "nameVi": "Phù Phép: Đồng Hồ Cát",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png",
       "cost": 1000,
       "tier": "enchant",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Ngưng đọng 2.5 giây không thể bị chọn làm mục tiêu, né trọn combo dồn sát thương",
       "counterTipVi": "Bấm ngay khi sát thủ địch dồn chiêu cuối (Zed, Fizz, Syndra, Rengar).",
       "enemyThreatSignals": [
@@ -2848,6 +4450,10 @@
       "cost": 800,
       "tier": "enchant",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Giải ngay lập tức mọi hiệu ứng khống chế cứng và tăng tốc chạy thoáng chốc",
       "counterTipVi": "Cực kỳ bắt buộc khi gặp Ashe, Morgana, Lissandra, Leona, TF.",
       "enemyThreatSignals": [
@@ -2871,6 +4477,10 @@
       "cost": 500,
       "tier": "enchant",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
       "counterTipVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand).",
       "enemyThreatSignals": [
@@ -2896,6 +4506,10 @@
       "cost": 500,
       "tier": "enchant",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Lướt nhanh về phía trước và bắn tên lửa mở góc bắt chủ lực",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2918,6 +4532,10 @@
       "cost": 500,
       "tier": "enchant",
       "group": "boots_enchant",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
       "counterTipVi": "Phù phép tối ưu cho tướng chống chịu và đấu sĩ mở giao tranh.",
       "enemyThreatSignals": [
@@ -2943,6 +4561,10 @@
       "cost": 1800,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMPT, +70 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2961,6 +4583,10 @@
       "cost": 1600,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMPT, +25 Kháng phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2982,6 +4608,10 @@
       "cost": 1500,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -2994,7 +4624,8 @@
         "infinity-edge",
         "guardian-angel",
         "stormrazor",
-        "steraks-gage"
+        "steraks-gage",
+        "ravenous-hydra"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3008,6 +4639,10 @@
       "cost": 1400,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+65 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3031,6 +4666,10 @@
       "cost": 1400,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMPT, +20 Giáp",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3053,6 +4692,10 @@
       "cost": 1400,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15% Tốc đánh, +15% Chí mạng, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3078,6 +4721,10 @@
       "cost": 1300,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK, +15% Chí mạng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3104,6 +4751,10 @@
       "cost": 1300,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30 SMPT, +200 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3113,7 +4764,7 @@
       "buildsIntoIds": [
         "liandrys-torment",
         "riftmaker",
-        "bloodletter-s-curse"
+        "bloodletters-curse-aram"
       ],
       "passivesVi": [
         "Đau Mắt: 15 Xuyên Kháng Phép"
@@ -3127,6 +4778,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMPT, +200 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3137,8 +4792,9 @@
         "archangels-staff",
         "ludens-echo",
         "malignance",
-        "dawncore",
-        "blackfire-torch"
+        "reality-bender-aram",
+        "dawncore-aram",
+        "blackfire-torch-aram"
       ],
       "passivesVi": [
         "Nội tại — Khai Sáng: Khi tăng cấp, hồi lại 20% Năng Lượng tối đa trong 3 giây."
@@ -3152,6 +4808,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3169,9 +4829,10 @@
         "serpents-fang",
         "eclipse",
         "sundered-sky",
-        "hubris",
-        "axiom-arc",
-        "hellfire-hatchet"
+        "hubris-aram",
+        "profane-hydra",
+        "axiom-arc-aram",
+        "hellfire-hatchet-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3185,6 +4846,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15 SMCK, +15% Xuyên giáp",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3207,6 +4872,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK",
       "enemyThreatSignals": [
         "heavy_heal"
@@ -3217,7 +4886,8 @@
       "buildsIntoIds": [
         "blade-of-the-ruined-king",
         "bloodthirster",
-        "mercurial-scimitar"
+        "mercurial-scimitar",
+        "ravenous-hydra"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3231,6 +4901,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35% Tốc độ đánh, +10 Điểm hồi kỹ năng (mảnh ghép Tam Hợp Kiếm)",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -3253,6 +4927,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK, +20 Kháng phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3274,6 +4952,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15 SMCK, +200 Máu",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -3293,7 +4975,7 @@
         "titanic-hydra",
         "hullbreaker",
         "overlord-s-bloodmail",
-        "experimental-hexplate"
+        "experimental-hexplate-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3307,6 +4989,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK, +15% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3331,6 +5017,10 @@
       "cost": 1200,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+250 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3353,6 +5043,10 @@
       "cost": 1100,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+175 Máu, +20 Kháng phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3374,6 +5068,10 @@
       "cost": 1100,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+200 Máu, +300 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3395,6 +5093,10 @@
       "cost": 1100,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+45 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3404,7 +5106,7 @@
         "ludens-echo",
         "infinity-orb",
         "enchant-protobelt",
-        "stormsurge"
+        "stormsurge-aram"
       ],
       "passivesVi": [
         "Nội tại — Căng Ga: Gây sát thương lên tướng sẽ gây sát thương phép cộng thêm."
@@ -3418,6 +5120,10 @@
       "cost": 1050,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -3441,6 +5147,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -3463,6 +5173,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15% Tỉ lệ chí mạng (mảnh ghép trang bị chí mạng)",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -3482,6 +5196,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15 SMCK, +150 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3492,7 +5210,7 @@
         "black-cleaver",
         "stridebreaker",
         "goredrinker",
-        "experimental-hexplate"
+        "experimental-hexplate-aram"
       ],
       "passivesVi": [
         "Nộ: Đòn Đánh Thường cho 20 Tốc Độ Di Chuyển trong 2 giây khi đánh trúng. Hạ gục cho 60 Tốc Độ Di Chuyển trong 2 giây."
@@ -3506,6 +5224,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK, +8 Xuyên giáp",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3517,9 +5239,11 @@
         "duskblade-of-draktharr",
         "serpents-fang",
         "the-collector",
-        "hubris",
-        "axiom-arc",
-        "hellfire-hatchet"
+        "hubris-aram",
+        "spectral-cutlass",
+        "profane-hydra",
+        "axiom-arc-aram",
+        "hellfire-hatchet-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3533,6 +5257,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3547,7 +5275,8 @@
         "mantle-twelfth-hour",
         "heartsteel",
         "radiant-virtue",
-        "tycoons-plate"
+        "tycoons-plate",
+        "atmas-reckoning"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3561,6 +5290,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+175 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3586,8 +5319,8 @@
         "enchant-locket",
         "enchant-protobelt",
         "mikael-s-blessing",
-        "abyssal-mask",
-        "unending-despair"
+        "abyssal-mask-aram",
+        "unending-despair-aram"
       ],
       "passivesVi": [
         "Tia Lửa Bốc Cháy: 10% Giảm Hồi Chiêu"
@@ -3601,6 +5334,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 Giáp, +150 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3622,6 +5359,10 @@
       "cost": 1000,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMPT, +10% Xuyên kháng phép",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -3645,6 +5386,10 @@
       "cost": 950,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMPT, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3656,8 +5401,8 @@
         "statikk-shiv",
         "ardent-censer",
         "shurelya-s-battlesong",
-        "stormsurge",
-        "perplexity"
+        "stormsurge-aram",
+        "perplexity-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3671,6 +5416,10 @@
       "cost": 900,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -3685,8 +5434,8 @@
         "amaranths-twinguard",
         "kaenic-rookern",
         "enchant-gargoyle",
-        "abyssal-mask",
-        "unending-despair"
+        "abyssal-mask-aram",
+        "unending-despair-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3700,6 +5449,10 @@
       "cost": 900,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3725,6 +5478,10 @@
       "cost": 900,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+150 Máu, +4% Tốc chạy",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3746,6 +5503,10 @@
       "cost": 900,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 Giáp",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -3763,7 +5524,7 @@
         "amaranths-twinguard",
         "protectors-vow",
         "enchant-gargoyle",
-        "unending-despair",
+        "unending-despair-aram",
         "tycoons-plate"
       ],
       "passivesVi": [
@@ -3778,6 +5539,10 @@
       "cost": 900,
       "tier": "component",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3802,6 +5567,10 @@
       "cost": 900,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+35 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3822,6 +5591,10 @@
       "cost": 900,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+25 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3836,7 +5609,8 @@
         "oceanids-trident",
         "horizon-focus",
         "cryptbloom",
-        "bloodletter-s-curse",
+        "bloodletters-curse-aram",
+        "rite-of-ruin",
         "crystalline-reflector"
       ],
       "passivesVi": [
@@ -3851,6 +5625,10 @@
       "cost": 800,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3878,6 +5656,10 @@
       "cost": 800,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+40 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3892,7 +5674,8 @@
         "malignance",
         "dusk-and-dawn",
         "banshee-s-veil",
-        "perplexity"
+        "reality-bender-aram",
+        "perplexity-aram"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -3906,6 +5689,10 @@
       "cost": 800,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+15 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3928,6 +5715,10 @@
       "cost": 800,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -3955,6 +5746,10 @@
       "cost": 800,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMCK hoặc +40 SMPT thích ứng (mảnh ghép Nanh Nashor)",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -3970,6 +5765,10 @@
       "cost": 800,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -3995,6 +5794,10 @@
       "cost": 800,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+30 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -4002,7 +5805,7 @@
       ],
       "buildsIntoIds": [
         "liandrys-torment",
-        "blackfire-torch"
+        "blackfire-torch-aram"
       ],
       "passivesVi": [
         "Nội tại — Tàn Lửa: Kỹ Năng gây sát thương sẽ gây 15 sát thương phép cộng thêm trong 3 giây. Gây thêm 45 sát thương phép lên quái."
@@ -4016,6 +5819,10 @@
       "cost": 700,
       "tier": "component",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4036,6 +5843,10 @@
       "cost": 500,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 Kháng phép",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4061,6 +5872,10 @@
       "cost": 500,
       "tier": "component",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+80 Máu, +5 Điểm hồi kỹ năng, nội tại Hỗ trợ nhặt đồng xu nhận vàng & hồi năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4076,6 +5891,10 @@
       "cost": 500,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+10% Chí mạng",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4086,7 +5905,9 @@
         "mortal-reminder",
         "essence-reaver",
         "immortal-shieldbow",
-        "stormrazor"
+        "stormrazor",
+        "rite-of-ruin",
+        "atmas-reckoning"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -4099,6 +5920,10 @@
       "cost": 500,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 Giáp",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4124,6 +5949,10 @@
       "cost": 500,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+150 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4156,6 +5985,10 @@
       "cost": 500,
       "tier": "component",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+125 Máu",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4176,6 +6009,10 @@
       "cost": 500,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+12 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4200,7 +6037,8 @@
         "galeforce",
         "mercurial-scimitar",
         "jaurims-fist",
-        "boots-of-dynamism"
+        "boots-of-dynamism",
+        "spectral-cutlass"
       ],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
@@ -4213,6 +6051,10 @@
       "cost": 500,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+300 Năng lượng tối đa",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4228,6 +6070,10 @@
       "cost": 500,
       "tier": "component",
       "group": "support",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4248,6 +6094,10 @@
       "cost": 500,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+20 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4286,6 +6136,10 @@
       "cost": 500,
       "tier": "component",
       "group": "defense",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+50 Máu, hiệu ứng cộng dồn sức mạnh phòng thủ cơ bản",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4301,6 +6155,10 @@
       "cost": 400,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+12% Tốc đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4314,7 +6172,7 @@
         "navori-quickblades",
         "stridebreaker",
         "boots-berserkers",
-        "experimental-hexplate",
+        "experimental-hexplate-aram",
         "stinger"
       ],
       "passivesVi": [
@@ -4328,6 +6186,10 @@
       "cost": 400,
       "tier": "component",
       "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "+200 Năng lượng",
       "enemyThreatSignals": [],
       "buildFromIds": [],
@@ -4348,6 +6210,10 @@
       "cost": 300,
       "tier": "component",
       "group": "magic",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
       "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
       "enemyThreatSignals": [],
       "buildFromIds": [],

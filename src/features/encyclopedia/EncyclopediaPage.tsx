@@ -16,6 +16,7 @@ import type {
   EncyclopediaItem,
   EncyclopediaItemGroup,
   EncyclopediaRuneTree,
+  ItemGameMode,
 } from '../../core/types/encyclopedia.ts';
 import type { ItemFingerprintTier } from '../../core/types/scanner.ts';
 import {
@@ -85,6 +86,8 @@ export const EncyclopediaPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [tab, setTab] = useState<EncyclopediaTab>('items');
+  const [itemMode, setItemMode] = useState<ItemGameMode>('ranked');
+  const [onlyAramExclusive, setOnlyAramExclusive] = useState(false);
   const [itemTier, setItemTier] = useState<ItemFingerprintTier | 'all'>('completed');
   const [itemGroup, setItemGroup] = useState<EncyclopediaItemGroup | 'all'>('all');
   const [itemQuery, setItemQuery] = useState('');
@@ -108,6 +111,11 @@ export const EncyclopediaPage: React.FC = () => {
   useEffect(() => {
     if (selectedItemId && itemById.has(selectedItemId)) {
       setTab('items');
+      // E9: Mở link trực tiếp tới đồ độc quyền ARAM tự chuyển sang tab ARAM / AAA ARAM
+      const target = itemById.get(selectedItemId);
+      if (target?.aramExclusive) {
+        setItemMode('aram');
+      }
     }
   }, [selectedItemId, itemById]);
 
@@ -135,14 +143,26 @@ export const EncyclopediaPage: React.FC = () => {
     setSearchParams({ item: prevId });
   };
 
+  const modeCounts = useMemo(() => {
+    const all = encyclopedia?.items ?? [];
+    const ranked = all.filter(
+      (i) => (i.gameModes ?? ['ranked', 'aram']).includes('ranked') && !i.aramExclusive,
+    ).length;
+    const aramAll = all.filter((i) => (i.gameModes ?? ['ranked', 'aram']).includes('aram')).length;
+    const aramOnly = all.filter((i) => i.aramExclusive === true).length;
+    return { ranked, aramAll, aramOnly };
+  }, [encyclopedia]);
+
   const filteredItems = useMemo(() => {
     if (!encyclopedia) return [];
     return filterEncyclopediaItems(encyclopedia.items, {
+      gameMode: itemMode,
+      onlyAramExclusive: itemMode === 'aram' && onlyAramExclusive,
       tier: itemTier,
       group: itemGroup,
       query: itemQuery,
     });
-  }, [encyclopedia, itemTier, itemGroup, itemQuery]);
+  }, [encyclopedia, itemMode, onlyAramExclusive, itemTier, itemGroup, itemQuery]);
 
   const filteredRunes = useMemo(() => {
     if (!encyclopedia) return [];
@@ -216,6 +236,71 @@ export const EncyclopediaPage: React.FC = () => {
       {/* ========================================================= */}
       {tab === 'items' && (
         <div className="space-y-3">
+          {/* 2 Tab Chế độ rõ ràng: Chế độ Xếp Hạng (mặc định, sạch 100%) vs Chế độ ARAM / AAA ARAM (A1) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-400/30 bg-[#0d1527] p-3">
+            <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950 p-1 sm:w-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setItemMode('ranked');
+                  setOnlyAramExclusive(false);
+                }}
+                className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${
+                  itemMode === 'ranked'
+                    ? 'bg-gradient-to-r from-amber-400 to-teal-300 text-slate-950 shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                Chế Độ Xếp Hạng ({modeCounts.ranked})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setItemMode('aram');
+                  setItemTier('all');
+                }}
+                className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${
+                  itemMode === 'aram'
+                    ? 'bg-gradient-to-r from-fuchsia-400 to-indigo-400 text-slate-950 shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                Chế Độ ARAM / AAA ARAM ({modeCounts.aramAll})
+              </button>
+            </div>
+
+            {itemMode === 'aram' ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setOnlyAramExclusive(false)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                    !onlyAramExclusive
+                      ? 'border-fuchsia-400 bg-fuchsia-500/20 text-fuchsia-200'
+                      : 'border-slate-800 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  Tất cả đồ ARAM ({modeCounts.aramAll})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOnlyAramExclusive(true)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                    onlyAramExclusive
+                      ? 'border-fuchsia-400 bg-fuchsia-500/25 text-white shadow-sm'
+                      : 'border-slate-800 bg-slate-900 text-fuchsia-200/80 hover:border-fuchsia-400/50'
+                  }`}
+                >
+                  Chỉ đồ độc quyền ARAM / AAA ({modeCounts.aramOnly})
+                </button>
+              </div>
+            ) : (
+              <span className="text-[11px] font-semibold text-teal-200/90">
+                Chỉ hiển thị trang bị chuẩn cửa hàng Đánh Xếp Hạng (đã tách sạch đồ ARAM)
+              </span>
+            )}
+          </div>
+
           <div className="space-y-2.5 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5">
             <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
               <div className="relative flex-1 max-w-md">
@@ -264,7 +349,8 @@ export const EncyclopediaPage: React.FC = () => {
                 ))}
               </div>
               <span className="text-[11px] font-semibold text-slate-400">
-                Hiển thị {filteredItems.length} / {encyclopedia.items.length} trang bị
+                Hiển thị {filteredItems.length} /{' '}
+                {itemMode === 'ranked' ? modeCounts.ranked : modeCounts.aramAll} trang bị
               </span>
             </div>
           </div>
@@ -304,6 +390,11 @@ export const EncyclopediaPage: React.FC = () => {
                         <span className="inline-block rounded border border-slate-700/80 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">
                           {GROUP_LABEL_VI[it.group]}
                         </span>
+                        {it.aramExclusive && (
+                          <span className="inline-block rounded border border-fuchsia-400/45 bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-bold text-fuchsia-200">
+                            Độc quyền ARAM / AAA
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-teal-200/90">
                         {it.statsSummaryVi}
@@ -314,9 +405,11 @@ export const EncyclopediaPage: React.FC = () => {
                     <span>
                       {it.buildFromIds.length > 0
                         ? `Ghép từ ${it.buildFromIds.length} mảnh`
-                        : it.buildsIntoIds.length > 0
-                          ? `Ghép lên ${it.buildsIntoIds.length} trang bị`
-                          : 'Xem mô tả chi tiết'}
+                        : it.aramExclusive
+                          ? 'Đồ đặc biệt ARAM / AAA ARAM'
+                          : it.buildsIntoIds.length > 0
+                            ? `Ghép lên ${it.buildsIntoIds.length} trang bị`
+                            : 'Xem mô tả chi tiết'}
                     </span>
                     <span className="inline-flex items-center gap-0.5 font-bold text-amber-300 group-hover:translate-x-0.5 transition">
                       Chi tiết <ChevronRight className="h-3.5 w-3.5" />
@@ -586,6 +679,15 @@ export const EncyclopediaPage: React.FC = () => {
                     <span className="rounded-md border border-teal-400/35 bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-200">
                       Hệ: {GROUP_LABEL_VI[selectedItem.group]}
                     </span>
+                    {selectedItem.aramExclusive ? (
+                      <span className="rounded-md border border-fuchsia-400/45 bg-fuchsia-500/20 px-2 py-0.5 text-[11px] font-bold text-fuchsia-200">
+                        Độc quyền ARAM / AAA ARAM
+                      </span>
+                    ) : (
+                      <span className="rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-200">
+                        Xếp Hạng &amp; ARAM
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -619,7 +721,13 @@ export const EncyclopediaPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Công thức ghép từ các mảnh */}
+              {/* Công thức ghép từ các mảnh (hoặc nhãn đồ đặc biệt ARAM / AAA ARAM - E7) */}
+              {selectedItem.buildFromIds.length === 0 && selectedItem.aramExclusive && (
+                <div className="rounded-xl border border-fuchsia-400/35 bg-fuchsia-500/10 px-3.5 py-2.5 text-xs font-semibold text-fuchsia-200">
+                  Trang bị đặc biệt chế độ ARAM / AAA ARAM (mua hoặc nhận trực tiếp, không ghép từ mảnh nhỏ).
+                </div>
+              )}
+
               {selectedItem.buildFromIds.length > 0 && (
                 <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">

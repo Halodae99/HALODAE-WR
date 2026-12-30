@@ -10,6 +10,10 @@ import type {
   GameEncyclopediaData,
 } from '../../../src/core/types/encyclopedia.ts';
 import { containsChineseCharacters } from '../../../src/core/search/index.ts';
+import {
+  ARAM_EXCLUSIVE_CN_ITEMS,
+  isIgnoredCnEquip,
+} from './item-mode-catalog.ts';
 
 interface CnEquipRaw {
   equipId: string;
@@ -1116,9 +1120,14 @@ export async function buildGameEncyclopedia(params: {
     ? cnEquipRes.equipList
     : Object.values(cnEquipRes.equipList ?? {});
   const equipByIcon = new Map<string, CnEquipRaw>();
+  const equipByItemId = new Map<string, CnEquipRaw>();
   for (const e of rawEquips) {
-    if (e.iconPath && Number(e.equipId) < 3000 && !equipByIcon.has(e.iconPath)) {
-      equipByIcon.set(e.iconPath, e);
+    if (e.iconPath && !isIgnoredCnEquip(String(e.equipId), e.type, e.price)) {
+      if (!equipByIcon.has(e.iconPath)) equipByIcon.set(e.iconPath, e);
+      const aramEntry = ARAM_EXCLUSIVE_CN_ITEMS[String(e.equipId)];
+      if (aramEntry && !equipByItemId.has(aramEntry.itemId)) {
+        equipByItemId.set(aramEntry.itemId, e);
+      }
     }
   }
 
@@ -1126,21 +1135,27 @@ export async function buildGameEncyclopedia(params: {
   const equipIdToItemId = new Map<string, string>();
   const fpByIcon = new Map(itemFingerprints.items.map((fp) => [fp.iconUrl, fp.itemId]));
   for (const e of rawEquips) {
-    if (Number(e.equipId) < 3000 && e.iconPath) {
-      const mappedId = fpByIcon.get(e.iconPath);
+    if (e.iconPath && !isIgnoredCnEquip(String(e.equipId), e.type, e.price)) {
+      const mappedId =
+        ARAM_EXCLUSIVE_CN_ITEMS[String(e.equipId)]?.itemId ?? fpByIcon.get(e.iconPath);
       if (mappedId) equipIdToItemId.set(String(e.equipId), mappedId);
     }
   }
 
+  const aramMetaByItemId = new Map(
+    Object.values(ARAM_EXCLUSIVE_CN_ITEMS).map((m) => [m.itemId, m]),
+  );
   const curatedById = new Map(curatedItems.map((i) => [i.id, i]));
 
-  // 1. Toàn bộ ~193 trang bị Tốc Chiến (100% Tiếng Việt + ảnh + công thức ghép + mô tả chi tiết)
+  // 1. Toàn bộ trang bị Tốc Chiến chia rõ 2 chế độ: Xếp Hạng vs ARAM / AAA ARAM (S7.1 & E6)
   const items: EncyclopediaItem[] = itemFingerprints.items.map((fp) => {
-    const curated = curatedById.get(fp.itemId);
-    const raw = equipByIcon.get(fp.iconUrl);
+    const aramMeta = aramMetaByItemId.get(fp.itemId);
+    const curated = aramMeta ? undefined : curatedById.get(fp.itemId);
+    const raw = equipByItemId.get(fp.itemId) ?? equipByIcon.get(fp.iconUrl);
     const wikiExtra = EXTRA_WIKI_ITEM_INFO[fp.itemId];
-    const cost = curated?.cost ?? wikiExtra?.cost ?? (Number(raw?.price ?? 0) || 1000);
-    const group = wikiExtra?.group ?? resolveItemGroup(fp.itemId, fp.tier, curated, raw);
+    const cost = curated?.cost ?? wikiExtra?.cost ?? (Number(raw?.price ?? 0) || 2000);
+    const group =
+      aramMeta?.group ?? wikiExtra?.group ?? resolveItemGroup(fp.itemId, fp.tier, curated, raw);
     const statsSummaryVi =
       curated?.statsSummaryVi ?? wikiExtra?.statsSummaryVi ?? formatEquipmentStatsVi(raw);
 
@@ -1157,7 +1172,9 @@ export async function buildGameEncyclopedia(params: {
     const explicitPassives = WR_ITEM_PASSIVES_VI[fp.itemId];
 
     let passivesVi: string[];
-    if (explicitPassives && explicitPassives.length > 0) {
+    if (aramMeta?.passiveVi) {
+      passivesVi = [aramMeta.passiveVi];
+    } else if (explicitPassives && explicitPassives.length > 0) {
       passivesVi = explicitPassives;
     } else if (parsedDdPassives.length > 0) {
       passivesVi = parsedDdPassives;
@@ -1172,6 +1189,8 @@ export async function buildGameEncyclopedia(params: {
       ];
     }
 
+    const gameModes = fp.gameModes ?? (fp.aramExclusive ? ['aram'] : ['ranked', 'aram']);
+
     return {
       itemId: fp.itemId,
       nameVi: fp.nameVi,
@@ -1179,6 +1198,8 @@ export async function buildGameEncyclopedia(params: {
       cost,
       tier: fp.tier,
       group,
+      gameModes,
+      ...(fp.aramExclusive ? { aramExclusive: true } : {}),
       statsSummaryVi,
       ...(curated?.counterTipVi ? { counterTipVi: curated.counterTipVi } : {}),
       enemyThreatSignals: fp.enemyThreatSignals,

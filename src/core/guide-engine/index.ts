@@ -3,6 +3,7 @@ import type {
   Champion,
   ChampionQuickGuide,
   ChampionRole,
+  Item,
   LaneId,
   MechanicsWikiData,
   PersonalGuideOverride,
@@ -18,6 +19,16 @@ export interface ResolvedChampionQuickGuide extends ChampionQuickGuide {
   customNotesVi?: string;
 }
 
+export interface ExternalChampionDetailVi {
+  skills: Array<{
+    slot: 'P' | '1' | '2' | '3' | 'R';
+    nameVi: string;
+    descriptionVi: string;
+  }>;
+  allyTipsVi: string[];
+  enemyTipsVi: string[];
+}
+
 const LANE_LABEL_VI: Record<LaneId, string> = {
   baron: 'Đường Baron',
   jungle: 'Đi Rừng',
@@ -27,7 +38,7 @@ const LANE_LABEL_VI: Record<LaneId, string> = {
 };
 
 const ROLE_PLAYSTYLE_VI: Record<ChampionRole, string> = {
-  fighter: 'đấu sĩ mạnh trong trao đổi tay đôi và mở nhịp giao tranh tầm gần',
+  fighter: 'đấu sĩ tay đôi mạnh và áp lực tốt trong giao tranh tầm gần',
   mage: 'pháp sư cấu rỉa tầm xa và kiểm soát giao tranh bằng sát thương phép',
   marksman: 'xạ thủ gây sát thương vật lý duy trì cực mạnh về giữa và cuối trận',
   assassin: 'sát thủ cơ động chuyên bắt lẻ và dồn sát thương chủ lực địch',
@@ -35,20 +46,49 @@ const ROLE_PLAYSTYLE_VI: Record<ChampionRole, string> = {
   support: 'hỗ trợ bảo kê chủ lực, tạo lá chắn/hồi máu hoặc mở khống chế quyết định',
 };
 
+export function cleanRiotSkillTextVi(raw: string | undefined | null): string {
+  if (!raw) return '';
+  return raw
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\{\{[^}]+\}\}/g, '')
+    .replace(/@[^@\s]+@/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .trim();
+}
+
 function sanitizeVi(text: string | undefined, fallback: string): string {
-  if (!text || !text.trim() || containsChineseCharacters(text)) {
+  const cleaned = cleanRiotSkillTextVi(text);
+  if (!cleaned || containsChineseCharacters(cleaned)) {
     return fallback;
   }
-  return text.trim();
+  return cleaned;
+}
+
+function clampSummaryLength(text: string, maxLen = 260): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen);
+  const lastSentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('; '));
+  if (lastSentence > maxLen * 0.55) {
+    return cut.slice(0, lastSentence + 1).trim();
+  }
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > 40 ? lastSpace : maxLen).trim()}...`;
 }
 
 function inferRoleTag(slot: QuickGuideSkill['slot'], summary: string, champ: Champion): SkillRoleTagVi {
   if (slot === 'P') return 'Nội tại';
   const low = summary.toLowerCase();
-  if (/làm choáng|hất tung|mê hoặc|trói|khống chế|làm chậm|câm lặng/.test(low)) return 'Khống chế';
-  if (/lướt|dịch chuyển|tăng tốc|nhảy|cơ động/.test(low)) return 'Cơ động';
+  if (/làm choáng|hất tung|mê hoặc|trói|khống chế|làm chậm|câm lặng|khiêu khích|hoảng sợ|áp chế|kéo/.test(low)) {
+    return 'Khống chế';
+  }
+  if (/lướt|dịch chuyển|tăng tốc|nhảy|cơ động|tàng hình|tốc độ di chuyển/.test(low)) {
+    return 'Cơ động';
+  }
   if (/hồi máu|hút máu|hồi phục/.test(low)) return 'Hồi phục';
-  if (/lá chắn|giáp|kháng phép|miễn thương|giảm sát thương/.test(low)) return 'Phòng thủ';
+  if (/lá chắn|giáp|kháng phép|miễn thương|giảm sát thương|chặn/.test(low)) return 'Phòng thủ';
   if (/đồng minh|bảo vệ|tăng sức mạnh cho/.test(low)) return 'Hỗ trợ';
   if (slot === 'R' && champ.tags.hasEngage) return 'Khống chế';
   return 'Sát thương chính';
@@ -61,49 +101,40 @@ function defaultSpellsForLane(lanes: LaneId[]): [string, string] {
   return ['flash', 'ignite'];
 }
 
-function buildDefaultSkills(
+function buildSkillsForChampion(
   champ: Champion,
   wikiAbilities?: MechanicsWikiData['champions'][string]['abilities'],
+  riotDetail?: ExternalChampionDetailVi,
 ): QuickGuideSkill[] {
   const slots: QuickGuideSkill['slot'][] = ['P', '1', '2', '3', 'R'];
-  const roleFallback: Record<QuickGuideSkill['slot'], { name: string; tag: SkillRoleTagVi; summary: string }> = {
-    P: {
-      name: `Nội tại của ${champ.nameVi}`,
-      tag: 'Nội tại',
-      summary: `Kích hoạt hiệu ứng đặc trưng giúp ${champ.nameVi} tối ưu sát thương hoặc khả năng sống sót khi trao đổi chiêu thức.`,
-    },
-    '1': {
-      name: 'Chiêu 1',
-      tag: 'Sát thương chính',
-      summary: 'Kỹ năng gây sát thương và dọn lính chủ lực, ưu tiên sử dụng chuẩn xác khi cấu rỉa hoặc trao đổi.',
-    },
-    '2': {
-      name: 'Chiêu 2',
-      tag: champ.tags.isFrontline || champ.tags.hasHealOrShield ? 'Phòng thủ' : 'Cơ động',
-      summary: champ.tags.isFrontline
-        ? 'Giúp giảm sát thương nhận vào, tạo lợi thế trụ đường và băng xả trong giao tranh.'
-        : 'Hỗ trợ tăng cường nhịp đánh, phòng thủ hoặc tạo khoảng trống khi trao đổi chiêu thức.',
-    },
-    '3': {
-      name: 'Chiêu 3',
-      tag: champ.tags.hasHardCC ? 'Khống chế' : champ.tags.isMobile ? 'Cơ động' : 'Sát thương chính',
-      summary: champ.tags.hasHardCC
-        ? 'Kỹ năng khống chế quan trọng để giữ chân mục tiêu hoặc ngắt chiêu đối phương.'
-        : 'Giúp áp sát, thoát thân hoặc bồi thêm sát thương kết liễu mục tiêu.',
-    },
-    R: {
-      name: 'Chiêu cuối',
-      tag: champ.tags.hasEngage ? 'Khống chế' : 'Sát thương chính',
-      summary: 'Chiêu thức tạo đột biến lớn nhất của tướng — hãy giữ cho pha dồn sát thương chủ lực hoặc giao tranh mục tiêu lớn.',
-    },
-  };
 
   return slots.map((slot) => {
+    const fromRiot = riotDetail?.skills.find((s) => s.slot === slot);
     const fromWiki = wikiAbilities?.find((a) => a.slot === slot);
-    const fb = roleFallback[slot];
-    const nameVi = sanitizeVi(fromWiki?.nameVi, fb.name);
-    const plainSummaryVi = sanitizeVi(fromWiki?.summaryVi, fb.summary);
-    const roleTagVi = fromWiki ? inferRoleTag(slot, plainSummaryVi, champ) : fb.tag;
+
+    const fallbackName =
+      slot === 'P'
+        ? `Nội tại ${champ.nameVi}`
+        : slot === 'R'
+          ? `Tuyệt kỹ ${champ.nameVi}`
+          : `Kỹ năng ${slot} của ${champ.nameVi}`;
+
+    const rawName =
+      fromRiot?.nameVi && !/^Chiêu [123]|^Chiêu cuối$/.test(fromRiot.nameVi)
+        ? fromRiot.nameVi
+        : fromWiki?.nameVi;
+    const nameVi = sanitizeVi(rawName, fallbackName);
+
+    const rawDesc =
+      fromRiot?.descriptionVi && fromRiot.descriptionVi.length >= 20
+        ? fromRiot.descriptionVi
+        : fromWiki?.summaryVi && fromWiki.summaryVi.length >= 20
+          ? fromWiki.summaryVi
+          : `Kỹ năng ${nameVi} của ${champ.nameVi} giúp tối ưu sát thương và tạo đột biến theo bộ chiêu riêng.`;
+
+    const plainSummaryVi = clampSummaryLength(sanitizeVi(rawDesc, rawDesc));
+    const roleTagVi = inferRoleTag(slot, plainSummaryVi, champ);
+
     return {
       slot,
       nameVi,
@@ -114,113 +145,155 @@ function buildDefaultSkills(
   });
 }
 
-function buildDefaultCombos(champ: Champion): QuickGuideCombo[] {
-  const primaryRole = champ.roles[0] ?? 'fighter';
-  if (primaryRole === 'mage') {
-    return [
-      {
-        titleVi: 'Combo cấu rỉa đi đường',
-        stepsVi: ['Chiêu 1', 'Chiêu 2', 'Đánh thường'],
-        noteVi: 'Cấu máu khi địch lên ăn lính rồi lùi nhẹ về giữ vị trí an toàn.',
-      },
-      {
-        titleVi: 'Combo dồn sát thương giao tranh',
-        stepsVi: ['Chiêu 3 (Khống chế)', 'Chiêu 1', 'Chiêu cuối', 'Chiêu 2'],
-        noteVi: 'Chỉ tung toàn bộ bộ chiêu khi khống chế trúng chủ lực hoặc địch đã mất tốc biến.',
-      },
-    ];
-  }
-  if (primaryRole === 'marksman') {
-    return [
-      {
-        titleVi: 'Combo trao đổi ngắn đi đường',
-        stepsVi: ['Đánh thường', 'Chiêu 1', 'Đánh thường', 'Lùi giữ tầm'],
-        noteVi: 'Tận dụng sải tay đánh kèm kỹ năng rồi giữ khoảng cách an toàn.',
-      },
-      {
-        titleVi: 'Combo giao tranh tổng',
-        stepsVi: ['Giữ tuyến sau', 'Chiêu 2 (Cường hóa/Khống chế)', 'Đánh thường liên tục', 'Chiêu cuối kết liễu'],
-        noteVi: 'Bắn mục tiêu gần nhất trong tầm an toàn, không tự ý bước lên trước tuyến đầu.',
-      },
-    ];
-  }
-  if (primaryRole === 'tank' || primaryRole === 'support') {
-    return [
-      {
-        titleVi: 'Combo tạo áp lực đi đường',
-        stepsVi: ['Chiêu 1', 'Chiêu 3', 'Đánh thường'],
-        noteVi: 'Khống chế hoặc làm chậm địch để chủ lực đồng minh bồi sát thương.',
-      },
-      {
-        titleVi: 'Combo mở giao tranh / bảo kê',
-        stepsVi: ['Chiêu cuối', 'Chiêu 3', 'Chiêu 2 (Hứng sát thương / Tạo khiên)', 'Chiêu 1'],
-        noteVi: 'Luôn kiểm tra đồng minh có theo kịp phía sau trước khi lao vào mở.',
-      },
-    ];
-  }
+function skillStepLabel(sk: QuickGuideSkill): string {
+  const slotPrefix = sk.slot === 'R' ? 'Chiêu cuối' : sk.slot === 'P' ? 'Nội tại' : `Chiêu ${sk.slot}`;
+  return `${slotPrefix} (${sk.nameVi})`;
+}
+
+function buildChampionSpecificCombos(
+  champ: Champion,
+  skills: QuickGuideSkill[],
+  skillOrder: ('1' | '2' | '3')[],
+  spellIds: [string, string],
+): QuickGuideCombo[] {
+  const s1 = skills.find((s) => s.slot === '1') ?? skills[1];
+  const s2 = skills.find((s) => s.slot === '2') ?? skills[2];
+  const s3 = skills.find((s) => s.slot === '3') ?? skills[3];
+  const sR = skills.find((s) => s.slot === 'R') ?? skills[4];
+  const basics = [s1, s2, s3].filter(Boolean);
+
+  const ccSkill = basics.find((s) => s.roleTagVi === 'Khống chế');
+  const mobilitySkill = basics.find((s) => s.roleTagVi === 'Cơ động' && s !== ccSkill);
+  const mainDmg =
+    basics.find((s) => s.slot === skillOrder[0]) ??
+    basics.find((s) => s.roleTagVi === 'Sát thương chính') ??
+    s1;
+  const followSkill =
+    basics.find((s) => s !== ccSkill && s !== mainDmg && s !== mobilitySkill) ??
+    basics.find((s) => s !== mainDmg) ??
+    s2;
+
+  const opener = ccSkill ?? mobilitySkill ?? mainDmg;
+  const second = opener === mainDmg ? followSkill : mainDmg;
+  const third = basics.find((s) => s !== opener && s !== second) ?? followSkill;
+
+  const combatSpellVi = spellIds.includes('ignite')
+    ? 'Thiêu Đốt'
+    : spellIds.includes('smite')
+      ? 'Trừng Phạt'
+      : spellIds.includes('exhaust')
+        ? 'Kiệt Sức'
+        : 'Tốc Biến';
+
+  const tradeSteps = Array.from(
+    new Set([skillStepLabel(opener), skillStepLabel(second), 'Đánh thường']),
+  );
+
+  const allInSteps = Array.from(
+    new Set([
+      ...(mobilitySkill && mobilitySkill !== opener ? [skillStepLabel(mobilitySkill)] : []),
+      skillStepLabel(opener),
+      skillStepLabel(second),
+      skillStepLabel(sR),
+      skillStepLabel(third),
+      combatSpellVi,
+    ]),
+  );
+
   return [
     {
-      titleVi: 'Combo trao đổi ngắn đi đường',
-      stepsVi: ['Chiêu 3 / Tiếp cận', 'Đánh thường', 'Chiêu 1', 'Chiêu 2 rút lui'],
-      noteVi: 'Đánh đủ 1 nhịp có lợi rồi lùi về chờ hồi chiêu, tránh đứng đánh kéo dài khi thua lính.',
+      titleVi: `Combo cấu rỉa / trao đổi ngắn của ${champ.nameVi}`,
+      stepsVi: tradeSteps,
+      noteVi: `Mở nhịp bằng ${opener.nameVi}, bồi ${second.nameVi} rồi rút nhẹ chờ hồi chiêu thay vì đứng đánh tay đôi khi thiếu chiêu.`,
     },
     {
-      titleVi: 'Combo dồn sát thương kết liễu',
-      stepsVi: ['Chiêu 3', 'Chiêu 1', 'Đánh thường', 'Chiêu cuối', 'Thiêu Đốt / Trừng Phạt'],
-      noteVi: 'Chờ địch dùng mất chiêu chạy hoặc khống chế cứng trước khi lao vào dứt điểm.',
+      titleVi: `Combo dồn toàn lực kích hoạt ${sR.nameVi}`,
+      stepsVi: allInSteps.slice(0, 5),
+      noteVi: `Canh chuẩn góc tung ${sR.nameVi} ngay sau ${opener.nameVi} để đối thủ không kịp Tốc Biến hoặc bấm Đồng Hồ Cát né sát thương.`,
     },
   ];
 }
 
-function buildDefaultPhases(champ: Champion): ChampionQuickGuide['phasesVi'] {
+function buildChampionSpecificPhases(params: {
+  champ: Champion;
+  skills: QuickGuideSkill[];
+  skillOrder: ('1' | '2' | '3')[];
+  coreItemNames: string[];
+  strongNames: string[];
+  riotDetail?: ExternalChampionDetailVi;
+}): ChampionQuickGuide['phasesVi'] {
+  const { champ, skills, skillOrder, coreItemNames, strongNames, riotDetail } = params;
   const lane = champ.primaryLanes[0] ?? 'baron';
-  if (lane === 'jungle') {
-    return {
-      early: [
-        'Dọn vòng rừng đầu mượt mà và kiểm soát Cua Kỳ Cục phút 1:25.',
-        'Ưu tiên gank đường có đồng minh sở hữu khống chế cứng hoặc địch đẩy quá cao.',
-      ],
-      mid: [
-        'Kiểm soát tầm nhìn quanh Rồng Nguyên Tố và Sứ Giả Khe Nứt trước 30 giây.',
-        'Đi cùng đường mạnh nhất của đội để ép trụ và cướp tài nguyên rừng địch.',
-      ],
-      late: [
-        'Luôn giữ Trừng Phạt cho pha tranh chấp Baron hoặc Rồng Ngàn Tuổi.',
-        'Đợi tuyến đầu mở hoặc bọc sườn vào chủ lực máu giấy của đối thủ.',
-      ],
-    };
-  }
+  const max1 = skills.find((s) => s.slot === skillOrder[0]) ?? skills[1];
+  const max2 = skills.find((s) => s.slot === skillOrder[1]) ?? skills[2];
+  const sR = skills.find((s) => s.slot === 'R') ?? skills[4];
+  const firstCore = coreItemNames[0];
+  const twoCore = coreItemNames.slice(0, 2).join(' + ');
+
+  const earlyTip1 =
+    lane === 'jungle'
+      ? `Nâng tối đa Chiêu ${max1.slot} (${max1.nameVi}) trước để tăng tốc dọn rừng và tranh chấp Cua Kỳ Cục phút 1:25.`
+      : `Ưu tiên nâng tối đa Chiêu ${max1.slot} (${max1.nameVi}) → Chiêu ${max2.slot} (${max2.nameVi}) khi đi ${LANE_LABEL_VI[lane]}.`;
+
+  const earlyTip2 =
+    riotDetail?.allyTipsVi[0] ??
+    (strongNames.length > 0
+      ? `Chủ động ép đường khi đối đầu các kèo thuận như ${strongNames.slice(0, 2).join(', ')}.`
+      : `Kiểm soát lính đầu trận và tận dụng Nội tại ${skills[0].nameVi} để thắng các pha trao đổi ngắn.`);
+
+  const midTip1 = firstCore
+    ? `Ngưỡng sức mạnh đầu tiên đến ngay khi hoàn thành ${firstCore} — đẩy nhanh thế lính rồi xoay sang tranh chấp Rồng / Sứ Giả.`
+    : `Hoàn thành món đồ lớn đầu tiên rồi di chuyển cùng Rừng kiểm soát mục tiêu lớn.`;
+
+  const midTip2 =
+    riotDetail?.allyTipsVi[1] ??
+    `Dùng ${sR.nameVi} tạo đột biến ở các pha giao tranh nhỏ 2v2, 3v3 khu vực sông.`;
+
+  const lateTip1 = twoCore
+    ? `Khi đã đủ bộ khung ${twoCore}, giữ vị trí chuẩn theo chất tướng ${champ.nameVi} và đi cùng đội quanh hang Baron / Rồng Ngàn Tuổi.`
+    : `Di chuyển gắn kết với đội hình, hạn chế đi lẻ thiếu tầm nhìn ở giai đoạn cuối trận.`;
+
+  const lateTip2 =
+    riotDetail?.allyTipsVi[2] ??
+    `Chỉ xả ${sR.nameVi} vào mục tiêu giá trị cao hoặc giữ để phản công khi chủ lực địch bước lên sai vị trí.`;
+
   return {
-    early: [
-      `Tập trung ăn lính chuẩn ở ${LANE_LABEL_VI[lane]} và chỉ trao đổi khi có lợi thế hồi chiêu.`,
-      'Cắm mắt sớm ở bụi sông để tránh bị Rừng địch hỏi thăm bất ngờ.',
-    ],
-    mid: [
-      'Đẩy nhanh đợt lính trước rồi di chuyển hỗ trợ đồng minh tranh chấp Rồng/Sứ Giả.',
-      champ.tags.isFrontline
-        ? 'Đi trước kiểm soát góc giao tranh và che chắn cho xạ thủ/pháp sư tuyến sau.'
-        : 'Giữ góc đánh an toàn, ưu tiên hoàn thành mốc 2 trang bị trấn phái.',
-    ],
-    late: [
-      'Đi cùng đội hình, hạn chế đi lẻ quá sâu ở cánh không có tầm nhìn.',
-      champ.tags.isBurst
-        ? 'Chờ khống chế quan trọng của địch tung ra rồi dứt điểm chủ lực đối phương.'
-        : 'Giữ nhịp giao tranh mục tiêu lớn, ưu tiên bảo vệ hoặc hỗ trợ chủ lực gây sát thương.',
-    ],
+    early: [earlyTip1, earlyTip2],
+    mid: [midTip1, midTip2],
+    late: [lateTip1, lateTip2],
   };
 }
 
-function buildDefaultMistakes(champ: Champion): string[] {
-  const mistakes = [
-    `Tung hết chiêu dọn lính rồi đứng lên cao khi chưa thấy Rừng địch trên bản đồ nhỏ.`,
-  ];
-  if (champ.tags.hasHardCC || champ.tags.hasEngage) {
-    mistakes.push('Lao vào mở giao tranh quá xa khiến đồng minh phía sau không kịp theo sát thương.');
-  } else {
-    mistakes.push('Đứng quá gần tuyến đầu đối phương dẫn tới bị bắt chết trước khi kịp xả sát thương.');
+function buildChampionSpecificMistakes(
+  champ: Champion,
+  skills: QuickGuideSkill[],
+  weakNames: string[],
+  riotDetail?: ExternalChampionDetailVi,
+): string[] {
+  const out: string[] = [];
+  if (riotDetail?.enemyTipsVi.length) {
+    for (const tip of riotDetail.enemyTipsVi.slice(0, 2)) {
+      out.push(`Điểm yếu địch hay khai thác ở ${champ.nameVi}: ${tip}`);
+    }
   }
-  mistakes.push('Lên cứng một bộ đồ theo thói quen mà quên xoay đồ khắc chế khi địch hồi máu hoặc nhiều giáp.');
-  return mistakes;
+  if (weakNames.length > 0) {
+    out.push(
+      `Tránh đánh tay đôi chủ quan khi gặp các kèo khắc chế cứng như ${weakNames.slice(0, 3).join(', ')} — nên lên sớm mảnh đồ khắc chế.`,
+    );
+  }
+  if (out.length < 2) {
+    const sR = skills.find((s) => s.slot === 'R') ?? skills[4];
+    out.push(
+      `Bấm ${sR.nameVi} quá vội khi địch vẫn còn Tốc Biến hoặc Đồng Hồ Cát khiến mất công cụ tạo đột biến quan trọng nhất.`,
+    );
+  }
+  if (out.length < 3) {
+    const mainSk = skills[1] ?? skills[0];
+    out.push(
+      `Xả hết ${mainSk.nameVi} để dọn lính rồi đứng dâng cao khi chưa có tầm nhìn Rừng địch ở sông.`,
+    );
+  }
+  return out.slice(0, 3);
 }
 
 export function buildQuickGuidesForAllChampions(params: {
@@ -228,41 +301,80 @@ export function buildQuickGuidesForAllChampions(params: {
   builds: BuildsWrMetaData;
   mechanics: MechanicsWikiData;
   curatedGuides?: Record<string, Partial<ChampionQuickGuide>>;
+  riotDetails?: Record<string, ExternalChampionDetailVi>;
+  items?: Item[];
 }): Record<string, ChampionQuickGuide> {
-  const { champions, builds, mechanics, curatedGuides = {} } = params;
+  const {
+    champions,
+    builds,
+    mechanics,
+    curatedGuides = {},
+    riotDetails = {},
+    items = [],
+  } = params;
   const result: Record<string, ChampionQuickGuide> = {};
+  const champById = new Map(champions.map((c) => [c.id, c]));
+  const itemById = new Map(items.map((it) => [it.id, it]));
 
   for (const champ of champions) {
     const build = builds.builds[champ.id];
     const wiki = mechanics.champions[champ.id];
     const curated = curatedGuides[champ.id];
+    const riotDetail = riotDetails[champ.id];
 
     const missingExternalSources: SourceId[] = [];
     if (!build) missingExternalSources.push('wrmeta');
     if (!wiki) missingExternalSources.push('wiki');
 
+    const skillOrder = curated?.skillOrder ?? build?.skillOrder ?? ['1', '2', '3'];
+    const spellIds = curated?.spellIds ?? build?.spellIds ?? defaultSpellsForLane(champ.primaryLanes);
+    const skills =
+      curated?.skills?.length === 5
+        ? curated.skills
+        : buildSkillsForChampion(champ, wiki?.abilities, riotDetail);
+
+    const coreItemNames = (build?.coreItemIds ?? [])
+      .map((id) => itemById.get(id)?.nameVi)
+      .filter((n): n is string => Boolean(n));
+    const strongNames = (build?.strongAgainstIds ?? [])
+      .map((id) => champById.get(id)?.nameVi)
+      .filter((n): n is string => Boolean(n));
+    const weakNames = (build?.weakAgainstIds ?? [])
+      .map((id) => champById.get(id)?.nameVi)
+      .filter((n): n is string => Boolean(n));
+
     const laneText = champ.primaryLanes.map((l) => LANE_LABEL_VI[l]).join(' / ');
     const roleDesc = ROLE_PLAYSTYLE_VI[champ.roles[0] ?? 'fighter'];
-    const defaultSummary = `${champ.nameVi} là ${roleDesc}, mạnh nhất ở ${laneText}. ${
-      champ.tags.isScaling
-        ? 'Càng về cuối trận càng gánh đội khỏe nếu giữ được nhịp farm ổn định.'
-        : 'Hãy tận dụng giai đoạn đi đường và giao tranh mục tiêu sớm để tạo lợi thế.'
-    }`;
+    const sR = skills.find((s) => s.slot === 'R') ?? skills[4];
+    const generatedSummary = `${champ.nameVi} là ${roleDesc} ở ${laneText}, nổi bật với chiêu cuối ${sR.nameVi}${
+      coreItemNames[0] ? ` và ngưỡng sức mạnh lớn từ ${coreItemNames[0]}` : ''
+    }.`;
 
     const baseGuide: ChampionQuickGuide = {
       championId: champ.id,
-      summaryVi: sanitizeVi(curated?.summaryVi, defaultSummary),
+      summaryVi: sanitizeVi(curated?.summaryVi, generatedSummary),
       difficulty: curated?.difficulty ?? champ.difficulty,
       bestLanes: curated?.bestLanes?.length ? curated.bestLanes : champ.primaryLanes,
-      skills: curated?.skills?.length === 5 ? curated.skills : buildDefaultSkills(champ, wiki?.abilities),
-      combos: curated?.combos?.length ? curated.combos : buildDefaultCombos(champ),
-      skillOrder: curated?.skillOrder ?? build?.skillOrder ?? ['1', '2', '3'],
-      spellIds: curated?.spellIds ?? build?.spellIds ?? defaultSpellsForLane(champ.primaryLanes),
-      phasesVi: curated?.phasesVi ?? buildDefaultPhases(champ),
+      skills,
+      combos: curated?.combos?.length
+        ? curated.combos
+        : buildChampionSpecificCombos(champ, skills, skillOrder, spellIds),
+      skillOrder,
+      spellIds,
+      phasesVi:
+        curated?.phasesVi ??
+        buildChampionSpecificPhases({
+          champ,
+          skills,
+          skillOrder,
+          coreItemNames,
+          strongNames,
+          riotDetail,
+        }),
       commonMistakesVi: curated?.commonMistakesVi?.length
         ? curated.commonMistakesVi
-        : buildDefaultMistakes(champ),
-      sourceQuality: curated ? 'curated' : 'generated',
+        : buildChampionSpecificMistakes(champ, skills, weakNames, riotDetail),
+      sourceQuality: curated || riotDetail ? 'curated' : 'generated',
       ...(missingExternalSources.length > 0 ? { missingExternalSources } : {}),
     };
 

@@ -145,9 +145,7 @@ export const EquippedItemTile: React.FC<EquippedItemTileProps> = ({
               <div className="mb-1.5 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wide text-amber-300">
                 <span>Mảnh đồ nhỏ ghép thành:</span>
                 {tooltip.combineCost > 0 && (
-                  <span className="text-slate-400">
-                    + {tooltip.combineCost}g ghép
-                  </span>
+                  <span className="text-slate-400">+ {tooltip.combineCost}g ghép</span>
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -198,6 +196,12 @@ export const EquippedItemTile: React.FC<EquippedItemTileProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {tooltip.mode === 'standalone' && (
+            <div className="mt-2 border-t border-slate-800 pt-1.5 text-[10px] font-semibold text-fuchsia-200">
+              Trang bị đặc biệt chế độ ARAM / AAA ARAM (không ghép từ mảnh nhỏ).
             </div>
           )}
         </div>

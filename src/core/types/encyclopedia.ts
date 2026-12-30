@@ -8,6 +8,8 @@ export type EncyclopediaItemGroup =
   | 'support'
   | 'boots_enchant';
 
+export type ItemGameMode = 'ranked' | 'aram';
+
 export interface EncyclopediaItem {
   itemId: string;
   nameVi: string;
@@ -15,6 +17,8 @@ export interface EncyclopediaItem {
   cost: number;
   tier: ItemFingerprintTier;
   group: EncyclopediaItemGroup;
+  gameModes: ItemGameMode[];
+  aramExclusive?: boolean;
   statsSummaryVi: string;
   counterTipVi?: string;
   enemyThreatSignals: ThreatTag[];
@@ -32,6 +36,8 @@ export interface EncyclopediaItemEntry {
   cost: number;
   tier?: ItemFingerprintTier | string;
   group?: EncyclopediaItemGroup | string;
+  gameModes?: ItemGameMode[];
+  aramExclusive?: boolean;
   statsSummaryVi: string;
   counterTipVi?: string;
   enemyThreatSignals?: ThreatTag[];

@@ -24,7 +24,10 @@ import {
 } from '../../core/scanner-engine/layout-presets.ts';
 import { scanScreenshotFileLocally } from '../../core/scanner-engine/canvas-extractor.ts';
 import { scanScoreboardWithLocalOcr } from '../../core/scanner-engine/scoreboard-ocr.ts';
-import { summarizeDetectedEnemyItems } from '../../core/scanner-engine/item-matcher.ts';
+import {
+  filterItemFingerprintsByMode,
+  summarizeDetectedEnemyItems,
+} from '../../core/scanner-engine/item-matcher.ts';
 import {
   detectDeviceKind,
   getSavedCalibration,
@@ -97,6 +100,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
   const [presetId, setPresetId] = useState<DevicePresetId>(initialPreset);
   const [screenMode, setScreenMode] = useState<ScanScreenMode>('scoreboard');
+  const [scanItemMode, setScanItemMode] = useState<'ranked' | 'aram'>('ranked');
   const [calibration, setCalibration] = useState<GridCalibration>(() => {
     return (
       getSavedCalibration(window.localStorage, initialPreset, 'scoreboard') ??
@@ -128,21 +132,27 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     file: Blob,
     modeOverride?: ScanScreenMode,
     manualCal?: GridCalibration,
+    itemModeOverride?: 'ranked' | 'aram',
   ) => {
     const activeMode = modeOverride ?? screenMode;
+    const activeItemMode = itemModeOverride ?? scanItemMode;
     setScanning(true);
     setErrorVi(null);
 
     try {
       if (activeMode === 'scoreboard' && dictionary) {
-        // Bảng Điểm Trong Trận: Tự đọc 10 tướng + 60 ô đồ + Thời gian/Cấp/KDA/Vàng/Ngọc/Phép (0% AI!)
+        // Bảng Điểm Trong Trận: lọc tập vân tay đồ theo chế độ Xếp Hạng (mặc định) hoặc ARAM / AAA ARAM (A2 & E8)
+        const modeItemFps = filterItemFingerprintsByMode(
+          itemFingerprints?.items ?? [],
+          activeItemMode,
+        );
         setScanStageVi(
-          'Đang đọc 10 tướng, trang bị, KDA, vàng, ngọc & phép bổ trợ (tự động, 0% AI)...',
+          `Đang đọc 10 tướng, trang bị (${activeItemMode === 'ranked' ? 'Xếp Hạng' : 'ARAM / AAA ARAM'}), KDA, vàng, ngọc & phép bổ trợ (0% AI)...`,
         );
         const { result: res, usedCalibration } = await scanScoreboardWithLocalOcr({
           file,
           champions: dictionary.champions,
-          itemFingerprints: itemFingerprints?.items ?? [],
+          itemFingerprints: modeItemFps,
           runeSpellFingerprints,
         });
         setPresetId(usedCalibration.presetId);
@@ -396,6 +406,43 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
             Màn Hình Cấm/Chọn
           </button>
         </div>
+
+        {/* Công tắc chế độ đồ cho Quét Ảnh: Xếp Hạng (mặc định) | ARAM / AAA ARAM (A2 & E8) */}
+        {screenMode === 'scoreboard' && (
+          <div
+            title="Mặc định chỉ nhận diện trang bị Xếp Hạng để tránh nhầm đồ ARAM; bật ARAM / AAA ARAM khi chơi chế độ ARAM"
+            className="flex rounded-xl border border-slate-700 bg-slate-950 p-0.5 text-[11px]"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setScanItemMode('ranked');
+                if (imageFile) void runScan(imageFile, 'scoreboard', undefined, 'ranked');
+              }}
+              className={`rounded-lg px-2 py-1 font-bold ${
+                scanItemMode === 'ranked'
+                  ? 'bg-indigo-400 text-slate-950'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              Đồ Xếp Hạng
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScanItemMode('aram');
+                if (imageFile) void runScan(imageFile, 'scoreboard', undefined, 'aram');
+              }}
+              className={`rounded-lg px-2 py-1 font-bold ${
+                scanItemMode === 'aram'
+                  ? 'bg-fuchsia-400 text-slate-950'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              ARAM / AAA
+            </button>
+          </div>
+        )}
 
         <button
           type="button"

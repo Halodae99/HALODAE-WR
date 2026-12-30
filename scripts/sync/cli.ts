@@ -15,6 +15,10 @@ import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
 import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
 import { fetchWrMetaBuilds } from './adapters/wrmeta-adapter.ts';
 import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
+import {
+  fetchRiotChampionDetailsVi,
+  type RiotChampionDetailVi,
+} from './adapters/ddragon-detail-adapter.ts';
 import type {
   ItemFingerprintsData,
   VisualFingerprintsData,
@@ -64,22 +68,41 @@ async function main(): Promise<void> {
   };
 
   const patchHint = await fetchWikiLatestPatch();
+  let riotDetailsPromise: Promise<Record<string, RiotChampionDetailVi>> | null = null;
+  const getRiotDetails = (dict: DictionaryData) => {
+    if (!riotDetailsPromise) {
+      riotDetailsPromise = fetchRiotChampionDetailsVi(dict.champions);
+    }
+    return riotDetailsPromise;
+  };
 
   const result = await executeResilientSync({
     adapters: {
       fetchCn: () => fetchCnWildRiftData(patchHint),
-      fetchWrMeta: (dict) => fetchWrMetaBuilds(dict, 24),
-      fetchWiki: (dict) => fetchWikiWildRiftMechanics(dict, 16),
+      fetchWrMeta: (dict) => fetchWrMetaBuilds(dict, 200, previous.builds?.builds),
+      fetchWiki: async (dict) => {
+        const ddDetails = await getRiotDetails(dict);
+        return fetchWikiWildRiftMechanics(
+          dict,
+          200,
+          ddDetails,
+          previous.mechanics?.champions,
+        );
+      },
     },
     previous,
   });
 
-  // Trộn gói cẩm nang biên soạn sâu 100% tiếng Việt vào quickGuides
+  const riotDetails = await getRiotDetails(result.dictionary);
+
+  // Trộn gói cẩm nang biên soạn sâu + dữ liệu mô tả 5 chiêu & mẹo thật tiếng Việt 144/144 tướng
   const enhancedGuides = buildQuickGuidesForAllChampions({
     champions: result.dictionary.champions,
     builds: result.builds,
     mechanics: result.mechanics,
     curatedGuides: CURATED_QUICK_GUIDES_VI,
+    riotDetails,
+    items: result.dictionary.items,
   });
   result.quickGuides = {
     ...result.quickGuides,
