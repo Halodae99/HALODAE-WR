@@ -242,11 +242,12 @@ function drawInvertedCropOntoSheet(
   destY: number,
   targetH: number,
   threshold: number,
+  contrastMult = 3.4,
 ): number {
   const origW = img.naturalWidth || img.width;
   const origH = img.naturalHeight || img.height;
-  const sx = Math.floor(box.x * origW);
-  const sy = Math.floor(box.y * origH);
+  const sx = Math.max(0, Math.floor(box.x * origW));
+  const sy = Math.max(0, Math.floor(box.y * origH));
   const sw = Math.max(1, Math.floor(box.w * origW));
   const sh = Math.max(1, Math.floor(box.h * origH));
   const dw = Math.max(1, Math.round(sw * (targetH / sh)));
@@ -262,7 +263,7 @@ function drawInvertedCropOntoSheet(
   const d = imgData.data;
   for (let i = 0; i < d.length; i += 4) {
     const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const v = Math.max(0, Math.min(255, Math.round((threshold - lum) * 3.6)));
+    const v = Math.max(0, Math.min(255, Math.round((threshold - lum) * contrastMult)));
     d[i] = v;
     d[i + 1] = v;
     d[i + 2] = v;
@@ -298,76 +299,133 @@ async function scanLiveMatchStateFromScoreboard(params: {
 
   const geom = getScoreboardTelemetryGeometry(presetId);
 
-  // 1. Dựng 1 bảng số ghép duy nhất (11 dòng: T, A1..A5, E1..E5) -> chỉ tốn ~0.3 giây OCR!
-  const sheet = document.createElement('canvas');
-  sheet.width = 760;
-  sheet.height = 11 * 68;
-  const sctx = sheet.getContext('2d', { willReadFrequently: true });
+  // C14: Tách làm 2 bảng sạch riêng biệt để đạt 10/10 KDA, 10/10 Cấp độ & 10/10 Vàng (~0.45s):
+  // - Bảng 1: Thời gian + Cấp độ (khung cắt gọn trong vòng tròn cấp) + Vàng
+  // - Bảng 2: Riêng 10 ô KDA với ngưỡng mềm (150, mult 3.0) giữ sắc nét dấu '/'
+  const mainSheet = document.createElement('canvas');
+  mainSheet.width = 620;
+  mainSheet.height = 11 * 68;
+  const mctx = mainSheet.getContext('2d', { willReadFrequently: true });
 
-  let ocrText = '';
+  const kdaSheet = document.createElement('canvas');
+  kdaSheet.width = 460;
+  kdaSheet.height = 10 * 70;
+  const kctx = kdaSheet.getContext('2d', { willReadFrequently: true });
+
+  let mainOcrText = '';
+  let kdaOcrText = '';
   try {
-    if (sctx) {
-      sctx.fillStyle = '#ffffff';
-      sctx.fillRect(0, 0, sheet.width, sheet.height);
-      sctx.fillStyle = '#000000';
-      sctx.font = 'bold 32px Arial, sans-serif';
-      sctx.textBaseline = 'top';
+    if (mctx) {
+      mctx.fillStyle = '#ffffff';
+      mctx.fillRect(0, 0, mainSheet.width, mainSheet.height);
+      mctx.fillStyle = '#000000';
+      mctx.font = 'bold 32px Arial, sans-serif';
+      mctx.textBaseline = 'top';
 
-      const drawRow = (
+      const drawMainRow = (
         rowIdx: number,
         tag: string,
-        boxes: Array<{ box: NormalizedBox; thresh: number }>,
+        boxes: Array<{ box: NormalizedBox; thresh: number; mult: number }>,
       ) => {
         const y = rowIdx * 68 + 12;
-        sctx.fillText(tag, 14, y + 4);
-        let curX = 100;
+        mctx.fillText(tag, 14, y + 4);
+        let curX = 110;
         for (const item of boxes) {
-          const w = drawInvertedCropOntoSheet(sctx, img, item.box, curX, y, 42, item.thresh);
-          curX += w + 46;
+          const w = drawInvertedCropOntoSheet(
+            mctx,
+            img,
+            item.box,
+            curX,
+            y,
+            44,
+            item.thresh,
+            item.mult,
+          );
+          curX += w + 54;
         }
       };
 
-      drawRow(0, 'T', [{ box: geom.clockBox, thresh: 150 }]);
+      drawMainRow(0, 'T', [{ box: geom.clockBox, thresh: 150, mult: 3.2 }]);
       for (let r = 0; r < 5; r++) {
         const rowY = geom.startY + r * geom.stepY;
-        drawRow(1 + r, `A${r + 1}`, [
+        drawMainRow(1 + r, `A${r + 1}`, [
           {
             box: { x: geom.allyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
-            thresh: 150,
-          },
-          {
-            box: { x: geom.allyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
-            thresh: 165,
+            thresh: 155,
+            mult: 3.2,
           },
           {
             box: { x: geom.allyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
             thresh: 130,
+            mult: 3.4,
           },
         ]);
-        drawRow(6 + r, `E${r + 1}`, [
+        drawMainRow(6 + r, `E${r + 1}`, [
           {
             box: { x: geom.enemyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
-            thresh: 150,
-          },
-          {
-            box: { x: geom.enemyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
-            thresh: 165,
+            thresh: 155,
+            mult: 3.2,
           },
           {
             box: { x: geom.enemyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
             thresh: 130,
+            mult: 3.4,
           },
         ]);
       }
 
       await worker.setParameters({
-        tessedit_char_whitelist: '0123456789/:.AET ',
+        tessedit_char_whitelist: '0123456789:.AET ',
       });
-      const rec = await worker.recognize(sheet);
-      ocrText = rec.data.text;
-      // Khôi phục whitelist rỗng để lần quét tên tướng tiếp theo đọc đủ chữ cái A-Z
-      await worker.setParameters({ tessedit_char_whitelist: '' });
+      const recMain = await worker.recognize(mainSheet);
+      mainOcrText = recMain.data.text;
     }
+
+    if (kctx) {
+      kctx.fillStyle = '#ffffff';
+      kctx.fillRect(0, 0, kdaSheet.width, kdaSheet.height);
+      kctx.fillStyle = '#000000';
+      kctx.font = 'bold 32px Arial, sans-serif';
+      kctx.textBaseline = 'top';
+
+      for (let r = 0; r < 5; r++) {
+        const rowY = geom.startY + r * geom.stepY;
+        const ay = r * 70 + 12;
+        kctx.fillText(`A${r + 1}`, 14, ay + 4);
+        drawInvertedCropOntoSheet(
+          kctx,
+          img,
+          { x: geom.allyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
+          110,
+          ay,
+          46,
+          150,
+          3.0,
+        );
+
+        const ey = (5 + r) * 70 + 12;
+        kctx.fillText(`E${r + 1}`, 14, ey + 4);
+        drawInvertedCropOntoSheet(
+          kctx,
+          img,
+          { x: geom.enemyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
+          110,
+          ey,
+          46,
+          150,
+          3.0,
+        );
+      }
+
+      await worker.setParameters({
+        tessedit_char_whitelist: '0123456789/AE ',
+      });
+      const recKda = await worker.recognize(kdaSheet);
+      kdaOcrText = recKda.data.text;
+    }
+
+    // Khôi phục whitelist rỗng để lần quét tên tướng tiếp theo đọc đủ chữ cái A-Z
+    await worker.setParameters({ tessedit_char_whitelist: '' });
   } catch {
     try {
       await worker.setParameters({ tessedit_char_whitelist: '' });
@@ -375,15 +433,11 @@ async function scanLiveMatchStateFromScoreboard(params: {
       // Bỏ qua lỗi phụ
     }
   } finally {
-    sheet.width = 0;
-    sheet.height = 0;
+    mainSheet.width = 0;
+    mainSheet.height = 0;
+    kdaSheet.width = 0;
+    kdaSheet.height = 0;
   }
-
-  // Phân tích từng dòng tự gắn nhãn T, A1..A5, E1..E5
-  const lines = ocrText
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
 
   let matchTimeSec: number | null = null;
   const rowStatsByTag = new Map<
@@ -391,21 +445,34 @@ async function scanLiveMatchStateFromScoreboard(params: {
     { level: number | null; kda: { kills: number; deaths: number; assists: number } | null; gold: number | null }
   >();
 
-  for (const line of lines) {
+  const ensureTag = (tag: string) => {
+    let entry = rowStatsByTag.get(tag);
+    if (!entry) {
+      entry = { level: null, kda: null, gold: null };
+      rowStatsByTag.set(tag, entry);
+    }
+    return entry;
+  };
+
+  for (const line of mainOcrText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
     if (line.startsWith('T') && matchTimeSec === null) {
       matchTimeSec = parseMatchClockSeconds(line.slice(1));
       continue;
     }
     const tagMatch = line.match(/^([AE])\s*([1-5])\s+(.+)$/);
     if (!tagMatch) continue;
-    const tag = `${tagMatch[1]}${tagMatch[2]}`;
+    const entry = ensureTag(`${tagMatch[1]}${tagMatch[2]}`);
     const rest = tagMatch[3];
-    const kda = parseKdaString(rest);
-    const gold = parseGoldValue(rest);
-    // Tách token đầu tiên cho cấp độ (trước KDA/vàng)
+    entry.gold = parseGoldValue(rest);
     const firstToken = rest.split(/\s+/)[0] ?? '';
-    const level = firstToken.includes('/') || firstToken.includes('.') ? null : parseLevelValue(firstToken);
-    rowStatsByTag.set(tag, { level, kda, gold });
+    entry.level = firstToken.includes('.') || firstToken.length > 2 ? null : parseLevelValue(firstToken);
+  }
+
+  for (const line of kdaOcrText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const tagMatch = line.match(/^([AE])\s*([1-5])\s+(.+)$/);
+    if (!tagMatch) continue;
+    const entry = ensureTag(`${tagMatch[1]}${tagMatch[2]}`);
+    entry.kda = parseKdaString(tagMatch[3]);
   }
 
   // 2. Quét 10 Ngọc Siêu Cấp + 20 Phép Bổ Trợ bằng dấu vân tay hình ảnh (< 4ms, 0% AI!)

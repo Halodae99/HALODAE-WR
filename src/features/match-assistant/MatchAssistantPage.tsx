@@ -34,7 +34,6 @@ import type {
 import { ScreenshotScannerPanel } from './ScreenshotScannerPanel.tsx';
 import { StaticScorecardView } from './StaticScorecardView.tsx';
 import { TacticalSimulatorPanel } from './TacticalSimulatorPanel.tsx';
-import { PostMatchFeedbackBox } from './PostMatchFeedbackBox.tsx';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import {
@@ -60,12 +59,12 @@ export const MatchAssistantPage: React.FC = () => {
     telemetryStore,
     recordMatchTelemetry,
     recordMatchCorrection,
+    openFeedbackModal,
   } = useAppData();
 
   const [tab, setTab] = useState<AssistantTab>('draft');
   const [currentMatchId, setCurrentMatchId] = useState<string | undefined>(undefined);
   const [activePresetId, setActivePresetId] = useState<DevicePresetId>('ipad_landscape');
-  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
 
   // === TRẠNG THÁI CẤM / CHỌN ===
   const [userLane, setUserLane] = useState<LaneId>('mid');
@@ -457,7 +456,9 @@ export const MatchAssistantPage: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={() => setFeedbackModalOpen(true)}
+            onClick={() =>
+              openFeedbackModal({ matchId: currentMatchId, presetId: activePresetId })
+            }
             className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/20 px-3 py-2 text-xs font-extrabold text-indigo-100 hover:bg-indigo-500/30"
           >
             <MessageSquarePlus className="h-4 w-4 text-indigo-300" />
@@ -484,14 +485,11 @@ export const MatchAssistantPage: React.FC = () => {
         />
       )}
 
-      {/* Hiện Trạng Trận Đấu & Giả Lập Solo 1v1 / 5v5 (Kiểu Bot TFT — 0% AI) */}
+      {/* Hiện Trạng Trận Đấu & Giả Lập Giao Tranh Kiểu Bot TFT (0% AI) */}
       {effectiveLiveState && (
         <TacticalSimulatorPanel
           liveState={effectiveLiveState}
           isFromScan={liveStateFromScan}
-          onUpdateLiveState={(next) => {
-            setLiveState(next);
-          }}
         />
       )}
 
@@ -1205,23 +1203,17 @@ export const MatchAssistantPage: React.FC = () => {
         </div>
       )}
 
-      {/* Nút nổi 1 chạm mở Tab Góp Ý giữa màn hình từ bất cứ vị trí cuộn nào */}
+      {/* Nút nổi 1 chạm mở Tab Góp Ý giữa màn hình từ bất cứ vị trí cuộn nào (A1) */}
       <button
         type="button"
-        onClick={() => setFeedbackModalOpen(true)}
+        onClick={() =>
+          openFeedbackModal({ matchId: currentMatchId, presetId: activePresetId })
+        }
         className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-indigo-300/40 bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-xl shadow-indigo-950/70 transition hover:brightness-110 active:scale-95 md:bottom-5 md:right-5"
       >
         <MessageSquarePlus className="h-4 w-4" />
         <span>Góp ý sau trận</span>
       </button>
-
-      {/* Modal Góp Ý Sau Trận nổi giữa màn hình */}
-      <PostMatchFeedbackBox
-        open={feedbackModalOpen}
-        onClose={() => setFeedbackModalOpen(false)}
-        currentMatchId={currentMatchId}
-        presetId={activePresetId}
-      />
 
       {/* Modal chọn tướng siêu tốc (chống chọn trùng C1) */}
       {pickerTarget && (

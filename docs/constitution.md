@@ -35,13 +35,20 @@
 2. **Mở rộng bằng cách gắn thêm, không phá lõi:** Khi thêm tính năng hay nguồn dữ liệu thứ 4 trong tương lai, chỉ cần thêm module/adapter mới tuân theo giao diện chuẩn của lõi.
 3. **Tài liệu hóa trong kho mã nguồn:** Toàn bộ `docs/constitution.md`, `docs/specs/`, `docs/plans/`, `docs/checklists/`, `docs/tasks/` phải được lưu trữ có phiên bản ngay trong dự án để làm kim chỉ nam cho mọi lần nâng cấp sau này.
 
-## Luật 6 — Tuân Thủ Tuyệt Đối Quy Trình SDD 9 Bước & Khóa Kiểm Thử
+## Luật 6 — Tuân Thủ Tuyệt Đối Quy Trình SDD 9 Bước & Điều Khoản Chặn Cứng (Hard Gate)
 1. **Đủ 9 bước tuần tự:** `1. SPECIFY → 2. CLARIFY → 3. PLAN → 4. CHECKLIST → 5. TASKS → 6. ANALYZE → 7. TEST → 8. IMPLEMENT → 9. CONVERGE`.
-2. **Đủ 5 cổng duyệt của chủ dự án:** Không vượt bước khi chưa có phê duyệt ở:
-   - Cổng 1/5: Duyệt Spec (Bước 1)
-   - Cổng 2/5: Trả lời làm rõ điểm mơ hồ (Bước 2)
-   - Cổng 3/5: Duyệt Kế hoạch kỹ thuật & Công nghệ (Bước 3)
-   - Cổng 4/5: Duyệt Checklist rà soát Spec (Bước 4)
-   - Cổng 5/5: Duyệt & Khóa bộ Test (Bước 7)
-3. **Luật Khóa Test (Bất di bất dịch):** Sau khi bộ Test ở Bước 7 được chủ dự án duyệt và khóa, ở Bước 8 chỉ được phép sửa mã nguồn ứng dụng cho tới khi toàn bộ Test xanh — **nghiêm cấm sửa, nới lỏng hoặc xóa Test để vượt qua kiểm thử**.
-4. **Luật Hội Tụ (Converge):** Không kết thúc công việc khi còn bất kỳ yêu cầu nào trong Spec chưa khớp 100% ở mã nguồn thực tế.
+2. **Đủ 5 cổng duyệt của chủ dự án (KHÔNG BAO GIỜ BỎ QUA):**
+   - **Cổng 1/5 — Bước 1 (`SPECIFY`):** AI viết đặc tả vào `docs/specs/` → **DỪNG chờ bạn duyệt**.
+   - **Cổng 2/5 — Bước 2 (`CLARIFY`):** AI hỏi rõ toàn bộ điểm `[!] chưa rõ` → **DỪNG chờ bạn trả lời**, ghi chốt vào Spec.
+   - **Cổng 3/5 — Bước 3 (`PLAN`):** AI đề xuất giải pháp kỹ thuật vào `docs/plans/` → **DỪNG chờ bạn duyệt**.
+   - **Cổng 4/5 — Bước 4 (`CHECKLIST`):** AI soạn câu hỏi rà soát trường hợp biên vào `docs/checklists/` → **DỪNG chờ bạn duyệt** (thiếu quay lại Bước 2; đủ mới đi tiếp).
+   - *(Bước 5 `TASKS` & Bước 6 `ANALYZE`: AI tự lập `docs/tasks/...-tasks.md` và `docs/tasks/...-analyze.md` đảm bảo 0 lệch.)*
+   - **Cổng 5/5 — Bước 7 (`TEST`):** AI viết bộ kiểm thử tự động → **DỪNG chờ bạn duyệt & chốt khóa SHA-256** vào `docs/tasks/...-test-lock-manifest.md`.
+3. **Điều khoản Chặn Cứng (Anti-Vibe-Coding Gate):**
+   - **TUYỆT ĐỐI NGHIÊM CẤM** viết hoặc sửa bất kỳ tệp mã nguồn (`src/`, `scripts/`), tạo dữ liệu mới cho tính năng mới, hay `git push` khi chưa đi qua và nhận đủ xác nhận ở các cổng duyệt trước đó (`1 → 2 → 3 → 4 → 7`).
+   - Ngoại lệ duy nhất: nếu chủ dự án nói rõ bằng lời *"làm tắt bỏ qua duyệt"* cho một lỗi khẩn cấp nhỏ; mặc định luôn tuân thủ đủ 9 bước.
+4. **Luật Khóa Test (Bất di bất dịch):** Sau khi bộ Test ở Bước 7 được chủ dự án duyệt và khóa SHA-256, ở Bước 8 chỉ được phép sửa mã nguồn ứng dụng cho tới khi toàn bộ Test xanh — **nghiêm cấm tự ý sửa, nới lỏng hoặc xóa Test để vượt qua kiểm thử**.
+5. **Luật Hội Tụ (`CONVERGE` — Bước 9):** Bắt buộc xuất biên bản đối chiếu từng dòng Spec với mã nguồn thực tế (`docs/tasks/...-converge.md`). Không kết thúc công việc khi còn bất kỳ yêu cầu nào chưa khớp 100%.
+
+## Luật 7 — 0% AI / 0% API Key Trong Ứng Dụng Web
+1. Mọi tính năng vận hành bên trong web HALODAE WR (đọc ảnh bảng điểm/cấm chọn, nhận diện tướng/đồ/ngọc/phép, chấm điểm tĩnh, phân tích hướng đánh địch, giả lập 1v1 & 5v5) phải chạy **100% cục bộ trên trình duyệt bằng thuật toán tĩnh minh bạch** — không dùng AI, không đòi API Key, không phát sinh chi phí vận hành.

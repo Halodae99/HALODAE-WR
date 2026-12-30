@@ -8,7 +8,6 @@ import {
   Crosshair,
   RotateCcw,
   Save,
-  X,
 } from 'lucide-react';
 import type { ThreatTag } from '../../core/types/index.ts';
 import type {
@@ -32,6 +31,7 @@ import {
 } from '../../core/storage/match-history.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
+import { EquippedItemTile } from './EquippedItemTile.tsx';
 
 interface ScreenshotScannerPanelProps {
   onScanApplied: (payload: {
@@ -64,6 +64,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
     visualFingerprints,
     itemFingerprints,
     runeSpellFingerprints,
+    encyclopedia,
     championMap,
     dictionary,
     saveCalibration,
@@ -74,7 +75,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   const keystoneMap = useMemo(() => {
     const m = new Map<string, { nameVi: string; iconUrl: string }>();
     for (const k of runeSpellFingerprints?.keystones ?? []) {
-      m.set(k.id, { nameVi: k.nameVi, iconUrl: k.iconUrl });
+      if (!m.has(k.id)) m.set(k.id, { nameVi: k.nameVi, iconUrl: k.iconUrl });
     }
     return m;
   }, [runeSpellFingerprints]);
@@ -82,7 +83,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   const spellMap = useMemo(() => {
     const m = new Map<string, { nameVi: string; iconUrl: string }>();
     for (const s of runeSpellFingerprints?.spells ?? []) {
-      m.set(s.id, { nameVi: s.nameVi, iconUrl: s.iconUrl });
+      if (!m.has(s.id)) m.set(s.id, { nameVi: s.nameVi, iconUrl: s.iconUrl });
     }
     return m;
   }, [runeSpellFingerprints]);
@@ -733,44 +734,27 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                         )}
 
                         {rowItems.length > 0 && (
-                          <div className="flex flex-wrap items-center gap-1 border-t border-slate-800/80 pt-1.5">
-                            <span
-                              className={`text-[10px] font-semibold ${
+                          <div className="space-y-1.5 border-t border-slate-800/80 pt-2">
+                            <div
+                              className={`text-[10px] font-bold ${
                                 team === 'ally' ? 'text-teal-300/90' : 'text-amber-300/90'
                               }`}
                             >
-                              Đồ đang cầm:
-                            </span>
-                            {rowItems.map((it) => (
-                              <span
-                                key={`${team}-${slot.slotIndex}-${it.slotIndex}-${it.itemId}`}
-                                title={`${it.nameVi} (Khớp ${it.confidence}%)`}
-                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
-                                  team === 'ally'
-                                    ? 'border-teal-400/30 bg-teal-400/10 text-teal-100'
-                                    : 'border-amber-400/30 bg-amber-400/10 text-amber-100'
-                                }`}
-                              >
-                                {it.iconUrl && (
-                                  <img
-                                    src={it.iconUrl}
-                                    alt={it.nameVi}
-                                    className="h-3.5 w-3.5 rounded-sm object-cover"
-                                  />
-                                )}
-                                <span>{it.nameVi}</span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
+                              Đồ đang cầm (di chuột / chạm xem mảnh ghép):
+                            </div>
+                            <div className="flex flex-wrap items-start gap-2">
+                              {rowItems.map((it) => (
+                                <EquippedItemTile
+                                  key={`${team}-${slot.slotIndex}-${it.slotIndex}-${it.itemId}`}
+                                  item={it}
+                                  team={team}
+                                  encyclopediaItems={encyclopedia?.items ?? []}
+                                  onRemove={() =>
                                     handleDismissTeamItem(team, slot.slotIndex, it.slotIndex)
                                   }
-                                  className="opacity-70 hover:text-rose-300 hover:opacity-100"
-                                  aria-label={`Bỏ ${it.nameVi}`}
-                                >
-                                  <X className="h-2.5 w-2.5" />
-                                </button>
-                              </span>
-                            ))}
+                                />
+                              ))}
+                            </div>
                           </div>
                         )}
                       </div>

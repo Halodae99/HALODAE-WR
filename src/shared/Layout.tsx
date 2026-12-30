@@ -5,6 +5,7 @@ import {
   BookOpen,
   Dices,
   Flame,
+  MessageSquarePlus,
   RefreshCw,
   Search,
   Swords,
@@ -14,6 +15,7 @@ import { useAppData } from './DataContext.tsx';
 import { searchChampions, searchItems } from '../core/search/index.ts';
 import { ChampionAvatar } from './ChampionAvatar.tsx';
 import { LANE_MAP_VI } from './constants-vi.ts';
+import { PostMatchFeedbackBox } from '../features/match-assistant/PostMatchFeedbackBox.tsx';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', icon: Swords, end: true },
@@ -24,7 +26,14 @@ const NAV_ITEMS = [
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { dictionary, syncStatus } = useAppData();
+  const {
+    dictionary,
+    syncStatus,
+    feedbackModalOpen,
+    feedbackModalContext,
+    openFeedbackModal,
+    closeFeedbackModal,
+  } = useAppData();
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const navigate = useNavigate();
@@ -189,6 +198,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             )}
           </div>
 
+          {/* Nút mở Bảng Góp Ý giữa màn hình (mọi trang - A1) */}
+          <button
+            type="button"
+            onClick={() => openFeedbackModal()}
+            title="Mở bảng góp ý sau trận gửi về Server"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/15 px-2.5 py-2 text-xs font-bold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
+          >
+            <MessageSquarePlus className="h-4 w-4 text-indigo-300" />
+            <span className="hidden lg:inline">Góp ý</span>
+          </button>
+
           {/* Nút Trung Tâm Đồng Bộ */}
           <NavLink
             to="/dong-bo"
@@ -214,6 +234,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Nội dung trang chính */}
       <main className="mx-auto max-w-7xl px-3 py-4 sm:px-5 sm:py-6">{children}</main>
+
+      {/* Modal Góp Ý Sau Trận toàn cục nổi giữa màn hình (A1 & C10) */}
+      <PostMatchFeedbackBox
+        open={feedbackModalOpen}
+        onClose={closeFeedbackModal}
+        currentMatchId={feedbackModalContext.matchId}
+        presetId={feedbackModalContext.presetId}
+      />
 
       {/* Thanh điều hướng đáy cố định cho Điện thoại */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/90 bg-[#0b101d]/95 backdrop-blur-md md:hidden">

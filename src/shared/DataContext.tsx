@@ -17,6 +17,7 @@ import type {
 import type { GameEncyclopediaData } from '../core/types/encyclopedia.ts';
 import type { RuneSpellFingerprintsData } from '../core/types/tactics.ts';
 import type {
+  DevicePresetId,
   GridCalibration,
   ItemFingerprintsData,
   MatchTelemetryRecord,
@@ -72,6 +73,10 @@ export interface AppDataContextValue {
   lastTelemetrySyncVi: string | null;
   activeMatchChampionId: string | null;
   setActiveMatchChampionId: (id: string | null) => void;
+  feedbackModalOpen: boolean;
+  feedbackModalContext: { matchId?: string; presetId?: DevicePresetId };
+  openFeedbackModal: (ctx?: { matchId?: string; presetId?: DevicePresetId }) => void;
+  closeFeedbackModal: () => void;
   upsertPlaybook: (pb: PersonalPlaybook) => void;
   removePlaybook: (id: string) => void;
   upsertGuideOverride: (ov: PersonalGuideOverride) => void;
@@ -113,6 +118,11 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [telemetrySyncing, setTelemetrySyncing] = useState(false);
   const [lastTelemetrySyncVi, setLastTelemetrySyncVi] = useState<string | null>(null);
   const [activeMatchChampionId, setActiveMatchChampionId] = useState<string | null>(null);
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [feedbackModalContext, setFeedbackModalContext] = useState<{
+    matchId?: string;
+    presetId?: DevicePresetId;
+  }>({});
 
   const reloadData = async () => {
     setLoading(true);
@@ -239,6 +249,13 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     lastTelemetrySyncVi,
     activeMatchChampionId,
     setActiveMatchChampionId,
+    feedbackModalOpen,
+    feedbackModalContext,
+    openFeedbackModal: (ctx) => {
+      if (ctx) setFeedbackModalContext(ctx);
+      setFeedbackModalOpen(true);
+    },
+    closeFeedbackModal: () => setFeedbackModalOpen(false),
     upsertPlaybook: (pb) => setPersonalLab(savePlaybook(window.localStorage, pb)),
     removePlaybook: (id) => setPersonalLab(deletePlaybook(window.localStorage, id)),
     upsertGuideOverride: (ov) => setPersonalLab(saveGuideOverride(window.localStorage, ov)),

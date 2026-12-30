@@ -24,6 +24,23 @@ export interface EncyclopediaItem {
   passivesVi: string[];
 }
 
+export interface EncyclopediaItemEntry {
+  id?: string;
+  itemId?: string;
+  nameVi: string;
+  iconUrl: string;
+  cost: number;
+  tier?: ItemFingerprintTier | string;
+  group?: EncyclopediaItemGroup | string;
+  statsSummaryVi: string;
+  counterTipVi?: string;
+  enemyThreatSignals?: ThreatTag[];
+  buildFromIds: string[];
+  buildsIntoIds: string[];
+  combineCost?: number;
+  passivesVi: string[];
+}
+
 export type EncyclopediaRuneTree =
   | 'keystone'
   | 'domination'
