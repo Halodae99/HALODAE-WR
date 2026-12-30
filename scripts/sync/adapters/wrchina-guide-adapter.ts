@@ -338,10 +338,10 @@ function parseComboItem(rawText: string, idx: number, champNameVi: string): Quic
       .filter((s) => s.length > 0 && s.length <= 45);
   } else {
     const tokenRe =
-      /\b(?:Q|W|E|R|AA|Tốc Biến|Flash|Đánh thường|2x\s*AA|Nội tại|Chiêu\s*[123])\b/gi;
+      /\b(?:Q|W|E|R|AA|Tốc Biến|Flash|Đánh thường|2x\s*AA|Nội tại|Chiêu\s*[123])\b/g;
     const found = head.match(tokenRe);
     if (found && found.length >= 2) {
-      steps = found.slice(0, 6).map((t) => {
+      const mapped = found.slice(0, 6).map((t) => {
         const up = t.toUpperCase();
         if (up === 'Q') return 'Chiêu 1 (Q)';
         if (up === 'W') return 'Chiêu 2 (W)';
@@ -351,6 +351,7 @@ function parseComboItem(rawText: string, idx: number, champNameVi: string): Quic
         if (up === 'FLASH') return 'Tốc Biến';
         return t;
       });
+      steps = mapped.filter((step, i) => i === 0 || step !== mapped[i - 1]);
     }
   }
 
@@ -708,6 +709,17 @@ interface WrChinaBuildApiResp {
   }>;
 }
 
+interface WrChinaChampApiStatRow {
+  pos?: string;
+  win?: number;
+  pick?: number;
+  appear?: number;
+  ban?: number;
+  tier?: string;
+  rank?: number;
+  n?: number;
+}
+
 interface WrChinaChampApiResp {
   difficulty?: number;
   damage?: number;
@@ -715,7 +727,10 @@ interface WrChinaChampApiResp {
   assist?: number;
   stats?: Record<
     string,
-    Record<string, { win?: number; appear?: number; ban?: number }>
+    {
+      label?: string;
+      rows?: WrChinaChampApiStatRow[];
+    }
   >;
 }
 
@@ -867,41 +882,43 @@ export async function fetchAllWrChinaDeepGuides(params: {
           difficulty: diffNum,
         };
 
-        // 4 bậc rank + thứ hạng #X / N trong đường chính
+        // 4 bậc rank + thứ hạng #X / N trong đường chính (đọc đúng cấu trúc stats[rk].rows[] thật của wrchina.gg!)
         const rankStats: DeepRankStatRow[] = [];
         const idxChamp = cnId ? dataJson?.champ_index?.[cnId] : undefined;
         for (const [rkKey, rankTier] of Object.entries(RANK_ID_MAP)) {
           const laneMap = idxChamp?.[rkKey];
-          const statMap = champApi?.stats?.[rkKey];
-          if (!laneMap && !statMap) continue;
+          const statRows = champApi?.stats?.[rkKey]?.rows ?? [];
+          if (!laneMap && statRows.length === 0) continue;
 
-          // Tìm đường chính của tướng (hoặc đường có thứ hạng tốt nhất)
-          let chosenPosKey: string | null = null;
-          for (const [pk, lid] of Object.entries(POS_ID_MAP)) {
-            if (lid === primaryLane && (laneMap?.[pk] || statMap?.[pk])) {
-              chosenPosKey = pk;
-              break;
-            }
-          }
-          if (!chosenPosKey) {
-            chosenPosKey = Object.keys(laneMap ?? statMap ?? {})[0] ?? null;
-          }
+          let chosenRow = statRows.find((r) => POS_ID_MAP[String(r.pos)] === primaryLane);
+          if (!chosenRow && statRows.length > 0) chosenRow = statRows[0];
+
+          const chosenPosKey =
+            chosenRow?.pos ??
+            Object.entries(POS_ID_MAP).find(([, lid]) => lid === primaryLane && Boolean(laneMap?.[lid]))?.[0] ??
+            Object.keys(laneMap ?? {})[0] ??
+            null;
           if (!chosenPosKey) continue;
 
           const idxInfo = laneMap?.[chosenPosKey];
-          const stInfo = statMap?.[chosenPosKey];
-          const rawTier = (idxInfo?.tier ?? 'B') as MetaTierGrade;
+          const rawTier = ((chosenRow?.tier ?? idxInfo?.tier ?? 'B') as MetaTierGrade);
           const tier: MetaTierGrade = VALID_TIERS.has(rawTier) ? rawTier : 'B';
+
+          // Chỉ ghi khi có số liệu thật từ API (tuyệt đối không điền số giả 50/2/0.5!)
+          const realWin = chosenRow?.win;
+          const realPick = chosenRow?.pick ?? chosenRow?.appear;
+          const realBan = chosenRow?.ban;
+          if (typeof realWin !== 'number' || typeof realPick !== 'number') continue;
 
           rankStats.push({
             rankTier,
             lane: POS_ID_MAP[chosenPosKey] ?? primaryLane,
             tier,
-            winRate: Number(((stInfo?.win ?? 50)).toFixed(2)),
-            pickRate: Number(((stInfo?.appear ?? 2)).toFixed(2)),
-            banRate: Number(((stInfo?.ban ?? 0.5)).toFixed(2)),
-            laneRank: idxInfo?.rank ?? 1,
-            laneTotal: idxInfo?.n ?? 40,
+            winRate: Number(realWin.toFixed(2)),
+            pickRate: Number(realPick.toFixed(2)),
+            banRate: Number((realBan ?? 0).toFixed(2)),
+            laneRank: chosenRow?.rank ?? idxInfo?.rank ?? 1,
+            laneTotal: chosenRow?.n ?? idxInfo?.n ?? 40,
           });
         }
 

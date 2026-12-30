@@ -1,0 +1,739 @@
+{
+  "championId": "thresh",
+  "patch": "7.0c",
+  "fetchedAt": "2026-12-30T16:03:29.157Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/312-thresh.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/thresh/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Hỗ Trợ",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+      },
+      {
+        "spellId": "heal",
+        "nameVi": "Hồi Máu",
+        "nameEn": "Heal",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_03.png"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "relic-shield",
+        "nameVi": "Khiên Cổ Vật",
+        "nameEn": "Relic Shield",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzd.png"
+      },
+      {
+        "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+        "nameEn": "Trinket: Control Ward",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png"
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "enchant-locket",
+        "nameVi": "Dây Chuyền Iron Solari",
+        "nameEn": "Locket of the Iron Solari",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png"
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "boots-mercury-treads",
+        "nameVi": "Giày Thủy Ngân",
+        "nameEn": "Mercury's Treads",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png"
+      },
+      {
+        "nameVi": "Giày Thép Gai T3",
+        "nameEn": "Armored Advance",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
+        "tierTag": "T3"
+      },
+      {
+        "nameVi": "Giày Thủy Ngân T3",
+        "nameEn": "Chainlaced Crushers",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png"
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "enchant-locket",
+        "nameVi": "Dây Chuyền Iron Solari",
+        "nameEn": "Locket of the Iron Solari",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png"
+      },
+      {
+        "itemId": "warmogs-armor",
+        "nameVi": "Giáp Máu Warmog",
+        "nameEn": "Warmog's Armor",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png"
+      },
+      {
+        "itemId": "frozen-heart",
+        "nameVi": "Tim Băng",
+        "nameEn": "Frozen Heart",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+      },
+      {
+        "itemId": "amaranths-twinguard",
+        "nameVi": "Giáp Bảo Hộ Bình Minh",
+        "nameEn": "Amaranth's Twinguard",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png"
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "glacial-augment",
+        "nameVi": "Nâng Cấp Băng Giá",
+        "nameEn": "Ice Overlord",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FrostLord.png",
+        "slotKind": "keystone"
+      },
+      {
+        "runeId": "font-of-life",
+        "nameVi": "Suối Nguồn Sinh Mệnh",
+        "nameEn": "Font of Life",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FontofLife.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_BonePlating.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "runeId": "overgrowth",
+        "nameVi": "Lan Tràn",
+        "nameEn": "Overgrowth",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "nameVi": "Tốc Biến Ma Thuật",
+        "nameEn": "Hextech Flashtraption",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật"
+      }
+    ],
+    "communityBuilds": [
+      {
+        "titleVi": "Bộ trang bị cộng đồng tiêu biểu trên WR-Meta",
+        "fullBuild": [
+          {
+            "itemId": "bulwark-of-the-mountain",
+            "nameVi": "Pháo Đài Sơn Thạch",
+            "nameEn": "Bulwark of the Mountain",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png"
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mlzx.png"
+          },
+          {
+            "itemId": "warmogs-armor",
+            "nameVi": "Giáp Máu Warmog",
+            "nameEn": "Warmog's Armor",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          },
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png"
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "glacial-augment",
+            "nameVi": "Nâng Cấp Băng Giá",
+            "nameEn": "Ice Overlord",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_FrostLord.png",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "colossus",
+            "nameVi": "Dũng Khí Khổng Lồ",
+            "nameEn": "Courage of the Colossus",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defence_CourageOfTheColossus.png",
+            "slotKind": "primary"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_BonePlating.png",
+            "slotKind": "primary"
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
+            "slotKind": "primary"
+          },
+          {
+            "nameVi": "Tốc Biến Ma Thuật",
+            "nameEn": "Hextech Flashtraption",
+            "iconUrl": "",
+            "slotKind": "secondary"
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_10.png"
+          }
+        ]
+      }
+    ],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 1,
+      "toughness": 2,
+      "utility": 3,
+      "difficulty": 3
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Đọa Đày",
+        "nameEn": "DAMNATION",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300001_Thresh_passive.png",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Thresh có thể thu thập linh hồn của những kẻ địch bị hạ gục ở gần, vĩnh viễn tăng Giáp và Sức mạnh Phép Thuật."
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Án Tử",
+        "nameEn": "DEATH SENTENCE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300201_thresh_Q1.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "18/15/12/9 giây",
+        "costText": "70 Năng lượng",
+        "wrStatsLineVi": "100/160/220/280 + 80% SMPT",
+        "descriptionVi": "Thresh trói một kẻ địch bằng xích rồi kéo nạn nhân về phía hắn. Kích hoạt kĩ năng này lần thứ hai để kéo Thresh về phía kẻ địch."
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Con Đường Tăm Tối",
+        "nameEn": "DARK PASSAGE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300301_thresh_W1.png",
+        "tagsVi": [
+          "Cơ động"
+        ],
+        "cooldownText": "21/19/17/15 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "50/90/130/170 + 2 Soul collected",
+        "descriptionVi": "Thresh quẳng ra một cái lồng đèn giúp bảo vệ Tướng đồng minh cạnh bên khỏi sát thương. Đồng minh có thể nhấp vào lồng đèn để lướt đến Thresh."
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Lưỡi Hái Xoáy",
+        "nameEn": "FLAY",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300401_thresh_E1.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "12/11/10/9 giây",
+        "costText": "60 Năng lượng",
+        "wrStatsLineVi": "2 Souls to 2 Souls + 80/120/160/200% SMCK · 75/115/155/195 + 60% SMPT",
+        "descriptionVi": "Các đòn đánh của Thresh sẽ gây thêm sát thương dựa trên thời gian chờ giữa hai đòn đánh kéo dài bao lâu. Khi được kích hoạt, Thresh xoáy xiềng xích, hất văng tất cả kẻ địch trúng phải theo hướng của chiêu."
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Đóng Hộp",
+        "nameEn": "THE BOX",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300501_thresh_R1.png",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "85/80/75 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "250/400/550 + 100% SMPT",
+        "descriptionVi": "Một bức tường ngục tù làm chậm và sát thương nếu bị phá vỡ."
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "PENETRATION",
+        "groupTitleVi": "Xuyên Giáp & Xuyên Phép",
+        "items": [
+          {
+            "nameVi": "Giày Pháp Sư T3",
+            "nameEn": "Spellslinger's Shoes",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+            "tierTag": "T3"
+          },
+          {
+            "nameVi": "Giày Phá Giáp T3",
+            "nameEn": "Armorcrusher Boots",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
+            "tierTag": "T3"
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png"
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+          },
+          {
+            "itemId": "terminus",
+            "nameVi": "Cung Chạng Vạng",
+            "nameEn": "Terminus",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jg.png"
+          },
+          {
+            "itemId": "lord-dominik-s-regards",
+            "nameVi": "Nỏ Thần Dominik",
+            "nameEn": "Dominik’s Regards",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dmnklz.png"
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png"
+          },
+          {
+            "itemId": "cryptbloom",
+            "nameVi": "Hoa Độc Hư Không",
+            "nameEn": "Cryptbloom",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "HEALTH DAMAGE",
+        "groupTitleVi": "Đốt % Máu Tối Đa",
+        "items": [
+          {
+            "itemId": "divine-sunderer",
+            "nameVi": "Búa Rìu Sát Thần",
+            "nameEn": "Divine Sunderer",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_DivineSunderer.png"
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png"
+          },
+          {
+            "itemId": "blade-of-the-ruined-king",
+            "nameVi": "Gươm Của Vua Vô Danh",
+            "nameEn": "Blade of the Ruined King",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pbwzzr.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png"
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png"
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png"
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE SHIELDS",
+        "groupTitleVi": "Phá Lá Chắn",
+        "items": [
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jszy.png"
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fspd.png"
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "yuumi",
+        "ashe",
+        "milio",
+        "seraphine",
+        "tristana",
+        "twitch",
+        "jhin"
+      ],
+      "evenMatchups": [
+        "blitzcrank",
+        "janna",
+        "karma",
+        "leona",
+        "soraka",
+        "bard",
+        "zilean",
+        "sona",
+        "lux",
+        "velkoz",
+        "alistar",
+        "braum",
+        "hwei",
+        "lulu",
+        "rakan",
+        "rell",
+        "caitlyn",
+        "xayah",
+        "vayne",
+        "ezreal",
+        "kaisa",
+        "missfortune"
+      ],
+      "synergiesLow": [
+        "kogmaw",
+        "senna",
+        "twitch",
+        "smolder"
+      ],
+      "synergiesOk": [
+        "ashe",
+        "caitlyn",
+        "ezreal",
+        "varus",
+        "sivir",
+        "zeri",
+        "hwei",
+        "corki"
+      ]
+    },
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.028.",
+              "Máu mỗi cấp: 120 → 140."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2D",
+        "dateText": "27/08/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Án Tử",
+            "linesVi": [
+              "Cooldown reduction on-hit: 3s → 2s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1H",
+        "dateText": "25/06/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Đọa Đày",
+            "linesVi": [
+              "Soul Spawn range: 12 → 15."
+            ]
+          },
+          {
+            "headingVi": "(Q) Án Tử",
+            "linesVi": [
+              "Hồi chiêu: 17/15/13/11s → 18/15/12/9s.",
+              "Sát thương: 80/130/180/230 + 50% SMPT → 100/160/220/280 + 80% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Con Đường Tăm Tối",
+            "linesVi": [
+              "Hồi chiêu: 22/20/18/16s → 21/19/17/15s.",
+              "Lá chắn: 65/115/165/215 → 50/90/130/170."
+            ]
+          },
+          {
+            "headingVi": "(E) Lưỡi Hái Xoáy",
+            "linesVi": [
+              "Bonus damage for enhanced attack: 80/100/120/140% → 80/120/160/200%.",
+              "Active Damage: 65/105/145/185 + 40% SMPT → 75/115/155/195 + 60% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1D",
+        "dateText": "12/06/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK cơ bản: 54 → 58."
+            ]
+          },
+          {
+            "headingVi": "(Q) Án Tử",
+            "linesVi": [
+              "Hồi chiêu: 18/16/14/12s → 17/15/13/11s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 610 → 660.",
+              "Máu mỗi cấp: 115 → 120.",
+              "Giáp cơ bản: 30 → 34.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.1D",
+        "dateText": "27/06/2024",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK cơ bản: 58 → 54."
+            ]
+          },
+          {
+            "headingVi": "(P) Đọa Đày",
+            "linesVi": [
+              "Slightly lowered the rate of minions dropping Souls."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4D",
+        "dateText": "04/01/2024",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(Q) Án Tử",
+            "linesVi": [
+              "[New] During the windup of Death Sentence, Thresh won’t immediately turn towards the casting direction of Death Sentence."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.2",
+        "dateText": "25/05/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Tốc độ di chuyển +10.",
+              "Crit damage rate 200% → 175%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Thresh là tên cai ngục đòi hỏi độ khó cao của Wild Rift, một Tank hầu như luôn được chơi ở vai trò hỗ trợ tại đường dưới. Sát thương của anh là sát thương phép và chủ yếu chỉ là phụ - vũ khí thực sự là móc câu của Death Sentence, chiếc đèn lồng của Dark Passage, và chiếc lồng của The Box, tất cả đều được thiết kế để tước đi vị trí của địch hơn là burst hạ gục họ. Mỗi linh hồn mà nội tại của anh thu thập được gần một cái chết sẽ cộng thêm giáp và sức mạnh phép vĩnh viễn, nên một Thresh kiên nhẫn sẽ chỉ càng khó hạ gục và càng đáng sợ hơn khi trận đấu kéo dài vào giai đoạn cuối.",
+    "strengthsVi": [
+      "Death Sentence móc câu, kéo lê, và gây choáng từ xa chỉ bằng một lần ném, trừng phạt bất kỳ kẻ địch nào dù chỉ hơi lệch khỏi vị trí.",
+      "Các lớp linh hồn của Damnation cộng thêm giáp và sức mạnh phép vĩnh viễn chỉ từ việc ở gần một pha hạ gục, nên anh trâu hơn sau mỗi vài phút mà không cần một cột mốc trang bị hoàn hảo.",
+      "Dark Passage là một trong những công cụ cứu đồng đội tốt nhất trong bộ kỹ năng hỗ trợ - khiên và cú lao của chiếc đèn lồng có thể kéo một đồng minh đang dive ra khỏi một trận đánh tồi tệ hoặc ném một đồng đội vào trận đánh với đầy máu.",
+      "The Box có thể tự mình định đoạt cả một giao tranh tổng, chặn đường thoát hoặc nhốt cả đội hình địch trong một chiếc lồng làm chậm 99% đủ lâu để phần còn lại của đội dọn dẹp chiến trường."
+    ],
+    "weaknessesVi": [
+      "Death Sentence là một skillshot có thời gian bay thực sự - né nó, chặn nó bằng Spell Shield, hoặc đơn giản là bước sang một bên, và Thresh sẽ không còn cách engage nào và phải chờ một thời gian hồi chiêu dài.",
+      "Sát thương của bản thân anh thấp; ngay cả một combo trúng hoàn toàn cũng hiếm khi tự mình hạ gục được ai nếu không có đồng đội tiếp ứng theo sau đòn khống chế.",
+      "Bị khắc chế mạnh bởi hiệu ứng giải trừ và khiên phép - Black Shield của Morgana hay khả năng giải trừ toàn đội của Milio có thể vô hiệu hóa hoàn toàn một pha engage chỉ bằng một nút bấm.",
+      "Mỏng manh trước khi linh hồn kịp cộng dồn: những pha all-in sớm từ một tướng bắt nạt đường gây tổn hại nhiều hơn hẳn ở vài cấp độ đầu so với khi các chỉ số cộng thêm của Damnation đã có hiệu lực."
+    ],
+    "combosVi": [
+      "Q → Đánh thường → E - Death Sentence giật mục tiêu về phía bạn và gây choáng trong 1.5 giây, nên hãy tung ngay đòn đánh thường miễn phí (thường đã mang theo sát thương cộng thêm được nạp sẵn của Flay) trước khi dùng Flay để giữ họ bị làm chậm và khống chế.",
+      "Q (khi trúng) → kích hoạt lại Q - ngay khi móc câu của bạn trúng đích, bắn lại nó lần nữa để lao thẳng vào mục tiêu đang choáng thay vì đi bộ; điều này rút ngắn khoảng cách cho đồng đội tiếp ứng trước cả khi cú choáng 1.5 giây kết thúc, và đòn trúng còn giảm 3 giây thời gian hồi chiêu.",
+      "R → Q - thả The Box xung quanh hoặc phía sau đội hình địch đang tụ lại trước, rồi móc câu bất kỳ ai hoảng loạn và cố chạy xuyên qua bức tường; hiệu ứng làm chậm 99% bên trong chiếc lồng khiến cú choáng tiếp theo gần như tự động.",
+      "W (thả tại chỗ) → all-in - ném chiếc đèn lồng gần chân mình trước khi trao đổi hoặc dive trong đường, để ngay cả một pha trao đổi thua cũng kết thúc bằng một lớp khiên và một cú lao tức thì trở về nơi an toàn."
+    ],
+    "skillOrderNoteVi": "Q > E > W — nâng tối đa Death Sentence trước vì mỗi cú móc trúng giảm 3 giây hồi chiêu, giúp một Thresh giỏi đe dọa mở giao tranh thường xuyên hơn nhiều; rồi Flay để thêm sát thương khi trao đổi và làm chậm, để Dark Passage sau cùng vì chiếc đèn đã hữu dụng ở cấp 1 và lớp khiên lớn hơn không quan trọng bằng hồi chiêu của Q hay sát thương của E.",
+    "earlyGameVi": [
+      "Chơi từ tầm móc câu tối đa và chỉ tung Death Sentence khi bạn có một đường ngắm sạch, không bị cản tới mục tiêu - một cú Q trượt khiến bạn không còn gì để đe dọa cho đến khi thời gian hồi chiêu quay lại. Poke bằng đánh thường được nạp sẵn từ nội tại của Flay và hiệu ứng làm chậm chủ động của nó thay vì ép buộc trao đổi, vì sát thương thô của bạn vẫn thấp cho đến khi một cú móc câu thực sự trúng đích. Dùng Dark Passage để giúp xạ thủ của bạn tranh chấp đợt lính an toàn hoặc thoát khỏi một pha all-in tồi tệ, và ưu tiên một trang bị tank sớm như Bulwark of the Mountain để bạn có thể sống sót trước những tướng bắt nạt đường trước khi các lớp linh hồn của Damnation bắt đầu khiến bạn trâu hơn."
+    ],
+    "midLateGameVi": [
+      "Từ giữa trận trở đi, hãy tìm đường vòng thay vì đi vào từ phía trước - một cú móc câu từ một góc mà địch không ngờ tới có giá trị hơn bất cứ điều gì bạn nhận được từ việc đứng hàng đầu, vì chỉ số sát thương cá nhân của bạn vẫn thấp suốt trận. Giữ The Box cho lúc địch đang tụ lại hoặc dồn qua một điểm nghẽn; chặn hàng sau của họ, hoặc nhốt cả đội hình họ bên trong chiếc lồng, có thể kết thúc trận đánh trước khi nó thực sự bắt đầu. Giữ chiếc đèn lồng sẵn sàng gần các carry của bạn để bạn có thể giật một đồng minh đẩy quá đà về nơi an toàn hoặc ném một đồng đội vào tầm để bắt lẻ, và chỉ tự mình dive vào khi mục tiêu ưu tiên đã bị móc câu, nhốt trong lồng, hoặc đã chết."
+    ],
+    "proTipsVi": [
+      "Ném Death Sentence xuyên qua bụi cỏ, quanh các bức tường, hoặc dọc theo khúc cua của sông nơi địch không ngờ tới đường ngắm - nó trúng thường xuyên hơn nhiều so với một cú móc câu ném thẳng dọc một đường trống.",
+      "Tập thói quen kích hoạt lại Q ngay khi nó trúng đích; cú lao tiếp theo vào mục tiêu đang choáng rất dễ bị quên trong khoảnh khắc đó nhưng thường chính là sự khác biệt giữa một mạng hạ gục gọn gàng và một pha engage trượt.",
+      "Thả trước chiếc đèn lồng của bạn trong bụi cỏ hoặc một điểm nghẽn ngay trước khi một pha đụng độ bắt đầu, để lớp khiên hoặc đường thoát đã sẵn sàng ở đó ngay khoảnh khắc đội của bạn thực sự cần đến nó."
+    ]
+  }
+}

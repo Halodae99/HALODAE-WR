@@ -1,0 +1,654 @@
+{
+  "championId": "leesin",
+  "patch": "7.0c",
+  "fetchedAt": "2026-12-30T16:03:13.092Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/6-lee-sin.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/lee-sin/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đi Rừng",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+      },
+      {
+        "spellId": "smite",
+        "nameVi": "Trừng Phạt",
+        "nameEn": "Smite",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_11.png"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "long-sword",
+        "nameVi": "Kiếm Dài",
+        "nameEn": "Long Sword",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png"
+      },
+      {
+        "nameVi": "Trinket: Sweepieng Lens",
+        "nameEn": "Trinket: Sweepieng Lens",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "youmuus-ghostblade",
+        "nameVi": "Kiếm Ma Youmuu",
+        "nameEn": "Youmuu's Ghostblade",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png"
+      },
+      {
+        "itemId": "boots-gluttonous",
+        "nameVi": "Giày Phàm Ăn",
+        "nameEn": "Gluttonous Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+      },
+      {
+        "itemId": "trinity-force",
+        "nameVi": "Tam Hợp Kiếm",
+        "nameEn": "Trinity Force",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-gluttonous",
+        "nameVi": "Giày Phàm Ăn",
+        "nameEn": "Gluttonous Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+      },
+      {
+        "nameVi": "Immortal Treds",
+        "nameEn": "Immortal Treds",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "youmuus-ghostblade",
+        "nameVi": "Kiếm Ma Youmuu",
+        "nameEn": "Youmuu's Ghostblade",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png"
+      },
+      {
+        "itemId": "boots-gluttonous",
+        "nameVi": "Giày Phàm Ăn",
+        "nameEn": "Gluttonous Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+      },
+      {
+        "itemId": "trinity-force",
+        "nameVi": "Tam Hợp Kiếm",
+        "nameEn": "Trinity Force",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+      },
+      {
+        "itemId": "serylda-grudge",
+        "nameVi": "Thương Phục Hận Serylda",
+        "nameEn": "Serylda’s Grudge",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+      },
+      {
+        "itemId": "deaths-dance",
+        "nameVi": "Vũ Điệu Tử Thần",
+        "nameEn": "Death's Dance",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png"
+      },
+      {
+        "itemId": "guardian-angel",
+        "nameVi": "Giáp Thiên Thần",
+        "nameEn": "Guardian Angel",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_shts.png"
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "conqueror",
+        "nameVi": "Chinh Phục",
+        "nameEn": "Conqueror",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Conqueror.png",
+        "slotKind": "keystone"
+      },
+      {
+        "nameVi": "Battle Zeal",
+        "nameEn": "Battle Zeal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "coup-de-grace",
+        "nameVi": "Nhát Chém Ân Huệ",
+        "nameEn": "Coup de Grace",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_CoupdeGrace.png",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "legend-alacrity",
+        "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+        "nameEn": "Legend: Alacrity",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendAlacrity.png",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "overgrowth",
+        "nameVi": "Lan Tràn",
+        "nameEn": "Overgrowth",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định"
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 2,
+      "utility": 1,
+      "difficulty": 3
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Loạn Đả",
+        "nameEn": "FLURRY",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10591001_leesin_passive.png",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "+10 every 5 levels",
+        "descriptionVi": "Sau khi Lee Sin sử dụng một kỹ năng, 2 đòn đánh kế tiếp tăng Tốc độ Đánh và hồi Nội Năng."
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Sóng Âm / Vô Ảnh Cước",
+        "nameEn": "SONIC WAVE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10590301_leesin_skill1.png",
+        "tagsVi": [
+          "Sát thương vật lý",
+          "Cơ động"
+        ],
+        "cooldownText": "8/7/6/5 giây",
+        "costText": "50 Nội năng",
+        "wrStatsLineVi": "60/100/140/180 + 90% SMCK cộng thêm",
+        "descriptionVi": "Sóng Âm: Lee Sin chưởng ra một luồng sóng nghịch âm nhằm định vị mục tiêu, gây sát thương vật lí lên kẻ địch đầu tiên trúng phải. Nếu Sóng Âm trúng mục tiêu, Lee Sin có thể sử dụng Vô Ảnh Cước trong 3 giây kế tiếp. Vô Ảnh Cước: Lee Sin phóng tới kẻ địch trúng phải Sóng Âm, gây sát thương vật lý dựa trên máu đã mất của mục tiêu."
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Hộ Thể / Kiên Định",
+        "nameEn": "SAFEGUARD / IRON WILL",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10590501_leesin_skill2.png",
+        "tagsVi": [
+          "Cường hóa",
+          "Cơ động"
+        ],
+        "cooldownText": "15/14.5/14/13.5 giây",
+        "costText": "50 Nội năng",
+        "wrStatsLineVi": "100/160/220/280 + 100% SMPT · 26/39/52/65 + 40% SMPT",
+        "descriptionVi": "Hộ Thể: Lee Sin lướt đến một đơn vị đồng minh, bảo vệ bản thân khỏi sát thương. Nếu mục tiêu là tướng đồng minh, cả hai đều được bảo vệ. Sau khi sử dụng Hộ Thể, Lee Sin có thể niệm Kiên Định. Kiên Định: Sự dày công khổ luyện giúp cho Lee Sin tung hoành trên chiến trường. Lee Sin nhận Hút Máu Toàn Phần."
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Địa Chấn / Dư Chấn",
+        "nameEn": "TEMPEST / CRIPPLE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10590701_leesin_skill3.png",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "8 giây",
+        "costText": "50 Nội năng",
+        "wrStatsLineVi": "35/70/105/140 + 90% SMCK cộng thêm",
+        "descriptionVi": "Địa Chấn: Lee Sin dậm xuống đất tạo sóng âm gây sát thương phép và làm lộ diện kẻ địch trúng phải. Nếu Địa Chấn đánh trúng một kẻ địch, Lee Sin có thể thi triển Dư Chấn. Dư Chấn: Lee Sin làm tê liệt kẻ địch chịu sát thương từ Địa Chấn, làm giảm Tốc Độ Di Chuyển của chúng. Tốc Độ Di Chuyển sẽ hồi phục dần theo thời gian."
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Nộ Long Cước",
+        "nameEn": "DRAGON'S RAGE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10590901_leesin_skill4.png",
+        "tagsVi": [
+          "Khống chế",
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "70/60/50 giây",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Lee Sin tung cước đá văng mục tiêu về phía sau, gây sát thương vật lí lên nạn nhân và bất cứ kẻ địch nào bị va phải. Những kẻ địch mà bị mục tiêu va phải trên đường bay sẽ bị hất văng lên không trung trong một thời gian ngắn. Chiêu thức này được truyền dạy bởi Jesse Perring, mặc dù Lee Sin không đá văng người chơi ra khỏi bản đồ."
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "ARMOR",
+        "groupTitleVi": "Giáp & Giảm Sát Thương Vật Lý",
+        "items": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+          },
+          {
+            "itemId": "randuins-omen",
+            "nameVi": "Khiên Băng Randuin",
+            "nameEn": "Randuin's Omen",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          },
+          {
+            "itemId": "dead-man-s-plate",
+            "nameVi": "Giáp Liệt Sĩ",
+            "nameEn": "Dead Man's Plate",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE ATTACK SPEED",
+        "groupTitleVi": "Giảm Tốc Độ Đánh",
+        "items": [
+          {
+            "itemId": "warden-s-mail",
+            "nameVi": "Giáp Cai Ngục",
+            "nameEn": "Warden's Mail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png"
+          },
+          {
+            "itemId": "bramble-vest",
+            "nameVi": "Áo Choàng Gai",
+            "nameEn": "Bramble Vest",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png"
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png"
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png"
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png"
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png"
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png"
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif"
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "shyvana",
+        "jarvaniv",
+        "rengar",
+        "hecarim",
+        "amumu",
+        "ambessa",
+        "rumble"
+      ],
+      "evenMatchups": [
+        "graves",
+        "nocturne",
+        "evelynn",
+        "poppy",
+        "rammus",
+        "vi",
+        "masteryi",
+        "ekko",
+        "kindred",
+        "taliyah",
+        "kayn",
+        "fiddlesticks",
+        "maokai",
+        "rell",
+        "nunu",
+        "viego",
+        "lillia"
+      ],
+      "synergiesLow": [
+        "kassadin",
+        "vladimir",
+        "kayle"
+      ],
+      "synergiesOk": [
+        "leona",
+        "yasuo",
+        "yuumi",
+        "bard",
+        "ashe",
+        "nami",
+        "janna",
+        "lulu",
+        "sona",
+        "soraka",
+        "jax",
+        "teemo",
+        "jayce",
+        "rumble",
+        "akshan",
+        "ambessa"
+      ]
+    },
+    "patchChanges": [
+      {
+        "patch": "7.3D",
+        "dateText": "29/10/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ đánh mỗi cấp: 0.02 → 0.04."
+            ]
+          },
+          {
+            "headingVi": "(R) Nộ Long Cước",
+            "linesVi": [
+              "Sát thương cơ bản: 125/350/575 → 150/375/600."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.651.",
+              "Tốc độ đánh cơ bản: 0.651.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.23.",
+              "Tốc độ đánh mỗi cấp: 0.02.",
+              "Máu cơ bản: 690 → 660.",
+              "Máu mỗi cấp: 120 → 132."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2B",
+        "dateText": "30/07/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(W) Hộ Thể / Kiên Định",
+            "linesVi": [
+              "Lá chắn: 80/140/200/260 → 100/160/220/280.",
+              "Omnivamp: 16/24/32/40% → 20/30/40/50%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2",
+        "dateText": "09/07/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Sóng Âm / Vô Ảnh Cước",
+            "linesVi": [
+              "Sát thương cơ bản: 55/90/125/160 + 100% bonus SMCK → 60/100/140/180 + 90% bonus SMCK."
+            ]
+          },
+          {
+            "headingVi": "(E) Địa Chấn / Dư Chấn",
+            "linesVi": [
+              "Sát thương: 90/140/190/240 + 125% bonus SMCK → 35/70/105/140 + 90% SMCK."
+            ]
+          },
+          {
+            "headingVi": "(R) Nộ Long Cước",
+            "linesVi": [
+              "Sát thương: 100/250/400 + 180% bonus SMCK + 10/13/16% Target's Máu tối đa → 125/350/575 + 190% bonus SMCK + 12/15/18% Target's bonus Health."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.0",
+        "dateText": "22/01/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Energy Regen: 10 per giây → 12 per giây."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.3D",
+        "dateText": "20/11/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Sóng Âm / Vô Ảnh Cước",
+            "linesVi": [
+              "Sonic Wave Damage Ratio: 105% Bonus AD → 100% Bonus AD.",
+              "Resonating Strike Damage Ratio: 105%~210% Bonus AD → 100%~200% Bonus AD."
+            ]
+          },
+          {
+            "headingVi": "(R) Nộ Long Cước",
+            "linesVi": [
+              "Damage Ratio: 200% Bonus AD → 180% Bonus AD."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.2A",
+        "dateText": "25/07/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 660 → 690."
+            ]
+          },
+          {
+            "headingVi": "(Q) Sóng Âm / Vô Ảnh Cước",
+            "linesVi": [
+              "Hồi chiêu: 9/8/7/6s → 8/7/6/5s."
+            ]
+          },
+          {
+            "headingVi": "(W) Hộ Thể / Kiên Định",
+            "linesVi": [
+              "Hồi chiêu: 17/16/15/14s → 15/14.5/14/13.5s.",
+              "Base Shield: 70/130/190/250 → 80/140/200/260."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 630 → 660.",
+              "Máu mỗi cấp: 112 → 120.",
+              "Giáp cơ bản: 40 → 46.",
+              "Magic Resist per level: 1.6 → 2."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Lee Sin là biểu tượng của Wild Rift cho lối chơi đi rừng (jungle) Đấu sĩ (Fighter) yêu cầu kỹ năng thao tác cao, được xây dựng hoàn toàn xoay quanh việc nối chiêu (chain) các kỹ năng cơ bản thành đòn đánh thường được tăng cường, thay vì chỉ bấm nút theo cooldown. Sát thương của anh nghiêng về vật lý — Sonic Wave/Resonating Strike, Dragon's Rage, và đòn đánh thường của anh đều tính là AD — cùng một phần sát thương phép phụ từ sóng xung kích của Tempest và hiệu ứng cộng thêm on-hit của Iron Will. Chơi tốt, anh có thể solo-carry cả đường rừng trước phút thứ mười; chơi thụ động, anh chỉ là một tướng cận chiến (melee) mỏng manh không có phương án dự phòng.",
+    "strengthsVi": [
+      "Nhịp độ (tempo) early game áp đảo: Sonic Wave đánh dấu mục tiêu từ xa và Resonating Strike lao vào gây 60-120 sát thương vật lý, scale theo lượng máu mục tiêu đã mất, nên chỉ cần trúng đòn poke thôi cũng có thể mở ra một pha kết liễu.",
+      "Việc xen kẽ đánh thường giúp snowball các chỉ số của anh vượt xa con số cơ bản — Flurry cho 40% tốc độ đánh lên hai đòn đánh thường tiếp theo sau mỗi lần dùng kỹ năng, và mỗi đòn đánh thường giảm 0.5 giây cooldown của Safeguard.",
+      "Dragon's Rage là một trong những ultimate đơn mục tiêu tốt nhất trong game: một cú đá nhắm chuẩn xác sẽ đá bay mục tiêu chính và hất tung bất kỳ ai đứng phía sau họ, gây thêm 125 sát thương vật lý.",
+      "Tầm nhìn tự cung tự cấp từ Tempest — một sóng xung kích gây 95 sát thương và lộ mọi thứ nó chạm vào trong 3 giây — cho phép anh invade, kiểm tra bụi cỏ (bush) và set up gank mà không cần mua ward."
+    ],
+    "weaknessesVi": [
+      "Cực kỳ phụ thuộc vào snowball: chỉ số hỗ trợ (assist) và khả năng sống sót thấp phản ánh một bộ kỹ năng gần như không có scale hay tiện ích teamfight nào để dựa vào nếu early game diễn ra không thuận lợi.",
+      "Mọi combo đều bắt đầu bằng việc trúng Sonic Wave; trượt skillshot đó thì cú dash của Resonating Strike, hiệu ứng làm chậm Cripple, và phần lớn áp lực kết liễu của anh đơn giản là không tồn tại trong giao tranh đó.",
+      "Những mục tiêu trâu (tanky) có khả năng taunt khắc chế anh mạnh — lao vào một Rammus đã stack đủ đồ chỉ đơn giản là biếu cho hắn một pha taunt-and-kill miễn phí, trong khi các jungler sinh tồn (sustain) như Warwick hồi máu nhiều hơn sát thương từ các pha trade sớm của anh và có thể fear xuyên qua cả Dragon's Rage.",
+      "Toàn bộ kế hoạch chơi của anh dựa vào tầm nhìn và việc lộ diện kẻ địch, nên những tướng chuyên phục kích phát triển mạnh trong sương mù chiến tranh (fog of war) (Fiddlesticks là trường hợp cực đoan nhất) sẽ tước đi lợi thế thông tin mà anh thường dùng để giao tranh."
+    ],
+    "combosVi": [
+      "Sonic Wave → Resonating Strike: đánh dấu mục tiêu bằng Q, sau đó tung lại trong vòng 3 giây để lao đến gây 60-120 sát thương vật lý dựa trên lượng máu đã mất của mục tiêu — đây là combo áp sát-và-xử tử cốt lõi của mọi giao tranh.",
+      "Tempest → Cripple → đánh thường: đặt E vào một cuộc ẩu đả để gây sát thương và lộ diện tất cả mọi người xung quanh bạn, kích hoạt Cripple gây 30% làm chậm (giảm dần trong 4 giây) lên bất kỳ ai bị trúng, rồi dọn dẹp bằng các đòn đánh thường được Flurry tăng cường mà họ không thể kite được nữa.",
+      "Safeguard → Iron Will: lao vào để nhận khiên 80 điểm khi có địch ở gần lúc đáp xuống, sau đó kích hoạt Iron Will để hai đòn đánh thường tiếp theo cộng thêm 26 sát thương phép và 16% omnivamp — đây là cách bạn thắng những cuộc đấu tay đôi kéo dài.",
+      "Chuỗi gank hoàn chỉnh: Sonic Wave-Resonating Strike lên mục tiêu, Tempest-Cripple để làm chậm giao tranh, xen đánh thường để lấy tốc độ đánh và sustain, rồi kết thúc bằng Dragon's Rage để chắc chắn hạ gục hoặc đá mục tiêu vào giữa đội mình."
+    ],
+    "skillOrderNoteVi": "Q > E > W (nâng Dragon's Rage, R, mỗi khi có cơ hội) — Q sớm mang lại tốc độ dọn rừng và khả năng kết liễu, E thêm sát thương diện rộng và hiệu ứng làm chậm đủ để thắng giao tranh, còn W chủ yếu chỉ giảm hồi chiêu và tăng khiên nên để sau cùng.",
+    "earlyGameVi": [
+      "Clear rừng của bạn dựa vào Q cùng đánh thường được Flurry làm mới, nên hãy clear hiệu quả và tìm cơ hội gank ngay khi lên cấp 3-4 với Sonic Wave sẵn sàng để kiểm tra bụi cỏ trước khi dấn thân. Dùng hiệu ứng lộ diện 3 giây của Tempest để do thám các lối vào sông và rừng địch trước khi invade hay counter-gank — tầm nhìn miễn phí không cần ward là một trong những lợi thế lớn nhất của bạn ở giai đoạn đầu. Trade theo từng đợt ngắn quanh thời gian hồi chiêu kỹ năng thay vì đứng đánh thường kéo dài, và nhớ rằng mỗi đòn đánh thường trúng đích cũng đang nạp lại Năng lượng (Energy) mà combo tiếp theo của bạn cần dùng."
+    ],
+    "midLateGameVi": [
+      "Lee Sin là một chuyên gia pick và ẩu đả (skirmish) hơn là một đấu sĩ tuyến đầu, nên hãy tìm các đường vòng (flank) ở đường biên và những mục tiêu bị cô lập thay vì lao thẳng vào tuyến đầu của địch. Giữ Dragon's Rage cho pha đọc tình huống giá trị cao nhất: đá một carry địch ra xa khỏi đội hình của họ để peel, hoặc đá một tướng squishy xuyên qua chính hàng sau (backline) của họ để mọi người phía sau bị hất tung và ăn thêm 125 sát thương vật lý. Dùng Safeguard để đổi vị trí giữa giao tranh và Tempest để làm chậm và lộ diện bất kỳ ai đang cố rút lui, sau đó để khoảng tăng tốc đánh của Flurry hoàn thành những gì combo đã mở ra."
+    ],
+    "proTipsVi": [
+      "Luyện tập trúng Sonic Wave lên mục tiêu đang di chuyển và lập tức tung lại Resonating Strike — khoảng phản xạ đó chính là khoảng cách kỹ năng lớn nhất giữa một Lee Sin trung bình và một Lee Sin giỏi.",
+      "Lee Sin dùng Năng lượng (Energy), không phải mana, và Flurry là nguồn nạp lại chính: bỏ qua đánh thường giữa các kỹ năng không chỉ lãng phí sát thương, mà còn khiến thanh tài nguyên mà combo tiếp theo của bạn cần bị cạn kiệt.",
+      "Dấn thân dùng Dragon's Rage với một kế hoạch, không phải hy vọng suông — một cú đá trượt thường đồng nghĩa với việc bạn đã đi thẳng vào đội địch với mọi cooldown đã dùng hết và không còn gì để thoát thân."
+    ]
+  }
+}

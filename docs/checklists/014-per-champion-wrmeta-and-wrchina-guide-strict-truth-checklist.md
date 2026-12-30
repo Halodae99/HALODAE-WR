@@ -1,0 +1,17 @@
+# CHECKLIST 014 — Tiêu Chí Nghiệm Thu Chia Nhỏ Từng Tướng 100% Dữ Liệu Thật Từ WR-Meta + Hướng Dẫn WRChina (Bước 4/9 — Cổng duyệt 4/5)
+
+- **Dựa trên:** [Spec 014](../specs/014-per-champion-wrmeta-and-wrchina-guide-strict-truth.md) · [Plan 014](../plans/014-per-champion-wrmeta-and-wrchina-guide-strict-truth-plan.md) (`Q1 = A`, `Q2 = A`, `Q3 = A`).
+
+---
+
+## Danh Sách Tiêu Chí Bắt Buộc Đạt 100%
+
+| Mã | Hạng mục nghiệm thu | Cách kiểm chứng định lượng |
+|---|---|---|
+| **M1** | **Tách riêng tệp từng tướng & Lô 0 (5 tướng 5 đường)** | Tồn tại `public/data/champions/index.json` và đủ 5 tệp độc lập cho Lô 0: `ahri.json`, `fiora.json`, `leesin.json`, `jinx.json`, `thresh.json`, kèm script `scripts/sync/build-champion-batch.ts` hỗ trợ `--batch=0..7` và `--champs=...`. |
+| **M2** | **100% dữ liệu chi tiết thật từ `wr-meta.com` (0 đoán, 0 PRO rác)** | Mỗi tệp tướng Lô 0 có đủ: `sources.wrmetaUrl`, `summonerSpells` (2 phép), `startItems` (>=1), `coreItems` (>=2), `boots` (>=1), `exampleFullBuild` (6 món), `runes` (đủ 5 viên), `levelGrid` đọc trực tiếp cấp 1..15 (`R=[5,9,13]`, đủ 15 cấp 1..15), `abilities` (5 chiêu 4 cấp Tốc Chiến có hồi chiêu thật + mô tả `vi_VN` đầy đủ), `counterItemGroups` (>=2 nhóm thật từ `.wrm2-counter-row`), `patchChanges` (>=1 bản vá thật có ngày + số bản vá + dòng đổi số liệu). |
+| **M3** | **100% nguyên văn hướng dẫn từ `wrchina.gg/vi/guida/<slug>/`** | Mỗi tệp tướng Lô 0 có `wrchinaGuide.available = true`, đủ `introVi` (>=100 ký tự), `strengthsVi` (>=3 mục), `weaknessesVi` (>=3 mục), `combosVi` (>=2 dòng nguyên văn), `earlyGameVi` (>=1 đoạn), `midLateGameVi` (>=1 đoạn), `proTipsVi` (>=2 mục) — **0 câu cắt cụt `...`, 0 cắt ngang giữa từ/câu, 0 ký tự Trung Quốc (`\u4E00-\u9FFF`)**. |
+| **M4** | **Kiểm soát 0% Bịa Đặt (Zero-Fabrication Guard)** | Quét toàn bộ 5 tệp JSON Lô 0 + mã nguồn UI mới: `0` chuỗi `"tối ưu cảm giác tung chiêu"`, `0` chuỗi `"Ngưỡng sức mạnh bùng nổ đầu tiên"`, `0` chuỗi `"PRO UNLOCK"` / `"GET PRO"`, `0` lỗi combo lặp `Chiêu cuối (R) → Chiêu cuối (R)`. Đồng thời sửa lỗi đọc `stats[rk].rows` trong `wrchina-guide-adapter.ts` để `deep-guides.json` sạch `50/2/0.5`. |
+| **M5** | **Đối chiếu thực tế 1-1 trên Ahri & Fiora** | **Ahri:** Phép `Tốc Biến + Thiêu Đốt`, Lưới `Q > W > E`, 5 chiêu 4 cấp (`Q 7s`, `W 8/7/6/5s`, `E 12s`, `R 75/65/55s`), Bản vá thật có `7.3` & `7.0C`, Hướng dẫn `wrchinaGuide` đủ 4 Điểm mạnh, 4 Điểm yếu, 4 Combo nguyên văn khớp ảnh mẫu.<br>**Fiora:** Phép `Tốc Biến + Lá Chắn`, Khởi đầu `Kiếm Dài`, Core có `Tam Hợp Kiếm` & `Búa Tiến Công` (0 dính Warmog), Lưới `Q > E > W`, Hướng dẫn `wrchinaGuide` đầy đủ không cắt câu. |
+| **M6** | **Giao diện 4 Tab chuẩn 2 nguồn (`Q1 = A`) + Icon chiêu trong dòng** | • Header gắn 2 link nguồn gốc `WR-Meta` & `WRChina Guida`.<br>• Tab 1 hiển thị `ChampionWrMetaBuildSection` (100% WR-Meta, **ẩn hoàn toàn** bảng rank CN & Top 30 CN cũ).<br>• Tab 2 hiển thị nguyên văn `wrchinaGuide` qua `<InlineSkillText />` gắn icon + huy hiệu `[P][Q][W][E][R]` trong dòng y hệt ảnh Ahri; **xóa bỏ** hộp bịa *Ngưỡng Sức Mạnh*.<br>• Tab 3 hiển thị Đồ khắc chế & Kèo/Đồng minh công khai từ `wr-meta.com` (ẩn khung ABC sai cũ).<br>• Tab 4 hiển thị Chỉ số 1–15 + Lịch sử bản vá thật từ `wr-meta.com` + Giáo án Độc Lạ cá nhân.<br>• `0` chuỗi `"0% AI"` trong toàn bộ `src/**/*.tsx`. |
+| **M7** | **Chất lượng kỹ thuật & Bảo toàn toàn bộ kiểm thử khóa** | `npx tsc --noEmit` đạt `0` lỗi; `npm run build` xanh (giữ tách chunk `BattleArena3D`); **`28/28` bộ kiểm thử PASS** (23 tệp cũ + `tests/28` mới khóa SHA-256, `MISMATCH = 0`). |

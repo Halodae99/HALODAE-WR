@@ -1,0 +1,690 @@
+{
+  "championId": "ahri",
+  "patch": "7.0c",
+  "fetchedAt": "2026-12-30T16:03:06.035Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/1-ahri.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/ahri/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Giữa",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+      },
+      {
+        "spellId": "ignite",
+        "nameVi": "Thiêu Đốt",
+        "nameEn": "Ignite",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_10.png"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "amplifying-tome",
+        "nameVi": "Sách Cũ",
+        "nameEn": "Amplifying Tome",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zfdj.png"
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+      }
+    ],
+    "coreItems": [
+      {
+        "nameVi": "Đuốc Lửa Đen",
+        "nameEn": "Blackfire Torch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif"
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png"
+      },
+      {
+        "itemId": "lich-bane",
+        "nameVi": "Kiếm Tai Ương",
+        "nameEn": "Lich Bane",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png"
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png"
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "nameVi": "Đuốc Lửa Đen",
+        "nameEn": "Blackfire Torch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif"
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png"
+      },
+      {
+        "itemId": "lich-bane",
+        "nameVi": "Kiếm Tai Ương",
+        "nameEn": "Lich Bane",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png"
+      },
+      {
+        "itemId": "rabadon-deathcap",
+        "nameVi": "Mũ Phù Thủy Rabadon",
+        "nameEn": "Rabadon's Deathcap",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mszdswzm.png"
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+      },
+      {
+        "itemId": "void-staff",
+        "nameVi": "Trượng Hư Vô",
+        "nameEn": "Void Staff",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png"
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "electrocute",
+        "nameVi": "Sốc Điện",
+        "nameEn": "Electrocute",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Electrocute.png",
+        "slotKind": "keystone"
+      },
+      {
+        "runeId": "manaflow-band",
+        "nameVi": "Dải Băng Năng Lượng",
+        "nameEn": "Manaflow Band",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_ManaflowBand.png",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật"
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_Detached.png",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật"
+      },
+      {
+        "runeId": "scorch",
+        "nameVi": "Thiêu Rụi",
+        "nameEn": "Scorch",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Utility_Scorch.png",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật"
+      },
+      {
+        "runeId": "coup-de-grace",
+        "nameVi": "Nhát Chém Ân Huệ",
+        "nameEn": "Coup de Grace",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_CoupdeGrace.png",
+        "slotKind": "secondary",
+        "treeVi": "Chuẩn Xác"
+      }
+    ],
+    "communityBuilds": [
+      {
+        "titleVi": "Bộ trang bị cộng đồng WR-Meta #1",
+        "fullBuild": [
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png"
+          },
+          {
+            "nameVi": "Bão Tố Sấm Sét",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif"
+          },
+          {
+            "itemId": "lich-bane",
+            "nameVi": "Kiếm Tai Ương",
+            "nameEn": "Lich Bane",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png"
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InfinityOrb.png"
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mszdswzm.png"
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png"
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "electrocute",
+            "nameVi": "Sốc Điện",
+            "nameEn": "Electrocute",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Electrocute.png",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "sudden-impact",
+            "nameVi": "Tác Động Bất Chợt",
+            "nameEn": "Sudden Impact",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_SuddenImpact.png",
+            "slotKind": "primary"
+          },
+          {
+            "runeId": "chain-assault",
+            "nameVi": "Liên Hoàn Kích",
+            "nameEn": "Chain Assault",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_lp.png",
+            "slotKind": "primary"
+          },
+          {
+            "runeId": "eyeball-collector",
+            "nameVi": "Thu Thập Nhãn Cầu",
+            "nameEn": "Eyeball Collection",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Domination_EyeballCollection.png",
+            "slotKind": "primary"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_BonePlating.png",
+            "slotKind": "secondary"
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_10.png"
+          },
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+          }
+        ]
+      }
+    ],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 1,
+      "utility": 1,
+      "difficulty": 2
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Hút Hồn",
+        "nameEn": "ESSENCE THEFT",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380001_Icons_Ahri_Passive.png",
+        "tagsVi": [
+          "Hồi máu"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "40 +30 ở cấp 4 · 80/120/160/200 + 35% SMPT",
+        "descriptionVi": "Sau khi hạ 9 lính hoặc quái, Ahri sẽ được hồi máu. Khi tham gia hạ gục tướng, Ahri sẽ được hồi máu nhiều hơn."
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Quả Cầu Ma Thuật",
+        "nameEn": "ORB OF DECEPTION",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380201_Icons_Ahri_Q.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Sát thương chuẩn"
+        ],
+        "cooldownText": "7 giây",
+        "costText": "65/70/75/80 Năng lượng",
+        "wrStatsLineVi": "40/75/110/145 + 45% SMPT",
+        "descriptionVi": "Ahri phóng ra và thu lại quả cầu ma thuật của mình, gây sát thương phép trên đường phóng đi và sát thương chuẩn trên đường thu về."
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Lửa Hồ Ly",
+        "nameEn": "FOX-FIRE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380301_Icons_Ahri_W.png",
+        "tagsVi": [
+          "Cường hóa",
+          "Sát thương phép"
+        ],
+        "cooldownText": "8/7/6/5 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "40/75/110/145 + 35% SMPT",
+        "descriptionVi": "Ahri nhận thêm Tốc độ Di chuyển và triệu hồi ra ba ngọn lửa hồ ly, tự động khóa mục tiêu và tấn công những kẻ địch ở gần."
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Hôn Gió",
+        "nameEn": "CHARM",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380401_Icons_Ahri_E.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "12 giây",
+        "costText": "85 Năng lượng",
+        "wrStatsLineVi": "60/100/140/180 + 50% SMPT",
+        "descriptionVi": "Ahri hôn gió, gây sát thương và mê hoặc kẻ địch đầu tiên trúng chiêu, ngay lập tức ngắt quãng kỹ năng di chuyển và khiến chúng bước về phía cô một cách vô hại."
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Phi Hồ",
+        "nameEn": "SPIRIT RUSH",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380501_Icons_Ahri_R.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Cơ động"
+        ],
+        "cooldownText": "75/65/55 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "60/90/120 + 35% SMPT",
+        "descriptionVi": "Ahri lướt đi và bắn ra những tia sét linh hồn, gây sát thương lên kẻ địch xung quanh. Phi Hồ có thể được sử dụng tối đa ba lần trước khi hồi chiêu, và nhận được thêm một lần tái sử dụng với mỗi mạng tham gia hạ gục tướng địch."
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png"
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png"
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mmtwszs.png"
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bm.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png"
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png"
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png"
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nyms_new.png"
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE MOBILITY",
+        "groupTitleVi": "Giảm Cơ Động & Làm Chậm",
+        "items": [
+          {
+            "nameVi": "Kiệt Sức (Phép bổ trợ)",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif"
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rldbjjz.png"
+          },
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png"
+          },
+          {
+            "itemId": "stridebreaker",
+            "nameVi": "Chùy Phản Kích",
+            "nameEn": "Stridebreaker",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png"
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "smolder",
+        "seraphine",
+        "ziggs",
+        "zilean",
+        "kayle",
+        "galio",
+        "pyke"
+      ],
+      "evenMatchups": [
+        "pantheon",
+        "veigar",
+        "syndra",
+        "diana",
+        "lissandra",
+        "yasuo",
+        "zoe",
+        "velkoz",
+        "fizz",
+        "ekko",
+        "zed",
+        "akali",
+        "jayce",
+        "yone",
+        "aurora"
+      ],
+      "synergiesLow": [
+        "nidalee",
+        "kindred",
+        "jayce"
+      ],
+      "synergiesOk": [
+        "kayn",
+        "jax",
+        "blitzcrank"
+      ]
+    },
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.02."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.0C",
+        "dateText": "11/02/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(W) Lửa Hồ Ly",
+            "linesVi": [
+              "Optimized the targeting logic of Ahri’s Fox-Fire (ability 2). After marking enemies with basic attacks or Charm (ability 3), the dispersion of Fox-Fire (ability 2) is reduced."
+            ]
+          },
+          {
+            "headingVi": "(E) Hôn Gió",
+            "linesVi": [
+              "Optimized the handling feel of Charm (ability 3), allowing her to more easily execute the Charm–Flash (3–Flash) ability combo and deliver more highlight-worthy plays."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1D",
+        "dateText": "12/06/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 600 → 630."
+            ]
+          },
+          {
+            "headingVi": "(Q) Quả Cầu Ma Thuật",
+            "linesVi": [
+              "Damage of release the orb: 40/75/110/145 + 40% SMPT → 40/75/110/145 + 45% SMPT.",
+              "Damage of retrieving the orb: 40/75/110/145 + 40% SMPT → 40/75/110/145 + 45% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Lửa Hồ Ly",
+            "linesVi": [
+              "[New] Target searching range will be temporarily increased when Ahri’s basic attack or Charm hits enemy champions or epic monsters.",
+              "[Adjustment] Fox-Fire will be cast quicker with enemy targeted."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1",
+        "dateText": "17/04/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 345 → 355."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 530 → 600.",
+              "Máu mỗi cấp: 105 → 120.",
+              "Giáp cơ bản: 30 → 34.",
+              "Giáp mỗi cấp: 3.9 → 4.5.",
+              "Kháng phép cơ bản: 30 → 36. Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.2B",
+        "dateText": "15/08/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Quả Cầu Ma Thuật",
+            "linesVi": [
+              "Sát thương: 35/70/105/140 + 35% SMPT → 40/75/110/145 + 40% SMPT.",
+              "True Damage: 35/70/105/140 + 35% SMPT → 40/75/110/145 + 40% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Lửa Hồ Ly",
+            "linesVi": [
+              "Hồi chiêu: 9/8/7/6s → 8/7/6/5s.",
+              "Sát thương: 40/75/110/145+30% SMPT → 45/80/115/150+35% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 340 → 345."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.3С",
+        "dateText": "13/09/2023",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Hút Hồn",
+            "linesVi": [
+              "Regeneration from takedowns: 70/110/150/190 + 30% SMPT → 80/120/160/200 + 35% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Lửa Hồ Ly",
+            "linesVi": [
+              "Bonus Tốc độ di chuyển: 40% → 45%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Ahri, Cửu Vĩ Hồ, là một pháp sư sát thương dồn cơ động dành cho đường giữa trong Wild Rift, xoay quanh việc khống chế cứng mục tiêu thay vì chỉ đổi sát thương poke thuần túy. Cô kết hợp một quả cầu xuyên táo, một đợt fox-fire tự tìm mục tiêu, và một chiêu mê hoặc khiến mục tiêu tự bước thẳng vào vùng tử thần của cô, rồi reset trận đánh nhờ tối đa ba lượt lao của chiêu cuối. Sát thương của cô là sát thương phép, ra trong những đợt dồn ngắn và dứt khoát thay vì DPS bền bỉ, nên cô nguy hiểm nhất khi cô lập một mục tiêu đơn lẻ trong đường đi hoặc lao vào từ cạnh sườn một trận giao tranh tổng thay vì đối đầu trực diện.",
+    "strengthsVi": [
+      "Charm (E) gần như là một combo hạ gục chỉ với một nút - 1.4 giây buộc di chuyển về phía cô đủ thời gian để tung Q, W và đánh thường trước khi mục tiêu kịp phản ứng.",
+      "Spirit Rush (R) cho tối đa ba lượt lao, và một pha hạ gục trong lúc chiêu đang hoạt động sẽ hoàn lại một lượt và kéo dài thời gian có thể kích hoạt lại, mang đến cho cô nhiều lựa chọn giao tranh, truy đuổi và thoát thân hơn hẳn phần lớn pháp sư khác.",
+      "Essence Theft biến mỗi chiêu thức thứ ba trúng đích thành một lần hồi 40 máu, cộng thêm 80 máu nếu mục tiêu chết trong vòng 3 giây, giúp cô thắng những pha đổi máu kéo dài mà hầu hết pháp sư khác sẽ thua.",
+      "Orb of Deception (Q) gây sát thương cả khi bay đi lẫn khi bay về, nên cô có thể poke và dọn lính an toàn từ xa mà không bao giờ cần tiến lại gần."
+    ],
+    "weaknessesVi": [
+      "Ngoài khả năng cơ động của Spirit Rush, cô không có khiên, không có khả năng peel cứng, và độ trâu gần như không có - bị bắt bài khi hết chiêu thường là tử vong.",
+      "Toàn bộ combo xoay quanh việc trúng Charm; một đòn E bị né hoặc bị chặn (một Wind Wall canh đúng lúc, một bước tránh của Fizz) chỉ để lại cho cô sát thương poke và một chiêu bị lãng phí.",
+      "Các tướng all-in cơ động như Zed và Fizz có thể áp sát trước khi chiêu của cô hồi lại, và những đối thủ kháng phép như Kassadin làm giảm mạnh sát thương dồn của cô sau khi lên món đầu tiên.",
+      "Cô gần như không mang lại sự bảo vệ nào cho đồng đội ngoài mục tiêu bị Charm của chính mình, nên các trận đấu được thắng nhờ pick mạng và sát thương cá nhân hơn là hỗ trợ đồng đội."
+    ],
+    "combosVi": [
+      "Charm (E) vào Orb of Deception (Q), Fox-Fire (W), rồi đánh thường - khóa mục tiêu tại chỗ trước để phần còn lại của combo trúng đích không cản trở, và để đòn Q lúc quay về tiếp tục gây sát thương khi họ cố chạy.",
+      "Spirit Rush (R) vào combo đầy đủ - dùng lượt lao đầu tiên để áp sát một mục tiêu tưởng mình đã an toàn, rồi Charm ngay khi vừa đáp xuống trước khi họ kịp phản ứng.",
+      "Tung Orb of Deception (Q) đi, chờ đòn quay về, rồi mới Charm - ném Q trước để dụ đối thủ né hoặc bước lên, nên bạn chỉ dùng E khi đã chắc chắn nó sẽ trúng.",
+      "Hạ gục trong lúc Spirit Rush đang hoạt động để nối tiếp R - nếu một pha hạ gục kích hoạt Essence Theft trong khi Spirit Rush còn hoạt động, lượt lao được hoàn lại cùng thời gian kích hoạt được kéo dài cho phép bạn lao thẳng sang mục tiêu tiếp theo."
+    ],
+    "skillOrderNoteVi": "Q > W > E (cộng sớm một điểm vào E để có khống chế từ Charm; nâng R mỗi khi có thể, ở cấp 5/9/13)",
+    "earlyGameVi": [
+      "Poke bằng Orb of Deception bất cứ khi nào bạn có ưu thế đường lính - đây là lựa chọn ít rủi ro vì bạn đứng ngoài tầm Charm, và mỗi đòn trúng đích đều góp phần vào khả năng hồi máu từ Essence Theft. Giữ Charm lại cho đến khi có thể theo đòn ngay lập tức, vì một đòn E trượt chỉ đơn giản là biếu không một pha đổi máu cho đối thủ. Cột mốc sức mạnh thực sự đầu tiên của bạn đến ở cấp 5, khi Spirit Rush mang lại khả năng cơ động và sát thương dồn để đe dọa những mạng mà trước đó bạn không thể lấy được, đặc biệt khi món trang bị cốt lõi đầu tiên (Malignance hoặc Luden's Echo) đã hoàn thành. Hãy chơi thận trọng hơn trước các đường đối đầu mạnh về all-in như Zed hay Fizz cho đến lúc đó, vì bạn không có cách thoát thân đáng tin cậy nào ngoài tốc độ di chuyển thuần túy."
+    ],
+    "midLateGameVi": [
+      "Từ giữa game trở đi, hãy giao tranh từ bên sườn thay vì đối đầu trực diện: dùng Spirit Rush để đổi vị trí đến gần một mục tiêu tuyến sau bị cô lập, Charm kéo họ về phía đội bạn, rồi trút hết phần còn lại của combo trước khi họ kịp phản ứng. Bạn gần như không cung cấp khả năng peel nào cho carry của đội mình, nên giá trị của bạn đến từ việc biến các pha pick mạng thành lợi thế quân số hơn là bảo vệ người khác. Hãy giữ lại ít nhất một lượt Spirit Rush khi có thể - một pha hạ gục trong lúc chiêu đang hoạt động sẽ hoàn lại một lượt, nhưng một pha all-in trượt mà không còn lượt nào là án tử. Ưu tiên Charm vào mối đe dọa lớn nhất trận đánh, thường là carry của đối thủ, thay vì bất kỳ ai đang đứng gần nhất."
+    ],
+    "proTipsVi": [
+      "Căn Orb of Deception xuyên qua càng nhiều tướng địch càng tốt - nó gây sát thương lên mọi thứ trên đường bay cả lúc đi lẫn lúc về, nên một góc bắn tốt có giá trị hơn nhiều so với việc tiến lại gần chỉ để nhắm một mục tiêu.",
+      "Theo dõi khung thời gian kết liễu 3 giây của Essence Theft sau combo - nếu mục tiêu bỏ chạy với máu thấp, đừng vội rút lui ngay, vì một cái chết trong khung thời gian đó vẫn cho bạn trọn vẹn 80 máu hồi.",
+      "Đừng dùng hết cả ba lượt Spirit Rush chỉ để truy đuổi - hãy giữ lại một lượt để thoát ra, vì lượt cộng thêm từ một pha hạ gục chỉ là phần thưởng, không phải thứ để lên kế hoạch dựa vào."
+    ]
+  }
+}

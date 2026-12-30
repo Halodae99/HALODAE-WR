@@ -16,11 +16,12 @@ import { mergeQuickGuideWithOverride } from '../../core/guide-engine/index.ts';
 import { buildChampionTwoTrackComparison } from '../../core/meta-engine/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
-import { ChampionMatchupsPanel } from './ChampionMatchupsPanel.tsx';
+import type { InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import { ChampionFullStatsPanel } from './ChampionFullStatsPanel.tsx';
-import { ChampionDeepBuildSection } from './ChampionDeepBuildSection.tsx';
+import { ChampionWrMetaBuildSection } from './ChampionWrMetaBuildSection.tsx';
 import { ChampionGameplayGuideSection } from './ChampionGameplayGuideSection.tsx';
 import { ChampionCounterAndSynergySection } from './ChampionCounterAndSynergySection.tsx';
+import { useChampionDetailFile } from './useChampionDetailFile.ts';
 import {
   DIFFICULTY_VI,
   LANE_MAP_VI,
@@ -83,6 +84,9 @@ export const ChampionDetailPage: React.FC = () => {
   const deepGuide = id ? deepGuides?.guides[id] : undefined;
   const override = id ? personalLab.guideOverrides[id] : undefined;
 
+  // Tải lười tệp riêng 100% thật từng tướng `public/data/champions/<id>.json` (Spec 014)
+  const { detail: championDetail, loading: detailLoading } = useChampionDetailFile(id);
+
   const resolvedGuide = useMemo(() => {
     if (!baseGuide) return null;
     return mergeQuickGuideWithOverride(baseGuide, override);
@@ -103,6 +107,30 @@ export const ChampionDetailPage: React.FC = () => {
   const [quickOffNotes, setQuickOffNotes] = useState('');
   const [showOffForm, setShowOffForm] = useState(false);
 
+  const inlineSkills = useMemo<InlineSkillRef[]>(() => {
+    if (championDetail) {
+      return championDetail.wrmeta.abilities.map((ab) => ({
+        keyLabel: ab.keyLabel,
+        nameVi: ab.nameVi,
+        nameEn: ab.nameEn,
+        iconUrl: ab.iconUrl,
+      }));
+    }
+    if (!resolvedGuide) return [];
+    const keyMap: Record<'P' | '1' | '2' | '3' | 'R', 'P' | 'Q' | 'W' | 'E' | 'R'> = {
+      P: 'P',
+      '1': 'Q',
+      '2': 'W',
+      '3': 'E',
+      R: 'R',
+    };
+    return resolvedGuide.skills.map((sk) => ({
+      keyLabel: keyMap[sk.slot],
+      nameVi: sk.nameVi,
+      iconUrl: sk.iconUrl,
+    }));
+  }, [championDetail, resolvedGuide]);
+
   if (!champion || !resolvedGuide) {
     return (
       <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#0e1526] p-6 text-center">
@@ -118,15 +146,20 @@ export const ChampionDetailPage: React.FC = () => {
     );
   }
 
-  const diff = DIFFICULTY_VI[resolvedGuide.difficulty];
   const wikiData = mechanics?.champions[champion.id];
-  const ratings = deepGuide?.ratings ??
+  const ratings =
+    championDetail?.wrmeta.dnaRatings ??
     wikiData?.fullStats?.ratings ?? {
       damage: 2,
       toughness: 2,
       utility: 2,
-      difficulty: resolvedGuide.difficulty === 'hard' ? 3 : resolvedGuide.difficulty === 'medium' ? 2 : 1,
+      difficulty:
+        resolvedGuide.difficulty === 'hard' ? 3 : resolvedGuide.difficulty === 'medium' ? 2 : 1,
     };
+
+  const diffKey =
+    ratings.difficulty >= 3 ? 'hard' : ratings.difficulty === 2 ? 'medium' : 'easy';
+  const diff = DIFFICULTY_VI[diffKey];
 
   const handleTabChange = (tab: DetailTabId) => {
     if (tab === 'build') setSearchParams({});
@@ -155,18 +188,13 @@ export const ChampionDetailPage: React.FC = () => {
   };
 
   const encItems = encyclopedia?.items ?? [];
-  const encRunes = encyclopedia?.runes ?? [];
-  const skillIconsBySlot = useMemo(() => {
-    const map: Partial<Record<'P' | '1' | '2' | '3' | 'R', string>> = {};
-    for (const sk of resolvedGuide.skills) {
-      if (sk.iconUrl) map[sk.slot] = sk.iconUrl;
-    }
-    return map;
-  }, [resolvedGuide.skills]);
+  const wrmetaLink =
+    championDetail?.sources.wrmetaUrl ?? comparison?.standardMeta.build?.sourceUrl;
+  const wrchinaGuideLink = championDetail?.sources.wrchinaGuideUrl;
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/tuong"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white"
@@ -174,20 +202,45 @@ export const ChampionDetailPage: React.FC = () => {
           <ArrowLeft className="h-4 w-4" />
           Kho Tướng
         </Link>
-        <button
-          type="button"
-          onClick={() => {
-            setActiveMatchChampionId(champion.id);
-            navigate('/');
-          }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500/20 px-3 py-1.5 text-xs font-bold text-teal-200 ring-1 ring-teal-400/40 hover:bg-teal-500/30"
-        >
-          <Swords className="h-3.5 w-3.5" />
-          Đưa sang Trợ lý Trong Trận
-        </button>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {wrmetaLink && (
+            <a
+              href={wrmetaLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-xl border border-amber-400/35 bg-amber-400/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 hover:bg-amber-400/20"
+            >
+              <span>Mở WR-Meta</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+          {wrchinaGuideLink && (
+            <a
+              href={wrchinaGuideLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-xl border border-teal-400/35 bg-teal-500/10 px-2.5 py-1.5 text-[11px] font-bold text-teal-200 hover:bg-teal-500/20"
+            >
+              <span>Mở Hướng dẫn WRChina</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              setActiveMatchChampionId(champion.id);
+              navigate('/');
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500/20 px-3 py-1.5 text-xs font-bold text-teal-200 ring-1 ring-teal-400/40 hover:bg-teal-500/30"
+          >
+            <Swords className="h-3.5 w-3.5" />
+            Đưa sang Trợ lý Trong Trận
+          </button>
+        </div>
       </div>
 
-      {/* HEADER TƯỚNG + 4 CHỈ SỐ ĐÁNH GIÁ + 4 TAB GỌN CHO IPAD/PC (SPEC 013 — Q1=A) */}
+      {/* HEADER TƯỚNG + 4 CHỈ SỐ ĐÁNH GIÁ + 4 TAB GỌN CHO IPAD/PC */}
       <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#121c33] via-[#0d1424] to-[#0a101d] p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3.5">
@@ -200,6 +253,11 @@ export const ChampionDetailPage: React.FC = () => {
                 <span className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${diff.color}`}>
                   Độ khó: {diff.label}
                 </span>
+                {championDetail && (
+                  <span className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-200">
+                    100% Dữ liệu thật WR-Meta + WRChina Guida
+                  </span>
+                )}
                 {resolvedGuide.hasPersonalOverride && (
                   <span className="rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2 py-0.5 text-[11px] font-bold text-indigo-200">
                     Có ghi chú riêng
@@ -236,7 +294,7 @@ export const ChampionDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Thanh chuyển 4 Tab chính (Q1 = A) */}
+        {/* Thanh chuyển 4 Tab chính */}
         <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1 lg:grid-cols-4">
           <button
             type="button"
@@ -291,43 +349,68 @@ export const ChampionDetailPage: React.FC = () => {
           </button>
         </div>
 
-        {resolvedGuide.missingExternalSources && resolvedGuide.missingExternalSources.length > 0 && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+        {!detailLoading && !championDetail && (
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>
-              Tướng mới cập nhật từ nguồn Trung Quốc — đang chờ bổ sung thêm từ:{' '}
-              {resolvedGuide.missingExternalSources
-                .map((s) => (s === 'wrmeta' ? 'WR-Meta' : 'LoL Wiki'))
-                .join(', ')}
-              .
+              Tướng này đang chờ trích xuất gói chi tiết riêng từng tướng từ WR-Meta + WRChina Guida
+              (hiện đã hoàn thiện Lô 0: Ahri, Fiora, Lee Sin, Jinx, Thresh).
             </span>
           </div>
         )}
       </div>
 
       {/* ========================================================= */}
-      {/* TAB 1: TỔNG QUAN & BUILD (MẶC ĐỊNH MỞ NGAY)               */}
+      {/* TAB 1: TỔNG QUAN & BUILD — 100% WR-META.COM (Q1 = A)      */}
       {/* ========================================================= */}
-      {activeTab === 'build' && deepGuide && (
-        <ChampionDeepBuildSection
-          champion={champion}
-          deepGuide={deepGuide}
-          itemMap={itemMap}
-          runeMap={runeMap}
-          spellMap={spellMap}
-          encyclopediaItems={encItems}
-          encyclopediaRunes={encRunes}
-          skillIconsBySlot={skillIconsBySlot}
-        />
-      )}
+      {activeTab === 'build' &&
+        (detailLoading ? (
+          <div className="rounded-2xl border border-slate-800 bg-[#0e1526] p-6 text-center text-xs text-slate-400">
+            Đang tải dữ liệu chi tiết {champion.nameVi} từ kho riêng...
+          </div>
+        ) : championDetail ? (
+          <ChampionWrMetaBuildSection
+            champion={champion}
+            detail={championDetail}
+            itemMap={itemMap}
+            runeMap={runeMap}
+            spellMap={spellMap}
+            encyclopediaItems={encItems}
+          />
+        ) : (
+          <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#0e1526] p-5 text-xs text-slate-300">
+            <div className="font-extrabold text-amber-300">
+              {champion.nameVi} chưa được chạy qua lô trích xuất chi tiết WR-Meta
+            </div>
+            <p className="text-slate-400">
+              Để đảm bảo tuyệt đối 0% thông tin bịa đặt, mục Build chi tiết WR-Meta cho{' '}
+              {champion.nameVi} sẽ xuất hiện ngay sau khi bạn duyệt Lô 0 (5 tướng mẫu: Ahri, Fiora,
+              Lee Sin, Jinx, Thresh) và chạy cuốn chiếu các lô tiếp theo.
+            </p>
+            {wrmetaLink && (
+              <a
+                href={wrmetaLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950"
+              >
+                <span>Xem tạm trang gốc trên WR-Meta</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+        ))}
 
       {/* ========================================================= */}
-      {/* TAB 2: CÁCH CHƠI & COMBO (GIÁO TRÌNH 7 MỤC)               */}
+      {/* TAB 2: CÁCH CHƠI & COMBO — 100% WRCHINA GUIDA (NGUYÊN VĂN)*/}
       {/* ========================================================= */}
-      {activeTab === 'guide' && deepGuide && (
+      {activeTab === 'guide' && (
         <ChampionGameplayGuideSection
           champion={champion}
-          editorial={deepGuide.editorialGuide}
+          wrchinaGuide={championDetail?.wrchinaGuide}
+          wrchinaGuideUrl={championDetail?.sources.wrchinaGuideUrl}
+          inlineSkills={inlineSkills}
+          editorial={deepGuide?.editorialGuide}
           resolvedGuide={resolvedGuide}
           onSaveOverride={(summaryVi, customNotesVi) =>
             upsertGuideOverride({
@@ -342,23 +425,21 @@ export const ChampionDetailPage: React.FC = () => {
       )}
 
       {/* ========================================================= */}
-      {/* TAB 3: KÈO, ĐỒNG MINH 4 ĐƯỜNG & ĐỒ KHẮC CHẾ               */}
+      {/* TAB 3: KÈO, ĐỒNG MINH & ĐỒ KHẮC CHẾ — 100% WR-META.COM    */}
       {/* ========================================================= */}
-      {activeTab === 'matchups' &&
-        (deepGuide ? (
-          <ChampionCounterAndSynergySection
-            champion={champion}
-            deepGuide={deepGuide}
-            championMap={championMap}
-            itemMap={itemMap}
-            encyclopediaItems={encItems}
-          />
-        ) : (
-          <ChampionMatchupsPanel champion={champion} />
-        ))}
+      {activeTab === 'matchups' && (
+        <ChampionCounterAndSynergySection
+          champion={champion}
+          detail={championDetail}
+          deepGuide={deepGuide}
+          championMap={championMap}
+          itemMap={itemMap}
+          encyclopediaItems={encItems}
+        />
+      )}
 
       {/* ========================================================= */}
-      {/* TAB 4: CHỈ SỐ LV 1–15, HAY NHƯNG ĐỘC LẠ & BẢN VÁ          */}
+      {/* TAB 4: CHỈ SỐ LV 1–15, HAY NHƯNG ĐỘC LẠ & BẢN VÁ THẬT     */}
       {/* ========================================================= */}
       {activeTab === 'stats' && (
         <div className="space-y-4">
@@ -370,15 +451,95 @@ export const ChampionDetailPage: React.FC = () => {
             spellMap={spellMap}
           />
 
-          {comparison && (
-            <div className="grid gap-4 lg:grid-cols-2">
-              {/* Nhánh Hay Nhưng Độc Lạ + Giáo án cá nhân */}
+          <div className="grid gap-4 lg:grid-cols-2">
+            {/* Lịch sử bản vá THẬT từ WR-Meta (0 câu mẫu bịa!) */}
+            <div className="space-y-3 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Flame className="h-4 w-4 text-sky-400" />
+                  <h2 className="text-base font-extrabold text-sky-200">
+                    Lịch Sử Bản Vá Thật (WR-Meta)
+                  </h2>
+                </div>
+                {wrmetaLink && (
+                  <a
+                    href={wrmetaLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-teal-300"
+                  >
+                    Đối chiếu WR-Meta <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+
+              {championDetail && championDetail.wrmeta.patchChanges.length > 0 ? (
+                <div className="space-y-2.5">
+                  {championDetail.wrmeta.patchChanges.map((p, idx) => (
+                    <div
+                      key={`${p.patch}-${idx}`}
+                      className="rounded-xl border border-slate-800 bg-slate-950/85 p-3 text-xs"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-extrabold text-white">Bản {p.patch}</span>
+                          <span className="text-[11px] text-slate-400">{p.dateText}</span>
+                        </div>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-black uppercase ${
+                            p.changeType === 'buff'
+                              ? 'bg-emerald-500/20 text-emerald-300'
+                              : p.changeType === 'nerf'
+                                ? 'bg-rose-500/20 text-rose-300'
+                                : p.changeType === 'rework'
+                                  ? 'bg-purple-500/20 text-purple-200'
+                                  : 'bg-sky-500/20 text-sky-200'
+                          }`}
+                        >
+                          {p.changeType === 'buff'
+                            ? 'Tăng sức mạnh'
+                            : p.changeType === 'nerf'
+                              ? 'Giảm sức mạnh'
+                              : p.changeType === 'rework'
+                                ? 'Làm lại'
+                                : 'Điều chỉnh'}
+                        </span>
+                      </div>
+
+                      <div className="mt-2 space-y-2">
+                        {p.sections.map((sec, sIdx) => (
+                          <div key={sIdx} className="border-t border-slate-800/80 pt-1.5">
+                            <div className="text-[11px] font-extrabold text-amber-200">
+                              {sec.headingVi}
+                            </div>
+                            <ul className="mt-1 space-y-0.5 text-slate-300">
+                              {sec.linesVi.map((line, lIdx) => (
+                                <li key={lIdx}>• {line}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-400">
+                  {championDetail
+                    ? `Trang WR-Meta hiện chưa ghi nhận mục lịch sử bản vá cho ${champion.nameVi}.`
+                    : `Lịch sử bản vá chi tiết từ WR-Meta sẽ hiển thị sau khi chạy lô trích xuất của ${champion.nameVi}.`}
+                </p>
+              )}
+            </div>
+
+            {/* Nhánh Hay Nhưng Độc Lạ + Giáo án cá nhân */}
+            {comparison && (
               <div className="space-y-4 rounded-2xl border border-amber-400/30 bg-[#0e1526] p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-5 w-5 text-amber-400" />
                     <h2 className="text-base font-extrabold text-amber-200">
-                      Lối Chơi Hay Nhưng Độc Lạ &amp; Cơ Chế Wiki
+                      Giáo Án &quot;Hay Nhưng Độc Lạ&quot; Của Bạn
                     </h2>
                   </div>
                   {wikiData?.sourceUrl && (
@@ -393,41 +554,10 @@ export const ChampionDetailPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="rounded-xl border border-amber-400/25 bg-amber-400/10 p-3">
-                  <div className="text-xs font-bold text-amber-200">
-                    Cơ sở chế giáo án độc lạ (từ chỉ số LoL Wiki):
-                  </div>
-                  <ul className="mt-1.5 space-y-1 text-xs text-amber-100/90">
-                    {comparison.offMetaViable.wikiHintsVi.map((h, i) => (
-                      <li key={i}>• {h}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {comparison.offMetaViable.offRoleStats.length > 0 && (
-                  <div>
-                    <div className="mb-1.5 text-xs font-bold text-emerald-300">
-                      Đường đi trái sở trường ghi nhận trên máy chủ Trung Quốc:
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {comparison.offMetaViable.offRoleStats.slice(0, 4).map((st, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200"
-                        >
-                          {LANE_MAP_VI[st.lane]} — {st.winRate.toFixed(1)}% WR (
-                          {st.pickRate.toFixed(1)}% chọn)
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="border-t border-slate-800 pt-3">
+                <div>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-200">
-                      Giáo án &quot;Hay Nhưng Độc Lạ&quot; của bạn (
-                      {comparison.offMetaViable.personalOffMetaPlaybooks.length})
+                      Đã lưu ({comparison.offMetaViable.personalOffMetaPlaybooks.length})
                     </span>
                     <button
                       type="button"
@@ -468,7 +598,7 @@ export const ChampionDetailPage: React.FC = () => {
                     </form>
                   )}
 
-                  {comparison.offMetaViable.personalOffMetaPlaybooks.length > 0 && (
+                  {comparison.offMetaViable.personalOffMetaPlaybooks.length > 0 ? (
                     <div className="space-y-2">
                       {comparison.offMetaViable.personalOffMetaPlaybooks.map((pb) => (
                         <div
@@ -480,72 +610,16 @@ export const ChampionDetailPage: React.FC = () => {
                         </div>
                       ))}
                     </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Lịch sử bản vá & Liên kết nguồn gốc */}
-              <div className="space-y-3 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Flame className="h-4 w-4 text-sky-400" />
-                    <h2 className="text-base font-extrabold text-sky-200">
-                      Lịch Sử Cân Bằng &amp; Bản Vá Gần Nhất
-                    </h2>
-                  </div>
-                  {comparison.standardMeta.build?.sourceUrl && (
-                    <a
-                      href={comparison.standardMeta.build.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-teal-300"
-                    >
-                      WR-Meta <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  {(deepGuide?.detailedPatches ?? []).length > 0 ? (
-                    deepGuide!.detailedPatches.map((p, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-extrabold text-white">Bản {p.patch}</span>
-                          <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-black uppercase ${
-                              p.changeType === 'buff'
-                                ? 'bg-emerald-500/20 text-emerald-300'
-                                : p.changeType === 'nerf'
-                                  ? 'bg-rose-500/20 text-rose-300'
-                                  : 'bg-amber-400/20 text-amber-300'
-                            }`}
-                          >
-                            {p.changeType === 'buff'
-                              ? 'Tăng sức mạnh'
-                              : p.changeType === 'nerf'
-                                ? 'Giảm sức mạnh'
-                                : 'Điều chỉnh'}
-                          </span>
-                        </div>
-                        <ul className="mt-1.5 space-y-1 text-slate-300">
-                          {p.changesVi.map((c, ci) => (
-                            <li key={ci}>• {c}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))
                   ) : (
                     <p className="text-xs text-slate-400">
-                      Đang theo dõi lịch sử cân bằng mới nhất của {champion.nameVi}.
+                      Bạn chưa lưu giáo án Độc Lạ nào cho {champion.nameVi}. Bấm nút bên trên để tạo
+                      ghi chú lối đánh riêng.
                     </p>
                   )}
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
     </div>

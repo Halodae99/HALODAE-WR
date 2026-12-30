@@ -1,0 +1,638 @@
+{
+  "championId": "jinx",
+  "patch": "7.0c",
+  "fetchedAt": "2026-12-30T16:03:16.444Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/39-jinx.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/jinx/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Rồng (Xạ Thủ)",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+      },
+      {
+        "spellId": "ghost",
+        "nameVi": "Tốc Hành",
+        "nameEn": "Ghost",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_01.png"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "long-sword",
+        "nameVi": "Kiếm Dài",
+        "nameEn": "Long Sword",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png"
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "hexoptics-c44",
+        "nameVi": "Quang Kính Hextech C44",
+        "nameEn": "Hexoptics C44",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksjp.png"
+      },
+      {
+        "itemId": "boots-berserkers",
+        "nameVi": "Giày Cuồng Nộ",
+        "nameEn": "Berserker's Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png"
+      },
+      {
+        "itemId": "runaan-s-hurricane",
+        "nameVi": "Cuồng Cung Runaan",
+        "nameEn": "Runaan's Hurricane",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lanj.png"
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-berserkers",
+        "nameVi": "Giày Cuồng Nộ",
+        "nameEn": "Berserker's Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png"
+      },
+      {
+        "nameVi": "Giày Cuồng Nộ T3",
+        "nameEn": "Gunmetal Greaves",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "hexoptics-c44",
+        "nameVi": "Quang Kính Hextech C44",
+        "nameEn": "Hexoptics C44",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksjp.png"
+      },
+      {
+        "itemId": "boots-berserkers",
+        "nameVi": "Giày Cuồng Nộ",
+        "nameEn": "Berserker's Greaves",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png"
+      },
+      {
+        "itemId": "runaan-s-hurricane",
+        "nameVi": "Cuồng Cung Runaan",
+        "nameEn": "Runaan's Hurricane",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lanj.png"
+      },
+      {
+        "itemId": "infinity-edge",
+        "nameVi": "Vô Cực Kiếm",
+        "nameEn": "Infinity Edge",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wjzr.png"
+      },
+      {
+        "itemId": "lord-dominik-s-regards",
+        "nameVi": "Nỏ Thần Dominik",
+        "nameEn": "Dominik’s Regards",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_dmnklz.png"
+      },
+      {
+        "itemId": "galeforce",
+        "nameVi": "Cung Phong Linh",
+        "nameEn": "Galeforce",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kfzl.png"
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "lethal-tempo",
+        "nameVi": "Nhịp Độ Chết Người",
+        "nameEn": "Lethal Tempo",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_LethalTempo.png",
+        "slotKind": "keystone"
+      },
+      {
+        "runeId": "brutal",
+        "nameVi": "Tàn Bạo",
+        "nameEn": "Brutal",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_Brutal.png",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "coup-de-grace",
+        "nameVi": "Nhát Chém Ân Huệ",
+        "nameEn": "Coup de Grace",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_CoupdeGrace.png",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "legend-alacrity",
+        "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+        "nameEn": "Legend: Alacrity",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendAlacrity.png",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác"
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_BonePlating.png",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định"
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 1,
+      "utility": 1,
+      "difficulty": 2
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Hưng Phấn!",
+        "nameEn": "GET EXCITED!",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180001_Jinx_beidong.png",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Jinx nhận lượng lớn Tốc độ Di chuyển và Tốc độ Đánh khi tham gia hạ gục tướng, công trình, hoặc quái khủng."
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Tráo Hàng!",
+        "nameEn": "SWITCHEROO!",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180201_Jinx_1.png",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "1 giây",
+        "costText": "20 Năng lượng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Jinx chuyển hóa các đòn đánh thường bằng cách hoán đổi giữa Bằng Chíu, khẩu súng nhỏ với Xương Cá, khẩu súng phóng lựu. Các phát bắn bằng Bằng Chíu sẽ tăng Tốc độ Đánh, còn các phát bắn bằng Xương Cá sẽ gây sát thương trên diện rộng, và gia tăng tầm bắn, nhưng bù lại sẽ tiêu hao Năng Lượng cũng như tốc độ bắn giảm."
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Giật Bắn!",
+        "nameEn": "ZAP!",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180301_Jinx_2.png",
+        "tagsVi": [
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "8/7/6/5 giây",
+        "costText": "50/60/70/80 Năng lượng",
+        "wrStatsLineVi": "10/80/150/220 + 160% SMCK",
+        "descriptionVi": "Jinx sử dụng Giật Bắn, khẩu súng phóng điện, bắn một luồng sáng làm chậm, gây sát thương và làm lộ diện kẻ địch đầu tiên trúng phải."
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Lựu Đạn Ma Hỏa!",
+        "nameEn": "FLAME CHOMPERS!",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180701_Jinx_4.png",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "15/13/11/9 giây",
+        "costText": "70 Năng lượng",
+        "wrStatsLineVi": "70/140/210/280 + 100% SMPT",
+        "descriptionVi": "Jinx ném ra một hàng lựu đạn, thứ sẽ phát nổ sau 5 giây, đốt cháy những kẻ địch. Lựu Đạn Ma Hỏa sẽ táp vào các tướng địch bước lên chúng, trói chân các nạn nhân đó."
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Tên Lửa Đạn Đạo Siêu Khủng Khiếp!",
+        "nameEn": "SUPER MEGA DEATH ROCKET!",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180401_Jinx_3.png",
+        "tagsVi": [
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "50/45/40 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Jinx bắn ra một quả siêu tên lửa bay toàn bản đồ, thứ vũ khí sẽ được gia tăng sát thương gây ra dựa trên khoảng cách nó đã bay. Quả tên lửa sẽ phát nổ khi va chạm với một tướng địch, gây sát thương lên nạn nhân chính cũng như các kẻ địch xung quanh đấy dựa trên số Máu chúng đã tổn thất."
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "ARMOR",
+        "groupTitleVi": "Giáp & Giảm Sát Thương Vật Lý",
+        "items": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+          },
+          {
+            "itemId": "randuins-omen",
+            "nameVi": "Khiên Băng Randuin",
+            "nameEn": "Randuin's Omen",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          },
+          {
+            "itemId": "dead-man-s-plate",
+            "nameVi": "Giáp Liệt Sĩ",
+            "nameEn": "Dead Man's Plate",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE ATTACK SPEED",
+        "groupTitleVi": "Giảm Tốc Độ Đánh",
+        "items": [
+          {
+            "itemId": "warden-s-mail",
+            "nameVi": "Giáp Cai Ngục",
+            "nameEn": "Warden's Mail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png"
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png"
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png"
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE MOBILITY",
+        "groupTitleVi": "Giảm Cơ Động & Làm Chậm",
+        "items": [
+          {
+            "nameVi": "Kiệt Sức (Phép bổ trợ)",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif"
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rldbjjz.png"
+          },
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png"
+          },
+          {
+            "itemId": "stridebreaker",
+            "nameVi": "Chùy Phản Kích",
+            "nameEn": "Stridebreaker",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "GAIN A SHIELD",
+        "groupTitleVi": "Tạo Lá Chắn Sinh Tồn",
+        "items": [
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png"
+          },
+          {
+            "itemId": "enchant-locket",
+            "nameVi": "Dây Chuyền Iron Solari",
+            "nameEn": "Locket of the Iron Solari",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png"
+          },
+          {
+            "itemId": "enchant-gargoyle",
+            "nameVi": "Thú Tượng Thạch Giáp",
+            "nameEn": "Gargoyle Stoneplate",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sxg.png"
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "smolder",
+        "tristana",
+        "samira",
+        "sivir",
+        "soraka",
+        "sona"
+      ],
+      "evenMatchups": [
+        "nilah",
+        "jhin",
+        "ezreal",
+        "draven",
+        "xayah",
+        "lucian",
+        "kogmaw",
+        "zeri",
+        "blitzcrank",
+        "thresh",
+        "alistar",
+        "lux",
+        "morgana",
+        "braum",
+        "zyra"
+      ],
+      "synergiesLow": [
+        "swain",
+        "rakan",
+        "pyke",
+        "senna",
+        "ashe",
+        "bard",
+        "brand",
+        "yuumi"
+      ],
+      "synergiesOk": [
+        "zyra",
+        "velkoz",
+        "annie",
+        "seraphine",
+        "zilean",
+        "rell",
+        "karma",
+        "galio",
+        "poppy",
+        "shen",
+        "swain"
+      ]
+    },
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.3.",
+              "Tốc độ đánh mỗi cấp: 0.02.",
+              "SMCK mỗi cấp: 4.5 → 4."
+            ]
+          },
+          {
+            "headingVi": "(R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp!",
+            "linesVi": [
+              "Hồi chiêu: 50/45/40s → 60/50/40s.",
+              "Sát thương: 25/35/45 + 15% bonus SMCK to 250/350/450 + 150% bonus SMCK → 25/35/45 + 12% bonus SMCK to 250/350/450 + 120% bonus SMCK."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2C",
+        "dateText": "13/08/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK cơ bản: 54 → 58."
+            ]
+          },
+          {
+            "headingVi": "(P) Hưng Phấn!",
+            "linesVi": [
+              "Attack Speed: 12% → 25%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.3F",
+        "dateText": "18/12/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Tráo Hàng!",
+            "linesVi": [
+              "Fishbones (Rocket Launcher) Damage: 110% SMCK → 112% SMCK."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.2C",
+        "dateText": "14/08/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK mỗi cấp: 4 → 4.5.",
+              "Tốc độ đánh mỗi cấp: 1.7% → 2.2%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.2",
+        "dateText": "17/07/2025",
+        "changeType": "rework",
+        "sections": [
+          {
+            "headingVi": "(P) Hưng Phấn!",
+            "linesVi": [
+              "[New] When Get Excited is triggered, restore 10% of missing mana."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0A",
+        "dateText": "30/04/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK cơ bản: 58 → 54."
+            ]
+          },
+          {
+            "headingVi": "(E) Lựu Đạn Ma Hỏa!",
+            "linesVi": [
+              "Hồi chiêu: 16/14/12/10s → 15/13/11/9s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0B",
+        "dateText": "23/01/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Tráo Hàng!",
+            "linesVi": [
+              "Mana consumption for each attack of Fishbones, the Rocket Launcher: 30 → 20.",
+              "Damage of Fishbones, the Rocket Launcher: 107% → 110%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 610 → 630.",
+              "Máu mỗi cấp: 105 → 120.",
+              "Giáp mỗi cấp: 4.3 → 5.",
+              "Magic Resist per level: 0.8 → 1.4."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Jinx là một xạ thủ trong Tốc Chiến được xây dựng hoàn toàn xoay quanh khả năng scale và kết liễu bằng burst: mỗi đòn đánh thường cô tung ra đều là sát thương vật lý, được khuếch đại thêm bởi bộ kỹ năng cho phép chuyển đổi giữa súng phóng lựu tầm xa và súng máy bắn liên thanh. Cô tỏa sáng trong những trận kéo dài, dùng Get Excited! để snowball sau mỗi lần hạ gục và Super Mega Death Rocket! để xóa sổ mục tiêu máu thấp từ bên kia chiến trường. Nếu bạn muốn một hypercarry trừng phạt lối đứng tham lam và đền đáp sự kiên nhẫn trong trận đấu kéo dài hơn 20 phút, Jinx là một trong những lựa chọn tốt nhất ở vị trí xạ thủ.",
+    "strengthsVi": [
+      "Khả năng scale cuối game vô đối - một Jinx lên đủ đồ với The Collector, Runaan's Hurricane và Bloodthirster áp đảo gần như mọi xạ thủ khác trong một cuộc đua DPS thuần túy.",
+      "Get Excited! biến mỗi lần hạ gục hoặc đoạt quái lớn thành một power spike nhỏ, cho cô một đợt tăng tốc độ di chuyển, tốc độ đánh, và hoàn mana để nối tiếp sang trận chiến kế tiếp hoặc rút lui gọn gàng.",
+      "Switcheroo! mang lại sự linh hoạt thực sự trong giao tranh - Fishbones tăng tầm bắn và sát thương đơn mục tiêu để poke, trong khi Pow-Pow cộng dồn tốc độ đánh để duy trì DPS liên tục lên mục tiêu đã bị khóa chặt.",
+      "Super Mega Death Rocket! là một chiêu cuối có thể xoay chuyển cả trận đấu: sát thương vật lý gắn với lượng máu đã mất của mục tiêu nghĩa là nó có thể kết liễu kẻ địch đang chạy trốn ở gần như bất cứ đâu trên bản đồ."
+    ],
+    "weaknessesVi": [
+      "Không có dash, blink, hay bất kỳ công cụ thoát thân chuyên dụng nào trong bộ kỹ năng - sống chết của cô hoàn toàn phụ thuộc vào Flash và khả năng peel của đồng đội.",
+      "Cực kỳ mong manh khi đi đường: bất kỳ tướng bắt nạt nào có thể ép trao đổi kéo dài hoặc dive cô trước cấp 5 đều trừng phạt nặng nề sự thiếu cơ động của cô.",
+      "Flame Chompers! có đường bay ném lộ rõ, nên đối thủ tỉnh táo có thể đơn giản đi vòng qua quả lựu đạn và vô hiệu hóa công cụ khống chế thực sự duy nhất của cô.",
+      "Sát thương chỉ ở mức tầm thường cho đến khi lên xong trang bị thứ hai, vì cô cần duy trì hiệu ứng cộng dồn tốc độ đánh của Pow-Pow đủ lâu để thực sự phát huy tác dụng."
+    ],
+    "combosVi": [
+      "Zap! vào đánh thường, rồi Flame Chompers! - làm chậm mục tiêu bằng Zap!, xả đánh thường trong lúc họ bị chậm, rồi ném Chompers ra phía sau họ để trói nếu họ cố thoát thân.",
+      "Flame Chompers! vào Zap!, rồi đánh thường - trói mục tiêu đang đứng lấn sâu trước, tiếp theo dùng Zap! để làm chậm thêm và có tầm nhìn, rồi kết liễu an toàn từ xa.",
+      "Switcheroo! sang Fishbones rồi vào Super Mega Death Rocket! - chuyển sang súng phóng lựu trước khi tung chiêu cuối để giữ trọn tầm poke và sát thương trong lúc tên lửa đang bay.",
+      "Truy đuổi bằng Get Excited! sau khi hạ gục - ngay khi vừa đoạt được mạng hoặc mục tiêu, hãy dùng tốc độ di chuyển và tốc độ đánh miễn phí đó để tái định vị sang mục tiêu tiếp theo thay vì rút lui."
+    ],
+    "skillOrderNoteVi": "W > Q > E (nâng tối đa Zap! trước vì làm chậm là công cụ phòng thủ thực sự duy nhất trong bộ chiêu không có cơ động; nâng Super Mega Death Rocket! mỗi khi có thể)",
+    "earlyGameVi": [
+      "Giai đoạn đi đường của Jinx là về sự kiên nhẫn, không phải sự hung hãn - vì hoàn toàn không có công cụ thoát thân, mọi pha trao đổi bạn tham gia đều cần phải là pha bạn đã nắm chắc phần thắng. Cứ dùng Pow-Pow để có sát thương ổn định khi last-hit, và chỉ Switcheroo! sang Fishbones khi tầm bắn thêm cho phép bạn poke hoặc tranh chấp sóng lính an toàn từ ngoài tầm đe dọa của đối thủ. Tránh dấn thân vào các pha trao đổi toàn diện trước cấp 5, vì tiềm năng all-in của bạn còn yếu cho đến khi có Super Mega Death Rocket! - hãy chơi vì farm và rỉa máu bằng Zap!, đồng thời dựa vào hỗ trợ để peel các mối đe dọa dive. Khi đã có hai trang bị, thường là The Collector cộng món tốc độ đánh đầu tiên, hãy bắt đầu tìm kiếm các pha đụng độ nhỏ: đường cong sát thương của bạn sẽ tăng vọt từ đó."
+    ],
+    "midLateGameVi": [
+      "Từ giữa game trở đi, Jinx muốn là nguồn sát thương chính của đội trong khi đứng càng xa pha giao tranh càng tốt - bám tầm xa tối đa với Fishbones để có tiềm năng pick, và chỉ chuyển sang Pow-Pow khi mục tiêu đã bị khóa chặt và trận đánh chắc chắn xảy ra. Giữ Flame Chompers! để zone những kẻ dive từ flank hoặc trói bất kỳ ai áp sát bạn, và dành Zap! để làm chậm mục tiêu ưu tiên hoặc tự cứu mình nếu bị bắt bài. Super Mega Death Rocket! là công cụ định đoạt trận đấu của bạn - bắn nó để mở màn lên một mục tiêu backline đang tách đàn trước khi hai đội chạm trán, hoặc giữ lại để kết liễu một kẻ địch máu thấp ở bất cứ đâu trên bản đồ nhờ sát thương vật lý dựa trên máu đã mất. Vì hoàn toàn không có độ cơ động, việc nép sau hàng tiền của đội và đặt bẫy trước khi engage quan trọng với bạn hơn hầu hết xạ thủ khác."
+    ],
+    "proTipsVi": [
+      "Chọn vũ khí trước khi giao tranh bắt đầu, không phải giữa chừng - việc chuyển đổi bằng Switcheroo! tốn thời gian tấn công mà bạn không lấy lại được, nên hãy chọn Fishbones hoặc Pow-Pow dựa trên pha engage bạn dự đoán sẽ xảy ra, chứ không phải pha đang diễn ra.",
+      "Đặt sẵn Flame Chompers! ở các điểm hẹp, lối vào sông, hoặc bụi cỏ trước khi giao tranh nhỏ nổ ra thay vì ném theo phản xạ - một cái bẫy khiến địch vô tình dính phải có giá trị hơn nhiều so với một cú ném hoảng loạn.",
+      "Dành Super Mega Death Rocket! để kết liễu, không phải để mở màn - nó phát huy hiệu quả hơn nhiều khi kết liễu một mục tiêu đã dính sát thương so với việc mở màn lên ai đó đầy máu, vì thành phần sát thương vật lý scale theo lượng máu đã mất."
+    ]
+  }
+}

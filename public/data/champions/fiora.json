@@ -1,0 +1,697 @@
+{
+  "championId": "fiora",
+  "patch": "7.0c",
+  "fetchedAt": "2026-12-30T16:03:11.528Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/9-fiora.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/fiora/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Baron",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+      },
+      {
+        "spellId": "barrier",
+        "nameVi": "Lá Chắn",
+        "nameEn": "Barrier",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_05.png"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "long-sword",
+        "nameVi": "Kiếm Dài",
+        "nameEn": "Long Sword",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png"
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "trinity-force",
+        "nameVi": "Tam Hợp Kiếm",
+        "nameEn": "Trinity Force",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "hullbreaker",
+        "nameVi": "Búa Tiến Công",
+        "nameEn": "Hullbreaker",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjz.png"
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "boots-mercury-treads",
+        "nameVi": "Giày Thủy Ngân",
+        "nameEn": "Mercury's Treads",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png"
+      },
+      {
+        "nameVi": "Giày Thép Gai T3",
+        "nameEn": "Armored Advance",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
+        "tierTag": "T3"
+      },
+      {
+        "nameVi": "Giày Thủy Ngân T3",
+        "nameEn": "Chainlaced Crushers",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "trinity-force",
+        "nameVi": "Tam Hợp Kiếm",
+        "nameEn": "Trinity Force",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+      },
+      {
+        "itemId": "hullbreaker",
+        "nameVi": "Búa Tiến Công",
+        "nameEn": "Hullbreaker",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjz.png"
+      },
+      {
+        "itemId": "deaths-dance",
+        "nameVi": "Vũ Điệu Tử Thần",
+        "nameEn": "Death's Dance",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png"
+      },
+      {
+        "itemId": "steraks-gage",
+        "nameVi": "Móng Vuốt Sterak",
+        "nameEn": "Sterak's Gage",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png"
+      },
+      {
+        "itemId": "amaranths-twinguard",
+        "nameVi": "Giáp Bảo Hộ Bình Minh",
+        "nameEn": "Amaranth's Twinguard",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png"
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "conqueror",
+        "nameVi": "Chinh Phục",
+        "nameEn": "Conqueror",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Conqueror.png",
+        "slotKind": "keystone"
+      },
+      {
+        "runeId": "demolish",
+        "nameVi": "Tàn Phá Hủy Diệt",
+        "nameEn": "Demolish",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Demolish.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "runeId": "second-wind",
+        "nameVi": "Ngọn Gió Thứ Hai",
+        "nameEn": "Second Wind",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Regeneration.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "runeId": "overgrowth",
+        "nameVi": "Lan Tràn",
+        "nameEn": "Overgrowth",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định"
+      },
+      {
+        "runeId": "sudden-impact",
+        "nameVi": "Tác Động Bất Chợt",
+        "nameEn": "Sudden Impact",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_SuddenImpact.png",
+        "slotKind": "secondary",
+        "treeVi": "Áp Đảo"
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 2,
+      "utility": 2,
+      "difficulty": 3
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Vũ Điệu Kiếm Sư",
+        "nameEn": "DUELIST'S DANCE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320001_fiora_Passive.png",
+        "tagsVi": [
+          "Sát thương chuẩn"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "4% + 0.055% SMCK cộng thêm · +5 Per Level",
+        "descriptionVi": "Fiora vạch ra một Điểm Yếu trên Tướng này. Nếu tấn công trúng Điểm Yếu, cô được Hồi Máu và nhận thêm Tốc Độ Di Chuyển."
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Lao Tới",
+        "nameEn": "LUNGE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320201_Fiora_Q.png",
+        "tagsVi": [
+          "Sát thương vật lý",
+          "Cơ động"
+        ],
+        "cooldownText": "12/10/8/6 giây",
+        "costText": "20/25/30/35 Năng lượng",
+        "wrStatsLineVi": "75/85/95/100 + 110/115/120/125% SMCK cộng thêm",
+        "descriptionVi": "Fiora lao tới trước và chém một kẻ địch gần kề, gây sát thương vật lí và các hiệu ứng trên đòn đánh."
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Phản Đòn",
+        "nameEn": "RIPOSTE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320301_Fiora_W.png",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "18/16/14/12 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "120/170/220/270 + 100% SMPT",
+        "descriptionVi": "Fiora chặn lại toàn bộ sát thương và các hiệu ứng khống chế nhận vào trong một khoảng thời gian ngắn, rồi đâm về một hướng. Cú đâm này sẽ làm chậm tướng địch đầu tiên trúng chiêu, hoặc làm choáng chúng nếu như Fiora đã chặn được một hiệu ứng khống chế cứng bằng kĩ năng này."
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Nhất Kiếm Nhị Dụng",
+        "nameEn": "BLADEWORK",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320401_Fiora_E.png",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "11/9/7/5 giây",
+        "costText": "30/35/40/45 Năng lượng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Fiora được tăng tốc độ đánh cho hai đòn tiếp theo. Đòn đánh đầu tiên sẽ làm chậm mục tiêu, còn đòn đánh thứ hai sẽ gây chí mạng."
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Đại Thử Thách",
+        "nameEn": "GRAND CHALLENGE",
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320501_Fiora_R.png",
+        "tagsVi": [
+          "Cường hóa",
+          "Sát thương chuẩn"
+        ],
+        "cooldownText": "70/60/50 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "80/110/140 + 60% SMCK cộng thêm",
+        "descriptionVi": "Fiora vạch ra cả bốn Điểm Yếu trên một tướng địch và nhận thêm Tốc Độ Di Chuyển khi ở gần chúng. Nếu Fiora phá vỡ cả bốn điểm yếu hoặc nếu kẻ địch bị hạ gục sau khi Fiora tấn công ít nhất một điểm yếu, Fiora và đồng minh trong khu vực sẽ được hồi máu trong vòng vài giây."
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "ARMOR",
+        "groupTitleVi": "Giáp & Giảm Sát Thương Vật Lý",
+        "items": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+          },
+          {
+            "itemId": "randuins-omen",
+            "nameVi": "Khiên Băng Randuin",
+            "nameEn": "Randuin's Omen",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          },
+          {
+            "itemId": "dead-man-s-plate",
+            "nameVi": "Giáp Liệt Sĩ",
+            "nameEn": "Dead Man's Plate",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE ATTACK SPEED",
+        "groupTitleVi": "Giảm Tốc Độ Đánh",
+        "items": [
+          {
+            "itemId": "warden-s-mail",
+            "nameVi": "Giáp Cai Ngục",
+            "nameEn": "Warden's Mail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png"
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png"
+          },
+          {
+            "itemId": "bramble-vest",
+            "nameVi": "Áo Choàng Gai",
+            "nameEn": "Bramble Vest",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png"
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png"
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png"
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png"
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "items": [
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE MOBILITY",
+        "groupTitleVi": "Giảm Cơ Động & Làm Chậm",
+        "items": [
+          {
+            "nameVi": "Kiệt Sức (Phép bổ trợ)",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif"
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rldbjjz.png"
+          },
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bmhs.png"
+          },
+          {
+            "itemId": "stridebreaker",
+            "nameVi": "Chùy Phản Kích",
+            "nameEn": "Stridebreaker",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png"
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "GAIN A SHIELD",
+        "groupTitleVi": "Tạo Lá Chắn Sinh Tồn",
+        "items": [
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png"
+          },
+          {
+            "itemId": "enchant-locket",
+            "nameVi": "Dây Chuyền Iron Solari",
+            "nameEn": "Locket of the Iron Solari",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png"
+          },
+          {
+            "itemId": "enchant-gargoyle",
+            "nameVi": "Thú Tượng Thạch Giáp",
+            "nameEn": "Gargoyle Stoneplate",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sxg.png"
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "sion",
+        "ornn",
+        "chogath",
+        "akali",
+        "yasuo",
+        "yone",
+        "ksante",
+        "gwen",
+        "irelia",
+        "jax",
+        "mordekaiser"
+      ],
+      "evenMatchups": [
+        "maokai",
+        "urgot",
+        "darius",
+        "karma",
+        "nasus",
+        "rengar",
+        "shen",
+        "riven",
+        "graves",
+        "tryndamere",
+        "ambessa"
+      ],
+      "synergiesLow": [
+        "reksai",
+        "khazix",
+        "corki",
+        "rell"
+      ],
+      "synergiesOk": [
+        "leona",
+        "hecarim",
+        "fiddlesticks",
+        "karma",
+        "xinzhao",
+        "irelia",
+        "volibear",
+        "aurelionsol",
+        "ekko",
+        "lux",
+        "poppy",
+        "twitch"
+      ]
+    },
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.69.",
+              "Tốc độ đánh cơ bản: 0.69.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.16.",
+              "Tốc độ đánh mỗi cấp: 0.026.",
+              "Máu cơ bản: 650 → 630.",
+              "Giáp cơ bản: 46 → 42.",
+              "Giáp mỗi cấp: 4.3 → 4.8.",
+              "Máu mỗi cấp: 120 → 130."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2D",
+        "dateText": "27/08/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Vũ Điệu Kiếm Sư",
+            "linesVi": [
+              "Sát thương: 3.5% + 0.05% Bonus SMCK → 4% + 0.055% Bonus SMCK."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1",
+        "dateText": "09/04/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(P) Vũ Điệu Kiếm Sư",
+            "linesVi": [
+              "True Damage of the target’s Máu tối đa: 4% + ( 6% per 100 bonus SMCK) → 3.5% + (5% per 100 bonus SMCK)."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1D",
+        "dateText": "12/06/2025",
+        "changeType": "rework",
+        "sections": [
+          {
+            "headingVi": "(P) Vũ Điệu Kiếm Sư",
+            "linesVi": [
+              "[Adjustment] Reveals and marks Vitals on nearby enemy champions for: 1.75s → 2s.",
+              "[New] The duration of Vitals mark will reduce with Grand Challenge level up."
+            ]
+          },
+          {
+            "headingVi": "(Q) Lao Tới",
+            "linesVi": [
+              "[New] Speed of Lunge will be impacted by Tốc độ di chuyển.",
+              "[New] May select a neutral or enemy temporary target, with lowest priority, including wards, traps and fruits etc.",
+              "[Adjustment] Search range of Vitals is increased.",
+              "[Adjustment] Basic damage: 85/95/105/115 → 75/85/95/100."
+            ]
+          },
+          {
+            "headingVi": "(R) Đại Thử Thách",
+            "linesVi": [
+              "[Removed] Cancel the 0.5s waiting for marking Vitals.",
+              "[New] Passive: 0.25/0.5/0.75s reduced for marking Vitals.",
+              "[Fixed] Ult no longer stacks Runes."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 610 → 650.",
+              "Máu mỗi cấp: 115 → 120.",
+              "Giáp cơ bản: 40 → 46.",
+              "Magic Resist per level: 1.6 → 2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.1D",
+        "dateText": "27/06/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Vũ Điệu Kiếm Sư",
+            "linesVi": [
+              "Damage dealt by hitting Vitals: 3.5% (+ 5.5% per 100 bonus physical attack) target’s Máu tối đa → 4% (+ 6% per 100 bonus physical attack) target’s Máu tối đa."
+            ]
+          },
+          {
+            "headingVi": "(Q) Lao Tới",
+            "linesVi": [
+              "Sát thương: 85/95/100/115 + 100/105/110/115% bonus SMCK → 85/95/100/115 + 110/115/120/125% bonus SMCK."
+            ]
+          },
+          {
+            "headingVi": "(E) Nhất Kiếm Nhị Dụng",
+            "linesVi": [
+              "Mana consumption: 40/45/50/55 → 30/35/40/45."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.1",
+        "dateText": "10/04/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(W) Phản Đòn",
+            "linesVi": [
+              "Riposte can now be cast during Fiora's dash in Lunge."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4A",
+        "dateText": "09/11/2023",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Vũ Điệu Kiếm Sư",
+            "linesVi": [
+              "Damage in the direction of a Vital: Máu tối đa of target 3% → Máu tối đa of target 3.5%."
+            ]
+          },
+          {
+            "headingVi": "(R) Đại Thử Thách",
+            "linesVi": [
+              "Damage of triggering all 4 Vitals: Máu tối đa of target 12% → Máu tối đa of target 14%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Fiora, Đại Kiếm Sĩ (the Grand Duelist), là một Đấu Sĩ (Fighter) chuyên đấu tay đôi (duelist) trong Wild Rift, được xây dựng để thắng các trận đấu đơn lẻ hơn là các pha hỗn chiến nhóm. Sát thương của cô kết hợp giữa việc cộng dồn vật lý từ đòn đánh thường tăng cường của Bladework với sát thương thực (true damage) theo phần trăm máu tối đa từ việc phá vỡ Vitals của địch, nên cô đe dọa cả tướng máu giấy lẫn tank đã lên nhiều giáp như nhau. Cô là một tướng dựa vào đà (momentum), phát triển mạnh nhờ những cú lướt và đỡ đòn (parry) liên tục, tưởng thưởng cho người chơi biết đọc tình huống 1v1 thay vì dựa vào các công cụ point-and-click.",
+    "strengthsVi": [
+      "Phá vỡ một Vital gây sát thương thực dựa trên máu tối đa của mục tiêu và cấp một đợt tốc chạy tăng vọt rồi giảm dần, nên Fiora luôn duy trì mối đe dọa với cả những tank lên nhiều giáp và juggernaut vốn có thể xem nhẹ các Đấu Sĩ khác.",
+      "Riposte có thể nuốt trọn cả một pha engage: 0,75 giây miễn nhiễm sát thương và khống chế biến một trận đấu bất lợi thành trận đấu thắng lợi, và nếu thứ cô chặn được là một hiệu ứng khóa chân (root), đòn phản công của cô sẽ gây choáng thay vì chỉ làm chậm.",
+      "Trúng Lunge sẽ hoàn lại một nửa thời gian hồi chiêu, nên một pha đọc tình huống chuẩn xác cho phép cô nối tiếp các cú lướt để bám riết mục tiêu hoặc thoát khỏi một trận đấu đang thua.",
+      "Kích nổ một Vital hồi máu cho cô cộng thêm vào sát thương thực, mang lại cho Fiora khả năng sustain thực sự trong các pha đổi máu kéo dài mà không cần trợ giúp từ bên ngoài."
+    ],
+    "weaknessesVi": [
+      "Riposte chỉ chặn được một lần: những tướng quấy rối tầm xa và kiting như Vayne có thể dụ nó ra từ xa rồi trừng phạt thời gian hồi chiêu dài sau đó.",
+      "Khống chế đảm bảo trúng, kiểu point-and-click (choáng của Renekton là ví dụ điển hình) bỏ qua trò đoán tình huống mà Riposte phụ thuộc vào và cứ thế trúng đích.",
+      "Mọi điểm sát thương của cô đều cần tầm cận chiến, nên cô có thể bị zoning (ép ra xa) khỏi một pha giao tranh trước khi Duelist's Dance kịp đánh dấu một Vital nào.",
+      "Một cú Lunge trượt hoặc dùng Riposte quá sớm khiến cô không còn công cụ phòng thủ nào trong vài giây, điều mà các pha dive phối hợp sẽ trừng phạt nặng nề."
+    ],
+    "combosVi": [
+      "Q rồi đánh thường, sau đó E rồi thêm hai đòn đánh thường nữa - Lunge thu hẹp khoảng cách (và hoàn thời gian hồi chiêu nếu trúng), một đòn đánh thường duy trì đồng hồ Vital đang chạy, và buff tốc độ đánh của Bladework biến hai đòn tiếp theo thành một đòn làm chậm rồi một đòn chí mạng đảm bảo trúng.",
+      "W như một đòn mở màn, không chỉ là đòn đáp trả - lướt vào bằng Riposte trước tiên sẽ chặn bất kỳ chiêu thức hay đòn đánh nào trúng trong khoảnh khắc đó, rồi làm chậm (hoặc gây choáng, nếu nó chặn được một root) kẻ địch đầu tiên bị đòn phản công của cô chạm phải, tất cả trước khi cô tiêu tốn Q hay E.",
+      "R lên một mục tiêu, rồi truy đuổi các Vital bằng Q và đòn đánh thường - Grand Challenge đánh dấu cả bốn Vital cùng lúc, và Lunge tự động nhắm tới bất kỳ Vital nào nó có thể phá vỡ; phá hết cả bốn sẽ cộng thêm một đợt sát thương thực bằng 14% máu tối đa của mục tiêu, cộng thêm vùng hồi máu cho bạn và đồng minh gần đó.",
+      "Q được hoàn hồi chiêu rồi tiếp một Q thứ hai - vì một cú Lunge trúng đích hoàn lại một nửa thời gian hồi chiêu, hãy tận dụng lượt reset đó để kết liễu mục tiêu đang chạy trốn hoặc lướt tới nơi an toàn quanh vật cản."
+    ],
+    "skillOrderNoteVi": "Q > E > W (nâng R mỗi khi có thể)",
+    "earlyGameVi": [
+      "Ở đường, Fiora muốn giao tranh theo cách của riêng mình: đổi máu khi Duelist's Dance đã có Vital sẵn sàng, dùng Lunge để lướt vào (tự hoàn hồi chiêu nếu trúng) trước khi tiếp bằng đòn đánh thường để kích nổ lấy sát thương thực và hồi máu. Giữ Riposte cho chiêu thức thực sự hoặc pha all-in của đối thủ thay vì dùng bừa cho một pha poke ngẫu nhiên - nó có giá trị nhất khi đáp trả khống chế cứng, không phải sát thương tỉa. Đẩy và đóng băng đường lính quanh các khoảng thời gian đổi máu của riêng cô, và tìm kiếm một trận đấu thực sự khi cô có W ở cấp 2 và lại một lần nữa ở cấp 5 khi Grand Challenge có sẵn. Trang bị Trinity Force hồi thành đầu tiên (hoặc Blade of the Ruined King khi gặp đường có nhiều tank hơn) thường là điểm mà các pha đổi máu của cô bắt đầu snowball."
+    ],
+    "midLateGameVi": [
+      "Qua khỏi giai đoạn đi đường, Fiora là một flanker, không phải một chiến binh tuyến đầu - cô muốn tiếp cận một mục tiêu bị cô lập qua đường biên hoặc bụi cỏ sông thay vì đi thẳng vào giữa một trận 5v5. Riposte nên được giữ lại để hóa giải chiêu bảo kê hoặc khống chế đầu tiên nhắm vào cô, để cô thực sự có thể tiếp cận mục tiêu và kết thúc trận đấu tay đôi; khi đã tới nơi, Grand Challenge lên mối đe dọa lớn nhất mà cô có thể tiếp cận an toàn sẽ đảm bảo có Vital để phá, cộng dồn sát thương thực trong khi hồi máu cho đồng minh gần đó. Vì chiêu cuối đó hồi máu cho cả đội lẫn bản thân cô, dùng nó gần một pha đụng độ đang diễn ra thường tốt hơn là đuổi theo một pha pick cô lập quá xa trận đánh. Thứ tự ưu tiên mục tiêu vẫn đơn giản: bất kỳ ai cô có thể đơn độc hạ nhanh nhất, hoặc bất kỳ ai là mối đe dọa đáng sợ nhất nếu cô có thể tiếp cận an toàn."
+    ],
+    "proTipsVi": [
+      "Chỉ dấn thân vào một trận đấu khi Duelist's Dance thực sự đã đánh dấu một Vital - đấu tay đôi mà không có nó sẵn sàng sẽ vứt bỏ một phần lớn sát thương, khả năng sustain và độ cơ động của cô.",
+      "Coi Riposte như một nguồn lực dành cho khống chế cứng, không phải để đổi sát thương - dùng nó quá sớm trước một tướng như Jax hay Renekton thường có nghĩa là phải hứng trọn combo thực sự của họ mà không còn gì để đáp trả.",
+      "Chọn mục tiêu chiêu cuối mà bạn thực sự có thể bám sát trong trọn vẹn 8 giây và phá được cả bốn Vital - dùng Grand Challenge vội vàng lên sai mục tiêu sẽ lãng phí cả đòn sát thương thực lẫn khả năng hồi máu cho đội."
+    ]
+  }
+}
