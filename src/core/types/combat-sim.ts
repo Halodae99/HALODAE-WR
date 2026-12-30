@@ -43,6 +43,11 @@ export interface CombatantStatSheet {
   activeEffects: string[];
   baseSkillCooldownSec: number;
   ultCooldownSec: number;
+  /** Chỉ số bổ sung từ bảng thông số thật Wiki WR Lv 1–15 (Spec 009) */
+  attackRange?: number;
+  moveSpeed?: number;
+  hpRegenPerSec?: number;
+  critDamageMult?: number;
 }
 
 export interface CombatEventLogEntry {
@@ -78,6 +83,55 @@ export interface CombatantSimReport {
   triggeredEffectsVi: string[];
 }
 
+export interface CombatUnitFrame {
+  team: 'ally' | 'enemy';
+  slotIndex: number;
+  championId: string;
+  nameVi: string;
+  level: number;
+  x: number;
+  y: number;
+  hp: number;
+  maxHp: number;
+  shield: number;
+  alive: boolean;
+  stasis: boolean;
+  reviving: boolean;
+  cc: boolean;
+  gw: boolean;
+  ignite: boolean;
+  exhaust: boolean;
+  facingRight: boolean;
+}
+
+export interface CombatActionFrame {
+  kind: 'auto' | 'skill' | 'ult' | 'shield' | 'heal';
+  damageType?: 'physical' | 'magic' | 'true';
+  fromTeam: 'ally' | 'enemy';
+  fromSlot: number;
+  toTeam: 'ally' | 'enemy';
+  toSlot: number;
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+}
+
+export interface CombatDamagePopup {
+  x: number;
+  y: number;
+  amount: number;
+  kind: 'physical' | 'magic' | 'true' | 'heal' | 'shield';
+  isUlt?: boolean;
+}
+
+export interface CombatTickFrame {
+  timeSec: number;
+  units: CombatUnitFrame[];
+  actions: CombatActionFrame[];
+  popups: CombatDamagePopup[];
+}
+
 export interface CombatSimulationResult {
   mode: '1v1' | '5v5';
   scenarioId: TacticalScenarioId;
@@ -97,6 +151,8 @@ export interface CombatSimulationResult {
   combatants: CombatantSimReport[];
   events: CombatEventLogEntry[];
   partialRosterNoteVi: string | null;
+  /** Khung hình 2D từng nhịp 0.25s cho Sân Đấu Giả Lập 2D (Spec 009) */
+  frames?: CombatTickFrame[];
 }
 
 export interface AutoTestScenarioRanking {
@@ -113,6 +169,7 @@ export interface AutoTestScenarioRanking {
   deltaDamageDealt: number;
   deltaDamageTaken: number;
   summaryVi: string;
+  counterReasonVi?: string;
   simulation: CombatSimulationResult;
 }
 
@@ -121,6 +178,7 @@ export interface AutoTestMatrixResult {
   baseline: CombatSimulationResult;
   rankings: AutoTestScenarioRanking[];
   bestRecommendationVi: string;
+  enemyContextSummaryVi?: string;
   elapsedMs: number;
 }
 

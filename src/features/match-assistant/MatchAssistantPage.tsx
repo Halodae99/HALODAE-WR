@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { ChampionRole, LaneId, ThreatTag } from '../../core/types/index.ts';
 import type { LiveMatchState, ScannedPlayerStats } from '../../core/types/tactics.ts';
+import type { AutoTestMatrixResult } from '../../core/types/combat-sim.ts';
 import { isChampionTaken, recommendDraftPicks } from '../../core/draft-engine/index.ts';
 import { recommendInGameCounters } from '../../core/counter-engine/index.ts';
 import { evaluateStaticMatchScorecard } from '../../core/static-scorer/index.ts';
@@ -85,6 +86,7 @@ export const MatchAssistantPage: React.FC = () => {
   const [scannedEnemyItemNames, setScannedEnemyItemNames] = useState<string[]>([]);
   const [liveState, setLiveState] = useState<LiveMatchState | null>(null);
   const [liveStateFromScan, setLiveStateFromScan] = useState(false);
+  const [latestAutoMatrix, setLatestAutoMatrix] = useState<AutoTestMatrixResult | null>(null);
   const [itemQuery, setItemQuery] = useState('');
 
   const draftResult = useMemo(() => {
@@ -158,6 +160,7 @@ export const MatchAssistantPage: React.FC = () => {
     setScannedEnemyItemNames(scannedNames);
     setSelectedThreats([]);
     setDismissedAutoThreats([]);
+    setLatestAutoMatrix(null);
 
     if (result.liveState) {
       setLiveState(result.liveState);
@@ -471,7 +474,7 @@ export const MatchAssistantPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Khung Quét Ảnh Không AI (iPad / PC) + Bảng Chấm Điểm Tĩnh 5 Trục */}
+      {/* Khung Quét Ảnh Tự Động (iPad / PC) + Bảng Chấm Điểm Tĩnh 5 Trục */}
       <ScreenshotScannerPanel
         onScanApplied={handleScanApplied}
         onSlotManualCorrected={handleSlotManualCorrected}
@@ -489,11 +492,12 @@ export const MatchAssistantPage: React.FC = () => {
         />
       )}
 
-      {/* Hiện Trạng Trận Đấu & Giả Lập Giao Tranh Kiểu Bot TFT (0% AI) */}
+      {/* Hiện Trạng Trận Đấu & Sân Đấu Giả Lập Giao Tranh 2D */}
       {effectiveLiveState && (
         <TacticalSimulatorPanel
           liveState={effectiveLiveState}
           isFromScan={liveStateFromScan}
+          onAutoMatrixChange={setLatestAutoMatrix}
         />
       )}
 
@@ -867,18 +871,21 @@ export const MatchAssistantPage: React.FC = () => {
                 >
                   {activeChampion ? 'Đổi tướng khác' : 'Chọn đúng tên tướng'}
                 </button>
-                {(activeChampion || selectedRole) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveMatchChampionId(null);
-                      setSelectedRole(null);
-                    }}
-                    className="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:text-white"
-                  >
-                    Xem đủ mọi hệ
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveMatchChampionId(null);
+                    setSelectedRole(null);
+                  }}
+                  aria-pressed={!activeChampion && !selectedRole}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
+                    !activeChampion && !selectedRole
+                      ? 'border-teal-400 bg-teal-400/20 text-teal-100 shadow-sm'
+                      : 'border-slate-700 bg-slate-900/70 text-slate-300 hover:border-teal-400/50 hover:text-white'
+                  }`}
+                >
+                  Xem đủ mọi hệ
+                </button>
               </div>
             </div>
 
@@ -1062,147 +1069,213 @@ export const MatchAssistantPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Bước 3: Kết quả Đồ Counter & Mẹo Xử Lý */}
+          {/* Bước 3: Kết quả Đồ Counter & Mẹo Xử Lý (Đồng bộ thống nhất với Quét Tự Động 2D — R11) */}
           <div className="rounded-2xl border border-teal-500/30 bg-[#0d1627] p-4">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              3. Đồ Khắc Chế Ưu Tiên & Cách Xử Lý Ngay Trong Trận
+              3. Đồ Khắc Chế Ưu Tiên &amp; Cách Xử Lý Ngay Trong Trận
             </h2>
 
-            {counterResult.resolvedThreats.length === 0 ? (
-              <p className="mt-3 rounded-xl border border-dashed border-slate-700 py-6 text-center text-xs text-slate-400">
-                Hãy chạm ít nhất 1 lối đánh hoặc 1 món đồ địch ở trên để nhận gợi ý trang bị khắc chế ngay tức thì.
-              </p>
-            ) : (
-              <div className="mt-3 space-y-4">
-                {/* Mẹo xử lý giao tranh */}
-                {counterResult.tacticalTipsVi.length > 0 && (
-                  <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
-                    <div className="text-xs font-bold text-amber-200">
-                      Mẹo xử lý nhanh khi biến về & vào giao tranh:
-                    </div>
-                    <ul className="mt-1.5 space-y-1 text-xs text-amber-100/90">
-                      {counterResult.tacticalTipsVi.map((tip, i) => (
-                        <li key={i}>• {tip}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+            {(() => {
+              const simTopItemRank =
+                latestAutoMatrix?.rankings.find((r) => Boolean(r.extraItemId)) ?? null;
+              const simTopItem = simTopItemRank?.extraItemId
+                ? itemMap.get(simTopItemRank.extraItemId) ?? null
+                : null;
+              const simItemId = simTopItem?.id ?? null;
 
-                {/* Phù phép giày khuyến nghị */}
-                {counterResult.recommendedEnchants.length > 0 && (
-                  <div>
-                    <div className="mb-1.5 text-xs font-bold uppercase tracking-wider text-purple-300">
-                      Phù phép giày khuyến nghị
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {counterResult.recommendedEnchants.slice(0, 2).map((enc) => (
-                        <div
-                          key={enc.item.id}
-                          className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-3"
-                        >
-                          <div className="flex items-center justify-between text-xs font-bold text-purple-200">
-                            <span>{enc.item.nameVi}</span>
-                            <span>{enc.item.cost} vàng</span>
+              if (counterResult.resolvedThreats.length === 0 && !simTopItem) {
+                return (
+                  <p className="mt-3 rounded-xl border border-dashed border-slate-700 py-6 text-center text-xs text-slate-400">
+                    Hãy chạm ít nhất 1 lối đánh hoặc 1 món đồ địch ở trên (hoặc bấm Chạy Quét Tự Động ở Sân Đấu 2D) để nhận gợi ý trang bị khắc chế ngay tức thì.
+                  </p>
+                );
+              }
+
+              return (
+                <div className="mt-3 space-y-4">
+                  {/* Đồng bộ Phương án #1 đã kiểm chứng trực tiếp từ Quét Tự Động 2D */}
+                  {simTopItemRank && simTopItem && (
+                    <div className="rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-teal-500/10 p-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                          <Sparkles className="h-4 w-4 text-amber-300" />
+                          <span>
+                            ★ Khuyên mua #1 — Đã kiểm chứng bằng Giả Lập 2D
+                            {simTopItemRank.flippedToWin ? ' (LẬT KÈO THẮNG)' : ''}
+                          </span>
+                        </span>
+                        <span className="rounded-md bg-amber-400/20 px-2 py-0.5 text-[11px] font-extrabold text-amber-200">
+                          {simTopItem.cost}g
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-start gap-3">
+                        {simTopItem.iconUrl && (
+                          <img
+                            src={simTopItem.iconUrl}
+                            alt={simTopItem.nameVi}
+                            className="h-12 w-12 shrink-0 rounded-xl border border-amber-400/60 object-cover shadow-md"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="text-sm font-extrabold text-white">
+                            {simTopItem.nameVi}
                           </div>
-                          <p className="mt-1 text-xs text-slate-300">{enc.reasonVi}</p>
+                          <div className="text-[11px] font-semibold text-teal-300">
+                            {simTopItem.statsSummaryVi}
+                          </div>
+                          <p className="text-xs font-bold text-amber-100">
+                            Kết quả mô phỏng 2D: {simTopItemRank.summaryVi}
+                          </p>
+                          {simTopItemRank.counterReasonVi && (
+                            <p className="text-xs text-slate-200">
+                              ↳ {simTopItemRank.counterReasonVi}
+                            </p>
+                          )}
                         </div>
-                      ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {/* Trang bị khắc chế ưu tiên (có phân nhóm nếu chưa chọn tướng - C4) */}
-                {counterResult.groupedByClass ? (
-                  <div className="space-y-3">
-                    {(['physical', 'magic', 'tank', 'support'] as const).map((cls) => {
-                      const list = counterResult.groupedByClass?.[cls] ?? [];
-                      if (list.length === 0) return null;
-                      return (
-                        <div key={cls}>
-                          <div className="mb-1.5 text-xs font-bold text-teal-300">
-                            Dành cho: {ITEM_CLASS_VI[cls]}
+                  {/* Mẹo xử lý giao tranh */}
+                  {counterResult.tacticalTipsVi.length > 0 && (
+                    <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
+                      <div className="text-xs font-bold text-amber-200">
+                        Mẹo xử lý nhanh khi biến về &amp; vào giao tranh:
+                      </div>
+                      <ul className="mt-1.5 space-y-1 text-xs text-amber-100/90">
+                        {counterResult.tacticalTipsVi.map((tip, i) => (
+                          <li key={i}>• {tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Phù phép giày khuyến nghị */}
+                  {counterResult.recommendedEnchants.length > 0 && (
+                    <div>
+                      <div className="mb-1.5 text-xs font-bold uppercase tracking-wider text-purple-300">
+                        Phù phép giày khuyến nghị
+                      </div>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {counterResult.recommendedEnchants.slice(0, 2).map((enc) => (
+                          <div
+                            key={enc.item.id}
+                            className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-3"
+                          >
+                            <div className="flex items-center justify-between text-xs font-bold text-purple-200">
+                              <span>{enc.item.nameVi}</span>
+                              <span>{enc.item.cost} vàng</span>
+                            </div>
+                            <p className="mt-1 text-xs text-slate-300">{enc.reasonVi}</p>
                           </div>
-                          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            {list.slice(0, 4).map((rec, idx) => (
-                              <div
-                                key={`${cls}-${rec.item.id}`}
-                                className="rounded-xl border border-slate-800 bg-slate-950/80 p-3"
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2">
-                                    {rec.item.iconUrl && (
-                                      <img
-                                        src={rec.item.iconUrl}
-                                        alt={rec.item.nameVi}
-                                        className="h-7 w-7 rounded-lg border border-slate-700 object-cover"
-                                      />
-                                    )}
-                                    <span className="text-sm font-bold text-white">
-                                      #{idx + 1} {rec.item.nameVi}
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Trang bị khắc chế bổ trợ (đã lọc bỏ món #1 của Giả Lập 2D để không trùng lặp) */}
+                  {counterResult.groupedByClass ? (
+                    <div className="space-y-3">
+                      {(['physical', 'magic', 'tank', 'support'] as const).map((cls) => {
+                        const list = (counterResult.groupedByClass?.[cls] ?? []).filter(
+                          (rec) => rec.item.id !== simItemId,
+                        );
+                        if (list.length === 0) return null;
+                        return (
+                          <div key={cls}>
+                            <div className="mb-1.5 text-xs font-bold text-teal-300">
+                              Dành cho: {ITEM_CLASS_VI[cls]}
+                            </div>
+                            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                              {list.slice(0, 4).map((rec, idx) => (
+                                <div
+                                  key={`${cls}-${rec.item.id}`}
+                                  className="rounded-xl border border-slate-800 bg-slate-950/80 p-3"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                      {rec.item.iconUrl && (
+                                        <img
+                                          src={rec.item.iconUrl}
+                                          alt={rec.item.nameVi}
+                                          className="h-7 w-7 rounded-lg border border-slate-700 object-cover"
+                                        />
+                                      )}
+                                      <span className="text-sm font-bold text-white">
+                                        #{idx + 1} {rec.item.nameVi}
+                                      </span>
+                                    </div>
+                                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                      {rec.item.cost}g
                                     </span>
                                   </div>
-                                  <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                                    {rec.item.cost}g
-                                  </span>
+                                  <div className="mt-1 text-[11px] text-teal-300">
+                                    {rec.item.statsSummaryVi}
+                                  </div>
+                                  <p className="mt-1.5 text-xs text-slate-300">{rec.reasonVi}</p>
                                 </div>
-                                <div className="mt-1 text-[11px] text-teal-300">
-                                  {rec.item.statsSummaryVi}
-                                </div>
-                                <p className="mt-1.5 text-xs text-slate-300">{rec.reasonVi}</p>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                      {counterResult.recommendedItems
+                        .filter((rec) => rec.item.id !== simItemId)
+                        .slice(0, 6)
+                        .map((rec, idx) => (
+                          <div
+                            key={rec.item.id}
+                            className={`rounded-xl border p-3.5 ${
+                              idx === 0 && !simItemId
+                                ? 'border-amber-400/60 bg-amber-400/10'
+                                : 'border-slate-800 bg-slate-950/80'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2">
+                                {rec.item.iconUrl && (
+                                  <img
+                                    src={rec.item.iconUrl}
+                                    alt={rec.item.nameVi}
+                                    className="h-8 w-8 rounded-lg border border-amber-400/40 object-cover"
+                                  />
+                                )}
+                                <span className="text-sm font-extrabold text-white">
+                                  {idx === 0 && !simItemId
+                                    ? '★ Ưu tiên #1: '
+                                    : `#${simItemId ? idx + 2 : idx + 1} `}
+                                  {rec.item.nameVi}
+                                </span>
                               </div>
-                            ))}
+                              <span className="text-xs font-semibold text-amber-300">
+                                {rec.item.cost}g
+                              </span>
+                            </div>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {rec.matchedThreats.map((t) => (
+                                <span
+                                  key={t}
+                                  className="rounded-md bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200"
+                                >
+                                  {THREAT_OPTIONS_VI.find((o) => o.id === t)?.label}
+                                </span>
+                              ))}
+                            </div>
+                            <p className="mt-1.5 text-[11px] text-teal-300">
+                              {rec.item.statsSummaryVi}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-200">{rec.reasonVi}</p>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {counterResult.recommendedItems.slice(0, 6).map((rec, idx) => (
-                      <div
-                        key={rec.item.id}
-                        className={`rounded-xl border p-3.5 ${
-                          idx === 0
-                            ? 'border-amber-400/60 bg-amber-400/10'
-                            : 'border-slate-800 bg-slate-950/80'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            {rec.item.iconUrl && (
-                              <img
-                                src={rec.item.iconUrl}
-                                alt={rec.item.nameVi}
-                                className="h-8 w-8 rounded-lg border border-amber-400/40 object-cover"
-                              />
-                            )}
-                            <span className="text-sm font-extrabold text-white">
-                              {idx === 0 ? '★ Ưu tiên #1: ' : `#${idx + 1} `}
-                              {rec.item.nameVi}
-                            </span>
-                          </div>
-                          <span className="text-xs font-semibold text-amber-300">
-                            {rec.item.cost}g
-                          </span>
-                        </div>
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {rec.matchedThreats.map((t) => (
-                            <span
-                              key={t}
-                              className="rounded-md bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200"
-                            >
-                              {THREAT_OPTIONS_VI.find((o) => o.id === t)?.label}
-                            </span>
-                          ))}
-                        </div>
-                        <p className="mt-1.5 text-[11px] text-teal-300">{rec.item.statsSummaryVi}</p>
-                        <p className="mt-1 text-xs text-slate-200">{rec.reasonVi}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+                        ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}

@@ -17,6 +17,7 @@ import { buildChampionTwoTrackComparison } from '../../core/meta-engine/index.ts
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import { ChampionMatchupsPanel } from './ChampionMatchupsPanel.tsx';
+import { ChampionFullStatsPanel } from './ChampionFullStatsPanel.tsx';
 import {
   DIFFICULTY_VI,
   LANE_MAP_VI,
@@ -452,6 +453,15 @@ export const ChampionDetailPage: React.FC = () => {
 
           {/* Khối 5 (A1 & A5): Toàn bộ Kèo Khắc Chế, Đồng Minh & Mẹo Khắc Chế Từng Kèo ngay Tầng 1 */}
           <ChampionMatchupsPanel champion={champion} />
+
+          {/* Khối 5B (Spec 009 — C3): Bảng Thông Số Cấp 1–15 & Loadout Set 1/Set 2 từ LoL Wiki */}
+          <ChampionFullStatsPanel
+            champion={champion}
+            wikiData={wikiData}
+            itemMap={itemMap}
+            runeMap={runeMap}
+            spellMap={spellMap}
+          />
 
           {/* Khối 5 & 6: Kế hoạch 3 giai đoạn + Lỗi cần tránh */}
           <div className="grid gap-4 lg:grid-cols-3">

@@ -178,6 +178,56 @@ export interface WikiPatchEntry {
   summaryVi: string;
 }
 
+export interface WikiChampionFullStats {
+  releaseDate?: string;
+  classesVi: string[];
+  positionsVi: string[];
+  resourceVi: string;
+  rangeType: 'Melee' | 'Ranged';
+  adaptiveType: 'Physical' | 'Magic';
+  ratings: {
+    damage: number;
+    toughness: number;
+    utility: number;
+    difficulty: number;
+  };
+  hpBase: number;
+  hpPerLvl: number;
+  hpRegenBase: number;
+  hpRegenPerLvl: number;
+  mpBase: number;
+  mpPerLvl: number;
+  mpRegenBase: number;
+  mpRegenPerLvl: number;
+  armorBase: number;
+  armorPerLvl: number;
+  mrBase: number;
+  mrPerLvl: number;
+  adBase: number;
+  adPerLvl: number;
+  critDamagePct: number;
+  moveSpeed: number;
+  attackRange: number;
+  asRatio: number;
+  asBase: number;
+  baseBonusAsPct: number;
+  asPerLvlPct: number;
+  missileSpeed?: number | null;
+}
+
+export interface WikiChampionLoadoutEntry {
+  id?: string;
+  nameVi: string;
+}
+
+export interface WikiChampionLoadout {
+  titleVi: string;
+  date?: string;
+  items: WikiChampionLoadoutEntry[];
+  runes: WikiChampionLoadoutEntry[];
+  spells: WikiChampionLoadoutEntry[];
+}
+
 export interface WikiChampionMechanics {
   championId: string;
   baseStats: {
@@ -187,6 +237,8 @@ export interface WikiChampionMechanics {
     mr: number;
     moveSpeed: number;
   };
+  fullStats?: WikiChampionFullStats;
+  loadouts?: WikiChampionLoadout[];
   abilities: WikiAbilityScaling[];
   patchHistory: WikiPatchEntry[];
   offMetaHintsVi: string[];

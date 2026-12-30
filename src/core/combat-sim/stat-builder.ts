@@ -218,20 +218,33 @@ export function buildCombatantStatSheet(params: {
   const level = Math.max(1, Math.min(15, player.level ?? 8));
   const lvGrowth = level - 1;
 
-  // C1: Ưu tiên baseStats thật từ mechanics-wiki.json, dự phòng sạch theo vai trò
+  // C1 & R5: Ưu tiên fullStats Lv 1–15 thật từ LoL Wiki Wild Rift (Module:ChampionDataWR/data), dự phòng sạch theo baseStats / vai trò
   const wikiChamp = player.championId ? mechanics?.champions[player.championId] : undefined;
-  const baseHp = wikiChamp?.baseStats.hp ?? profile.hpBase;
-  const baseAd0 = wikiChamp?.baseStats.ad ?? profile.adBase;
-  const baseArmor = wikiChamp?.baseStats.armor ?? profile.armorBase;
-  const baseMr = wikiChamp?.baseStats.mr ?? profile.mrBase;
+  const full = wikiChamp?.fullStats;
 
-  let maxHp = baseHp + lvGrowth * profile.hpPerLv;
-  const baseAd = baseAd0 + lvGrowth * profile.adPerLv;
+  const baseHp = full?.hpBase ?? wikiChamp?.baseStats.hp ?? profile.hpBase;
+  const hpPerLv = full?.hpPerLvl ?? profile.hpPerLv;
+  const baseAd0 = full?.adBase ?? wikiChamp?.baseStats.ad ?? profile.adBase;
+  const adPerLv = full?.adPerLvl ?? profile.adPerLv;
+  const baseArmor = full?.armorBase ?? wikiChamp?.baseStats.armor ?? profile.armorBase;
+  const armorPerLv = full?.armorPerLvl ?? profile.armorPerLv;
+  const baseMr = full?.mrBase ?? wikiChamp?.baseStats.mr ?? profile.mrBase;
+  const mrPerLv = full?.mrPerLvl ?? profile.mrPerLv;
+  const asPerLvPct = full?.asPerLvlPct ?? profile.asPerLvPct;
+
+  let maxHp = baseHp + lvGrowth * hpPerLv;
+  const baseAd = baseAd0 + lvGrowth * adPerLv;
   let bonusAd = 0;
   let ap = 0;
-  let armor = baseArmor + lvGrowth * profile.armorPerLv;
-  let mr = baseMr + lvGrowth * profile.mrPerLv;
-  let bonusAsPct = lvGrowth * profile.asPerLvPct;
+  let armor = baseArmor + lvGrowth * armorPerLv;
+  let mr = baseMr + lvGrowth * mrPerLv;
+  let bonusAsPct = lvGrowth * asPerLvPct;
+  const hpRegenPerSec = full
+    ? (full.hpRegenBase + lvGrowth * full.hpRegenPerLvl) / 5
+    : 1.5;
+  const critDamageMult = full ? full.critDamagePct / 100 : 1.75;
+  const attackRange = full?.attackRange ?? (profile.isRanged ? 525 : 175);
+  const moveSpeed = full?.moveSpeed ?? wikiChamp?.baseStats.moveSpeed ?? 345;
   let critChancePct = 0;
   let abilityHaste = 0;
   let lifestealPct = 0;
@@ -293,12 +306,15 @@ export function buildCombatantStatSheet(params: {
     }
   }
 
-  const attackSpeed = Math.min(2.5, Number((profile.asBase * (1 + bonusAsPct / 100)).toFixed(3)));
-  const isRanged =
-    champ?.roles.includes('marksman') ||
-    champ?.roles.includes('mage') ||
-    (champ?.roles.includes('support') && !champ.roles.includes('tank')) ||
-    profile.isRanged;
+  const attackSpeed = full
+    ? Math.min(2.5, Number((full.asBase + full.asRatio * (bonusAsPct / 100)).toFixed(3)))
+    : Math.min(2.5, Number((profile.asBase * (1 + bonusAsPct / 100)).toFixed(3)));
+  const isRanged = full
+    ? full.rangeType === 'Ranged'
+    : champ?.roles.includes('marksman') ||
+      champ?.roles.includes('mage') ||
+      (champ?.roles.includes('support') && !champ.roles.includes('tank')) ||
+      profile.isRanged;
 
   return {
     team: player.team,
@@ -335,5 +351,9 @@ export function buildCombatantStatSheet(params: {
     activeEffects: describeActiveEffectsVi(flags, player.keystoneId, player.spellIds),
     baseSkillCooldownSec,
     ultCooldownSec: profile.ultCd,
+    attackRange,
+    moveSpeed,
+    hpRegenPerSec: Number(hpRegenPerSec.toFixed(2)),
+    critDamageMult,
   };
 }

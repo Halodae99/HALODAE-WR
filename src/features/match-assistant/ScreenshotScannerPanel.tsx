@@ -147,7 +147,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           activeItemMode,
         );
         setScanStageVi(
-          `Đang đọc 10 tướng, trang bị (${activeItemMode === 'ranked' ? 'Xếp Hạng' : 'ARAM / AAA ARAM'}), KDA, vàng, ngọc & phép bổ trợ (0% AI)...`,
+          `Đang đọc 10 tướng, trang bị (${activeItemMode === 'ranked' ? 'Xếp Hạng' : 'ARAM / AAA ARAM'}), KDA, vàng, ngọc & phép bổ trợ...`,
         );
         const { result: res, usedCalibration } = await scanScoreboardWithLocalOcr({
           file,
@@ -343,7 +343,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              Đọc Ảnh Trận Đấu Tự Động (0% AI · Không Cần Căn Khung)
+              Đọc Ảnh Trận Đấu Tự Động (Không Cần Căn Khung)
             </h2>
             <span className="rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
               Hoạt động mọi iPad / Điện thoại / Skin

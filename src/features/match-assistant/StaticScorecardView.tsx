@@ -1,24 +1,14 @@
 import React from 'react';
-import { BarChart3, ShieldAlert, TrendingUp } from 'lucide-react';
+import { BarChart3, ShieldAlert } from 'lucide-react';
 import type { ThreatTag } from '../../core/types/index.ts';
 import type { StaticMatchScorecard } from '../../core/types/scanner.ts';
 import { THREAT_OPTIONS_VI } from '../../shared/constants-vi.ts';
+import { ScorecardCharts } from './ScorecardCharts.tsx';
 
 interface StaticScorecardViewProps {
   scorecard: StaticMatchScorecard;
   onApplyThreatsToCounter?: (threats: ThreatTag[]) => void;
 }
-
-const AXES: Array<{
-  key: 'damageBalance' | 'teamfightControl' | 'matchupAdvantage' | 'metaStrength';
-  label: string;
-  weight: string;
-}> = [
-  { key: 'damageBalance', label: 'Cân bằng sát thương', weight: '25%' },
-  { key: 'teamfightControl', label: 'Giao tranh & Kiểm soát', weight: '25%' },
-  { key: 'matchupAdvantage', label: 'Khắc chế đối đầu', weight: '30%' },
-  { key: 'metaStrength', label: 'Sức mạnh Meta CN', weight: '20%' },
-];
 
 export const StaticScorecardView: React.FC<StaticScorecardViewProps> = ({
   scorecard,
@@ -41,7 +31,7 @@ export const StaticScorecardView: React.FC<StaticScorecardViewProps> = ({
           <BarChart3 className="h-5 w-5 text-amber-400" />
           <div>
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              Bảng Chấm Điểm Tĩnh 5 Trục (0% AI · Minh Bạch 0–100)
+              Bảng Chấm Điểm Tĩnh 5 Trục (Minh Bạch 0–100)
             </h2>
             {scorecard.partialNoticeVi && (
               <p className="text-[11px] text-amber-300">{scorecard.partialNoticeVi}</p>
@@ -84,77 +74,8 @@ export const StaticScorecardView: React.FC<StaticScorecardViewProps> = ({
         {scorecard.verdictVi}
       </p>
 
-      {/* 4 trục điểm chi tiết */}
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        {AXES.map((axis) => {
-          const allyVal = scorecard.ally[axis.key];
-          const enemyVal = scorecard.enemy[axis.key];
-          return (
-            <div
-              key={axis.key}
-              className="rounded-xl border border-slate-800 bg-slate-950/75 p-3"
-            >
-              <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-200">{axis.label}</span>
-                <span className="text-[10px] text-slate-400">Trọng số {axis.weight}</span>
-              </div>
-              <div className="space-y-1.5 text-[11px]">
-                <div className="flex items-center gap-2">
-                  <span className="w-8 font-bold text-teal-300">Ta</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className="h-full rounded-full bg-teal-400"
-                      style={{ width: `${allyVal}%` }}
-                    />
-                  </div>
-                  <span className="w-7 text-right font-bold text-teal-200">{allyVal}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-8 font-bold text-rose-300">Địch</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className="h-full rounded-full bg-rose-400"
-                      style={{ width: `${enemyVal}%` }}
-                    />
-                  </div>
-                  <span className="w-7 text-right font-bold text-rose-200">{enemyVal}</span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Trục 5: Đường cong ngưỡng sức mạnh Đầu / Giữa / Cuối trận */}
-      <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-amber-300">
-          <TrendingUp className="h-4 w-4" />
-          <span>Trục 5 — Ngưỡng Sức Mạnh Theo Giai Đoạn (Ta vs Địch)</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          {(
-            [
-              { key: 'early', label: 'Đầu trận' },
-              { key: 'mid', label: 'Giữa trận' },
-              { key: 'late', label: 'Cuối trận' },
-            ] as const
-          ).map((p) => {
-            const a = scorecard.allyCurve[p.key];
-            const e = scorecard.enemyCurve[p.key];
-            return (
-              <div key={p.key} className="rounded-lg bg-slate-900 p-2">
-                <div className="text-[11px] text-slate-400">{p.label}</div>
-                <div className="mt-1 font-extrabold">
-                  <span className="text-teal-300">{a}</span>
-                  <span className="mx-1 text-slate-500">vs</span>
-                  <span className="text-rose-300">{e}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-xs text-amber-100/90">{scorecard.gamePlanPhaseVi}</p>
-      </div>
+      {/* Biểu đồ Radar Tứ Giác 2 lớp đè nhau (4 chỉ số) + Biểu đồ Đường Cong 2 lớp đè nhau (Trục 5) */}
+      <ScorecardCharts scorecard={scorecard} />
 
       {/* Mối đe dọa suy luận từ đội địch + điểm mấu chốt */}
       {scorecard.keyInsightsVi.length > 0 && (

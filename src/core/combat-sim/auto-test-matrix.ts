@@ -1,4 +1,4 @@
-import type { Champion, Item, MechanicsWikiData } from '../types/index.ts';
+import type { Champion, Item, MechanicsWikiData, ThreatTag } from '../types/index.ts';
 import type { EncyclopediaItemEntry } from '../types/encyclopedia.ts';
 import type { LiveMatchState, ScannedPlayerStats } from '../types/tactics.ts';
 import type {
@@ -7,7 +7,46 @@ import type {
   CombatSimulationResult,
   TacticalScenarioId,
 } from '../types/combat-sim.ts';
+import { inferThreatsFromEnemyChampions } from '../static-scorer/index.ts';
+import { inferEnemyPlaystyleDirections } from '../tactics-engine/live-state-parser.ts';
 import { SCENARIO_TITLE_VI, runCombatSimulation } from './tick-simulator.ts';
+
+const THREAT_LABEL_SHORT_VI: Record<ThreatTag, string> = {
+  heavy_heal: 'Hồi phục / Hút máu mạnh',
+  heavy_shield: 'Nhiều Lá chắn / Bảo kê',
+  heavy_mr: 'Dồn Sát thương Phép cao',
+  heavy_armor: 'Chống chịu Giáp dày',
+  heavy_hp: 'Nhiều Máu tối đa',
+  heavy_burst: 'Sốc sát thương / Sát thủ',
+  heavy_cc: 'Nhiều Khống chế cứng',
+  heavy_crit_as: 'Chí mạng & Tốc đánh cao',
+};
+
+const THREAT_COUNTER_ITEM_IDS: Record<ThreatTag, string[]> = {
+  heavy_heal: ['mortal-reminder', 'chempunk-chainsword', 'morellonomicon', 'thornmail'],
+  heavy_shield: ['serpents-fang', 'oceanids-trident'],
+  heavy_mr: [
+    'force-of-nature',
+    'maw-of-malmortius',
+    'spirit-visage',
+    'wits-end',
+    'crown-shattered-queen',
+    'amaranths-twinguard',
+    'enchant-stasis',
+  ],
+  heavy_armor: ['black-cleaver', 'mortal-reminder', 'seryldas-grudge', 'void-staff'],
+  heavy_hp: ['blade-ruined-king', 'liandrys-torment', 'divine-sunderer', 'mortal-reminder'],
+  heavy_burst: [
+    'guardian-angel',
+    'enchant-stasis',
+    'steraks-gage',
+    'crown-shattered-queen',
+    'immortal-shieldbow',
+    'deaths-dance',
+  ],
+  heavy_cc: ['enchant-quicksilver', 'edge-of-night', 'crown-shattered-queen', 'steraks-gage'],
+  heavy_crit_as: ['randuins-omen', 'frozen-heart', 'thornmail', 'guardian-angel'],
+};
 
 function computeRankScore(
   sim: CombatSimulationResult,
@@ -27,12 +66,102 @@ function computeRankScore(
   return Math.round(score);
 }
 
+interface EnemyAdaptationProfile {
+  activeThreats: ThreatTag[];
+  highThreats: Set<ThreatTag>;
+  summaryVi: string;
+  recommendedTacticalScenario: TacticalScenarioId;
+}
+
+function analyzeEnemyAdaptation(params: {
+  mode: '1v1' | '5v5';
+  enemyRoster: ScannedPlayerStats[];
+  champions: Champion[];
+  items: Item[];
+}): EnemyAdaptationProfile {
+  const { mode, enemyRoster, champions, items } = params;
+  const champMap = new Map(champions.map((c) => [c.id, c]));
+  const enemyChampionIds = enemyRoster
+    .map((p) => p.championId)
+    .filter((id): id is string => Boolean(id));
+  const enemyItemIds = enemyRoster.flatMap((p) => p.itemIds);
+  const enemyChamps = enemyChampionIds
+    .map((id) => champMap.get(id))
+    .filter((c): c is Champion => Boolean(c));
+
+  const directions = inferEnemyPlaystyleDirections({
+    enemyChampionIds,
+    enemyItemIds,
+    enemyPlayers: enemyRoster,
+    champions,
+    items,
+  });
+
+  const staticThreats = inferThreatsFromEnemyChampions(enemyChamps);
+  const threatOrder: ThreatTag[] = [];
+  const highThreats = new Set<ThreatTag>();
+
+  for (const d of directions) {
+    if (!threatOrder.includes(d.threat)) threatOrder.push(d.threat);
+    if (d.severity === 'high') highThreats.add(d.threat);
+  }
+  for (const t of staticThreats) {
+    if (!threatOrder.includes(t)) threatOrder.push(t);
+  }
+
+  // Phát hiện thêm trường hợp đội địch nhiều sát thương phép / AP mạnh dù chưa đủ 3 tướng phép
+  const magicCount = enemyChamps.filter((c) => c.damageType === 'magic').length;
+  const apItemCount = enemyItemIds.filter((id) =>
+    ['rabadon-deathcap', 'ludens-echo', 'lich-bane', 'infinity-orb', 'liandrys-torment'].includes(
+      id,
+    ),
+  ).length;
+  if ((magicCount >= 2 || apItemCount >= 2) && !threatOrder.includes('heavy_mr')) {
+    threatOrder.push('heavy_mr');
+    if (magicCount >= 3 || apItemCount >= 3) highThreats.add('heavy_mr');
+  }
+
+  // Chọn kịch bản chiến thuật thích ứng theo hướng đánh của địch
+  let recommendedTacticalScenario: TacticalScenarioId;
+  if (mode === '1v1') {
+    if (threatOrder.includes('heavy_burst') || threatOrder.includes('heavy_cc')) {
+      recommendedTacticalScenario = 'duel_bait_spells';
+    } else if (threatOrder.includes('heavy_heal') || threatOrder.includes('heavy_hp')) {
+      recommendedTacticalScenario = 'duel_kite_and_poke';
+    } else {
+      recommendedTacticalScenario = 'duel_all_in';
+    }
+  } else {
+    if (threatOrder.includes('heavy_burst') || threatOrder.includes('heavy_mr')) {
+      recommendedTacticalScenario = 'focus_enemy_carry';
+    } else if (threatOrder.includes('heavy_shield') || threatOrder.includes('heavy_crit_as')) {
+      recommendedTacticalScenario = 'backline_dive';
+    } else {
+      recommendedTacticalScenario = 'focus_enemy_carry';
+    }
+  }
+
+  const topLabels = threatOrder.slice(0, 3).map((t) => THREAT_LABEL_SHORT_VI[t]);
+  const summaryVi =
+    topLabels.length > 0
+      ? `Hướng đánh & đồ địch nổi bật: ${topLabels.join(' · ')} → tự ưu tiên thử các món đồ khắc chế sát trận nhất.`
+      : 'Đội địch đang lên đồ cân bằng — quét đồng đều các món sát thương & sinh tồn tối ưu theo chất tướng của bạn.';
+
+  return {
+    activeThreats: threatOrder,
+    highThreats,
+    summaryVi,
+    recommendedTacticalScenario,
+  };
+}
+
 function selectCandidateTestItems(params: {
   focusPlayer: ScannedPlayerStats;
   champions: Champion[];
   items: Item[];
-}): Item[] {
-  const { focusPlayer, champions, items } = params;
+  enemyProfile: EnemyAdaptationProfile;
+}): Array<{ item: Item; counterReasonVi: string }> {
+  const { focusPlayer, champions, items, enemyProfile } = params;
   const champ = focusPlayer.championId
     ? champions.find((c) => c.id === focusPlayer.championId)
     : undefined;
@@ -61,15 +190,16 @@ function selectCandidateTestItems(params: {
     if (heldIds.has(it.id)) return false;
     // C3: Loại ngay nếu trùng bất kỳ nhóm nội tại duy nhất nào
     if (it.uniquePassiveGroups.some((g) => heldUniqueGroups.has(g))) return false;
-    if (it.category === 'enchant') return it.id === 'enchant-stasis';
+    if (it.category === 'enchant') {
+      return it.id === 'enchant-stasis' || it.id === 'enchant-quicksilver';
+    }
     return (
       it.forClasses.includes(desiredClass) ||
       (desiredClass !== 'tank' && it.forClasses.includes('tank') && it.counterThreats.length > 0)
     );
   });
 
-  // Ưu tiên các món có khả năng counter mạnh / đột biến giao tranh
-  const PRIORITY_IDS = new Set([
+  const BASE_PRIORITY_IDS = new Set([
     'guardian-angel',
     'enchant-stasis',
     'mortal-reminder',
@@ -78,6 +208,7 @@ function selectCandidateTestItems(params: {
     'serpents-fang',
     'oceanids-trident',
     'force-of-nature',
+    'maw-of-malmortius',
     'thornmail',
     'randuins-omen',
     'rabadon-deathcap',
@@ -88,13 +219,35 @@ function selectCandidateTestItems(params: {
     'crown-shattered-queen',
   ]);
 
-  candidates.sort((a, b) => {
-    const pa = (PRIORITY_IDS.has(a.id) ? 10 : 0) + a.counterThreats.length * 2;
-    const pb = (PRIORITY_IDS.has(b.id) ? 10 : 0) + b.counterThreats.length * 2;
-    return pb - pa || a.cost - b.cost;
+  const scored = candidates.map((it) => {
+    let score = (BASE_PRIORITY_IDS.has(it.id) ? 10 : 0) + it.counterThreats.length * 2;
+    if (it.forClasses.includes(desiredClass)) score += 6;
+
+    const matchedThreats: ThreatTag[] = [];
+    for (const t of enemyProfile.activeThreats) {
+      const explicitList = THREAT_COUNTER_ITEM_IDS[t] ?? [];
+      const matchesThreat =
+        it.counterThreats.includes(t) || explicitList.includes(it.id);
+      if (matchesThreat) {
+        const idxBoost = explicitList.includes(it.id)
+          ? Math.max(4, 14 - explicitList.indexOf(it.id) * 2)
+          : 8;
+        const severityBoost = enemyProfile.highThreats.has(t) ? 18 : 10;
+        score += idxBoost + severityBoost;
+        matchedThreats.push(t);
+      }
+    }
+
+    const counterReasonVi =
+      matchedThreats.length > 0
+        ? `Khắc chế trực tiếp hướng địch (${matchedThreats.slice(0, 2).map((t) => THREAT_LABEL_SHORT_VI[t]).join(' + ')})`
+        : it.counterTipVi || `Gia tăng sức mạnh cốt lõi & sinh tồn cho ${champ?.nameVi ?? 'tướng của bạn'}`;
+
+    return { item: it, score, counterReasonVi };
   });
 
-  return candidates.slice(0, 6);
+  scored.sort((a, b) => b.score - a.score || a.item.cost - b.item.cost);
+  return scored.slice(0, 6).map(({ item, counterReasonVi }) => ({ item, counterReasonVi }));
 }
 
 export function runAutoTestMatrix(params: {
@@ -129,6 +282,13 @@ export function runAutoTestMatrix(params: {
 
   const allyRoster = mode === '1v1' ? (focusAlly ? [focusAlly] : []) : allAllies;
   const enemyRoster = mode === '1v1' ? (focusEnemy ? [focusEnemy] : []) : allEnemies;
+
+  const enemyProfile = analyzeEnemyAdaptation({
+    mode,
+    enemyRoster,
+    champions,
+    items,
+  });
 
   const baseScenario: TacticalScenarioId =
     mode === '1v1' ? 'duel_all_in' : 'standard_front_to_back';
@@ -166,6 +326,7 @@ export function runAutoTestMatrix(params: {
     scenarioId: TacticalScenarioId,
     sim: CombatSimulationResult,
     extraItem: Item | null,
+    counterReasonVi?: string,
   ): Omit<AutoTestScenarioRanking, 'rank'> => {
     const simTaken = sim.combatants
       .filter((c) => c.team === 'ally')
@@ -207,6 +368,7 @@ export function runAutoTestMatrix(params: {
       deltaDamageDealt,
       deltaDamageTaken,
       summaryVi,
+      ...(counterReasonVi ? { counterReasonVi } : {}),
       simulation: sim,
     };
   };
@@ -233,21 +395,22 @@ export function runAutoTestMatrix(params: {
         sc,
         sim,
         null,
+        `Thử đổi thế giao tranh: ${SCENARIO_TITLE_VI[sc]}`,
       ),
     );
   }
 
-  // 2. Xoay test lắp thêm từng món đồ khắc chế/cốt lõi vào tướng trọng tâm của bạn
+  // 2. Xoay test lắp thêm từng món đồ khắc chế THÍCH ỨNG theo đồ & lối đánh địch (R8)
   if (focusAlly) {
     const candidateItems = selectCandidateTestItems({
       focusPlayer: focusAlly,
       champions,
       items,
+      enemyProfile,
     });
-    const bestTacticalSc: TacticalScenarioId =
-      mode === '1v1' ? 'duel_all_in' : 'focus_enemy_carry';
+    const bestTacticalSc: TacticalScenarioId = enemyProfile.recommendedTacticalScenario;
 
-    for (const extraItem of candidateItems) {
+    for (const { item: extraItem, counterReasonVi } of candidateItems) {
       const upgradedAllies = allyRoster.map((p) =>
         p.slotIndex === focusAlly.slotIndex
           ? { ...p, itemIds: [...p.itemIds, extraItem.id] }
@@ -274,6 +437,7 @@ export function runAutoTestMatrix(params: {
           bestTacticalSc,
           sim,
           extraItem,
+          counterReasonVi,
         ),
       );
     }
@@ -303,6 +467,7 @@ export function runAutoTestMatrix(params: {
     baseline,
     rankings,
     bestRecommendationVi,
+    enemyContextSummaryVi: enemyProfile.summaryVi,
     elapsedMs: Number(Math.max(0.1, t1 - t0).toFixed(1)),
   };
 }

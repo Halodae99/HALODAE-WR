@@ -20,15 +20,18 @@ import type {
 } from '../../core/types/combat-sim.ts';
 import {
   SCENARIO_TITLE_VI,
+  resolveEquippedItemTooltipData,
   runAutoTestMatrix,
   runCombatSimulation,
 } from '../../core/combat-sim/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
+import { BattleArena2D } from './BattleArena2D.tsx';
 
 interface TacticalSimulatorPanelProps {
   liveState: LiveMatchState;
   isFromScan: boolean;
+  onAutoMatrixChange?: (matrix: AutoTestMatrixResult | null) => void;
 }
 
 type SimTab = '1v1' | '5v5';
@@ -66,12 +69,14 @@ const SCENARIOS_5V5: TacticalScenarioId[] = [
 export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   liveState,
   isFromScan,
+  onAutoMatrixChange,
 }) => {
   const {
     dictionary,
     encyclopedia,
     mechanics,
     championMap,
+    itemMap,
     activeMatchChampionId,
   } = useAppData();
 
@@ -80,6 +85,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   const [scenario5v5, setScenario5v5] = useState<TacticalScenarioId>('standard_front_to_back');
   const [autoMatrix, setAutoMatrix] = useState<AutoTestMatrixResult | null>(null);
   const [inspectedRankingId, setInspectedRankingId] = useState<string | null>(null);
+  const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
 
   const allyPlayers = useMemo(
     () => liveState.players.filter((p) => p.team === 'ally' && p.championId),
@@ -125,7 +131,8 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   useEffect(() => {
     setAutoMatrix(null);
     setInspectedRankingId(null);
-  }, [liveState, simTab, selectedAllySlot, selectedEnemySlot]);
+    onAutoMatrixChange?.(null);
+  }, [liveState, simTab, selectedAllySlot, selectedEnemySlot, onAutoMatrixChange]);
 
   const chosenAlly =
     allyPlayers.find((p) => p.slotIndex === selectedAllySlot) ?? allyPlayers[0] ?? null;
@@ -192,6 +199,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
     });
     setAutoMatrix(res);
     setInspectedRankingId(res.rankings[0]?.id ?? null);
+    onAutoMatrixChange?.(res);
   };
 
   if (!dictionary) return null;
@@ -211,14 +219,14 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              Hiện Trạng Trận &amp; Giả Lập Giao Tranh Kiểu Bot TFT (0% AI)
+              Hiện Trạng Trận &amp; Sân Đấu Giả Lập Giao Tranh 2D
             </h2>
             <span className="rounded-md border border-indigo-400/40 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-200">
               {isFromScan ? 'Đọc trực tiếp từ ảnh bảng điểm' : 'Mô phỏng theo đội hình đã chọn'}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Mô phỏng tĩnh từng nhịp <strong>0.25s</strong> từ Cấp độ, Đồ đang cầm, Ngọc &amp; Phép bổ trợ → xuất <strong>Sát thương Vật lý / Phép / Chuẩn, Chống chịu, Hồi máu/Khiên &amp; Hiệu ứng kích hoạt</strong>.
+            Mô phỏng trực quan <strong>2D từng nhịp 0.25s</strong> từ thông số gốc Lv 1–15 của 144 tướng, Đồ đang cầm, Ngọc &amp; Phép bổ trợ → tự xoay đồ khắc chế theo hướng đánh của địch.
           </p>
         </div>
       </div>
@@ -427,7 +435,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
             </button>
           </div>
 
-          {/* KẾT QUẢ QUÉT TỰ ĐỘNG (XẾP HẠNG TĨNH TRƯỚC vs SAU) */}
+          {/* KẾT QUẢ QUÉT TỰ ĐỘNG (XẾP HẠNG TĨNH TRƯỚC vs SAU + ẢNH ĐỒ & THÍCH ỨNG ĐỊCH) */}
           {autoMatrix && (
             <div className="space-y-2.5 rounded-xl border border-amber-400/45 bg-amber-500/10 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -435,7 +443,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                   <Zap className="h-4 w-4 text-amber-300" />
                   <span>
                     Kết Quả Quét Tự Động ({autoMatrix.rankings.length} kịch bản trong{' '}
-                    {autoMatrix.elapsedMs}ms · 0% AI)
+                    {autoMatrix.elapsedMs}ms)
                   </span>
                 </div>
                 <button
@@ -446,51 +454,135 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                   Quay lại hiện trạng gốc
                 </button>
               </div>
+              {autoMatrix.enemyContextSummaryVi && (
+                <div className="rounded-lg border border-rose-400/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-rose-100">
+                  {autoMatrix.enemyContextSummaryVi}
+                </div>
+              )}
               <p className="text-xs font-bold text-white">{autoMatrix.bestRecommendationVi}</p>
 
-              <div className="grid gap-1.5 md:grid-cols-2">
+              <div className="grid gap-2 md:grid-cols-2">
                 {autoMatrix.rankings.slice(0, 6).map((r) => {
                   const selected = inspectedRankingId === r.id;
+                  const extraItem = r.extraItemId ? itemMap.get(r.extraItemId) : undefined;
+                  const tooltipData =
+                    r.extraItemId && hoveredItemId === r.id
+                      ? resolveEquippedItemTooltipData(
+                          r.extraItemId,
+                          encyclopedia?.items ?? [],
+                        )
+                      : null;
+
                   return (
-                    <button
+                    <div
                       key={r.id}
-                      type="button"
-                      onClick={() => setInspectedRankingId(r.id)}
-                      className={`flex items-start justify-between gap-2 rounded-xl border p-2.5 text-left transition ${
-                        selected
-                          ? 'border-amber-300 bg-slate-950 shadow-md ring-1 ring-amber-300/40'
-                          : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/50'
-                      }`}
+                      className="relative"
+                      onMouseEnter={() => r.extraItemId && setHoveredItemId(r.id)}
+                      onMouseLeave={() =>
+                        setHoveredItemId((prev) => (prev === r.id ? null : prev))
+                      }
                     >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-black text-amber-300">
-                            #{r.rank}
-                          </span>
-                          <span className="text-xs font-extrabold text-white">{r.labelVi}</span>
-                        </div>
-                        <p className="mt-1 text-[11px] text-slate-300">{r.summaryVi}</p>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
-                          r.flippedToWin
-                            ? 'bg-emerald-500/25 text-emerald-200'
-                            : r.simulation.winner === 'ally'
-                              ? 'bg-teal-500/20 text-teal-200'
-                              : r.simulation.winner === 'draw'
-                                ? 'bg-amber-500/20 text-amber-200'
-                                : 'bg-rose-500/20 text-rose-200'
+                      <button
+                        type="button"
+                        onClick={() => setInspectedRankingId(r.id)}
+                        className={`flex w-full items-start justify-between gap-2.5 rounded-xl border p-2.5 text-left transition ${
+                          selected
+                            ? 'border-amber-300 bg-slate-950 shadow-md ring-1 ring-amber-300/40'
+                            : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/50'
                         }`}
                       >
-                        {r.flippedToWin
-                          ? 'LẬT KÈO'
-                          : r.simulation.winner === 'ally'
-                            ? 'THẮNG'
-                            : r.simulation.winner === 'draw'
-                              ? 'HÒA'
-                              : 'THUA'}
-                      </span>
-                    </button>
+                        {/* Ảnh món đồ 40x40 thật khi là phương án lắp đồ, hoặc huy hiệu chiến thuật */}
+                        {extraItem?.iconUrl ? (
+                          <div className="relative shrink-0">
+                            <img
+                              src={extraItem.iconUrl}
+                              alt={extraItem.nameVi}
+                              className="h-11 w-11 rounded-xl border border-amber-400/60 bg-slate-900 object-cover shadow"
+                            />
+                            <span className="absolute -bottom-1 -right-1 rounded bg-slate-950/95 px-1 text-[9px] font-black text-amber-300 ring-1 ring-amber-400/40">
+                              {extraItem.cost}g
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/40 bg-indigo-500/15 text-indigo-300">
+                            <Swords className="h-5 w-5" />
+                          </div>
+                        )}
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-black text-amber-300">
+                              #{r.rank}
+                            </span>
+                            <span className="text-xs font-extrabold text-white">{r.labelVi}</span>
+                          </div>
+                          <p className="mt-1 text-[11px] font-semibold text-amber-100/90">
+                            {r.summaryVi}
+                          </p>
+                          {r.counterReasonVi && (
+                            <p className="mt-0.5 text-[10px] text-slate-400">
+                              ↳ {r.counterReasonVi}
+                            </p>
+                          )}
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
+                            r.flippedToWin
+                              ? 'bg-emerald-500/25 text-emerald-200'
+                              : r.simulation.winner === 'ally'
+                                ? 'bg-teal-500/20 text-teal-200'
+                                : r.simulation.winner === 'draw'
+                                  ? 'bg-amber-500/20 text-amber-200'
+                                  : 'bg-rose-500/20 text-rose-200'
+                          }`}
+                        >
+                          {r.flippedToWin
+                            ? 'LẬT KÈO'
+                            : r.simulation.winner === 'ally'
+                              ? 'THẮNG'
+                              : r.simulation.winner === 'draw'
+                                ? 'HÒA'
+                                : 'THUA'}
+                        </span>
+                      </button>
+
+                      {/* Popover cây mảnh đồ ghép khi rê chuột vào phương án lắp đồ */}
+                      {tooltipData && (
+                        <div className="pointer-events-none absolute left-2 top-full z-30 mt-1.5 w-64 rounded-xl border border-amber-400/50 bg-[#0b1324] p-2.5 shadow-2xl">
+                          <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
+                            <span>{tooltipData.nameVi}</span>
+                            <span className="text-amber-300">{tooltipData.cost}g</span>
+                          </div>
+                          <div className="mt-0.5 text-[10px] text-teal-300">
+                            {tooltipData.statsSummaryVi}
+                          </div>
+                          {tooltipData.components.length > 0 && (
+                            <div className="mt-2 border-t border-slate-800 pt-1.5">
+                              <div className="mb-1 text-[10px] font-bold text-slate-400">
+                                Mảnh ghép (+{tooltipData.combineCost}g):
+                              </div>
+                              <div className="flex flex-wrap gap-1">
+                                {tooltipData.components.map((comp, idx) => (
+                                  <span
+                                    key={`${comp.id}-${idx}`}
+                                    className="inline-flex items-center gap-1 rounded bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-200"
+                                  >
+                                    {comp.iconUrl && (
+                                      <img
+                                        src={comp.iconUrl}
+                                        alt={comp.nameVi}
+                                        className="h-4 w-4 rounded-sm object-cover"
+                                      />
+                                    )}
+                                    <span>{comp.nameVi}</span>
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -498,10 +590,12 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           )}
 
           {/* ===================================================== */}
-          {/* BÁO CÁO HẬU TRẬN CHUẨN BOT TFT (MÁU · ST 3 MÀU · LOG HIỆU ỨNG) */}
+          {/* SÂN ĐẤU GIẢ LẬP 2D + BÁO CÁO HẬU TRẬN                 */}
           {/* ===================================================== */}
           {displayedSim && (
             <div className="space-y-3.5 rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
+              {/* Sân Đấu Giả Lập Giao Tranh 2D Trực Quan (Spec 009 — Mục 3) */}
+              <BattleArena2D simulation={displayedSim} championMap={championMap} />
               {/* Banner kết luận */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div

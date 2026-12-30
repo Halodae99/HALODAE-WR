@@ -2,8 +2,12 @@ import type { Champion, Item, MechanicsWikiData } from '../types/index.ts';
 import type { EncyclopediaItemEntry } from '../types/encyclopedia.ts';
 import type { ScannedPlayerStats } from '../types/tactics.ts';
 import type {
+  CombatActionFrame,
+  CombatDamagePopup,
   CombatEventLogEntry,
   CombatSimulationResult,
+  CombatTickFrame,
+  CombatUnitFrame,
   CombatantSimReport,
   CombatantStatSheet,
   TacticalScenarioId,
@@ -17,6 +21,11 @@ import { buildCombatantStatSheet } from './stat-builder.ts';
 
 const DT = 0.25;
 const MAX_TICKS = 100; // Dừng sạch tại 25.0s (C5)
+
+const ARENA_MIN_X = 60;
+const ARENA_MAX_X = 940;
+const ARENA_MIN_Y = 60;
+const ARENA_MAX_Y = 360;
 
 export const SCENARIO_TITLE_VI: Record<TacticalScenarioId, string> = {
   standard_front_to_back: 'Đánh chuẩn tuyến trước → tuyến sau',
@@ -41,6 +50,10 @@ interface SimUnit {
   alive: boolean;
   diedAtSec: number | null;
   shields: ActiveShield[];
+  // Tọa độ 2D trên sân 1000×420 (Spec 009 — R7)
+  x: number;
+  y: number;
+  facingRight: boolean;
   // Trạng thái & thời gian hiệu lực
   ccRemainingSec: number;
   stasisRemainingSec: number;
@@ -82,6 +95,15 @@ interface SimUnit {
   triggeredEffects: Set<string>;
 }
 
+interface TickRecorder {
+  actions: CombatActionFrame[];
+  popups: CombatDamagePopup[];
+}
+
+function clamp(n: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, n));
+}
+
 function getEffectiveResist(
   resist: number,
   flatPen: number,
@@ -99,6 +121,148 @@ function getTotalShield(u: SimUnit): number {
   return u.shields.reduce((s, sh) => s + sh.amount, 0);
 }
 
+function assignInitialPositions(
+  allies: SimUnit[],
+  enemies: SimUnit[],
+  mode: '1v1' | '5v5',
+): void {
+  if (mode === '1v1') {
+    if (allies[0]) {
+      allies[0].x = 260;
+      allies[0].y = 210;
+      allies[0].facingRight = true;
+    }
+    if (enemies[0]) {
+      enemies[0].x = 740;
+      enemies[0].y = 210;
+      enemies[0].facingRight = false;
+    }
+    return;
+  }
+
+  const placeTeam = (units: SimUnit[], isAlly: boolean) => {
+    const front = units.filter((u) => u.stats.isFrontline || !u.stats.isRanged);
+    const back = units.filter((u) => !front.includes(u));
+
+    const spreadY = (count: number, idx: number): number => {
+      if (count <= 1) return 210;
+      const top = 85;
+      const bottom = 335;
+      return Math.round(top + ((bottom - top) * idx) / (count - 1));
+    };
+
+    const frontX = isAlly ? 345 : 655;
+    const backX = isAlly ? 165 : 835;
+
+    front.forEach((u, i) => {
+      u.x = frontX;
+      u.y = spreadY(front.length, i);
+      u.facingRight = isAlly;
+    });
+    back.forEach((u, i) => {
+      u.x = backX;
+      u.y = spreadY(back.length, i);
+      u.facingRight = isAlly;
+    });
+  };
+
+  placeTeam(allies, true);
+  placeTeam(enemies, false);
+}
+
+function stepUnitPosition2D(
+  u: SimUnit,
+  target: SimUnit,
+  scenarioId: TacticalScenarioId,
+  timeSec: number,
+): void {
+  const dx = target.x - u.x;
+  const dy = target.y - u.y;
+  const dist = Math.hypot(dx, dy);
+  u.facingRight = dx >= 0;
+
+  const rawRange = u.stats.attackRange ?? (u.stats.isRanged ? 525 : 175);
+  const desiredRangePx = clamp(Math.round(rawRange * 0.42), 56, 250);
+  const moveSpeed = u.stats.moveSpeed ?? 345;
+  const stepPx = (moveSpeed / 345) * 28;
+
+  if (dist > 1) {
+    // Kịch bản thả diều: tướng đánh xa lùi nhẹ khi địch cận chiến áp sát
+    if (
+      scenarioId === 'duel_kite_and_poke' &&
+      u.stats.isRanged &&
+      !target.stats.isRanged &&
+      dist < desiredRangePx * 0.9
+    ) {
+      u.x -= (dx / dist) * stepPx * 0.72;
+      u.y += (u.stats.slotIndex % 2 === 0 ? -1 : 1) * 6;
+    } else if (
+      scenarioId === 'backline_dive' &&
+      u.stats.team === 'ally' &&
+      !u.stats.isRanged &&
+      dist > desiredRangePx
+    ) {
+      const diveStep = Math.min(stepPx * 1.45, dist - desiredRangePx * 0.85);
+      const flankArc = timeSec <= 2.25 ? (u.stats.slotIndex % 2 === 0 ? -16 : 16) : 0;
+      u.x += (dx / dist) * diveStep;
+      u.y += (dy / dist) * diveStep + flankArc;
+    } else if (dist > desiredRangePx) {
+      const move = Math.min(stepPx, dist - desiredRangePx * 0.88);
+      u.x += (dx / dist) * move;
+      u.y += (dy / dist) * move;
+    }
+  }
+
+  u.x = clamp(Math.round(u.x), ARENA_MIN_X, ARENA_MAX_X);
+  u.y = clamp(Math.round(u.y), ARENA_MIN_Y, ARENA_MAX_Y);
+}
+
+function separateOverlappingUnits(units: SimUnit[]): void {
+  const aliveUnits = units.filter((u) => u.alive);
+  const minSep = 40;
+  for (let i = 0; i < aliveUnits.length; i++) {
+    for (let j = i + 1; j < aliveUnits.length; j++) {
+      const a = aliveUnits[i];
+      const b = aliveUnits[j];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const d = Math.hypot(dx, dy);
+      if (d < minSep) {
+        const push = (minSep - d) * 0.5;
+        const ux = d > 0.1 ? dx / d : 0;
+        const uy = d > 0.1 ? dy / d : i % 2 === 0 ? 1 : -1;
+        a.x = clamp(Math.round(a.x - ux * push), ARENA_MIN_X, ARENA_MAX_X);
+        a.y = clamp(Math.round(a.y - uy * push), ARENA_MIN_Y, ARENA_MAX_Y);
+        b.x = clamp(Math.round(b.x + ux * push), ARENA_MIN_X, ARENA_MAX_X);
+        b.y = clamp(Math.round(b.y + uy * push), ARENA_MIN_Y, ARENA_MAX_Y);
+      }
+    }
+  }
+}
+
+function snapshotUnitFrame(u: SimUnit): CombatUnitFrame {
+  return {
+    team: u.stats.team,
+    slotIndex: u.stats.slotIndex,
+    championId: u.stats.championId,
+    nameVi: u.stats.nameVi,
+    level: u.stats.level,
+    x: u.x,
+    y: u.y,
+    hp: Math.round(Math.max(0, u.hp)),
+    maxHp: u.stats.maxHp,
+    shield: Math.round(getTotalShield(u)),
+    alive: u.alive,
+    stasis: u.stasisRemainingSec > 0,
+    reviving: u.revivingRemainingSec > 0,
+    cc: u.ccRemainingSec > 0,
+    gw: u.gwRemainingSec > 0,
+    ignite: u.igniteRemainingSec > 0,
+    exhaust: u.exhaustRemainingSec > 0,
+    facingRight: u.facingRight,
+  };
+}
+
 function addShield(
   caster: SimUnit,
   target: SimUnit,
@@ -108,6 +272,7 @@ function addShield(
   timeSec: number,
   events: CombatEventLogEntry[],
   enemyHasShieldReaver: boolean,
+  recorder?: TickRecorder,
 ) {
   let amount = rawAmount;
   if (enemyHasShieldReaver) {
@@ -126,6 +291,25 @@ function addShield(
     category: 'shield',
     textVi: `${caster.stats.nameVi} kích ${label} (+${amount} lá chắn${enemyHasShieldReaver ? ', bị Phá Lá Chắn' : ''})`,
   });
+  if (recorder) {
+    recorder.actions.push({
+      kind: 'shield',
+      fromTeam: caster.stats.team,
+      fromSlot: caster.stats.slotIndex,
+      toTeam: target.stats.team,
+      toSlot: target.stats.slotIndex,
+      fromX: caster.x,
+      fromY: caster.y,
+      toX: target.x,
+      toY: target.y,
+    });
+    recorder.popups.push({
+      x: target.x,
+      y: clamp(target.y - 26, 20, 390),
+      amount,
+      kind: 'shield',
+    });
+  }
 }
 
 function applyHeal(
@@ -135,6 +319,7 @@ function applyHeal(
   label?: string,
   timeSec?: number,
   events?: CombatEventLogEntry[],
+  recorder?: TickRecorder,
 ): number {
   if (!target.alive || target.revivingRemainingSec > 0) return 0;
   // C3: Vết Thương Sâu chỉ giảm tối đa 40% (tuyệt đối không cộng dồn 40% + 40%)
@@ -143,6 +328,14 @@ function applyHeal(
   if (actual <= 0.5) return 0;
   target.hp += actual;
   caster.healingDone += actual;
+  if (recorder && actual >= 18) {
+    recorder.popups.push({
+      x: target.x,
+      y: clamp(target.y - 24, 20, 390),
+      amount: Math.round(actual),
+      kind: 'heal',
+    });
+  }
   if (label && timeSec !== undefined && events) {
     caster.triggeredEffects.add(label);
     events.push({
@@ -153,6 +346,19 @@ function applyHeal(
       category: 'heal',
       textVi: `${caster.stats.nameVi} kích ${label} (+${Math.round(actual)} máu${target.gwRemainingSec > 0 ? ', giảm 40% do Vết Thương Sâu' : ''})`,
     });
+    if (recorder) {
+      recorder.actions.push({
+        kind: 'heal',
+        fromTeam: caster.stats.team,
+        fromSlot: caster.stats.slotIndex,
+        toTeam: target.stats.team,
+        toSlot: target.stats.slotIndex,
+        fromX: caster.x,
+        fromY: caster.y,
+        toX: target.x,
+        toY: target.y,
+      });
+    }
   }
   return actual;
 }
@@ -181,11 +387,9 @@ function pickTarget(
     return [...targetable].sort((a, b) => carryScore(b) - carryScore(a))[0];
   }
   if (isAlly && scenarioId === 'pick_5v4') {
-    // Ưu tiên kết liễu nhanh mục tiêu mỏng nhất trước
     return [...targetable].sort((a, b) => a.hp + a.stats.armor * 5 - (b.hp + b.stats.armor * 5))[0];
   }
 
-  // Chiến thuật chuẩn: tuyến trước trước, sát thủ ưu tiên mục tiêu mỏng
   if (attacker.stats.primaryRole === 'assassin') {
     return [...targetable].sort((a, b) => carryScore(b) - carryScore(a))[0];
   }
@@ -202,6 +406,8 @@ function dealDamage(params: {
   alliesOfTarget: SimUnit[];
   enemiesOfTarget: SimUnit[];
   isAutoAttack?: boolean;
+  actionKind?: 'auto' | 'skill' | 'ult';
+  recorder?: TickRecorder;
 }): number {
   const {
     attacker,
@@ -211,22 +417,21 @@ function dealDamage(params: {
     events,
     enemiesOfTarget,
     isAutoAttack = false,
+    actionKind,
+    recorder,
   } = params;
   if (!target.alive || target.stasisRemainingSec > 0 || target.revivingRemainingSec > 0) {
     return 0;
   }
 
   let raw = params.rawAmount;
-  // Giảm sát thương từ Kiệt Sức (-40%) & Nâng Cấp Băng Giá (-15%)
   if (attacker.exhaustRemainingSec > 0) raw *= 0.6;
   if (attacker.glacialDebuffSec > 0) raw *= 0.85;
 
-  // Tốc Hành giúp thả diều giảm nhẹ sát thương cận chiến đuổi theo
   if (target.stats.spellIds.includes('ghost') && !attacker.stats.isRanged && isAutoAttack) {
     raw *= 0.88;
   }
 
-  // Đòn Đánh Phủ Đầu: +7% sát thương chuẩn trong 3s đầu
   let firstStrikeBonus = 0;
   if (attacker.stats.keystoneId === 'first-strike' && timeSec <= 3.0 && type !== 'true') {
     firstStrikeBonus = raw * 0.07;
@@ -264,6 +469,29 @@ function dealDamage(params: {
   target.damageMitigated += mitigated;
   target.damageTaken += postResist;
 
+  if (recorder && postResist >= 8) {
+    const kind = actionKind ?? (isAutoAttack ? 'auto' : 'skill');
+    recorder.actions.push({
+      kind,
+      damageType: type,
+      fromTeam: attacker.stats.team,
+      fromSlot: attacker.stats.slotIndex,
+      toTeam: target.stats.team,
+      toSlot: target.stats.slotIndex,
+      fromX: attacker.x,
+      fromY: attacker.y,
+      toX: target.x,
+      toY: target.y,
+    });
+    recorder.popups.push({
+      x: target.x,
+      y: clamp(target.y - 26, 20, 390),
+      amount: Math.round(postResist),
+      kind: type,
+      isUlt: kind === 'ult',
+    });
+  }
+
   // Hấp thụ qua lá chắn trước
   let remainingDmg = postResist;
   for (const sh of target.shields) {
@@ -276,7 +504,6 @@ function dealDamage(params: {
 
   target.hp -= remainingDmg;
 
-  // Áp dụng Vết Thương Sâu từ đồ đánh trúng (Quỷ Thư / Lời Nhắc / Cưa Xích)
   if (attacker.flags.grievousWounds && target.gwRemainingSec <= 0.25) {
     target.gwRemainingSec = 4.0;
     attacker.triggeredEffects.add('Vết Thương Sâu');
@@ -284,16 +511,14 @@ function dealDamage(params: {
     target.gwRemainingSec = Math.max(target.gwRemainingSec, 4.0);
   }
 
-  // Hút máu / Hút máu toàn phần cho người đánh
   const conqVamp =
     attacker.stats.keystoneId === 'conqueror' && attacker.conquerorStacks >= 6 ? 0.08 : 0;
   const vampRate =
     (isAutoAttack ? attacker.stats.lifestealPct : 0) + attacker.stats.omnivampPct + conqVamp;
   if (vampRate > 0 && postResist > 0) {
-    applyHeal(attacker, attacker, postResist * vampRate);
+    applyHeal(attacker, attacker, postResist * vampRate, undefined, undefined, undefined, recorder);
   }
 
-  // Kích hoạt Bảo Hiểm Ma Pháp khi tụt < 35% máu
   if (
     target.alive &&
     target.hp > 0 &&
@@ -313,10 +538,10 @@ function dealDamage(params: {
       timeSec,
       events,
       enemyReaver,
+      recorder,
     );
   }
 
-  // Kích hoạt Đồng Hồ Cát khi máu < 30% (C6)
   if (
     target.alive &&
     target.hp > 0 &&
@@ -337,7 +562,6 @@ function dealDamage(params: {
     });
   }
 
-  // Kiểm tra hạ gục hoặc Giáp Thiên Thần (C6)
   if (target.hp <= 0) {
     if (!target.gaUsed && target.flags.hasGuardianAngel) {
       target.gaUsed = true;
@@ -370,6 +594,15 @@ function dealDamage(params: {
   return postResist;
 }
 
+// Helper gọn tránh method trên plain object
+function slotIndexOf(u: SimUnit): number {
+  return u.stats.slotIndex;
+}
+
+declare global {
+  // Không cần prototype hack; giữ hàm riêng
+}
+
 function createSimUnit(
   player: ScannedPlayerStats,
   champions: Champion[],
@@ -389,7 +622,6 @@ function createSimUnit(
   });
   const flags = extractPassiveFlags(player.itemIds);
 
-  // Điều chỉnh độ trễ mở giao tranh theo kịch bản chiến thuật
   let delayStartSec = 0;
   if (scenarioId === 'enemy_engage_first' && stats.team === 'ally') {
     delayStartSec = 1.0;
@@ -414,6 +646,9 @@ function createSimUnit(
     alive: true,
     diedAtSec: null,
     shields: [],
+    x: stats.team === 'ally' ? 260 : 740,
+    y: 210,
+    facingRight: stats.team === 'ally',
     ccRemainingSec: 0,
     stasisRemainingSec: 0,
     revivingRemainingSec: 0,
@@ -485,8 +720,18 @@ export function runCombatSimulation(params: {
   const enemies = validEnemies.map((p) =>
     createSimUnit(p, champions, items, encyclopediaItems, mechanics, mode, scenarioId),
   );
+  assignInitialPositions(allies, enemies, mode);
+
   const allUnits = [...allies, ...enemies];
   const events: CombatEventLogEntry[] = [];
+  const frames: CombatTickFrame[] = [
+    {
+      timeSec: 0,
+      units: allUnits.map(snapshotUnitFrame),
+      actions: [],
+      popups: [],
+    },
+  ];
 
   const partialRosterNoteVi =
     mode === '5v5' && (allies.length < 5 || enemies.length < 5)
@@ -507,11 +752,12 @@ export function runCombatSimulation(params: {
       break;
     }
 
-    // 1. Cập nhật đồng hồ hiệu ứng & DoT cho tất cả đơn vị
+    const recorder: TickRecorder = { actions: [], popups: [] };
+
+    // 1. Cập nhật đồng hồ hiệu ứng, hồi máu tự nhiên & DoT cho tất cả đơn vị
     for (const u of allUnits) {
       if (!u.alive) continue;
 
-      // Hết thời gian hồi sinh Giáp Thiên Thần
       if (u.revivingRemainingSec > 0) {
         u.revivingRemainingSec = Math.max(0, u.revivingRemainingSec - DT);
         if (u.revivingRemainingSec === 0) {
@@ -520,20 +766,19 @@ export function runCombatSimulation(params: {
         continue;
       }
 
-      if (u.stasisRemainingSec > 0) {
-        u.stasisRemainingSec = Math.max(0, u.stasisRemainingSec - DT);
-      }
-      if (u.ccRemainingSec > 0) {
-        u.ccRemainingSec = Math.max(0, u.ccRemainingSec - DT);
-      }
-      if (u.delayStartSec > 0) {
-        u.delayStartSec = Math.max(0, u.delayStartSec - DT);
-      }
+      if (u.stasisRemainingSec > 0) u.stasisRemainingSec = Math.max(0, u.stasisRemainingSec - DT);
+      if (u.ccRemainingSec > 0) u.ccRemainingSec = Math.max(0, u.ccRemainingSec - DT);
+      if (u.delayStartSec > 0) u.delayStartSec = Math.max(0, u.delayStartSec - DT);
       if (u.gwRemainingSec > 0) u.gwRemainingSec = Math.max(0, u.gwRemainingSec - DT);
       if (u.exhaustRemainingSec > 0) u.exhaustRemainingSec = Math.max(0, u.exhaustRemainingSec - DT);
       if (u.glacialDebuffSec > 0) u.glacialDebuffSec = Math.max(0, u.glacialDebuffSec - DT);
       if (u.electrocuteCd > 0) u.electrocuteCd = Math.max(0, u.electrocuteCd - DT);
       u.graspTimer += DT;
+
+      // Hồi máu tự nhiên theo chỉ số HP Regen thật từ bảng Wiki (Spec 009 — R5)
+      if (u.hp < u.stats.maxHp && u.stats.hpRegenPerSec && u.stats.hpRegenPerSec > 0) {
+        applyHeal(u, u, u.stats.hpRegenPerSec * DT);
+      }
 
       for (const sh of u.shields) sh.remainingSec -= DT;
       u.shields = u.shields.filter((s) => s.remainingSec > 0 && s.amount > 0.5);
@@ -541,7 +786,6 @@ export function runCombatSimulation(params: {
       const uAllies = u.stats.team === 'ally' ? allies : enemies;
       const uEnemies = u.stats.team === 'ally' ? enemies : allies;
 
-      // Sát thương theo giây: Thiêu Đốt (Chuẩn) & Liandry (% Máu Phép)
       if (u.igniteRemainingSec > 0 && u.igniteSource) {
         u.igniteRemainingSec = Math.max(0, u.igniteRemainingSec - DT);
         u.gwRemainingSec = Math.max(u.gwRemainingSec, DT + 0.25);
@@ -554,6 +798,8 @@ export function runCombatSimulation(params: {
           events,
           alliesOfTarget: uAllies,
           enemiesOfTarget: uEnemies,
+          actionKind: 'skill',
+          recorder,
         });
       }
       if (u.alive && u.liandryRemainingSec > 0 && u.liandrySource) {
@@ -567,11 +813,13 @@ export function runCombatSimulation(params: {
           events,
           alliesOfTarget: uAllies,
           enemiesOfTarget: uEnemies,
+          actionKind: 'skill',
+          recorder,
         });
       }
     }
 
-    // 2. Hành động chiến đấu của từng tướng còn sống
+    // 2. Hành động chiến đấu & di chuyển 2D của từng tướng còn sống
     for (const u of allUnits) {
       if (
         !u.alive ||
@@ -586,7 +834,6 @@ export function runCombatSimulation(params: {
       const myEnemies = u.stats.team === 'ally' ? enemies : allies;
       const enemyHasShieldReaver = myEnemies.some((e) => e.alive && e.flags.shieldReaver);
 
-      // Phép bổ trợ phòng thủ có thể bật ngay khi tụt máu
       if (!u.barrierUsed && u.stats.spellIds.includes('barrier') && u.hp / u.stats.maxHp < 0.65) {
         u.barrierUsed = true;
         addShield(
@@ -598,6 +845,7 @@ export function runCombatSimulation(params: {
           timeSec,
           events,
           enemyHasShieldReaver,
+          recorder,
         );
       }
       if (!u.healUsed && u.stats.spellIds.includes('heal')) {
@@ -607,27 +855,27 @@ export function runCombatSimulation(params: {
         if (injuredAlly) {
           u.healUsed = true;
           const healVal = 80 + u.stats.level * 20;
-          applyHeal(u, u, healVal, 'Hồi Máu', timeSec, events);
+          applyHeal(u, u, healVal, 'Hồi Máu', timeSec, events, recorder);
           if (injuredAlly !== u) {
-            applyHeal(u, injuredAlly, healVal);
+            applyHeal(u, injuredAlly, healVal, undefined, undefined, undefined, recorder);
           }
         }
       }
 
       if (u.ccRemainingSec > 0) {
-        // Đang bị choáng/khống chế: thời gian hồi chiêu vẫn trôi nhưng không đánh/tung chiêu được
         u.skillTimer = Math.max(0, u.skillTimer - DT);
         continue;
       }
 
       const target = pickTarget(u, myEnemies, scenarioId);
       if (!target) {
-        // C6: 1v1 đối thủ đang Đồng Hồ Cát/GA -> hồi chiêu vẫn trôi
         u.skillTimer = Math.max(0, u.skillTimer - DT);
         continue;
       }
 
-      // Phép bổ trợ công: Thiêu Đốt & Kiệt Sức
+      // Di chuyển 2D tiến vào tầm đánh / bọc hậu / thả diều
+      stepUnitPosition2D(u, target, scenarioId, timeSec);
+
       if (!u.igniteUsed && u.stats.spellIds.includes('ignite') && timeSec >= 0.75) {
         u.igniteUsed = true;
         const totalTrue = 60 + u.stats.level * 25;
@@ -683,7 +931,8 @@ export function runCombatSimulation(params: {
           u.stats.keystoneId === 'conqueror' && u.stats.damageType !== 'magic'
             ? u.conquerorStacks * (2 + u.stats.level * 0.35)
             : 0;
-        const critMultBase = u.flags.hasInfinityEdge ? 2.05 : 1.75;
+        const baseCrit = u.stats.critDamageMult ?? 1.75;
+        const critMultBase = u.flags.hasInfinityEdge ? Math.max(2.05, baseCrit + 0.3) : baseCrit;
         const randuinFactor = target.flags.hasRanduin ? 0.85 : 1.0;
         const expectedCritFactor =
           1 + u.stats.critChance * (critMultBase - 1) * randuinFactor;
@@ -703,9 +952,10 @@ export function runCombatSimulation(params: {
           alliesOfTarget: myEnemies,
           enemiesOfTarget: myAllies,
           isAutoAttack: true,
+          actionKind: 'auto',
+          recorder,
         });
 
-        // Phản sát thương của Giáp Gai + gắn Vết Thương Sâu lên người đánh tay
         if (target.alive && target.flags.hasThornmail) {
           const reflectRaw = 20 + target.stats.armor * 0.12;
           u.gwRemainingSec = Math.max(u.gwRemainingSec, 3.0);
@@ -719,10 +969,11 @@ export function runCombatSimulation(params: {
             events,
             alliesOfTarget: myAllies,
             enemiesOfTarget: myEnemies,
+            actionKind: 'skill',
+            recorder,
           });
         }
 
-        // Quyền Năng Bất Diệt (mỗi 4s)
         if (u.stats.keystoneId === 'grasp' && u.graspTimer >= 4.0 && target.alive) {
           u.graspTimer = 0;
           const graspDmg = u.stats.maxHp * 0.035;
@@ -735,12 +986,13 @@ export function runCombatSimulation(params: {
             events,
             alliesOfTarget: myEnemies,
             enemiesOfTarget: myAllies,
+            actionKind: 'skill',
+            recorder,
           });
-          applyHeal(u, u, u.stats.maxHp * 0.02);
+          applyHeal(u, u, u.stats.maxHp * 0.02, undefined, undefined, undefined, recorder);
           u.triggeredEffects.add('Quyền Năng Bất Diệt');
         }
 
-        // Tích tầng Sốc Điện (nổ sau 3 đòn/chiêu)
         if (u.stats.keystoneId === 'electrocute' && u.electrocuteCd <= 0 && target.alive) {
           u.electrocuteHits += 1;
           if (u.electrocuteHits >= 3) {
@@ -756,6 +1008,8 @@ export function runCombatSimulation(params: {
               events,
               alliesOfTarget: myEnemies,
               enemiesOfTarget: myAllies,
+              actionKind: 'skill',
+              recorder,
             });
             u.triggeredEffects.add('Sốc Điện');
             events.push({
@@ -816,9 +1070,10 @@ export function runCombatSimulation(params: {
           events,
           alliesOfTarget: myEnemies,
           enemiesOfTarget: myAllies,
+          actionKind: isUltNow ? 'ult' : 'skill',
+          recorder,
         });
 
-        // Kỹ năng gây hồi máu nội tại cho các tướng có nhãn hasHealOrShield (Aatrox, Soraka, Garen, Lulu...)
         if (u.stats.hasHealOrShield) {
           if (u.stats.primaryRole === 'support' || u.stats.championId === 'lux') {
             const lowAlly = myAllies
@@ -834,15 +1089,15 @@ export function runCombatSimulation(params: {
                 timeSec,
                 events,
                 enemyHasShieldReaver,
+                recorder,
               );
             }
           } else {
             const selfHeal = dealtSkill * 0.22 + u.stats.maxHp * 0.04;
-            applyHeal(u, u, selfHeal);
+            applyHeal(u, u, selfHeal, undefined, undefined, undefined, recorder);
           }
         }
 
-        // Khống chế cứng từ bộ chiêu
         if (u.stats.hasHardCC && target.alive && target.ccRemainingSec <= 0) {
           const ccDur = isUltNow ? 1.25 : 0.75;
           target.ccRemainingSec = ccDur;
@@ -863,14 +1118,12 @@ export function runCombatSimulation(params: {
           }
         }
 
-        // Đốt % Máu từ Mặt Nạ Liandry
         if (u.flags.hasLiandryBurn && target.alive) {
           target.liandryRemainingSec = 3.0;
           target.liandrySource = u;
           u.triggeredEffects.add('Mặt Nạ Liandry');
         }
 
-        // Tích tầng Chinh Phục & Sốc Điện khi tung kỹ năng
         if (u.stats.keystoneId === 'conqueror' && u.conquerorStacks < 6) {
           u.conquerorStacks = Math.min(6, u.conquerorStacks + 2);
           if (u.conquerorStacks === 6) u.triggeredEffects.add('Chinh Phục (6 tầng)');
@@ -890,6 +1143,8 @@ export function runCombatSimulation(params: {
               events,
               alliesOfTarget: myEnemies,
               enemiesOfTarget: myAllies,
+              actionKind: 'skill',
+              recorder,
             });
             u.triggeredEffects.add('Sốc Điện');
             events.push({
@@ -912,16 +1167,26 @@ export function runCombatSimulation(params: {
             attacker: u,
             target,
             rawAmount: pokeRaw,
-            type: 'magic',
+            type: skillType,
             timeSec,
             events,
             alliesOfTarget: myEnemies,
             enemiesOfTarget: myAllies,
+            actionKind: 'skill',
+            recorder,
           });
           u.triggeredEffects.add(KEYSTONE_LABEL_VI[u.stats.keystoneId] ?? u.stats.keystoneId);
         }
       }
     }
+
+    separateOverlappingUnits(allUnits);
+    frames.push({
+      timeSec,
+      units: allUnits.map(snapshotUnitFrame),
+      actions: recorder.actions.slice(0, 14),
+      popups: recorder.popups.slice(0, 14),
+    });
 
     if (tick === MAX_TICKS && allies.some((u) => u.alive) && enemies.some((u) => u.alive)) {
       reachedTimeout = true;
@@ -936,7 +1201,7 @@ export function runCombatSimulation(params: {
     const remHp = Math.round(Math.max(0, u.hp));
     return {
       team: u.stats.team,
-      slotIndex: u.stats.slotIndex,
+      slotIndex: slotIndexOf(u),
       championId: u.stats.championId,
       nameVi: u.stats.nameVi,
       level: u.stats.level,
@@ -1025,5 +1290,6 @@ export function runCombatSimulation(params: {
     combatants,
     events: events.slice(0, 24),
     partialRosterNoteVi,
+    frames,
   };
 }
