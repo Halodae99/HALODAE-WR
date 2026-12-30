@@ -433,17 +433,17 @@ function resolveItemRef(
       })()
     : undefined;
 
-  const cost = sharedVi?.cost ?? fromDict?.cost ?? costFromTooltip;
-  const statsVi =
-    sharedVi?.statsVi ??
-    (fromDict?.statsSummaryVi
+  const cost = sharedVi ? sharedVi.cost : fromDict?.cost ?? costFromTooltip;
+  const statsVi = sharedVi
+    ? sharedVi.statsVi
+    : fromDict?.statsSummaryVi
       ? fromDict.statsSummaryVi
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean)
-      : undefined);
-  const shortEffectVi = sharedVi?.shortEffectVi ?? fromDict?.statsSummaryVi;
-  const passiveVi = sharedVi?.passiveVi ?? fromDict?.passiveVi;
+      : undefined;
+  const shortEffectVi = sharedVi ? sharedVi.shortEffectVi : fromDict?.statsSummaryVi;
+  const passiveVi = sharedVi ? sharedVi.passiveVi : fromDict?.passiveVi;
   const tipsVi = sharedVi?.tipsVi;
 
   return {
@@ -1335,8 +1335,18 @@ export function parseWrMetaChampionPageHtml(params: {
         });
 
       if (fullBuild.length >= 4) {
+        const rawTitle = stripChineseCharsOnly($(card).find('h3, h4, .wrm2-cb-title').first().text()).trim();
+        const translatedTitle = rawTitle
+          ? rawTitle
+              .replace(/Explosive Damage/i, 'Sát Thương Bùng Nổ')
+              .replace(/Burst Damage/i, 'Sốc Sát Thương')
+              .replace(/Full AP/i, 'Thuần Phép Thuật')
+              .replace(/Tank/i, 'Chống Chịu')
+              .replace(/Bruiser/i, 'Đấu Sĩ')
+              .replace(/Assassin/i, 'Sát Thủ')
+          : `Lối Lên Đồ Cộng Đồng #${idx + 1}`;
         communityBuilds.push({
-          titleVi: `Bộ trang bị cộng đồng WR-Meta #${idx + 1}`,
+          titleVi: translatedTitle,
           fullBuild: fullBuild.slice(0, 6),
           runes: cbRunes.slice(0, 5),
           summonerSpells: cbSpells.slice(0, 2),
@@ -1470,8 +1480,21 @@ export function parseWrMetaChampionPageHtml(params: {
   const { tipsSections, strengthsVi, weaknessesVi } = parseWrMetaTipsAndCon($, champ);
   const patchChanges = parseWrMetaPatchChanges($, champ, abilities);
 
+  const heroEl = $('.champ-profile-hero').first();
+  const heroSplashUrl = toAbsWrMetaUrl(
+    getWrMetaImgSrc(heroEl.find('img').first()),
+  );
+  const heroText = stripChineseCharsOnly(heroEl.text()).replace(/\s+/g, ' ').trim();
+  const patchBadgeMatch = heroText.match(/PATCH\s+([0-9]+\.[0-9]+[A-Z]?)/i);
+  const wrmetaPatchLabel = patchBadgeMatch ? normalizePatchCode(patchBadgeMatch[1]) : undefined;
+  const updatedMatch = heroText.match(/last updated\s+([0-9]{1,2}\s+[A-Z]{3,9}\s+[0-9]{4})/i);
+  const updatedDateVi = updatedMatch ? updatedMatch[1].trim() : undefined;
+
   return {
     laneTitleVi,
+    ...(heroSplashUrl ? { heroSplashUrl } : {}),
+    ...(wrmetaPatchLabel ? { wrmetaPatchLabel } : {}),
+    ...(updatedDateVi ? { updatedDateVi } : {}),
     ...(itemStartTipVi ? { itemStartTipVi } : {}),
     ...(itemCoreTipVi ? { itemCoreTipVi } : {}),
     ...(runeIntroVi ? { runeIntroVi } : {}),

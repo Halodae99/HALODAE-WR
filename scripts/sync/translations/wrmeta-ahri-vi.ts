@@ -151,6 +151,8 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
     cost: 3000,
     shortEffectVi: 'Xuyên Kháng Phép theo phần trăm (%)',
     statsVi: ['+95 Sức Mạnh Phép Thuật', '+40% Xuyên Kháng Phép'],
+    passiveVi:
+      'Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.',
     tipsVi:
       'Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất.',
   },
@@ -158,6 +160,8 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
     cost: 3000,
     shortEffectVi: 'Xuyên Kháng Phép & tạo vòng hồi máu khi hạ gục tướng',
     statsVi: ['+70 Sức Mạnh Phép Thuật', '+30% Xuyên Kháng Phép', '+15 Điểm Hồi Kỹ Năng'],
+    passiveVi:
+      'Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.',
     tipsVi:
       'Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh.',
   },
@@ -165,13 +169,19 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
     cost: 2900,
     shortEffectVi: 'Gây sát thương kỹ năng giúp tăng Tốc Độ Di Chuyển',
     statsVi: ['+250 Máu', '+75 Sức Mạnh Phép Thuật', '+30 Điểm Hồi Kỹ Năng', '+5% Tốc Độ Di Chuyển'],
+    passiveVi:
+      'Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng địch giúp tăng mạnh Tốc Độ Di Chuyển tạm thời, hỗ trợ thả diều, đảo góc và tung kỹ năng liên tục.',
     tipsVi:
       'Cung cấp Máu, Điểm Hồi Kỹ Năng và độ cơ động vượt trội. Gây sát thương phép/chuẩn lên tướng địch giúp tăng tốc chạy tạm thời, dễ dàng thả diều, giữ vị trí và tung chiêu liên tục.',
   },
   hextechroketbelt: {
+    cost: 2700,
     shortEffectVi: 'Kích hoạt lướt ngắn & bắn loạt tên lửa diện rộng',
+    statsVi: ['+70 Sức Mạnh Phép Thuật', '+300 Máu Tối Đa', '+15 Điểm Hồi Kỹ Năng'],
+    passiveVi:
+      'Siêu Thanh (Kích hoạt): Lướt một đoạn ngắn về phía trước và phóng loạt tên lửa phép gây sát thương phép diện rộng theo hình nón.',
     tipsVi:
-      'Bổ sung SMPT cùng khả năng lướt ngắn tiến gần hoặc đổi vị trí tức thì trong giao tranh, đồng thời phóng loạt tên lửa gây sát thương phép diện rộng — rất hợp pháp sư cơ động cần góc mở Hôn Gió (E).',
+      'Bổ sung SMPT, Máu cùng khả năng lướt ngắn tiến gần hoặc đổi vị trí tức thì trong giao tranh, đồng thời phóng loạt tên lửa gây sát thương phép diện rộng — rất hợp pháp sư cơ động cần góc mở Hôn Gió (E).',
   },
   bansheesveil: {
     cost: 3000,
@@ -186,14 +196,37 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
     cost: 2600,
     shortEffectVi: 'Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu',
     statsVi: ['+90 Sức Mạnh Phép Thuật', '+150 Máu'],
+    passiveVi:
+      'Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.',
     tipsVi:
       'Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch.',
   },
   malignance: {
     cost: 2700,
     shortEffectVi: 'Tối ưu lối chơi xoay quanh Chiêu Cuối (R)',
+    statsVi: ['+75 Sức Mạnh Phép Thuật', '+400 Năng Lượng Tối Đa', '+20 Điểm Hồi Kỹ Năng'],
+    passiveVi:
+      'Khinh Miệt & Màn Sương Căm Hận: Tăng Điểm Hồi Kỹ Năng cho Chiêu Cuối; gây sát thương bằng Chiêu Cuối tạo vùng lửa hắc ám đốt sát thương phép và giảm Kháng Phép mục tiêu.',
     tipsVi:
       'Trang bị dành cho tướng xoay quanh chiêu cuối: cộng SMPT, Xuyên Phép, Năng Lượng và Điểm Hồi Kỹ Năng, đồng thời nội tại Khinh Miệt giảm hồi chiêu cuối và tạo vùng đốt phép giảm Kháng Phép mục tiêu.',
+  },
+  stormsurge: {
+    cost: 2900,
+    shortEffectVi: 'Dồn sát thương phép kích nổ tia sét diện rộng',
+    statsVi: ['+90 Sức Mạnh Phép Thuật', '+15 Xuyên Kháng Phép', '+5% Tốc Độ Di Chuyển'],
+    passiveVi:
+      'Cuồng Phong Tụ Hội: Gây lượng sát thương lớn lên tướng địch trong thời gian ngắn sẽ đánh dấu và kích nổ tia sét gây sát thương phép diện rộng kèm tăng tốc chạy.',
+    tipsVi:
+      'Trang bị bùng nổ cực mạnh cho pháp sư sát thủ dồn một nhịp combo, giúp kết liễu chủ lực máu giấy và lan sát thương trong giao tranh.',
+  },
+  infinityorb: {
+    cost: 2900,
+    shortEffectVi: 'Kỹ năng chí mạng lên mục tiêu thấp máu',
+    statsVi: ['+85 Sức Mạnh Phép Thuật', '+15 Xuyên Kháng Phép', '+5% Tốc Độ Di Chuyển'],
+    passiveVi:
+      'Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.',
+    tipsVi:
+      'Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo.',
   },
   mercurystreads: {
     cost: 1200,

@@ -1,13 +1,16 @@
 {
   "championId": "thresh",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-30T17:49:05.056Z",
+  "fetchedAt": "2026-12-30T18:41:24.753Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/312-thresh.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/thresh/"
   },
   "wrmeta": {
     "laneTitleVi": "Hỗ Trợ",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2022-02/1644098944_thresh.avif",
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
     "itemStartTipVi": "Start your build with Relic Shield (Kill minions to earn bonus gold). Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
     "itemCoreTipVi": "Finally, for your items, you should build Bulwark of the Mountain (Kill minions to earn bonus gold) as your first item, followed by Plated Steelcaps (Reduces damage from champion attacks) or Mercury's Treads (Reduces Magic Damage) depending on the situation. (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Locket of the Iron Solari (Team shield).Maybe now it's time to think about upgrading your boot, invest in Armored Advance (Grants Armor and a shield). You may want to replace it with Chainlaced Crushers (Gain a magic shield upon taking magic damage), it all depends on your playstyle and the situation on the battlefield.The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
     "runeIntroVi": "For runes, you should pick Ice Overlord (Immobilizing an enemy champion causes beams to form around them, slowing them. After that, you gain defenses and later deal a burst of magic damage around you.) as your keystone, followed by Font of Life (Marks an enemy champion and grants healing upon attack.), Bone Plating (Reduces incoming damage.) and Overgrowth (Gains bonus scalable max Health.) in the primary tree, as well as Hextech Flashtraption (Able to dash multiple times even after using Flash.) in the secondary tree. Below you can see possible options for replacing runes.",
@@ -39,7 +42,8 @@
         "shortEffectVi": "+125 Máu",
         "statsVi": [
           "+125 Máu"
-        ]
+        ],
+        "passiveVi": "{{ Item_Support_Spoils_Of_War_01 }} • • Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lá Chắn Targon, nhận được {{ Item_Active_Named_NoBullet }} • Kích hoạt — Cắm Mắt: . • {{ Item_Support_Minion_Warning }}"
       },
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
@@ -57,7 +61,8 @@
         "shortEffectVi": "+175 Máu",
         "statsVi": [
           "+175 Máu"
-        ]
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
       },
       {
         "itemId": "boots-plated-steelcaps",
@@ -70,7 +75,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "enchant-locket",
@@ -82,7 +88,7 @@
         "statsVi": [
           "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
         ],
-        "passiveVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand)."
+        "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
       }
     ],
     "boots": [
@@ -97,7 +103,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "boots-mercury-treads",
@@ -137,7 +144,8 @@
         "shortEffectVi": "+175 Máu",
         "statsVi": [
           "+175 Máu"
-        ]
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
       },
       {
         "itemId": "boots-plated-steelcaps",
@@ -150,7 +158,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "enchant-locket",
@@ -162,7 +171,7 @@
         "statsVi": [
           "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
         ],
-        "passiveVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand)."
+        "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
       },
       {
         "itemId": "warmogs-armor",
@@ -174,7 +183,8 @@
         "statsVi": [
           "+700 Máu",
           "Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng"
-        ]
+        ],
+        "passiveVi": "Nội Tại: Vĩnh viễn nhận 3.5 Máu và 0.1 Hồi Máu mỗi 5 giây với mỗi cộng dồn. Nhận 1 cộng dồn mỗi khi tiêu diệt lính hoặc quái và nhận 10 cộng dồn mỗi khi Tham Gia Hạ Gục. Thưởng tối đa: 0 Máu và 0 Hồi Máu mỗi 5 giây."
       },
       {
         "itemId": "frozen-heart",
@@ -189,7 +199,7 @@
           "+25 Điểm hồi kỹ năng",
           "Giảm tốc đánh kẻ địch xung quanh"
         ],
-        "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh.",
+        "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%.",
         "alternatives": [
           {
             "nameVi": "Abyssal Mask",
@@ -228,7 +238,7 @@
               "+200 Máu",
               "Phản sát thương đòn đánh & áp Vết Thương Sâu"
             ],
-            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
           }
         ]
       },
@@ -246,7 +256,7 @@
           "Giáp",
           "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
         ],
-        "passiveVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài.",
+        "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh.",
         "alternatives": [
           {
             "itemId": "randuins-omen",
@@ -260,7 +270,7 @@
               "+400 Máu",
               "Hấp thụ & giảm mạnh sát thương chí mạng"
             ],
-            "passiveVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng."
+            "passiveVi": "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
           }
         ]
       }
@@ -351,7 +361,8 @@
             "shortEffectVi": "+175 Máu",
             "statsVi": [
               "+175 Máu"
-            ]
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
           },
           {
             "itemId": "boots-lucidity",
@@ -364,7 +375,8 @@
               "+45 Tốc chạy",
               "+30 Điểm hồi kỹ năng",
               "Giảm hồi Phép bổ trợ"
-            ]
+            ],
+            "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
           },
           {
             "itemId": "warmogs-armor",
@@ -376,7 +388,8 @@
             "statsVi": [
               "+700 Máu",
               "Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng"
-            ]
+            ],
+            "passiveVi": "Nội Tại: Vĩnh viễn nhận 3.5 Máu và 0.1 Hồi Máu mỗi 5 giây với mỗi cộng dồn. Nhận 1 cộng dồn mỗi khi tiêu diệt lính hoặc quái và nhận 10 cộng dồn mỗi khi Tham Gia Hạ Gục. Thưởng tối đa: 0 Máu và 0 Hồi Máu mỗi 5 giây."
           },
           {
             "itemId": "frozen-heart",
@@ -391,7 +404,7 @@
               "+25 Điểm hồi kỹ năng",
               "Giảm tốc đánh kẻ địch xung quanh"
             ],
-            "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
           },
           {
             "itemId": "thornmail",
@@ -405,7 +418,7 @@
               "+200 Máu",
               "Phản sát thương đòn đánh & áp Vết Thương Sâu"
             ],
-            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
           },
           {
             "itemId": "amaranths-twinguard",
@@ -421,7 +434,7 @@
               "Giáp",
               "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
             ],
-            "passiveVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài."
+            "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh."
           }
         ],
         "runes": [
@@ -728,7 +741,7 @@
               "+30% Xuyên giáp",
               "Vết Thương Sâu"
             ],
-            "passiveVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh."
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
           },
           {
             "itemId": "serylda-grudge",
@@ -755,7 +768,8 @@
             "statsVi": [
               "+35 SMCK",
               "+35% Tốc đánh"
-            ]
+            ],
+            "passiveVi": "Nội tại — Bóng Tối: Đòn đánh gây 0 sát thương phép cộng thêm Khi Đánh Trúng. • Nội tại — Đối Nghịch: Chuyển đổi qua lại giữa Ánh Sáng và Bóng Tối trên đòn đánh khi tấn công tướng địch: • Đòn đánh Ánh Sáng cho Giáp và Kháng Phép trong 5 giây. • Đòn đánh Bóng Tối cho 8% Xuyên Giáp và Xuyên Kháng Phép trong 5 giây."
           },
           {
             "itemId": "lord-dominik-s-regards",
@@ -768,7 +782,8 @@
               "+35 SMCK",
               "+25% Chí mạng",
               "+35% Xuyên giáp"
-            ]
+            ],
+            "passiveVi": "Trang bị Nỏ Thần Dominik giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMCK, +25% Chí mạng, +35% Xuyên giáp."
           },
           {
             "itemId": "void-staff",
@@ -781,6 +796,7 @@
               "+95 Sức Mạnh Phép Thuật",
               "+40% Xuyên Kháng Phép"
             ],
+            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
             "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
           },
           {
@@ -795,6 +811,7 @@
               "+30% Xuyên Kháng Phép",
               "+15 Điểm Hồi Kỹ Năng"
             ],
+            "passiveVi": "Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.",
             "tipsVi": "Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh."
           }
         ]
@@ -817,7 +834,7 @@
               "+20 Điểm hồi kỹ năng",
               "Kiếm Phép % Máu & Hồi phục"
             ],
-            "passiveVi": "Vừa đánh theo % máu tối đa vừa hồi máu lớn khi tay đôi với Đỡ đòn."
+            "passiveVi": "Nội tại — Kiếm Phép: Sau khi sử dụng một Kỹ Năng, cường hóa Đòn Đánh tiếp theo, gây thêm sát thương. Nếu mục tiêu là tướng, đồng thời hồi lại máu."
           },
           {
             "itemId": "liandrys-torment",
@@ -831,7 +848,7 @@
               "+250 Máu",
               "Thiêu đốt theo % Máu tối đa của mục tiêu"
             ],
-            "passiveVi": "Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu."
+            "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
           },
           {
             "itemId": "blade-of-the-ruined-king",
@@ -846,7 +863,7 @@
               "+10% Hút máu",
               "Sát thương theo % máu hiện tại"
             ],
-            "passiveVi": "Bào máu cực nhanh các tướng siêu nhiều máu như Mundo, Sion, Heartsteel."
+            "passiveVi": "Đại Suy Vong: Đòn Đánh Thường gây thêm sát thương vật lý bằng 5% Máu hiện tại của mục tiêu khi đánh trúng. (Tối đa 60 lên Lính và Quái)Kích Hoạt 90 giây Gây sát thương bằng 15% Máu tối đa lên tướng chỉ định (Tối thiểu 100 Sát Thương) và đánh cắp 30% Tốc Độ Di Chuyển của tướng đó trong 3 giây."
           }
         ]
       },
@@ -860,11 +877,7 @@
             "nameVi": "Khăn Giải Thuật",
             "nameEn": "Quicksilver Sash",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png",
-            "cost": 800,
             "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
-            "statsVi": [
-              "Giải ngay lập tức mọi hiệu ứng khống chế cứng và tăng tốc chạy thoáng chốc"
-            ],
             "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
             "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
           },
@@ -901,7 +914,6 @@
             "nameVi": "Đao Thủy Ngân",
             "nameEn": "Mercurial Scimitar",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png",
-            "cost": 3100,
             "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
             "statsVi": [
               "+45 SMCK",
@@ -929,7 +941,13 @@
           {
             "nameVi": "Thanh Tẩy (Phép bổ trợ)",
             "nameEn": "Cleanse",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
           }
         ]
       },
@@ -950,7 +968,7 @@
               "+15 Xuyên giáp phẳng",
               "Phá tới 50% lá chắn địch"
             ],
-            "passiveVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi)."
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
           },
           {
             "itemId": "oceanids-trident",
@@ -965,7 +983,7 @@
               "+10 Điểm hồi kỹ năng",
               "Phá tới 50% lá chắn địch"
             ],
-            "passiveVi": "Cực kỳ lợi hại cho Pháp sư khi team địch spam lá chắn liên tục."
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
           }
         ]
       }

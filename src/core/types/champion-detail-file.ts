@@ -112,6 +112,9 @@ export interface ChampionDetailPatchEntry {
 
 export interface ChampionDetailWrMetaBlock {
   laneTitleVi: string;
+  heroSplashUrl?: string;
+  wrmetaPatchLabel?: string;
+  updatedDateVi?: string;
   itemStartTipVi?: string;
   itemCoreTipVi?: string;
   runeIntroVi?: string;

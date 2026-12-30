@@ -1,13 +1,16 @@
 {
   "championId": "fiora",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-30T17:49:01.056Z",
+  "fetchedAt": "2026-12-30T18:41:21.886Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/9-fiora.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/fiora/"
   },
   "wrmeta": {
     "laneTitleVi": "Đường Baron",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675025985_1644095474_fiora_9_11zon.webp",
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
     "itemStartTipVi": "Start your build with Long Sword. Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
     "itemCoreTipVi": "Finally, for your items, you should build Trinity Force (Well-Rounded) as your first item, followed by Plated Steelcaps (Reduces damage from champion attacks) or Mercury's Treads (Reduces Magic Damage) depending on the situation. (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Hullbreaker (Split-pushing power).Maybe now it's time to think about upgrading your boot, invest in Armored Advance (Grants Armor and a shield). You may want to replace it with Chainlaced Crushers (Gain a magic shield upon taking magic damage), it all depends on your playstyle and the situation on the battlefield.The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
     "runeIntroVi": "For runes, you should pick Conqueror (Gain stacks of AD or AP when hitting a champion with separate attacks or abilities. Stacks up to 6 times. When fully stacked, gain bonus Omnivamp (Adaptive).) as your keystone, followed by Demolish (Your third attack against a turret deals bonus damage), Second Wind (Heals you after taking damage.) and Overgrowth (Gains bonus scalable max Health.) in the primary tree, as well as Sudden Impact (After dashing or exiting invisibility/stealth, your next damaging attack or ability deals true damage on hit. The attack/ability gains bonus effects at higher levels.) in the secondary tree. Below you can see possible options for replacing runes.",
@@ -39,7 +42,8 @@
         "shortEffectVi": "+12 SMCK",
         "statsVi": [
           "+12 SMCK"
-        ]
+        ],
+        "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
         "nameVi": "Mắt Vật Tổ (Phụ kiện)",
@@ -64,7 +68,8 @@
           "+250 Máu",
           "+25 Điểm hồi kỹ năng",
           "Kiếm Phép"
-        ]
+        ],
+        "passiveVi": "Nộ: Đòn Đánh Thường cho 20 Tốc Độ Di Chuyển trong 2 giây khi đánh trúng. Hạ gục cho 60 Tốc Độ Di Chuyển trong 2 giây. Kiếm Phép Sát Thương Khủng: Sau khi sử dụng kỹ năng, Đòn Đánh Thường tiếp theo gây thêm sát thương vật lý bằng 200% Sức Mạnh Công Kích cơ bản khi đánh trúng (2 giây hồi chiêu)."
       },
       {
         "itemId": "boots-plated-steelcaps",
@@ -77,7 +82,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "hullbreaker",
@@ -90,7 +96,8 @@
           "+50 SMCK",
           "+400 Máu",
           "+5% Tốc chạy"
-        ]
+        ],
+        "passiveVi": "Nội tại — Thuyền Trưởng: Mỗi Đòn Đánh thứ 5 lên tướng và quái khủng gây thêm 0 sát thương vật lý, tăng thành 0 nếu tác động lên công trình. • Nội tại — Độc Tấu: Khi không có tướng đồng minh trong phạm vi 1500 xung quanh, bạn nhận 0 Giáp và Kháng Phép."
       }
     ],
     "boots": [
@@ -105,7 +112,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "boots-mercury-treads",
@@ -150,6 +158,7 @@
           "+25 Điểm hồi kỹ năng",
           "Kiếm Phép"
         ],
+        "passiveVi": "Nộ: Đòn Đánh Thường cho 20 Tốc Độ Di Chuyển trong 2 giây khi đánh trúng. Hạ gục cho 60 Tốc Độ Di Chuyển trong 2 giây. Kiếm Phép Sát Thương Khủng: Sau khi sử dụng kỹ năng, Đòn Đánh Thường tiếp theo gây thêm sát thương vật lý bằng 200% Sức Mạnh Công Kích cơ bản khi đánh trúng (2 giây hồi chiêu).",
         "alternatives": [
           {
             "itemId": "divine-sunderer",
@@ -164,7 +173,7 @@
               "+20 Điểm hồi kỹ năng",
               "Kiếm Phép % Máu & Hồi phục"
             ],
-            "passiveVi": "Vừa đánh theo % máu tối đa vừa hồi máu lớn khi tay đôi với Đỡ đòn."
+            "passiveVi": "Nội tại — Kiếm Phép: Sau khi sử dụng một Kỹ Năng, cường hóa Đòn Đánh tiếp theo, gây thêm sát thương. Nếu mục tiêu là tướng, đồng thời hồi lại máu."
           }
         ]
       },
@@ -179,7 +188,8 @@
           "+45 Tốc chạy",
           "+35 Giáp",
           "Giảm mạnh sát thương đòn đánh thường & vật lý"
-        ]
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
       },
       {
         "itemId": "hullbreaker",
@@ -192,7 +202,8 @@
           "+50 SMCK",
           "+400 Máu",
           "+5% Tốc chạy"
-        ]
+        ],
+        "passiveVi": "Nội tại — Thuyền Trưởng: Mỗi Đòn Đánh thứ 5 lên tướng và quái khủng gây thêm 0 sát thương vật lý, tăng thành 0 nếu tác động lên công trình. • Nội tại — Độc Tấu: Khi không có tướng đồng minh trong phạm vi 1500 xung quanh, bạn nhận 0 Giáp và Kháng Phép."
       },
       {
         "itemId": "deaths-dance",
@@ -206,7 +217,7 @@
           "+40 Giáp",
           "Trì hoãn sát thương nhận vào & hồi máu khi hạ gục"
         ],
-        "passiveVi": "Tránh bị bốc hơi tức thì trước sát thủ vật lý và lật kèo nhờ hồi máu khi tham gia hạ gục."
+        "passiveVi": "Nội tại — Chịu Đòn: Sát thương gây ra lên bản thân được chuyển thành sát thương theo thời gian. • Nội tại — Thách Thức: Tham gia hạ gục tướng xóa sát thương còn lại từ • Nội tại — Chịu Đòn: và hồi lại Máu theo thời gian."
       },
       {
         "itemId": "steraks-gage",
@@ -220,7 +231,7 @@
           "Tăng SMCK cơ bản",
           "Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu"
         ],
-        "passiveVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương.",
+        "passiveVi": "Nội tại — Vuốt Nhọn: Nhận 0 Sức Mạnh Công Kích cộng thêm. • Nội tại — Bảo Hiểm Ma Pháp: (0 giây) Khi nhận sát thương khiến Máu giảm xuống dưới 30%, nhận 0 Lá Chắn giảm dần trong 4.5 giây.",
         "alternatives": [
           {
             "itemId": "maw-of-malmortius",
@@ -249,7 +260,7 @@
               "+15 Xuyên giáp phẳng",
               "Phá tới 50% lá chắn địch"
             ],
-            "passiveVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi)."
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
           },
           {
             "itemId": "goredrinker",
@@ -261,7 +272,8 @@
             "statsVi": [
               "+45 SMCK",
               "+400 Máu"
-            ]
+            ],
+            "passiveVi": "Kích hoạt — Kích hoạt -: • Kích hoạt — Khát Máu: Gây sát thương lên những kẻ địch gần đó. Hồi Máu với mỗi tướng địch trúng chiêu."
           }
         ]
       },
@@ -279,7 +291,7 @@
           "Giáp",
           "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
         ],
-        "passiveVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài.",
+        "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh.",
         "alternatives": [
           {
             "itemId": "guardian-angel",
@@ -293,7 +305,7 @@
               "+40 Giáp",
               "Hồi sinh sau 4 giây khi bị hạ gục"
             ],
-            "passiveVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi."
+            "passiveVi": "Bất Tử Hộ Thân: Khi nhận sát thương chí tử, hồi lại 30% Máu và Năng Lượng tối đa sau 4 giây ngưng đọng (hồi chiêu 5 phút)."
           },
           {
             "itemId": "blade-of-the-ruined-king",
@@ -308,7 +320,7 @@
               "+10% Hút máu",
               "Sát thương theo % máu hiện tại"
             ],
-            "passiveVi": "Bào máu cực nhanh các tướng siêu nhiều máu như Mundo, Sion, Heartsteel."
+            "passiveVi": "Đại Suy Vong: Đòn Đánh Thường gây thêm sát thương vật lý bằng 5% Máu hiện tại của mục tiêu khi đánh trúng. (Tối đa 60 lên Lính và Quái)Kích Hoạt 90 giây Gây sát thương bằng 15% Máu tối đa lên tướng chỉ định (Tối thiểu 100 Sát Thương) và đánh cắp 30% Tốc Độ Di Chuyển của tướng đó trong 3 giây."
           }
         ]
       }
@@ -614,7 +626,8 @@
               "+45 Tốc chạy",
               "+35 Giáp",
               "Giảm mạnh sát thương đòn đánh thường & vật lý"
-            ]
+            ],
+            "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
           },
           {
             "itemId": "randuins-omen",
@@ -628,7 +641,7 @@
               "+400 Máu",
               "Hấp thụ & giảm mạnh sát thương chí mạng"
             ],
-            "passiveVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng."
+            "passiveVi": "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
           },
           {
             "itemId": "thornmail",
@@ -642,7 +655,7 @@
               "+200 Máu",
               "Phản sát thương đòn đánh & áp Vết Thương Sâu"
             ],
-            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
           },
           {
             "itemId": "dead-man-s-plate",
@@ -655,7 +668,8 @@
               "+350 Máu",
               "+70 Giáp",
               "+4% Tốc chạy"
-            ]
+            ],
+            "passiveVi": "Nội tại — Nhịp Độ Đáy Sâu: Khi di chuyển, cộng dồn Tốc Độ Di Chuyển. Đòn đánh tiếp theo sử dụng cộng dồn Tốc Độ Di Chuyển để gây sát thương. Nếu đòn đánh gây ra bởi tướng Cận Chiến ở tốc độ tối đa, Đòn Đánh sẽ Làm Chậm mục tiêu. • Nội tại — Không Thể Nhấn Chìm: Hiệu quả của các hiệu ứng làm chậm tốc độ di chuyển bị giảm bớt."
           },
           {
             "itemId": "frozen-heart",
@@ -670,7 +684,7 @@
               "+25 Điểm hồi kỹ năng",
               "Giảm tốc đánh kẻ địch xung quanh"
             ],
-            "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
           }
         ]
       },
@@ -688,7 +702,8 @@
             "shortEffectVi": "+35 Giáp",
             "statsVi": [
               "+35 Giáp"
-            ]
+            ],
+            "passiveVi": "Thép Lạnh: Nếu trúng Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% trong 1 giây."
           },
           {
             "itemId": "frozen-heart",
@@ -703,7 +718,7 @@
               "+25 Điểm hồi kỹ năng",
               "Giảm tốc đánh kẻ địch xung quanh"
             ],
-            "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
           }
         ]
       },
@@ -715,7 +730,13 @@
           {
             "nameVi": "Ignite",
             "nameEn": "Ignite",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Thiêu đốt tướng địch gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu giảm mạnh hồi máu.",
+            "tipsVi": "Khắc chế khả năng hồi máu từ nội tại Trộm Tinh Hoa và các tướng hồi phục mạnh."
           },
           {
             "itemId": "executioners-calling",
@@ -726,7 +747,8 @@
             "shortEffectVi": "+15 SMCK",
             "statsVi": [
               "+15 SMCK"
-            ]
+            ],
+            "passiveVi": "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
           },
           {
             "itemId": "oblivion-orb",
@@ -737,7 +759,8 @@
             "shortEffectVi": "+35 SMPT",
             "statsVi": [
               "+35 SMPT"
-            ]
+            ],
+            "passiveVi": "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
           },
           {
             "itemId": "bramble-vest",
@@ -748,7 +771,8 @@
             "shortEffectVi": "+30 Giáp",
             "statsVi": [
               "+30 Giáp"
-            ]
+            ],
+            "passiveVi": "Nội tại — Gai: Khi bị trúng Đòn Đánh, gây 0 sát thương phép ngược lại lên kẻ tấn công và đặt 40% Vết Thương Sâu trong 3 giây nếu đó là tướng."
           },
           {
             "itemId": "mortal-reminder",
@@ -763,7 +787,7 @@
               "+30% Xuyên giáp",
               "Vết Thương Sâu"
             ],
-            "passiveVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh."
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
           },
           {
             "itemId": "chempunk-chainsword",
@@ -778,7 +802,7 @@
               "+15 Điểm hồi kỹ năng",
               "Vết Thương Sâu"
             ],
-            "passiveVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý."
+            "passiveVi": "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
           },
           {
             "itemId": "morellonomicon",
@@ -791,7 +815,7 @@
               "+90 Sức Mạnh Phép Thuật",
               "+150 Máu"
             ],
-            "passiveVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép.",
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
             "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
           },
           {
@@ -806,7 +830,7 @@
               "+200 Máu",
               "Phản sát thương đòn đánh & áp Vết Thương Sâu"
             ],
-            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
           }
         ]
       },
@@ -853,7 +877,13 @@
           {
             "nameVi": "Kiệt Sức (Phép bổ trợ)",
             "nameEn": "Exhaust",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif",
+            "shortEffectVi": "Phép bổ trợ giảm 35% tốc chạy & 40% sát thương địch",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Làm kiệt sức tướng địch mục tiêu trong 2.5 giây, giảm 35% tốc độ di chuyển và giảm 40% tổng sát thương chúng gây ra.",
+            "tipsVi": "Chặn đứng pha lao vào bằng Phi Hồ (R) dồn sát thương của sát thủ/pháp sư cơ động, làm chậm nhịp rút lui của đối phương."
           },
           {
             "itemId": "serylda-grudge",
@@ -905,7 +935,6 @@
             "nameVi": "Chùy Phản Kích",
             "nameEn": "Stridebreaker",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
-            "cost": 3100,
             "shortEffectVi": "Lướt ngắn chém vòng làm chậm 40% kẻ địch xung quanh",
             "statsVi": [
               "+400 Máu Tối Đa",
@@ -934,7 +963,7 @@
               "Tăng SMCK cơ bản",
               "Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu"
             ],
-            "passiveVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương."
+            "passiveVi": "Nội tại — Vuốt Nhọn: Nhận 0 Sức Mạnh Công Kích cộng thêm. • Nội tại — Bảo Hiểm Ma Pháp: (0 giây) Khi nhận sát thương khiến Máu giảm xuống dưới 30%, nhận 0 Lá Chắn giảm dần trong 4.5 giây."
           },
           {
             "itemId": "enchant-locket",
@@ -946,7 +975,7 @@
             "statsVi": [
               "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
             ],
-            "passiveVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand)."
+            "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
           },
           {
             "itemId": "enchant-gargoyle",
@@ -958,7 +987,7 @@
             "statsVi": [
               "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch"
             ],
-            "passiveVi": "Phù phép tối ưu cho tướng chống chịu và đấu sĩ mở giao tranh."
+            "passiveVi": "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
           }
         ]
       }

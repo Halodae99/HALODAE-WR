@@ -1,13 +1,16 @@
 {
   "championId": "ahri",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-30T17:56:13.603Z",
+  "fetchedAt": "2026-12-30T18:41:20.955Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/1-ahri.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/ahri/"
   },
   "wrmeta": {
     "laneTitleVi": "Đường Giữa",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675024933_1644094522_ahri_3_11zon.webp",
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
     "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ (+20 SMPT). Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
     "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Đuốc Lửa Đen (gây sát thương đốt & cộng dồn SMPT) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (tăng SMPT, Xuyên Kháng Phép và Hồi Năng Lượng — đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Kiếm Tai Ương (đòn đánh sau khi tung chiêu gây thêm sát thương phép). Sau đó hãy nâng cấp giày lên Giày Pháp Sư T3 (gây thêm sát thương lên lính & tăng Xuyên Phép). Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Sốc Điện (đánh trúng 3 đòn/kỹ năng liên tiếp gây thêm sát thương thích ứng) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Dải Băng Năng Lượng (tăng Năng Lượng tối đa khi tung chiêu trúng tướng địch), Thăng Tiến Sức Mạnh (nhận thêm Điểm Hồi Kỹ Năng theo cấp và hoàn trả hồi chiêu) cùng Thiêu Rụi (kỹ năng đốt thêm sát thương phép); nhánh phụ Chuẩn Xác lấy Nhát Chém Ân Huệ (tăng sát thương lên tướng địch thấp máu). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
@@ -40,7 +43,6 @@
         "statsVi": [
           "+20 Sức Mạnh Phép Thuật"
         ],
-        "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới.",
         "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
       },
       {
@@ -218,7 +220,7 @@
               "+30% Xuyên Kháng Phép",
               "+15 Điểm Hồi Kỹ Năng"
             ],
-            "passiveVi": "Nội tại — Trở Lại Từ Cõi Chết: Khi tướng địch bị tiêu diệt trong vòng 3 giây kể từ nhận sát thương từ bạn, một vùng hào quang lan tỏa từ xác của chúng và giúp hồi Máu.",
+            "passiveVi": "Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.",
             "tipsVi": "Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh."
           },
           {
@@ -234,7 +236,7 @@
               "+30 Điểm Hồi Kỹ Năng",
               "+5% Tốc Độ Di Chuyển"
             ],
-            "passiveVi": "Nội tại — Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng sẽ cho 0 Tốc Độ Di Chuyển trong 4 giây.",
+            "passiveVi": "Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng địch giúp tăng mạnh Tốc Độ Di Chuyển tạm thời, hỗ trợ thả diều, đảo góc và tung kỹ năng liên tục.",
             "tipsVi": "Cung cấp Máu, Điểm Hồi Kỹ Năng và độ cơ động vượt trội. Gây sát thương phép/chuẩn lên tướng địch giúp tăng tốc chạy tạm thời, dễ dàng thả diều, giữ vị trí và tung chiêu liên tục."
           },
           {
@@ -242,13 +244,15 @@
             "nameVi": "Đai Lưng Hextech",
             "nameEn": "Hextech Roketbelt",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_hjyd.png",
-            "cost": 500,
+            "cost": 2700,
             "shortEffectVi": "Kích hoạt lướt ngắn & bắn loạt tên lửa diện rộng",
             "statsVi": [
-              "Lướt nhanh về phía trước và bắn tên lửa mở góc bắt chủ lực"
+              "+70 Sức Mạnh Phép Thuật",
+              "+300 Máu Tối Đa",
+              "+15 Điểm Hồi Kỹ Năng"
             ],
-            "passiveVi": "Kích hoạt — Đai Lưng Hextech: Lướt nhanh một đoạn về phía trước và bắn chùm tên lửa phép gây sát thương.",
-            "tipsVi": "Bổ sung SMPT cùng khả năng lướt ngắn tiến gần hoặc đổi vị trí tức thì trong giao tranh, đồng thời phóng loạt tên lửa gây sát thương phép diện rộng — rất hợp pháp sư cơ động cần góc mở Hôn Gió (E)."
+            "passiveVi": "Siêu Thanh (Kích hoạt): Lướt một đoạn ngắn về phía trước và phóng loạt tên lửa phép gây sát thương phép diện rộng theo hình nón.",
+            "tipsVi": "Bổ sung SMPT, Máu cùng khả năng lướt ngắn tiến gần hoặc đổi vị trí tức thì trong giao tranh, đồng thời phóng loạt tên lửa gây sát thương phép diện rộng — rất hợp pháp sư cơ động cần góc mở Hôn Gió (E)."
           },
           {
             "itemId": "banshee-s-veil",
@@ -277,7 +281,7 @@
           "+95 Sức Mạnh Phép Thuật",
           "+40% Xuyên Kháng Phép"
         ],
-        "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 35% Kháng Phép của mục tiêu.",
+        "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
         "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất.",
         "alternatives": [
           {
@@ -291,7 +295,7 @@
               "+90 Sức Mạnh Phép Thuật",
               "+150 Máu"
             ],
-            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch còn dưới 40% Máu sẽ áp dụng hiệu ứng Vết Thương Sâu trong 4 giây. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)",
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
             "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
           },
           {
@@ -302,11 +306,11 @@
             "cost": 2700,
             "shortEffectVi": "Tối ưu lối chơi xoay quanh Chiêu Cuối (R)",
             "statsVi": [
-              "+75 SMPT",
-              "+400 Năng lượng",
-              "Giảm hồi Chiêu cuối & đốt vùng giảm kháng phép địch"
+              "+75 Sức Mạnh Phép Thuật",
+              "+400 Năng Lượng Tối Đa",
+              "+20 Điểm Hồi Kỹ Năng"
             ],
-            "passiveVi": "Nội tại — Ai Oán: Chiêu Cuối của bạn nhận Điểm Hồi Kỹ Năng. • Nội tại — Màn Sương Căm Hận: Gây sát thương lên một tướng bằng Chiêu Cuối sẽ Thiêu Cháy vùng đất bên dưới chúng, gây sát thương và giảm Kháng Phép của chúng.",
+            "passiveVi": "Khinh Miệt & Màn Sương Căm Hận: Tăng Điểm Hồi Kỹ Năng cho Chiêu Cuối; gây sát thương bằng Chiêu Cuối tạo vùng lửa hắc ám đốt sát thương phép và giảm Kháng Phép mục tiêu.",
             "tipsVi": "Trang bị dành cho tướng xoay quanh chiêu cuối: cộng SMPT, Xuyên Phép, Năng Lượng và Điểm Hồi Kỹ Năng, đồng thời nội tại Khinh Miệt giảm hồi chiêu cuối và tạo vùng đốt phép giảm Kháng Phép mục tiêu."
           }
         ]
@@ -418,7 +422,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Bộ trang bị cộng đồng WR-Meta #1",
+        "titleVi": "Sát Thương Bùng Nổ",
         "fullBuild": [
           {
             "itemId": "boots-of-mana",
@@ -439,7 +443,16 @@
           {
             "nameVi": "Bão Tố Sấm Sét",
             "nameEn": "Stormsurge",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900,
+            "shortEffectVi": "Dồn sát thương phép kích nổ tia sét diện rộng",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+15 Xuyên Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Cuồng Phong Tụ Hội: Gây lượng sát thương lớn lên tướng địch trong thời gian ngắn sẽ đánh dấu và kích nổ tia sét gây sát thương phép diện rộng kèm tăng tốc chạy.",
+            "tipsVi": "Trang bị bùng nổ cực mạnh cho pháp sư sát thủ dồn một nhịp combo, giúp kết liễu chủ lực máu giấy và lan sát thương trong giao tranh."
           },
           {
             "itemId": "lich-bane",
@@ -462,13 +475,14 @@
             "nameEn": "Infinity Orb",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InfinityOrb.png",
             "cost": 2900,
-            "shortEffectVi": "+85 SMPT, +15 Xuyên kháng phép, Chí mạng kỹ năng lên mục tiêu dưới 35% máu",
+            "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
             "statsVi": [
-              "+85 SMPT",
-              "+15 Xuyên kháng phép",
-              "Chí mạng kỹ năng lên mục tiêu dưới 35% máu"
+              "+85 Sức Mạnh Phép Thuật",
+              "+15 Xuyên Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
             ],
-            "passiveVi": "Nội tại — Kết Liễu: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương lên mục tiêu còn dưới 35% máu."
+            "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+            "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
           },
           {
             "itemId": "rabadon-deathcap",
@@ -494,7 +508,7 @@
               "+95 Sức Mạnh Phép Thuật",
               "+40% Xuyên Kháng Phép"
             ],
-            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 35% Kháng Phép của mục tiêu.",
+            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
             "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
           }
         ],
@@ -792,7 +806,6 @@
               "+30% Kháng Hiệu Ứng",
               "+45 Tốc Độ Di Chuyển"
             ],
-            "passiveVi": "Nội tại — Kháng Phép & Khống Chế: Giảm sát thương phép nhận vào và rút ngắn thời gian chịu hiệu ứng khống chế cứng.",
             "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
           },
           {
@@ -852,11 +865,7 @@
             "nameVi": "Khăn Giải Thuật",
             "nameEn": "Quicksilver Sash",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png",
-            "cost": 800,
             "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
-            "statsVi": [
-              "Giải ngay lập tức mọi hiệu ứng khống chế cứng và tăng tốc chạy thoáng chốc"
-            ],
             "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
             "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
           },
@@ -893,7 +902,6 @@
             "nameVi": "Đao Thủy Ngân",
             "nameEn": "Mercurial Scimitar",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png",
-            "cost": 3100,
             "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
             "statsVi": [
               "+45 SMCK",
@@ -1011,7 +1019,6 @@
             "nameVi": "Chùy Phản Kích",
             "nameEn": "Stridebreaker",
             "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
-            "cost": 3100,
             "shortEffectVi": "Lướt ngắn chém vòng làm chậm 40% kẻ địch xung quanh",
             "statsVi": [
               "+400 Máu Tối Đa",
