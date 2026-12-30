@@ -3,6 +3,7 @@ import type { EncyclopediaItemEntry } from '../types/encyclopedia.ts';
 import type { ScannedPlayerStats } from '../types/tactics.ts';
 import type { CombatantStatSheet } from '../types/combat-sim.ts';
 import { describeActiveEffectsVi, extractPassiveFlags } from './effects-registry.ts';
+import { getSignatureTrait } from './champion-kits.ts';
 
 interface RoleGrowthProfile {
   hpBase: number;
@@ -293,6 +294,22 @@ export function buildCombatantStatSheet(params: {
     mr += 20;
   }
 
+  // Nội tại tướng đặc thù ảnh hưởng chỉ số khởi điểm (Spec 011 — P11.4, S4)
+  const signatureTrait = player.championId ? getSignatureTrait(player.championId) : null;
+  if (signatureTrait?.doubleCritFromItems && critChancePct > 0) {
+    // Yasuo & Yone nhân đôi tỉ lệ chí mạng từ trang bị, chặn trần 100%
+    critChancePct = Math.min(100, critChancePct * 2);
+  }
+  if (signatureTrait?.furyCritBonus) {
+    // Tryndamere tích Nộ nội tại cộng tỉ lệ chí mạng
+    critChancePct = Math.min(100, critChancePct + Math.round(signatureTrait.furyCritBonus * 100));
+  }
+
+  const activeEffects = describeActiveEffectsVi(flags, player.keystoneId, player.spellIds);
+  if (signatureTrait) {
+    activeEffects.unshift(`Nội tại tướng: ${signatureTrait.labelVi}`);
+  }
+
   // Trích hồi chiêu kỹ năng cơ bản từ Wiki nếu có
   let baseSkillCooldownSec = profile.skillCd;
   if (wikiChamp && wikiChamp.abilities.length > 0) {
@@ -348,7 +365,7 @@ export function buildCombatantStatSheet(params: {
     itemIds: [...player.itemIds],
     keystoneId: player.keystoneId,
     spellIds: [...player.spellIds],
-    activeEffects: describeActiveEffectsVi(flags, player.keystoneId, player.spellIds),
+    activeEffects,
     baseSkillCooldownSec,
     ultCooldownSec: profile.ultCd,
     attackRange,

@@ -228,6 +228,62 @@ export interface WikiChampionLoadout {
   spells: WikiChampionLoadoutEntry[];
 }
 
+export type WikiSkillCcType =
+  | 'stun'
+  | 'knockup'
+  | 'root'
+  | 'charm'
+  | 'fear'
+  | 'hook'
+  | 'suppress'
+  | 'slow'
+  | 'silence'
+  | 'polymorph';
+
+export type SkillVisualKind =
+  | 'auto_projectile'
+  | 'slash'
+  | 'orb'
+  | 'boomerang'
+  | 'laser'
+  | 'lightning_chain'
+  | 'hook'
+  | 'aoe_ring'
+  | 'slam_knockup'
+  | 'windwall'
+  | 'undying_flame'
+  | 'shield_dome'
+  | 'heal_pillar'
+  | 'stasis_gold'
+  | 'revive_wings'
+  | 'execute_mark';
+
+export interface WikiSkillCombatFormula {
+  slot: 'P' | '1' | '2' | '3' | 'R';
+  nameVi: string;
+  baseDmgMin: number;
+  baseDmgMax: number;
+  adRatio: number;
+  bonusAdRatio: number;
+  apRatio: number;
+  maxHpRatio: number;
+  damageType: 'physical' | 'magic' | 'true' | 'mixed';
+  cooldownSec: number;
+  range: number;
+  isAoe: boolean;
+  ccType?: WikiSkillCcType | null;
+  ccDurSec?: number;
+  healBase?: number;
+  healRatio?: number;
+  shieldBase?: number;
+  shieldRatio?: number;
+  hasDash?: boolean;
+  grantsUndying?: boolean;
+  grantsUntargetable?: boolean;
+  pullsTarget?: boolean;
+  visualKind: SkillVisualKind;
+}
+
 export interface WikiChampionMechanics {
   championId: string;
   baseStats: {
@@ -239,6 +295,7 @@ export interface WikiChampionMechanics {
   };
   fullStats?: WikiChampionFullStats;
   loadouts?: WikiChampionLoadout[];
+  skillKits?: WikiSkillCombatFormula[];
   abilities: WikiAbilityScaling[];
   patchHistory: WikiPatchEntry[];
   offMetaHintsVi: string[];

@@ -12,6 +12,22 @@ export interface PassiveFlags {
   hasRabadonAmp: boolean; // +35% tổng SMPT
   hasInfinityEdge: boolean; // Sát thương chí mạng tăng 1.75 -> 2.05
   hasSheenProc: boolean; // Tam Hợp / Kiếm Tai Ương / Búa Rìu Sát Thần
+  // +15 nội tại trang bị, giày & phù phép mới (Spec 011 — P11.3)
+  hasLudenEcho: boolean; // Vọng Âm Luden: tích điện nổ sát thương phép lan 3 mục tiêu
+  hasBlackCleaver: boolean; // Rìu Đen: mỗi đòn vật lý trừ 4% giáp (tối đa 6 tầng = -24%)
+  hasEclipse: boolean; // Nguyệt Đao: 2 đòn/chiêu -> +6% maxHP ST vật lý + lá chắn (hồi 6s)
+  hasDeathsDance: boolean; // Vũ Điệu Tử Thần: trì hoãn 30% ST vật lý thành chảy máu 3s + hồi 12% maxHP khi hạ gục
+  hasSpiritVisage: boolean; // Giáp Tâm Linh: tăng +30% toàn bộ hồi máu & lá chắn nhận vào
+  hasForceOfNature: boolean; // Giáp Thiên Nhiên: 6 tầng khi trúng phép -> giảm 25% ST phép nhận vào
+  hasCrownShield: boolean; // Vương Miện Suy Vong: giảm 50% ST đòn đầu trong 1.5s
+  hasCollector: boolean; // Súng Hải Tặc: kết liễu mục tiêu < 5% maxHP (trừ Bất tử / Stasis)
+  hasSunderedSky: boolean; // Giáo Thiên Ly: đòn đầu mỗi 6s tự chí mạng + hồi máu theo máu đã mất
+  hasHeartsteel: boolean; // Trái Tim Khổng Thần: sau 3s giao tranh nổ 120 + 6% maxHP ST vật lý
+  hasSunfireBurn: boolean; // Khiên Thái Dương / Áo Choàng Lửa: đốt ST phép mỗi giây lên địch cận chiến
+  hasDivineSunderer: boolean; // Búa Rìu Sát Thần: Kiếm Phép +6% maxHP + hồi máu
+  hasGargoyleEnchant: boolean; // Phù Phép Thú Tượng: khi máu < 50% tạo lá chắn lớn theo máu tối đa
+  hasPlatedSteelcaps: boolean; // Giày Thép Gai: giảm 12% sát thương đòn đánh tay nhận vào
+  hasMercuryTreads: boolean; // Giày Thủy Ngân: giảm 12% ST phép nhận vào & giảm 35% thời gian CC cứng
 }
 
 export const GRIEVOUS_WOUNDS_ITEMS = new Set([
@@ -55,6 +71,22 @@ export const SHEEN_ITEMS = new Set([
   'essence-reaver',
 ]);
 
+export const BOTRK_ITEMS = new Set([
+  'blade-of-the-ruined-king',
+  'blade-ruined-king',
+]);
+
+export const MERCURY_TREADS_ITEMS = new Set([
+  'boots-mercury-treads',
+  'boots-mercurys-treads',
+]);
+
+export const GARGOYLE_ENCHANT_ITEMS = new Set([
+  'enchant-gargoyle',
+  'gargoyle-enchant',
+  'stoneplate-enchant',
+]);
+
 export const KEYSTONE_LABEL_VI: Record<string, string> = {
   conqueror: 'Chinh Phục',
   electrocute: 'Sốc Điện',
@@ -63,12 +95,13 @@ export const KEYSTONE_LABEL_VI: Record<string, string> = {
   'first-strike': 'Đòn Phủ Đầu',
   'glacial-augment': 'Nâng Cấp Băng Giá',
   aery: 'Triệu Hồi Aery',
-  'arcane-comet': 'Sao Chổi Bí Ẩn',
+  'arcane-comet': 'Thiên Thạch Bí Ẩn',
   'dark-harvest': 'Thu Thập Hắc Ám',
   'fleet-footwork': 'Bước Chân Thần Tốc',
   guardian: 'Hộ Vệ',
   empowerment: 'Sẵn Sàng Tấn Công',
   'phase-rush': 'Tăng Tốc Pha',
+  aftershock: 'Dư Chấn',
 };
 
 export const SPELL_LABEL_VI: Record<string, string> = {
@@ -103,13 +136,28 @@ export function extractPassiveFlags(itemIds: string[]): PassiveFlags {
     hasStasis: itemIds.some((id) => STASIS_ITEMS.has(id)),
     hasGuardianAngel: set.has('guardian-angel'),
     hasLiandryBurn: set.has('liandrys-torment'),
-    hasBotrkOnHit: set.has('blade-of-the-ruined-king'),
+    hasBotrkOnHit: itemIds.some((id) => BOTRK_ITEMS.has(id)),
     hasThornmail: set.has('thornmail') || set.has('bramble-vest'),
     hasRanduin: set.has('randuins-omen'),
     hasHullbreaker: set.has('hullbreaker'),
     hasRabadonAmp: set.has('rabadon-deathcap'),
     hasInfinityEdge: set.has('infinity-edge'),
     hasSheenProc: itemIds.some((id) => SHEEN_ITEMS.has(id)),
+    hasLudenEcho: set.has('ludens-echo'),
+    hasBlackCleaver: set.has('black-cleaver'),
+    hasEclipse: set.has('eclipse'),
+    hasDeathsDance: set.has('deaths-dance'),
+    hasSpiritVisage: set.has('spirit-visage'),
+    hasForceOfNature: set.has('force-of-nature'),
+    hasCrownShield: set.has('crown-shattered-queen'),
+    hasCollector: set.has('the-collector'),
+    hasSunderedSky: set.has('sundered-sky'),
+    hasHeartsteel: set.has('heartsteel'),
+    hasSunfireBurn: set.has('sunfire-aegis') || set.has('searing-crown'),
+    hasDivineSunderer: set.has('divine-sunderer'),
+    hasGargoyleEnchant: itemIds.some((id) => GARGOYLE_ENCHANT_ITEMS.has(id)),
+    hasPlatedSteelcaps: set.has('boots-plated-steelcaps'),
+    hasMercuryTreads: itemIds.some((id) => MERCURY_TREADS_ITEMS.has(id)),
   };
 }
 
@@ -129,6 +177,21 @@ export function describeActiveEffectsVi(
   if (flags.hasThornmail) out.push('Phản sát thương Giáp Gai');
   if (flags.hasRanduin) out.push('Giảm chí mạng Randuin');
   if (flags.hasHullbreaker) out.push('Búa Tiến Công (1v1)');
+  if (flags.hasLudenEcho) out.push('Vọng Âm Luden (Nổ sét lan)');
+  if (flags.hasBlackCleaver) out.push('Rìu Đen (Phá giáp tới -24%)');
+  if (flags.hasEclipse) out.push('Nguyệt Đao (% Máu + Lá chắn)');
+  if (flags.hasDeathsDance) out.push('Vũ Điệu Tử Thần (Trì hoãn 30% ST vật lý)');
+  if (flags.hasSpiritVisage) out.push('Giáp Tâm Linh (+30% Hồi máu & Khiên)');
+  if (flags.hasForceOfNature) out.push('Giáp Thiên Nhiên (-25% ST phép ở 6 tầng)');
+  if (flags.hasCrownShield) out.push('Vương Miện Suy Vong (-50% ST đòn đầu)');
+  if (flags.hasCollector) out.push('Súng Hải Tặc (Kết liễu <5% máu)');
+  if (flags.hasSunderedSky) out.push('Giáo Thiên Ly (Chí mạng + Hồi máu)');
+  if (flags.hasHeartsteel) out.push('Trái Tim Khổng Thần (Nổ % Máu)');
+  if (flags.hasSunfireBurn) out.push('Khiên Thái Dương (Đốt quanh thân)');
+  if (flags.hasDivineSunderer) out.push('Búa Rìu Sát Thần (Kiếm Phép % Máu)');
+  if (flags.hasGargoyleEnchant) out.push('Thú Tượng Thạch Giáp (Khiên lớn)');
+  if (flags.hasPlatedSteelcaps) out.push('Giày Thép Gai (-12% ST đánh tay)');
+  if (flags.hasMercuryTreads) out.push('Giày Thủy Ngân (-12% ST phép & -35% CC)');
   if (keystoneId && KEYSTONE_LABEL_VI[keystoneId]) {
     out.push(`Ngọc: ${KEYSTONE_LABEL_VI[keystoneId]}`);
   }

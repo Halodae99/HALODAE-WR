@@ -83,6 +83,24 @@ export interface CombatantSimReport {
   triggeredEffectsVi: string[];
 }
 
+export type CombatVfxKind =
+  | 'auto_projectile'
+  | 'slash'
+  | 'orb'
+  | 'boomerang'
+  | 'laser'
+  | 'lightning_chain'
+  | 'hook'
+  | 'aoe_ring'
+  | 'slam_knockup'
+  | 'windwall'
+  | 'undying_flame'
+  | 'shield_dome'
+  | 'heal_pillar'
+  | 'stasis_gold'
+  | 'revive_wings'
+  | 'execute_mark';
+
 export interface CombatUnitFrame {
   team: 'ally' | 'enemy';
   slotIndex: number;
@@ -91,6 +109,8 @@ export interface CombatUnitFrame {
   level: number;
   x: number;
   y: number;
+  /** Độ cao trục Z trên Sân Đấu 3D (hất tung / nhảy bổ, đơn vị 0..120) */
+  z?: number;
   hp: number;
   maxHp: number;
   shield: number;
@@ -102,11 +122,20 @@ export interface CombatUnitFrame {
   ignite: boolean;
   exhaust: boolean;
   facingRight: boolean;
+  /** Trạng thái mở rộng 3D (Spec 011) */
+  undying?: boolean;
+  untargetable?: boolean;
+  windwall?: boolean;
+  armorShredPct?: number;
+  empowerVulnerable?: boolean;
+  crownShield?: boolean;
 }
 
 export interface CombatActionFrame {
   kind: 'auto' | 'skill' | 'ult' | 'shield' | 'heal';
   damageType?: 'physical' | 'magic' | 'true';
+  vfxKind?: CombatVfxKind;
+  labelVi?: string;
   fromTeam: 'ally' | 'enemy';
   fromSlot: number;
   toTeam: 'ally' | 'enemy';

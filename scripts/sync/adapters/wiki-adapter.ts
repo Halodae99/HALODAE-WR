@@ -2,12 +2,15 @@ import type {
   Champion,
   DictionaryData,
   MechanicsWikiData,
+  SkillVisualKind,
   WikiAbilityScaling,
   WikiChampionFullStats,
   WikiChampionLoadout,
   WikiChampionLoadoutEntry,
   WikiChampionMechanics,
   WikiPatchEntry,
+  WikiSkillCcType,
+  WikiSkillCombatFormula,
 } from '../../../src/core/types/index.ts';
 import {
   matchItemByEnglishName,
@@ -610,6 +613,515 @@ export async function fetchWikiLatestPatch(): Promise<string> {
   }
 }
 
+function wikiChampionPlainName(champ: Champion): string {
+  return wikiTitleFromChampion(champ).replace(/^WR:/, '').replace(/_/g, ' ');
+}
+
+function clampFinite(val: number, min: number, max: number, fallback = 0): number {
+  if (!Number.isFinite(val)) return fallback;
+  return Math.max(min, Math.min(max, val));
+}
+
+function extractFirstNumberRange(raw: string): [number, number] | null {
+  if (!raw) return null;
+  // {{ap|40 to 145 4}} or {{pp|20 to 180}}
+  const apMatch = raw.match(/\{\{(?:ap|pp)\|(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)/i);
+  if (apMatch) {
+    const a = Number(apMatch[1]);
+    const b = Number(apMatch[2]);
+    if (Number.isFinite(a) && Number.isFinite(b)) {
+      return [Math.min(a, b), Math.max(a, b)];
+    }
+  }
+  // Slash-separated: 60 / 100 / 140 / 180
+  const slashMatch = raw.match(
+    /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?(?:\s*\/\s*(\d+(?:\.\d+)?))?/,
+  );
+  if (slashMatch) {
+    const nums = [slashMatch[1], slashMatch[2], slashMatch[3], slashMatch[4]]
+      .filter(Boolean)
+      .map(Number)
+      .filter((n) => Number.isFinite(n));
+    if (nums.length >= 2) {
+      return [Math.min(...nums), Math.max(...nums)];
+    }
+  }
+  // Plain "X to Y"
+  const toMatch = raw.match(/(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)/i);
+  if (toMatch) {
+    const a = Number(toMatch[1]);
+    const b = Number(toMatch[2]);
+    if (Number.isFinite(a) && Number.isFinite(b)) {
+      return [Math.min(a, b), Math.max(a, b)];
+    }
+  }
+  const single = raw.match(/(\d+(?:\.\d+)?)/);
+  if (single) {
+    const n = Number(single[1]);
+    if (Number.isFinite(n)) return [n, n];
+  }
+  return null;
+}
+
+function extractMaxRatioPercent(text: string, pattern: RegExp): number {
+  let best = 0;
+  let m: RegExpExecArray | null;
+  const re = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`);
+  while ((m = re.exec(text)) !== null) {
+    const nums = m
+      .slice(1)
+      .filter(Boolean)
+      .map(Number)
+      .filter((n) => Number.isFinite(n) && n > 0 && n <= 400);
+    if (nums.length > 0) {
+      const val = Math.max(...nums) / 100;
+      if (val > best) best = val;
+    }
+  }
+  return best;
+}
+
+function extractWikiParam(wikitext: string, paramName: string): string {
+  const re = new RegExp(`\\|\\s*${paramName}\\s*=([\\s\\S]*?)(?=\\n\\s*\\|[a-z0-9_ -]+\\s*=|\\n\\}\\}|$)`, 'i');
+  const m = wikitext.match(re);
+  return m ? m[1].trim() : '';
+}
+
+function parseSkillFormulaFromWikitext(
+  wikitext: string,
+  slot: 'P' | '1' | '2' | '3' | 'R',
+  champ: Champion,
+  ability: WikiAbilityScaling | undefined,
+  fullStats: WikiChampionFullStats,
+): WikiSkillCombatFormula {
+  const nameVi =
+    ability?.nameVi?.trim() ||
+    (slot === 'P'
+      ? `Nội tại ${champ.nameVi}`
+      : slot === 'R'
+        ? `Chiêu cuối ${champ.nameVi}`
+        : `Kỹ năng ${slot} ${champ.nameVi}`);
+
+  const combinedLower = `${wikitext}\n${ability?.summaryVi ?? ''}`.toLowerCase();
+  const levelingBlock = extractWikiParam(wikitext, 'leveling') || wikitext;
+  const descBlock = `${extractWikiParam(wikitext, 'description')}\n${extractWikiParam(wikitext, 'description2')}\n${ability?.summaryVi ?? ''}`;
+  const descLower = descBlock.toLowerCase();
+
+  // 1. Damage type
+  const rawDmgType = extractWikiParam(wikitext, 'damagetype').toLowerCase();
+  let damageType: WikiSkillCombatFormula['damageType'] = champ.damageType;
+  if (rawDmgType.includes('true') && !rawDmgType.includes('magic') && !rawDmgType.includes('physical')) {
+    damageType = 'true';
+  } else if (rawDmgType.includes('magic') && rawDmgType.includes('true')) {
+    damageType = 'mixed';
+  } else if (rawDmgType.includes('mixed') || (rawDmgType.includes('magic') && rawDmgType.includes('physical'))) {
+    damageType = 'mixed';
+  } else if (rawDmgType.includes('magic')) {
+    damageType = 'magic';
+  } else if (rawDmgType.includes('physical')) {
+    damageType = 'physical';
+  } else if (/sát thương chuẩn|true damage/.test(combinedLower) && !/physical damage|magic damage/.test(combinedLower)) {
+    damageType = 'true';
+  } else if (/sát thương phép|magic damage/.test(combinedLower) && !/physical damage/.test(combinedLower)) {
+    damageType = 'magic';
+  } else if (/sát thương vật lý|physical damage/.test(combinedLower) && !/magic damage/.test(combinedLower)) {
+    damageType = 'physical';
+  }
+
+  // 2. Base damage min/max
+  let baseDmgMin = 0;
+  let baseDmgMax = 0;
+  const isPureUtilitySkill =
+    (champ.id === 'yasuo' && slot === '2') ||
+    (champ.id === 'tryndamere' && slot === 'R') ||
+    (champ.id === 'kindred' && slot === 'R') ||
+    (champ.id === 'sivir' && slot === '3');
+  if (!isPureUtilitySkill) {
+    const dmgLineMatch = levelingBlock.match(
+      /(?:damage|sát thương)[^\n]{0,220}/i,
+    );
+    const dmgRange = extractFirstNumberRange(dmgLineMatch?.[0] ?? '');
+    if (dmgRange && dmgRange[1] >= 10) {
+      baseDmgMin = dmgRange[0];
+      baseDmgMax = dmgRange[1];
+    } else if (wikitext) {
+      // Hỗ trợ #vardefine:b1 hoặc dòng {{ap|...}} sát thương (VD: Aatrox Q)
+      const varMatch = wikitext.match(/#vardefine:(?:b1|dmg|base)\|([^}\n]+)/i);
+      const varRange = varMatch ? extractFirstNumberRange(varMatch[1]) : null;
+      if (varRange && varRange[1] >= 10) {
+        baseDmgMin = varRange[0];
+        baseDmgMax = varRange[1];
+      } else {
+        const cleaned = levelingBlock
+          .replace(/cooldown[^\n]*/gi, '')
+          .replace(/cost[^\n]*/gi, '')
+          .replace(/width[^\n]*/gi, '');
+        const r2 = extractFirstNumberRange(cleaned);
+        if (r2 && r2[1] >= 15) {
+          baseDmgMin = r2[0];
+          baseDmgMax = r2[1];
+        }
+      }
+    }
+  }
+
+  // 3. Ratios (AD, bonus AD, AP, Max HP)
+  const ratioText = `${levelingBlock}\n${descBlock}`;
+  let bonusAdRatio = extractMaxRatioPercent(
+    ratioText,
+    /(?:\{\{(?:ap|pp)\|)?(\d+(?:\.\d+)?)(?:\s+to\s+(\d+(?:\.\d+)?))?[^}%]{0,12}%?\s*(?:\}\})?%?\s*bonus\s*ad/i,
+  );
+  let adRatio = extractMaxRatioPercent(
+    ratioText,
+    /(?:\{\{(?:ap|pp)\|)?(\d+(?:\.\d+)?)(?:\s+to\s+(\d+(?:\.\d+)?))?[^}%]{0,12}%?\s*(?:\}\})?%?\s*(?!bonus\s*)ad\b/i,
+  );
+  let apRatio = extractMaxRatioPercent(
+    ratioText,
+    /(?:\{\{(?:ap|pp)\|)?(\d+(?:\.\d+)?)(?:\s+to\s+(\d+(?:\.\d+)?))?[^}%]{0,12}%?\s*(?:\}\})?%?\s*ap\b/i,
+  );
+  let maxHpRatio = extractMaxRatioPercent(
+    ratioText,
+    /(?:\{\{(?:ap|pp)\|)?(\d+(?:\.\d+)?)(?:\s+to\s+(\d+(?:\.\d+)?))?[^}%]{0,12}%?\s*(?:\}\})?%?\s*(?:of\s+)?(?:target'?s\s+)?max(?:imum)?\s*health/i,
+  );
+
+  // Fallback hợp lý khi tướng mới chưa có template WR Data trên Wiki (VD: Norra, Yunara)
+  const isUtilityOnly =
+    baseDmgMax === 0 &&
+    adRatio === 0 &&
+    bonusAdRatio === 0 &&
+    apRatio === 0 &&
+    maxHpRatio === 0 &&
+    /(?:hồi máu|lá chắn|tăng tốc|tường gió|bất tử|heal|shield|wind wall|undying|invulnerable|untargetable)/i.test(
+      combinedLower,
+    );
+
+  if (!wikitext || (baseDmgMax === 0 && adRatio === 0 && bonusAdRatio === 0 && apRatio === 0 && !isUtilityOnly)) {
+    const isAp = damageType === 'magic' || champ.damageType === 'magic';
+    if (slot === 'P') {
+      baseDmgMin = 20;
+      baseDmgMax = 90;
+      if (isAp) apRatio = 0.2;
+      else bonusAdRatio = 0.25;
+    } else if (slot === 'R') {
+      baseDmgMin = isAp ? 180 : 160;
+      baseDmgMax = isAp ? 380 : 340;
+      if (isAp) apRatio = 0.75;
+      else bonusAdRatio = 0.95;
+    } else {
+      baseDmgMin = isAp ? 65 : 55;
+      baseDmgMax = isAp ? 185 : 165;
+      if (isAp) apRatio = 0.55;
+      else bonusAdRatio = 0.65;
+    }
+  }
+
+  // 4. Cooldown
+  const cdParam = extractWikiParam(wikitext, 'cooldown') || ability?.cooldownText || '';
+  const cdRange = extractFirstNumberRange(cdParam);
+  let cooldownSec: number;
+  if (slot === 'P') {
+    cooldownSec = cdRange ? clampFinite(cdRange[0], 0, 60, 8) : 0;
+  } else if (slot === 'R') {
+    cooldownSec = cdRange
+      ? clampFinite((cdRange[0] + cdRange[1]) / 2, 15, 180, 75)
+      : 75;
+  } else {
+    cooldownSec = cdRange
+      ? clampFinite((cdRange[0] + cdRange[1]) / 2, 2.5, 32, 8)
+      : 8;
+  }
+
+  // 5. Range
+  const rangeParam =
+    extractWikiParam(wikitext, 'target range') ||
+    extractWikiParam(wikitext, 'range') ||
+    extractWikiParam(wikitext, 'effect radius');
+  const rangePair = extractFirstNumberRange(rangeParam);
+  const defaultRange =
+    fullStats.rangeType === 'Ranged'
+      ? Math.max(525, fullStats.attackRange)
+      : slot === 'P'
+        ? fullStats.attackRange
+        : 325;
+  const range = clampFinite(rangePair ? rangePair[1] : defaultRange, 125, 1600, defaultRange);
+
+  // 6. AoE & Dash
+  const targetingLower = extractWikiParam(wikitext, 'targeting').toLowerCase();
+  const isAoe =
+    targetingLower.includes('area') ||
+    targetingLower.includes('location') ||
+    targetingLower.includes('direction') ||
+    Boolean(extractWikiParam(wikitext, 'effect radius')) ||
+    /all enemies|nearby enemies|enemies hit|in an area|in a cone|diện rộng|kẻ địch xung quanh|tất cả kẻ địch/.test(
+      combinedLower,
+    );
+
+  const hasDash =
+    /\b(?:dash|dashes|dashing|blink|blinks|leap|leaps|lunge|lunges|vault|surges? forward)\b|lướt|nhảy tới|dịch chuyển tới/.test(
+      descLower,
+    );
+
+  // 7. CC type & duration
+  let ccType: WikiSkillCcType | null = null;
+  let ccDurSec = 0;
+  const pullsTarget =
+    (champ.id === 'blitzcrank' && slot === '1') ||
+    (champ.id === 'thresh' && slot === '1') ||
+    (champ.id === 'nautilus' && slot === '1') ||
+    (champ.id === 'pyke' && slot === '1') ||
+    (champ.id === 'darius' && slot === '3') ||
+    /pulls? (?:the |them |target |enemies )?toward|rocket grab|dredge line|kéo kẻ địch về/.test(
+      descLower,
+    );
+
+  if (pullsTarget) {
+    ccType = 'hook';
+    ccDurSec = 1.0;
+  } else if (
+    (champ.id === 'aatrox' && slot === '1') ||
+    /knock(?:ed|s|ing)?\s+(?:up|airborne|aside|back)|airborne|hất tung/.test(descLower)
+  ) {
+    ccType = 'knockup';
+    ccDurSec = 0.75;
+  } else if (/\bcharm(?:s|ed|ing)?\b|mê hoặc/.test(descLower)) {
+    ccType = 'charm';
+    ccDurSec = 1.25;
+  } else if (/\bsuppress(?:es|ed|ing)?\b|áp chế/.test(descLower)) {
+    ccType = 'suppress';
+    ccDurSec = 1.5;
+  } else if (/\bfear(?:s|ed|ing)?\b|\bterrify\b|\bflee\b|hoảng sợ/.test(descLower)) {
+    ccType = 'fear';
+    ccDurSec = 1.25;
+  } else if (/\bpolymorph|biến hình/.test(descLower)) {
+    ccType = 'polymorph';
+    ccDurSec = 1.25;
+  } else if (/\bstun(?:s|ned|ning)?\b|làm choáng|choáng/.test(descLower)) {
+    ccType = 'stun';
+    ccDurSec = 1.1;
+  } else if (/\broot(?:s|ed|ing)?\b|\bsnare|trói chân/.test(descLower)) {
+    ccType = 'root';
+    ccDurSec = 1.25;
+  } else if (/\bsilence(?:s|d)?\b|câm lặng/.test(descLower)) {
+    ccType = 'silence';
+    ccDurSec = 1.0;
+  } else if (/\bslow(?:s|ed|ing)?\b|làm chậm/.test(descLower)) {
+    ccType = 'slow';
+    ccDurSec = 1.5;
+  }
+
+  // Tinh chỉnh thời lượng CC nếu có ghi trực tiếp trong mô tả (0.5s..2.5s)
+  if (ccType) {
+    const durM = descLower.match(/(?:for|trong)\s+(\d+(?:\.\d+)?)\s*(?:seconds?|s\b|giây)/);
+    if (durM) {
+      const parsedDur = Number(durM[1]);
+      if (Number.isFinite(parsedDur) && parsedDur >= 0.3 && parsedDur <= 3.0) {
+        ccDurSec = Number(parsedDur.toFixed(2));
+      }
+    }
+  }
+
+  // 8. Heal & Shield
+  let healBase = 0;
+  let healRatio = 0;
+  const healLine = levelingBlock.match(/(?:heal|healing|hồi máu)[^\n]{0,180}/i);
+  if (healLine || /\bheals?\b|restores? health|hồi máu/.test(descLower)) {
+    const hr = extractFirstNumberRange(healLine?.[0] ?? '');
+    healBase = clampFinite(hr ? hr[1] : slot === 'R' ? 220 : 90, 0, 600, 0);
+    healRatio = clampFinite(
+      extractMaxRatioPercent(
+        healLine?.[0] ?? descBlock,
+        /(\d+(?:\.\d+)?)%\s*(?:ap|ad|bonus\s*ad|max(?:imum)?\s*health)/i,
+      ),
+      0,
+      1.2,
+      0.25,
+    );
+  }
+
+  let shieldBase = 0;
+  let shieldRatio = 0;
+  const shieldLine = levelingBlock.match(/(?:shield|lá chắn)[^\n]{0,180}/i);
+  if (shieldLine || /\bshields?\b|lá chắn|giáp ảo/.test(descLower)) {
+    const sr = extractFirstNumberRange(shieldLine?.[0] ?? '');
+    shieldBase = clampFinite(sr ? sr[1] : slot === 'R' ? 260 : 120, 0, 650, 0);
+    shieldRatio = clampFinite(
+      extractMaxRatioPercent(
+        shieldLine?.[0] ?? descBlock,
+        /(\d+(?:\.\d+)?)%\s*(?:ap|ad|bonus\s*ad|max(?:imum)?\s*health)/i,
+      ),
+      0,
+      1.2,
+      0.3,
+    );
+  }
+
+  // 9. Special combat flags
+  const grantsUndying =
+    slot === 'R' &&
+    ((champ.id === 'tryndamere') ||
+      (champ.id === 'kayle') ||
+      (champ.id === 'kindred') ||
+      /minimum health threshold|cannot die|undying rage|lamb's respite|bất tử|không thể bị hạ gục/.test(
+        descLower,
+      ));
+
+  const grantsUntargetable =
+    (champ.id === 'masteryi' && slot === '1') ||
+    (champ.id === 'fizz' && slot === '3') ||
+    (champ.id === 'vladimir' && slot === '2') ||
+    (champ.id === 'evelynn' && slot === 'R') ||
+    (champ.id === 'xayah' && slot === 'R') ||
+    (champ.id === 'zed' && slot === 'R') ||
+    /\buntargetable\b|không thể bị chỉ định/.test(descLower);
+
+  // 10. Visual kind (16 loại VFX 3D)
+  let visualKind: SkillVisualKind = 'slash';
+  if ((champ.id === 'yasuo' && slot === '2') || /wind wall|tường gió/.test(descLower)) {
+    visualKind = 'windwall';
+  } else if (grantsUndying) {
+    visualKind = 'undying_flame';
+  } else if (pullsTarget) {
+    visualKind = 'hook';
+  } else if (ccType === 'knockup') {
+    visualKind = 'slam_knockup';
+  } else if (
+    (champ.id === 'darius' && slot === 'R') ||
+    (champ.id === 'garen' && slot === 'R') ||
+    (champ.id === 'zed' && slot === 'R') ||
+    (champ.id === 'evelynn' && slot === 'R') ||
+    (champ.id === 'pyke' && slot === 'R') ||
+    /execute|missing health|kết liễu/.test(descLower)
+  ) {
+    visualKind = 'execute_mark';
+  } else if (shieldBase > 0 && baseDmgMax <= 20) {
+    visualKind = 'shield_dome';
+  } else if (healBase > 0 && baseDmgMax <= 20) {
+    visualKind = 'heal_pillar';
+  } else if (
+    (champ.id === 'ahri' && slot === '1') ||
+    (champ.id === 'sivir' && slot === '1') ||
+    (champ.id === 'ekko' && slot === '1') ||
+    /boomerang|returns? to/.test(descLower)
+  ) {
+    visualKind = 'boomerang';
+  } else if (
+    (champ.id === 'lux' && slot === 'R') ||
+    (champ.id === 'syndra' && slot === 'R') ||
+    (champ.id === 'lucian' && slot === 'R') ||
+    (champ.id === 'velkoz' && slot === 'R') ||
+    (champ.id === 'ezreal' && slot === 'R') ||
+    /\b(?:beam|laser|barrage)\b/.test(descLower)
+  ) {
+    visualKind = 'laser';
+  } else if (
+    (champ.id === 'sivir' && slot === '2') ||
+    (champ.id === 'kennen' && slot === 'R') ||
+    (champ.id === 'brand' && slot === 'R') ||
+    /lightning|chain|ricochet|bounce/.test(descLower)
+  ) {
+    visualKind = 'lightning_chain';
+  } else if (isAoe && (slot === 'R' || damageType === 'magic' || Boolean(ccType))) {
+    visualKind = 'aoe_ring';
+  } else if (fullStats.rangeType === 'Ranged' || range >= 450) {
+    visualKind = damageType === 'magic' ? 'orb' : 'auto_projectile';
+  } else {
+    visualKind = 'slash';
+  }
+
+  return {
+    slot,
+    nameVi,
+    baseDmgMin: Math.round(clampFinite(baseDmgMin, 0, 1200, 0)),
+    baseDmgMax: Math.round(clampFinite(Math.max(baseDmgMin, baseDmgMax), 0, 1800, 0)),
+    adRatio: Number(clampFinite(adRatio, 0, 3.0, 0).toFixed(2)),
+    bonusAdRatio: Number(clampFinite(bonusAdRatio, 0, 3.0, 0).toFixed(2)),
+    apRatio: Number(clampFinite(apRatio, 0, 2.5, 0).toFixed(2)),
+    maxHpRatio: Number(clampFinite(maxHpRatio, 0, 0.35, 0).toFixed(3)),
+    damageType,
+    cooldownSec: Number(cooldownSec.toFixed(1)),
+    range: Math.round(range),
+    isAoe,
+    ...(ccType ? { ccType, ccDurSec } : {}),
+    ...(healBase > 0 ? { healBase: Math.round(healBase), healRatio: Number(healRatio.toFixed(2)) } : {}),
+    ...(shieldBase > 0 ? { shieldBase: Math.round(shieldBase), shieldRatio: Number(shieldRatio.toFixed(2)) } : {}),
+    ...(hasDash ? { hasDash: true } : {}),
+    ...(grantsUndying ? { grantsUndying: true } : {}),
+    ...(grantsUntargetable ? { grantsUntargetable: true } : {}),
+    ...(pullsTarget ? { pullsTarget: true } : {}),
+    visualKind,
+  };
+}
+
+/**
+ * Kéo 15 lô MediaWiki API (50 titles/lô, &redirects=1, 4 luồng song song) để lấy đủ
+ * 720 công thức kỹ năng thật (144 tướng × 5 chiêu I, 1, 2, 3, 4) từ Template:WR Data <Tướng>/.
+ */
+export async function fetchAllChampionSkillKits(
+  dictionary: DictionaryData,
+  championsMap: Record<string, WikiChampionMechanics>,
+): Promise<Record<string, WikiSkillCombatFormula[]>> {
+  const SLOTS: Array<{ slot: 'P' | '1' | '2' | '3' | 'R'; suffix: string }> = [
+    { slot: 'P', suffix: 'I' },
+    { slot: '1', suffix: '1' },
+    { slot: '2', suffix: '2' },
+    { slot: '3', suffix: '3' },
+    { slot: 'R', suffix: '4' },
+  ];
+
+  const titleMeta: Array<{
+    title: string;
+    champ: Champion;
+    slot: 'P' | '1' | '2' | '3' | 'R';
+  }> = [];
+
+  for (const champ of dictionary.champions) {
+    const plain = wikiChampionPlainName(champ);
+    for (const s of SLOTS) {
+      titleMeta.push({
+        title: `Template:WR Data ${plain}/${s.suffix}`,
+        champ,
+        slot: s.slot,
+      });
+    }
+  }
+
+  const allTitles = titleMeta.map((m) => m.title);
+  const batches: string[][] = [];
+  for (let i = 0; i < allTitles.length; i += 50) {
+    batches.push(allTitles.slice(i, i + 50));
+  }
+
+  const wtByTitle = new Map<string, string>();
+  const CONCURRENCY = 4;
+  for (let i = 0; i < batches.length; i += CONCURRENCY) {
+    const slice = batches.slice(i, i + CONCURRENCY);
+    const maps = await Promise.all(slice.map((b) => fetchWikiBatchWikitext(b)));
+    for (const m of maps) {
+      for (const [k, v] of m.entries()) {
+        wtByTitle.set(k, v);
+      }
+    }
+  }
+
+  const byChamp: Record<string, WikiSkillCombatFormula[]> = {};
+  for (const champ of dictionary.champions) {
+    const entry = championsMap[champ.id];
+    const fullStats = entry?.fullStats ?? fallbackFullStatsForChampion(champ);
+    const plain = wikiChampionPlainName(champ);
+    const kits: WikiSkillCombatFormula[] = [];
+
+    for (const s of SLOTS) {
+      const title = `Template:WR Data ${plain}/${s.suffix}`;
+      const wt = wtByTitle.get(title) ?? '';
+      const ability = entry?.abilities.find((a) => a.slot === s.slot);
+      kits.push(parseSkillFormulaFromWikitext(wt, s.slot, champ, ability, fullStats));
+    }
+    byChamp[champ.id] = kits;
+  }
+
+  return byChamp;
+}
+
 export async function fetchWikiWildRiftMechanics(
   dictionary: DictionaryData,
   maxLivePages = 200,
@@ -710,6 +1222,17 @@ export async function fetchWikiWildRiftMechanics(
         abilities: updatedAbilities,
         patchHistory: resolvedPatchHistory,
         offMetaHintsVi: hints,
+      };
+    }
+  }
+
+  // Kéo đủ 720 công thức kỹ năng thật (144 tướng × 5 chiêu) từ Template:WR Data
+  const skillKitsByChamp = await fetchAllChampionSkillKits(dictionary, championsMap);
+  for (const champ of dictionary.champions) {
+    if (championsMap[champ.id] && skillKitsByChamp[champ.id]?.length === 5) {
+      championsMap[champ.id] = {
+        ...championsMap[champ.id],
+        skillKits: skillKitsByChamp[champ.id],
       };
     }
   }

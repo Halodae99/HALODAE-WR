@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Clock,
@@ -27,6 +27,10 @@ import {
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import { BattleArena2D } from './BattleArena2D.tsx';
+
+const BattleArena3D = lazy(() => import('./BattleArena3D.tsx'));
+
+type ArenaViewMode = '3d_tilted' | '3d_topdown' | '2d';
 
 interface TacticalSimulatorPanelProps {
   liveState: LiveMatchState;
@@ -86,6 +90,13 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   const [autoMatrix, setAutoMatrix] = useState<AutoTestMatrixResult | null>(null);
   const [inspectedRankingId, setInspectedRankingId] = useState<string | null>(null);
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
+  const [arenaViewMode, setArenaViewMode] = useState<ArenaViewMode>('3d_tilted');
+  const [webglFallbackNote, setWebglFallbackNote] = useState<string | null>(null);
+
+  const handleWebGLFallback = useCallback((reasonVi: string) => {
+    setWebglFallbackNote(reasonVi);
+    setArenaViewMode('2d');
+  }, []);
 
   const allyPlayers = useMemo(
     () => liveState.players.filter((p) => p.team === 'ally' && p.championId),
@@ -219,14 +230,14 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
-              Hiện Trạng Trận &amp; Sân Đấu Giả Lập Giao Tranh 2D
+              Hiện Trạng Trận &amp; Sân Đấu Giả Lập Giao Tranh 3D / 2D
             </h2>
             <span className="rounded-md border border-indigo-400/40 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-200">
               {isFromScan ? 'Đọc trực tiếp từ ảnh bảng điểm' : 'Mô phỏng theo đội hình đã chọn'}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Mô phỏng trực quan <strong>2D từng nhịp 0.25s</strong> từ thông số gốc Lv 1–15 của 144 tướng, Đồ đang cầm, Ngọc &amp; Phép bổ trợ → tự xoay đồ khắc chế theo hướng đánh của địch.
+            Mô phỏng trực quan <strong>3D WebGL / 2D từng nhịp 0.25s</strong> với đủ 720 công thức chiêu thật, 29 cơ chế tướng đặc thù, 28 nội tại trang bị/giày &amp; 12 Ngọc Siêu Cấp → tự xoay đồ khắc chế sát trận nhất.
           </p>
         </div>
       </div>
@@ -590,12 +601,78 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           )}
 
           {/* ===================================================== */}
-          {/* SÂN ĐẤU GIẢ LẬP 2D + BÁO CÁO HẬU TRẬN                 */}
+          {/* SÂN ĐẤU GIẢ LẬP 3D / 2D + BÁO CÁO HẬU TRẬN            */}
           {/* ===================================================== */}
           {displayedSim && (
             <div className="space-y-3.5 rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
-              {/* Sân Đấu Giả Lập Giao Tranh 2D Trực Quan (Spec 009 — Mục 3) */}
-              <BattleArena2D simulation={displayedSim} championMap={championMap} />
+              {/* Bộ chuyển nhanh góc nhìn 3D Nghiêng | 3D Trên Cao | 2D (Spec 011 — Q1=A) */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex rounded-xl border border-slate-800 bg-slate-900/90 p-1 text-[11px] font-extrabold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWebglFallbackNote(null);
+                      setArenaViewMode('3d_tilted');
+                    }}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      arenaViewMode === '3d_tilted'
+                        ? 'bg-sky-500 text-slate-950 shadow'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    3D Nghiêng
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWebglFallbackNote(null);
+                      setArenaViewMode('3d_topdown');
+                    }}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      arenaViewMode === '3d_topdown'
+                        ? 'bg-sky-500 text-slate-950 shadow'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    3D Trên Cao
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setArenaViewMode('2d')}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      arenaViewMode === '2d'
+                        ? 'bg-indigo-500 text-white shadow'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    2D Cổ Điển
+                  </button>
+                </div>
+                {webglFallbackNote && (
+                  <span className="text-[11px] font-semibold text-amber-300">
+                    {webglFallbackNote}
+                  </span>
+                )}
+              </div>
+
+              {arenaViewMode === '2d' ? (
+                <BattleArena2D simulation={displayedSim} championMap={championMap} />
+              ) : (
+                <Suspense
+                  fallback={
+                    <div className="flex h-[380px] items-center justify-center rounded-xl border border-indigo-400/30 bg-[#060b16] text-xs font-bold text-sky-200">
+                      Đang khởi tạo Sân Đấu 3D WebGL...
+                    </div>
+                  }
+                >
+                  <BattleArena3D
+                    simulation={displayedSim}
+                    championMap={championMap}
+                    cameraPreset={arenaViewMode === '3d_topdown' ? 'topdown' : 'tilted'}
+                    onWebGLFallback={handleWebGLFallback}
+                  />
+                </Suspense>
+              )}
               {/* Banner kết luận */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div
