@@ -191,10 +191,53 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   const displayedSim: CombatSimulationResult | null = useMemo(() => {
     if (autoMatrix && inspectedRankingId) {
       const found = autoMatrix.rankings.find((r) => r.id === inspectedRankingId);
-      if (found) return found.simulation;
+      if (found) {
+        if (found.simulation.frames && found.simulation.frames.length > 0) {
+          return found.simulation;
+        }
+        if (dictionary) {
+          const baseAllies =
+            autoMatrix.mode === '1v1' ? (chosenAlly ? [chosenAlly] : []) : allyPlayers;
+          const baseEnemies =
+            autoMatrix.mode === '1v1' ? (chosenEnemy ? [chosenEnemy] : []) : enemyPlayers;
+          const simAllies =
+            found.extraItemId && chosenAlly
+              ? baseAllies.map((p) =>
+                  p.slotIndex === chosenAlly.slotIndex
+                    ? { ...p, itemIds: [...p.itemIds, found.extraItemId!] }
+                    : p,
+                )
+              : baseAllies;
+          return runCombatSimulation({
+            mode: autoMatrix.mode,
+            scenarioId: found.scenarioId,
+            allyPlayers: simAllies,
+            enemyPlayers: baseEnemies,
+            champions: dictionary.champions,
+            items: dictionary.items,
+            encyclopediaItems: encyclopedia?.items ?? [],
+            mechanics,
+            testedExtraItemId: found.extraItemId,
+            testedExtraItemNameVi: found.extraItemNameVi,
+            recordFrames: true,
+          });
+        }
+        return found.simulation;
+      }
     }
     return baseSimulation;
-  }, [autoMatrix, inspectedRankingId, baseSimulation]);
+  }, [
+    autoMatrix,
+    inspectedRankingId,
+    baseSimulation,
+    dictionary,
+    encyclopedia,
+    mechanics,
+    allyPlayers,
+    enemyPlayers,
+    chosenAlly,
+    chosenEnemy,
+  ]);
 
   const handleRunAutoMatrix = () => {
     if (!dictionary || allyPlayers.length === 0 || enemyPlayers.length === 0) return;

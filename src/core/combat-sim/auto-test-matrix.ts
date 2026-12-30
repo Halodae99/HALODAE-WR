@@ -393,7 +393,7 @@ export function runAutoTestMatrix(params: {
     };
   };
 
-  // 1. Chạy toàn bộ các kịch bản chiến thuật với đồ hiện tại
+  // 1. Chạy toàn bộ các kịch bản chiến thuật với đồ hiện tại (tắt recordFrames khi chấm điểm nhanh, chỉ ghi khung 3D cho baseline & #1 thắng!)
   for (const sc of tacticalScenarios) {
     const sim =
       sc === baseScenario
@@ -407,6 +407,7 @@ export function runAutoTestMatrix(params: {
             items,
             encyclopediaItems,
             mechanics,
+            recordFrames: false,
           });
     rawEntries.push(
       buildEntry(
@@ -448,6 +449,7 @@ export function runAutoTestMatrix(params: {
         mechanics,
         testedExtraItemId: extraItem.id,
         testedExtraItemNameVi: extraItem.nameVi,
+        recordFrames: false,
       });
       const focusName =
         champions.find((c) => c.id === focusAlly.championId)?.nameVi ?? 'Tướng bạn';
@@ -470,7 +472,31 @@ export function runAutoTestMatrix(params: {
     rank: i + 1,
   }));
 
+  // Ghi đầy đủ khung hình 3D/2D cho phương án tối ưu #1 (nếu khác baseline) để phát ngay lập tức
   const top = rankings[0];
+  if (top && (!top.simulation.frames || top.simulation.frames.length === 0)) {
+    const topAllies =
+      top.extraItemId && focusAlly
+        ? allyRoster.map((p) =>
+            p.slotIndex === focusAlly.slotIndex
+              ? { ...p, itemIds: [...p.itemIds, top.extraItemId!] }
+              : p,
+          )
+        : allyRoster;
+    top.simulation = runCombatSimulation({
+      mode,
+      scenarioId: top.scenarioId,
+      allyPlayers: topAllies,
+      enemyPlayers: enemyRoster,
+      champions,
+      items,
+      encyclopediaItems,
+      mechanics,
+      testedExtraItemId: top.extraItemId,
+      testedExtraItemNameVi: top.extraItemNameVi,
+      recordFrames: true,
+    });
+  }
   let bestRecommendationVi = 'Chưa đủ dữ liệu tướng hai bên để xếp hạng phương án.';
   if (top) {
     if (top.flippedToWin) {
