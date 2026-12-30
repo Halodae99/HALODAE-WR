@@ -8,18 +8,29 @@ import type {
 import type { GameEncyclopediaData } from '../../../src/core/types/encyclopedia.ts';
 import type {
   ChampionDetailAbilityWr,
+  ChampionDetailComboEntry,
   ChampionDetailCommunityBuild,
   ChampionDetailCounterItemGroup,
+  ChampionDetailDnaStat,
   ChampionDetailItemRef,
+  ChampionDetailMatchupCounts,
   ChampionDetailPatchEntry,
   ChampionDetailPatchSection,
   ChampionDetailRuneRef,
   ChampionDetailSpellRef,
+  ChampionDetailTipsSection,
   ChampionDetailWrMetaBlock,
 } from '../../../src/core/types/champion-detail-file.ts';
 import { cleanRiotSkillTextVi } from '../../../src/core/guide-engine/index.ts';
 import { normalizeVietnamese } from '../../../src/core/search/index.ts';
 import { stripChineseCharsOnly } from './wrchina-guida-only-adapter.ts';
+import {
+  COUNTER_GROUP_DESC_VI,
+  CURATED_WRMETA_VI,
+  SHARED_ITEM_DETAIL_VI,
+  SHARED_RUNE_DETAIL_VI,
+  SHARED_SPELL_DETAIL_VI,
+} from '../translations/wrmeta-ahri-vi.ts';
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -27,6 +38,16 @@ const WRMETA_ORIGIN = 'https://wr-meta.com';
 
 function normKey(s: string): string {
   return normalizeVietnamese(s).replace(/[^a-z0-9]/g, '');
+}
+
+function normalizePatchCode(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\u0421/g, 'C')
+    .replace(/\u0441/g, 'c')
+    .replace(/\u0410/g, 'A')
+    .replace(/\u0412/g, 'B')
+    .toUpperCase();
 }
 
 function toAbsWrMetaUrl(src: string | undefined): string {
@@ -65,6 +86,10 @@ const EXTRA_ITEM_VI_MAP: Record<string, { nameVi: string; itemId?: string; tierT
   swiftmarch: { nameVi: 'Giày Bạc T3', tierTag: 'T3' },
   stormsurge: { nameVi: 'Bão Tố Sấm Sét' },
   cryptbloom: { nameVi: 'Hoa Độc Hư Không' },
+  cosmicdrive: { nameVi: 'Động Cơ Vũ Trụ', itemId: 'cosmic-drive' },
+  hextechroketbelt: { nameVi: 'Đai Lưng Hextech', itemId: 'enchant-protobelt' },
+  hextechrocketbelt: { nameVi: 'Đai Lưng Hextech', itemId: 'enchant-protobelt' },
+  malignance: { nameVi: 'Ác Tính (Malignance)' },
   stridebreaker: { nameVi: 'Chùy Phản Kích' },
   mercurialscimitar: { nameVi: 'Đao Thủy Ngân' },
   quicksilversash: { nameVi: 'Khăn Giải Thuật', itemId: 'enchant-quicksilver' },
@@ -92,7 +117,6 @@ const EXTRA_ITEM_VI_MAP: Record<string, { nameVi: string; itemId?: string; tierT
   exhaust: { nameVi: 'Kiệt Sức (Phép bổ trợ)' },
 };
 
-/** Từ điển Việt hóa chuẩn tên Ngọc mới / biến thể từ wr-meta.com */
 const EXTRA_RUNE_VI_MAP: Record<string, { nameVi: string; runeId?: string }> = {
   iceoverlord: { nameVi: 'Nâng Cấp Băng Giá', runeId: 'glacial-augment' },
   glacialaugment: { nameVi: 'Nâng Cấp Băng Giá', runeId: 'glacial-augment' },
@@ -112,6 +136,7 @@ const EXTRA_RUNE_VI_MAP: Record<string, { nameVi: string; runeId?: string }> = {
   transcendence: { nameVi: 'Thăng Tiến Sức Mạnh', runeId: 'transcendence' },
   scorch: { nameVi: 'Thiêu Rụi', runeId: 'scorch' },
   coupdegrace: { nameVi: 'Nhát Chém Ân Huệ', runeId: 'coup-de-grace' },
+  cutdown: { nameVi: 'Đốn Hạ' },
   laststand: { nameVi: 'Chốt Chặn Cuối Cùng', runeId: 'last-stand' },
   giantslayer: { nameVi: 'Diệt Khổng Lồ', runeId: 'giant-slayer' },
   triumph: { nameVi: 'Đắc Thắng', runeId: 'triumph' },
@@ -128,7 +153,6 @@ const EXTRA_RUNE_VI_MAP: Record<string, { nameVi: string; runeId?: string }> = {
   eyeballcollection: { nameVi: 'Thu Thập Nhãn Cầu', runeId: 'eyeball-collector' },
   eyeballcollector: { nameVi: 'Thu Thập Nhãn Cầu', runeId: 'eyeball-collector' },
   markoftheweak: { nameVi: 'Dấu Ấn Kẻ Yếu', runeId: 'mark-of-the-weak' },
-  cheapShot: { nameVi: 'Phát Bắn Bẩn', runeId: 'cheap-shot' },
   cheapshot: { nameVi: 'Phát Bắn Bẩn', runeId: 'cheap-shot' },
   legendalacrity: { nameVi: 'Huyền Thoại: Tốc Độ Đánh', runeId: 'legend-alacrity' },
   legendbloodline: { nameVi: 'Huyền Thoại: Hút Máu', runeId: 'legend-bloodline' },
@@ -142,7 +166,6 @@ const EXTRA_RUNE_VI_MAP: Record<string, { nameVi: string; runeId?: string }> = {
   gatheringstorm: { nameVi: 'Cuồng Phong Tích Tụ', runeId: 'gathering-storm' },
   pathfinder: { nameVi: 'Thủy Thượng Phiêu', runeId: 'pathfinder' },
   ingenioushunter: { nameVi: 'Thợ Săn Tài Tình', runeId: 'ingenious-hunter' },
-  zombieWard: { nameVi: 'Mắt Thây Ma', runeId: 'zombie-ward' },
   zombieward: { nameVi: 'Mắt Thây Ma', runeId: 'zombie-ward' },
 };
 
@@ -209,7 +232,6 @@ function formatWrMetaDateVi(rawDate: string): string {
   return `${dd}/${mm}/${m[3]}`;
 }
 
-/** Việt hóa tên chỉ số/thuật ngữ trên các dòng bản vá thật của wr-meta.com — GIỮ NGUYÊN 100% CON SỐ GỐC */
 function translatePatchLineStatTermsVi(raw: string): string {
   let out = stripChineseCharsOnly(raw)
     .replace(/\s+/g, ' ')
@@ -267,8 +289,21 @@ function translatePatchLineStatTermsVi(raw: string): string {
 }
 
 interface WrMetaLookups {
-  itemByEnKey: Map<string, { itemId: string; nameVi: string; iconUrl: string }>;
-  runeByEnKey: Map<string, { runeId: string; nameVi: string; iconUrl: string }>;
+  itemByEnKey: Map<
+    string,
+    {
+      itemId: string;
+      nameVi: string;
+      iconUrl: string;
+      cost?: number;
+      statsSummaryVi?: string;
+      passiveVi?: string;
+    }
+  >;
+  runeByEnKey: Map<
+    string,
+    { runeId: string; nameVi: string; iconUrl: string; summaryVi?: string }
+  >;
   spellByEnKey: Map<string, { spellId: string; nameVi: string; iconUrl: string }>;
   champByEnKey: Map<string, string>;
 }
@@ -277,30 +312,72 @@ function buildWrMetaLookups(
   dictionary: DictionaryData,
   encyclopedia: GameEncyclopediaData,
 ): WrMetaLookups {
-  const itemByEnKey = new Map<string, { itemId: string; nameVi: string; iconUrl: string }>();
+  const itemByEnKey = new Map<
+    string,
+    {
+      itemId: string;
+      nameVi: string;
+      iconUrl: string;
+      cost?: number;
+      statsSummaryVi?: string;
+      passiveVi?: string;
+    }
+  >();
   for (const it of encyclopedia.items) {
     const id = it.itemId;
     if (!id) continue;
-    const entry = { itemId: id, nameVi: it.nameVi, iconUrl: it.iconUrl };
+    const entry = {
+      itemId: id,
+      nameVi: it.nameVi,
+      iconUrl: it.iconUrl,
+      cost: it.cost,
+      statsSummaryVi: it.statsSummaryVi,
+      passiveVi:
+        (Array.isArray(it.passivesVi) && it.passivesVi.length > 0
+          ? it.passivesVi.filter(Boolean).join(' • ')
+          : undefined) || it.counterTipVi,
+    };
     itemByEnKey.set(normKey(id), entry);
     itemByEnKey.set(normKey(it.nameVi), entry);
   }
   for (const it of dictionary.items) {
-    const entry = { itemId: it.id, nameVi: it.nameVi, iconUrl: it.iconUrl ?? '' };
-    if (!itemByEnKey.has(normKey(it.id))) itemByEnKey.set(normKey(it.id), entry);
+    const existing = itemByEnKey.get(normKey(it.id));
+    const entry = {
+      itemId: it.id,
+      nameVi: it.nameVi,
+      iconUrl: existing?.iconUrl || it.iconUrl || '',
+      cost: existing?.cost ?? it.cost,
+      statsSummaryVi: existing?.statsSummaryVi,
+      passiveVi: existing?.passiveVi || it.counterTipVi,
+    };
+    itemByEnKey.set(normKey(it.id), entry);
     if (it.enSlug) itemByEnKey.set(normKey(it.enSlug), entry);
     itemByEnKey.set(normKey(it.nameVi), entry);
   }
 
-  const runeByEnKey = new Map<string, { runeId: string; nameVi: string; iconUrl: string }>();
+  const runeByEnKey = new Map<
+    string,
+    { runeId: string; nameVi: string; iconUrl: string; summaryVi?: string }
+  >();
   for (const r of encyclopedia.runes) {
-    const entry = { runeId: r.id, nameVi: r.nameVi, iconUrl: r.iconUrl };
+    const entry = {
+      runeId: r.id,
+      nameVi: r.nameVi,
+      iconUrl: r.iconUrl,
+      summaryVi: r.summaryVi,
+    };
     runeByEnKey.set(normKey(r.id), entry);
     runeByEnKey.set(normKey(r.nameVi), entry);
   }
   for (const r of dictionary.runes) {
-    const entry = { runeId: r.id, nameVi: r.nameVi, iconUrl: r.iconUrl ?? '' };
-    if (!runeByEnKey.has(normKey(r.id))) runeByEnKey.set(normKey(r.id), entry);
+    const existing = runeByEnKey.get(normKey(r.id));
+    const entry = {
+      runeId: r.id,
+      nameVi: r.nameVi,
+      iconUrl: existing?.iconUrl || r.iconUrl || '',
+      summaryVi: existing?.summaryVi || r.summaryVi,
+    };
+    runeByEnKey.set(normKey(r.id), entry);
     runeByEnKey.set(normKey(r.nameVi), entry);
   }
 
@@ -336,10 +413,12 @@ function resolveItemRef(
   imgSrc: string | undefined,
   lookups: WrMetaLookups,
   isT3 = false,
+  rawTooltipText?: string,
 ): ChampionDetailItemRef {
   const cleanEn = stripChineseCharsOnly(nameEn).replace(/\s+/g, ' ').trim();
   const key = normKey(cleanEn);
   const extra = EXTRA_ITEM_VI_MAP[key];
+  const sharedVi = SHARED_ITEM_DETAIL_VI[key];
   const fromDict =
     lookups.itemByEnKey.get(key) ??
     (extra?.itemId ? lookups.itemByEnKey.get(normKey(extra.itemId)) : undefined);
@@ -347,12 +426,37 @@ function resolveItemRef(
   const wrIcon = toAbsWrMetaUrl(imgSrc);
   const tierTag = isT3 || extra?.tierTag === 'T3' ? ('T3' as const) : undefined;
 
+  const costFromTooltip = rawTooltipText
+    ? (() => {
+        const m = rawTooltipText.match(/\b([4-9]\d{2}|[1-4]\d{3})\b/);
+        return m ? Number(m[1]) : undefined;
+      })()
+    : undefined;
+
+  const cost = sharedVi?.cost ?? fromDict?.cost ?? costFromTooltip;
+  const statsVi =
+    sharedVi?.statsVi ??
+    (fromDict?.statsSummaryVi
+      ? fromDict.statsSummaryVi
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : undefined);
+  const shortEffectVi = sharedVi?.shortEffectVi ?? fromDict?.statsSummaryVi;
+  const passiveVi = sharedVi?.passiveVi ?? fromDict?.passiveVi;
+  const tipsVi = sharedVi?.tipsVi;
+
   return {
     ...(fromDict?.itemId ? { itemId: fromDict.itemId } : extra?.itemId ? { itemId: extra.itemId } : {}),
     nameVi: extra?.nameVi ?? fromDict?.nameVi ?? cleanEn,
     nameEn: cleanEn,
     iconUrl: fromDict?.iconUrl || wrIcon,
     ...(tierTag ? { tierTag } : {}),
+    ...(typeof cost === 'number' && cost > 0 ? { cost } : {}),
+    ...(shortEffectVi ? { shortEffectVi } : {}),
+    ...(statsVi && statsVi.length > 0 ? { statsVi } : {}),
+    ...(passiveVi ? { passiveVi } : {}),
+    ...(tipsVi ? { tipsVi } : {}),
   };
 }
 
@@ -366,10 +470,16 @@ function resolveRuneRef(
   const cleanEn = stripChineseCharsOnly(nameEn).replace(/\s+/g, ' ').trim();
   const key = normKey(cleanEn);
   const extra = EXTRA_RUNE_VI_MAP[key];
+  const sharedVi = SHARED_RUNE_DETAIL_VI[key];
   const fromDict =
     lookups.runeByEnKey.get(key) ??
     (extra?.runeId ? lookups.runeByEnKey.get(normKey(extra.runeId)) : undefined);
   const wrIcon = toAbsWrMetaUrl(imgSrc);
+
+  const shortTagVi = sharedVi?.shortTagVi;
+  const shortDescVi = sharedVi?.shortDescVi ?? fromDict?.summaryVi;
+  const detailDescVi = sharedVi?.detailDescVi ?? fromDict?.summaryVi;
+  const tipsVi = sharedVi?.tipsVi;
 
   return {
     ...(fromDict?.runeId ? { runeId: fromDict.runeId } : extra?.runeId ? { runeId: extra.runeId } : {}),
@@ -378,6 +488,10 @@ function resolveRuneRef(
     iconUrl: fromDict?.iconUrl || wrIcon,
     slotKind,
     ...(treeVi ? { treeVi } : {}),
+    ...(shortTagVi ? { shortTagVi } : {}),
+    ...(shortDescVi ? { shortDescVi } : {}),
+    ...(detailDescVi ? { detailDescVi } : {}),
+    ...(tipsVi ? { tipsVi } : {}),
   };
 }
 
@@ -389,12 +503,14 @@ function resolveSpellRef(
   const cleanEn = stripChineseCharsOnly(nameEn).replace(/\s+/g, ' ').trim();
   const key = normKey(cleanEn);
   const fromDict = lookups.spellByEnKey.get(key);
+  const sharedSp = SHARED_SPELL_DETAIL_VI[fromDict?.spellId ?? key];
   const wrIcon = toAbsWrMetaUrl(imgSrc);
   return {
     ...(fromDict?.spellId ? { spellId: fromDict.spellId } : {}),
     nameVi: fromDict?.nameVi ?? cleanEn,
     nameEn: cleanEn,
     iconUrl: fromDict?.iconUrl || wrIcon,
+    ...(sharedSp ? { cooldownText: sharedSp.cooldownText, descriptionVi: sharedSp.descriptionVi } : {}),
   };
 }
 
@@ -482,7 +598,6 @@ function parseWrMetaDnaRatings(
   fallback: { damage: number; toughness: number; utility: number; difficulty: number },
 ): { damage: number; toughness: number; utility: number; difficulty: number } {
   const dnaText = $('#wrm2-guide-panel-dna [data-wrm2-dna-source]').text();
-  // WR-Meta encodes 4 axes right after the stats table as percentages (33 / 66 / 100)
   const pcts = dnaText.match(/\b(33|66|100|0)\b/g);
   if (pcts && pcts.length >= 4) {
     const last4 = pcts.slice(-4).map(Number);
@@ -497,6 +612,45 @@ function parseWrMetaDnaRatings(
   return fallback;
 }
 
+const DNA_STAT_LABEL_VI: Record<string, { labelVi: string; suffix?: string }> = {
+  attackdamage: { labelVi: 'Sức Mạnh Công Kích (SMCK)' },
+  heal: { labelVi: 'Máu Tối Đa' },
+  health: { labelVi: 'Máu Tối Đa' },
+  healthregeneration: { labelVi: 'Hồi Máu (mỗi 5s)' },
+  attackspeed: { labelVi: 'Tốc Độ Đánh' },
+  mana: { labelVi: 'Năng Lượng Tối Đa' },
+  manaregeneration: { labelVi: 'Hồi Năng Lượng (mỗi 5s)' },
+  movementspeed: { labelVi: 'Tốc Độ Di Chuyển' },
+  armor: { labelVi: 'Giáp' },
+  magicresistance: { labelVi: 'Kháng Phép' },
+  criticalstrikechance: { labelVi: 'Sát Thương Chí Mạng', suffix: '%' },
+  criticalstrikedamage: { labelVi: 'Sát Thương Chí Mạng', suffix: '%' },
+};
+
+function parseWrMetaDnaStats($: cheerio.CheerioAPI): ChampionDetailDnaStat[] {
+  const stats: ChampionDetailDnaStat[] = [];
+  $('#wrm2-guide-panel-dna [data-wrm2-dna-table] td').each((_, td) => {
+    const alt = ($(td).find('img').first().attr('alt') ?? '').trim();
+    const txt = $(td).text().replace(/\s+/g, ' ').trim();
+    if (!alt || !txt) return;
+    const m = txt.match(/(\d+(?:\.\d+)?)\s*(%?)\s*\(\s*(\d+(?:\.\d+)?)\s*\)/);
+    if (!m) return;
+    const baseVal = Number(m[1]);
+    const perLvl = Number(m[3]);
+    if (!Number.isFinite(baseVal) || !Number.isFinite(perLvl)) return;
+    const meta = DNA_STAT_LABEL_VI[normKey(alt)];
+    const suffix = m[2] || meta?.suffix;
+    stats.push({
+      keyEn: alt,
+      labelVi: meta?.labelVi ?? alt,
+      baseVal,
+      perLvl,
+      ...(suffix ? { suffix } : {}),
+    });
+  });
+  return stats;
+}
+
 function parseWrMetaAbilities(
   $: cheerio.CheerioAPI,
   champ: Champion,
@@ -505,6 +659,7 @@ function parseWrMetaAbilities(
 ): ChampionDetailAbilityWr[] {
   const mech = mechanics.champions[champ.id];
   const qg = quickGuides.guides[champ.id];
+  const curated = CURATED_WRMETA_VI[champ.id];
 
   const slotDefs: Array<{ slot: 'P' | '1' | '2' | '3' | 'R'; keyLabel: 'P' | 'Q' | 'W' | 'E' | 'R' }> = [
     { slot: 'P', keyLabel: 'P' },
@@ -525,8 +680,15 @@ function parseWrMetaAbilities(
       `Ability ${keyLabel}`;
     const nameVi = stripChineseCharsOnly(qgSk?.nameVi || mechAb?.nameVi || nameEn);
 
-    const wrImgSrc = panel.find('.wrm2-guide-ability-portrait img, img').first().attr('src');
+    const wrImgSrc = getWrMetaImgSrc(panel.find('.wrm2-guide-ability-portrait img, img').first());
     const iconUrl = qgSk?.iconUrl || mechAb?.iconUrl || toAbsWrMetaUrl(wrImgSrc);
+
+    const posterRaw = getWrMetaImgSrc(panel.find('img.wrm2-guide-ability-poster').first());
+    const posterUrl = toAbsWrMetaUrl(posterRaw) || undefined;
+
+    const videoEl = panel.find('source[type="video/mp4"]').first();
+    const videoRaw = videoEl.attr('data-src') || videoEl.attr('src');
+    const videoUrl = toAbsWrMetaUrl(videoRaw) || undefined;
 
     const tagsVi: string[] = [];
     panel.find('.wrm2-guide-ability-effects span, .wrm2-guide-ability-label-row span').each((_, sp) => {
@@ -562,7 +724,6 @@ function parseWrMetaAbilities(
       costText = `${costMatch[2].trim()} ${unitVi}`;
     }
 
-    // Trích dòng công thức số liệu Tốc Chiến từ wr-meta (thay icon chỉ số img[alt] thành tên chỉ số SMPT/SMCK/Máu!)
     const descEl = panel.find('.wrm2-guide-ability-description').first().clone();
     descEl.find('img').each((__, im) => {
       const alt = ($(im).attr('alt') ?? '').trim();
@@ -596,7 +757,8 @@ function parseWrMetaAbilities(
       );
     const wrStatsLineVi = Array.from(new Set(numericFormulas)).slice(0, 3).join(' · ');
 
-    // Q2 = A: Mô tả đầy đủ chính thức tiếng Việt từ Riot vi_VN (KHÔNG cắt cụt!)
+    // Ưu tiên mô tả cơ chế Tốc Chiến chuẩn Việt hóa từ WR-Meta (sửa hoàn toàn lỗi mô tả PC cũ!)
+    const curatedAb = curated?.abilities[slot];
     const riotFullVi = stripChineseCharsOnly(
       cleanRiotSkillTextVi(
         (mechAb?.summaryVi && mechAb.summaryVi.length >= (qgSk?.plainSummaryVi?.length ?? 0)
@@ -608,9 +770,21 @@ function parseWrMetaAbilities(
       .trim();
 
     const descriptionVi =
-      riotFullVi.length >= 20
+      curatedAb?.descriptionVi ??
+      (riotFullVi.length >= 20
         ? riotFullVi
-        : `Kỹ năng ${nameVi} (${keyLabel}) của ${champ.nameVi} theo thông số Tốc Chiến từ WR-Meta.`;
+        : `Kỹ năng ${nameVi} (${keyLabel}) của ${champ.nameVi} theo thông số Tốc Chiến từ WR-Meta.`);
+
+    const rawTipsText = stripChineseCharsOnly(
+      panel.find('.wrm2-guide-ability-tips').first().text().replace(/^ABILITY TIPS\s*/i, ''),
+    );
+    const parsedTips = rawTipsText
+      ? rawTipsText
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length >= 15)
+      : [];
+    const tipsVi = curatedAb?.tipsVi ?? (parsedTips.length > 0 ? parsedTips : undefined);
 
     return {
       slot,
@@ -623,15 +797,20 @@ function parseWrMetaAbilities(
       ...(costText ? { costText } : {}),
       wrStatsLineVi,
       descriptionVi,
+      ...(tipsVi && tipsVi.length > 0 ? { tipsVi } : {}),
+      ...(posterUrl ? { posterUrl } : {}),
+      ...(videoUrl ? { videoUrl } : {}),
     };
   });
 }
 
 function parseWrMetaPatchChanges(
   $: cheerio.CheerioAPI,
+  champ: Champion,
   abilities: ChampionDetailAbilityWr[],
 ): ChampionDetailPatchEntry[] {
   const out: ChampionDetailPatchEntry[] = [];
+  const curated = CURATED_WRMETA_VI[champ.id];
   const abilityNameByKey = new Map<string, string>();
   for (const ab of abilities) {
     abilityNameByKey.set(ab.keyLabel, ab.nameVi);
@@ -670,7 +849,14 @@ function parseWrMetaPatchChanges(
             : 'adjust';
 
     const dateText = formatWrMetaDateVi(headM[2]);
-    const patch = headM[3].trim();
+    const patch = normalizePatchCode(headM[3]);
+
+    // Nếu đã có bản dịch chuẩn 100% tiếng Việt khớp đúng số bản vá từ HTML thật → dùng ngay
+    const curatedSections = curated?.patchSectionsByVersion[patch];
+    if (curatedSections && curatedSections.length > 0) {
+      out.push({ patch, dateText, changeType, sections: curatedSections });
+      return;
+    }
 
     const sections: ChampionDetailPatchSection[] = [];
     let currentSection: ChampionDetailPatchSection | null = null;
@@ -716,6 +902,139 @@ function parseWrMetaPatchChanges(
   return out;
 }
 
+function parseWrMetaMatchupCounts($: cheerio.CheerioAPI): ChampionDetailMatchupCounts | undefined {
+  const counts: ChampionDetailMatchupCounts = {
+    minor: 0,
+    even: 0,
+    major: 0,
+    extreme: 0,
+    low: 0,
+    ok: 0,
+    strong: 0,
+    ideal: 0,
+  };
+  let foundAny = false;
+  $('#wrm2-guide-panel-counters [role="tab"]').each((_, tab) => {
+    const id = ($(tab).attr('id') ?? '').toLowerCase();
+    const numM = $(tab).text().match(/(\d+)/);
+    if (!numM) return;
+    const n = Number(numM[1]);
+    if (id.endsWith('-threats-minor')) {
+      counts.minor = n;
+      foundAny = true;
+    } else if (id.endsWith('-threats-even')) {
+      counts.even = n;
+      foundAny = true;
+    } else if (id.endsWith('-threats-major')) {
+      counts.major = n;
+      foundAny = true;
+    } else if (id.endsWith('-threats-extreme')) {
+      counts.extreme = n;
+      foundAny = true;
+    } else if (id.endsWith('-synergies-low')) {
+      counts.low = n;
+      foundAny = true;
+    } else if (id.endsWith('-synergies-ok')) {
+      counts.ok = n;
+      foundAny = true;
+    } else if (id.endsWith('-synergies-strong')) {
+      counts.strong = n;
+      foundAny = true;
+    } else if (id.endsWith('-synergies-ideal')) {
+      counts.ideal = n;
+      foundAny = true;
+    }
+  });
+  return foundAny ? counts : undefined;
+}
+
+function parseWrMetaCombos(
+  $: cheerio.CheerioAPI,
+  champ: Champion,
+): ChampionDetailComboEntry[] | undefined {
+  const curated = CURATED_WRMETA_VI[champ.id];
+  if (curated?.combos && curated.combos.length > 0) return curated.combos;
+
+  const out: ChampionDetailComboEntry[] = [];
+  $('#wrm2-guide-panel-combo .wrm2-combo-card, #wrm2-guide-panel-combo article').each((_, el) => {
+    const txt = stripChineseCharsOnly($(el).text());
+    if (!txt || /UNLOCK|GET PRO/i.test(txt)) return;
+    const title = stripChineseCharsOnly($(el).find('h3, h4, strong').first().text());
+    const steps = $(el)
+      .find('[class*="step"], kbd, b')
+      .map((__, s) => $(s).text().trim())
+      .get()
+      .filter((s) => /^(?:P|Q|W|E|R[123]?|AA|FLASH)$/i.test(s));
+    const desc = stripChineseCharsOnly($(el).find('p').text());
+    if (title && steps.length >= 2 && desc.length >= 20) {
+      out.push({
+        tierVi: 'Combo WR-Meta',
+        titleVi: title,
+        steps,
+        introVi: desc.split('.')[0] ? `${desc.split('.')[0]}.` : desc,
+        detailVi: desc,
+      });
+    }
+  });
+  return out.length > 0 ? out : undefined;
+}
+
+function parseWrMetaTipsAndCon(
+  $: cheerio.CheerioAPI,
+  champ: Champion,
+): {
+  tipsSections?: ChampionDetailTipsSection[];
+  strengthsVi?: string[];
+  weaknessesVi?: string[];
+} {
+  const curated = CURATED_WRMETA_VI[champ.id];
+  if (curated) {
+    return {
+      tipsSections: curated.tipsSections,
+      strengthsVi: curated.strengthsVi,
+      weaknessesVi: curated.weaknessesVi,
+    };
+  }
+
+  const tipsSections: ChampionDetailTipsSection[] = [];
+  $('#wrm2-guide-panel-tips article, #wrm2-guide-panel-tips .wrm2-tip-card').each((idx, card) => {
+    const txt = stripChineseCharsOnly($(card).text());
+    if (!txt || /NOT AVAILABLE|GET PRO|UNLOCK/i.test(txt)) return;
+    const title = stripChineseCharsOnly($(card).find('h3, h4').first().text());
+    const bullets = $(card)
+      .find('p, li')
+      .map((__, p) => stripChineseCharsOnly($(p).text()))
+      .get()
+      .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
+    if (title && bullets.length > 0) {
+      tipsSections.push({
+        indexLabel: `0${idx + 1} / MẸO WR-META`,
+        titleVi: title,
+        bulletsVi: bullets,
+      });
+    }
+  });
+
+  const strengthsVi: string[] = [];
+  const weaknessesVi: string[] = [];
+  $('#wrm2-guide-panel-con article, #wrm2-guide-panel-con section').each((_, sec) => {
+    const head = $(sec).find('h3, h4').first().text().toUpperCase();
+    const ps = $(sec)
+      .find('p, li')
+      .map((__, p) => stripChineseCharsOnly($(p).text()))
+      .get()
+      .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
+    if (head.includes('STRENGTH')) strengthsVi.push(...ps);
+    else if (head.includes('WEAKNESS')) weaknessesVi.push(...ps);
+  });
+
+  return {
+    ...(tipsSections.length > 0 ? { tipsSections } : {}),
+    ...(strengthsVi.length > 0 ? { strengthsVi } : {}),
+    ...(weaknessesVi.length > 0 ? { weaknessesVi } : {}),
+  };
+}
+
 export function parseWrMetaChampionPageHtml(params: {
   html: string;
   champ: Champion;
@@ -727,6 +1046,7 @@ export function parseWrMetaChampionPageHtml(params: {
   const { html, champ, dictionary, encyclopedia, mechanics, quickGuides } = params;
   const $ = cheerio.load(html);
   const lookups = buildWrMetaLookups(dictionary, encyclopedia);
+  const curated = CURATED_WRMETA_VI[champ.id];
 
   const buildPanel = $('#wrm2-guide-panel-build').first();
   const legacyBuild = buildPanel.find('.wrm2-legacy-build').first();
@@ -748,12 +1068,69 @@ export function parseWrMetaChampionPageHtml(params: {
             ? 'Hỗ Trợ'
             : 'Đường chính';
 
+  const rawStartIntro = stripChineseCharsOnly(
+    buildPanel.find('[id^="wrm2-item-intro-"][id$="-start"]').first().text().replace(/^TIPS:\s*/i, ''),
+  );
+  const rawCoreIntro = stripChineseCharsOnly(
+    buildPanel.find('[id^="wrm2-item-intro-"][id$="-core"]').first().text().replace(/^TIPS:\s*/i, ''),
+  );
+  const rawRuneIntro = stripChineseCharsOnly(
+    buildPanel.find('[id^="wrm2-rune-intro-"]').first().text(),
+  );
+
+  const itemStartTipVi = curated?.itemStartTipVi ?? (rawStartIntro || undefined);
+  const itemCoreTipVi = curated?.itemCoreTipVi ?? (rawCoreIntro || undefined);
+  const runeIntroVi = curated?.runeIntroVi ?? (rawRuneIntro || undefined);
+
   const summonerSpells: ChampionDetailSpellRef[] = [];
   const startItems: ChampionDetailItemRef[] = [];
   const coreItems: ChampionDetailItemRef[] = [];
   const boots: ChampionDetailItemRef[] = [];
   const exampleFullBuild: ChampionDetailItemRef[] = [];
   const situationalItems: ChampionDetailItemRef[] = [];
+
+  // Đọc đồ thay thế ⇄ từ .wrm2-legacy-item-choices (VD: "Instead of Zhonya's Hourglass" -> 4 món thay thế)
+  const itemAlternativesByTargetKey = new Map<string, ChampionDetailItemRef[]>();
+  legacyBuild.find('.wrm2-legacy-item-choices').each((_, choiceBox) => {
+    const headerTxt = $(choiceBox).text();
+    const insteadM = headerTxt.match(/Instead of\s+([^→\n]+?)\s*→/i);
+    if (!insteadM) return;
+    const targetKey = normKey(insteadM[1]);
+    const alts: ChampionDetailItemRef[] = [];
+    const seenAlt = new Set<string>();
+
+    $(choiceBox)
+      .find('.wrm2-game-icon, [data-wrm2-item-option], button')
+      .each((__, opt) => {
+        const lbl =
+          $(opt).find('.wrm2-game-icon__label').first().text().trim() ||
+          $(opt).attr('title')?.trim() ||
+          $(opt).find('img').first().attr('alt')?.trim() ||
+          '';
+        if (!lbl || seenAlt.has(normKey(lbl)) || normKey(lbl) === targetKey) return;
+        const img = getWrMetaImgSrc($(opt).find('img').first());
+        const tip = stripChineseCharsOnly($(opt).text());
+        seenAlt.add(normKey(lbl));
+        alts.push(resolveItemRef(lbl, img, lookups, false, tip));
+      });
+
+    // Fallback đọc các khối có tiêu đề "<ItemName> TIPS" ngay bên trong .wrm2-legacy-item-choices
+    if (alts.length === 0) {
+      const tipMatches = Array.from(
+        headerTxt.matchAll(/([A-Z][A-Za-z'’ -]{2,35})\s+TIPS/g),
+      );
+      for (const tm of tipMatches) {
+        const lbl = tm[1].trim();
+        if (!lbl || seenAlt.has(normKey(lbl)) || normKey(lbl) === targetKey) continue;
+        seenAlt.add(normKey(lbl));
+        alts.push(resolveItemRef(lbl, undefined, lookups, false));
+      }
+    }
+
+    if (alts.length > 0) {
+      itemAlternativesByTargetKey.set(targetKey, alts);
+    }
+  });
 
   legacyBuild.find('.wrm2-legacy-item-stage').each((_, stage) => {
     const title = $(stage)
@@ -763,7 +1140,11 @@ export function parseWrMetaChampionPageHtml(params: {
       .trim()
       .toUpperCase();
 
-    const icons = $(stage).find('.wrm2-game-icon');
+    // Chỉ lấy các .wrm2-game-icon trực tiếp của stage (KHÔNG ăn lẫn các icon ẩn bên trong .wrm2-legacy-item-choices!)
+    const icons = $(stage)
+      .find('.wrm2-game-icon')
+      .filter((__, ic) => $(ic).closest('.wrm2-legacy-item-choices').length === 0);
+
     if (title.includes('SUMMONER')) {
       icons.each((__, ic) => {
         const label = $(ic).find('.wrm2-game-icon__label').first().text().trim();
@@ -773,23 +1154,64 @@ export function parseWrMetaChampionPageHtml(params: {
       return;
     }
 
-    const pushTo = (arr: ChampionDetailItemRef[]) => {
+    const pushTo = (arr: ChampionDetailItemRef[], attachAlternatives = false) => {
       icons.each((__, ic) => {
         const label = $(ic).find('.wrm2-game-icon__label').first().text().trim();
+        if (!label) return;
         const img = getWrMetaImgSrc($(ic).find('img').first());
+        const tip = stripChineseCharsOnly($(ic).find('.wrm2-game-icon__tooltip').first().text());
         const hasT3 = $(ic).text().includes('T3') || $(ic).find('[class*="t3"]').length > 0;
-        if (label) arr.push(resolveItemRef(label, img, lookups, hasT3));
+        const ref = resolveItemRef(label, img, lookups, hasT3, tip);
+        if (attachAlternatives) {
+          const alts = itemAlternativesByTargetKey.get(normKey(label));
+          if (alts && alts.length > 0) {
+            ref.alternatives = alts;
+          }
+        }
+        arr.push(ref);
       });
     };
 
     if (title.includes('START')) pushTo(startItems);
     else if (title.includes('CORE')) pushTo(coreItems);
     else if (title.includes('BOOT')) pushTo(boots);
-    else if (title.includes('EXAMPLE') || title.includes('FULL')) pushTo(exampleFullBuild);
+    else if (title.includes('EXAMPLE') || title.includes('FULL')) pushTo(exampleFullBuild, true);
     else if (title.includes('SITUATIONAL') || title.includes('OPTION')) pushTo(situationalItems);
   });
 
-  // Ngọc 5 ô từ đoạn [id^="wrm2-rune-intro-"] (chính xác 100%, không lấy nhầm đoạn wrm2-item-intro!)
+  // Đọc Ngọc thay thế ⇄ từ .champ-rune-switch-tray (aria-label="Alternatives for <RuneName>")
+  const runeAlternativesByTargetKey = new Map<string, ChampionDetailRuneRef[]>();
+  buildPanel.find('.champ-rune-switch-tray').each((_, tray) => {
+    const aria = $(tray).attr('aria-label') ?? '';
+    const m = aria.match(/Alternatives for\s+(.+)/i);
+    if (!m) return;
+    const targetKey = normKey(m[1]);
+    const alts: ChampionDetailRuneRef[] = [];
+    const seen = new Set<string>();
+
+    $(tray)
+      .find('.champ-rune-switch-option')
+      .each((__, btn) => {
+        const lbl =
+          $(btn).attr('title')?.trim() ||
+          $(btn).find('img').first().attr('alt')?.trim() ||
+          '';
+        if (!lbl || seen.has(normKey(lbl))) return;
+        seen.add(normKey(lbl));
+        const img = getWrMetaImgSrc($(btn).find('img').first());
+        const slotKind: ChampionDetailRuneRef['slotKind'] =
+          targetKey === 'electrocute' || targetKey === 'conqueror' || targetKey === 'graspoftheundying'
+            ? 'keystone'
+            : 'secondary';
+        alts.push(resolveRuneRef(lbl, img, slotKind, undefined, lookups));
+      });
+
+    if (alts.length > 0) {
+      runeAlternativesByTargetKey.set(targetKey, alts);
+    }
+  });
+
+  // Ngọc 5 ô từ [id^="wrm2-rune-intro-"] + gắn ngọc thay thế ⇄
   const runes: ChampionDetailRuneRef[] = [];
   const treeNames: string[] = [];
   buildPanel.find('.champ-rune-game-tree').each((_, tr) => {
@@ -812,17 +1234,28 @@ export function parseWrMetaChampionPageHtml(params: {
       const slotKind: ChampionDetailRuneRef['slotKind'] =
         idx === 0 ? 'keystone' : idx <= 3 ? 'primary' : 'secondary';
       const treeVi = idx === 0 ? undefined : idx <= 3 ? treeNames[0] : treeNames[1];
-      runes.push(resolveRuneRef(nameEn, img, slotKind, treeVi, lookups));
+      const ref = resolveRuneRef(nameEn, img, slotKind, treeVi, lookups);
+      const alts = runeAlternativesByTargetKey.get(normKey(nameEn));
+      if (alts && alts.length > 0) {
+        ref.alternatives = alts;
+      }
+      runes.push(ref);
     });
 
-  // Fallback đọc từ .champ-rune-keystone + .champ-rune-game-tree nếu trang không có rune-intro-piece
   if (runes.length < 5) {
     runes.length = 0;
-    const ksEl = buildPanel.find('.champ-rune-keystone .wrm2-game-icon, [class*="keystone"] .wrm2-game-icon').first();
+    const ksEl = buildPanel
+      .find('.champ-rune-keystone .wrm2-game-icon, [class*="keystone"] .wrm2-game-icon')
+      .first();
     if (ksEl.length > 0) {
       const lbl = ksEl.find('.wrm2-game-icon__label').first().text().trim();
-      const img = ksEl.find('img').first().attr('src');
-      if (lbl) runes.push(resolveRuneRef(lbl, img, 'keystone', undefined, lookups));
+      const img = getWrMetaImgSrc(ksEl.find('img').first());
+      if (lbl) {
+        const ref = resolveRuneRef(lbl, img, 'keystone', undefined, lookups);
+        const alts = runeAlternativesByTargetKey.get(normKey(lbl));
+        if (alts && alts.length > 0) ref.alternatives = alts;
+        runes.push(ref);
+      }
     }
     buildPanel.find('.champ-rune-game-tree').each((tIdx, tr) => {
       const tVi = treeNames[tIdx];
@@ -831,12 +1264,16 @@ export function parseWrMetaChampionPageHtml(params: {
       let added = 0;
       $(tr)
         .find('.wrm2-game-icon')
+        .filter((__, ic) => $(ic).closest('.champ-rune-switch-tray').length === 0)
         .each((__, ic) => {
           if (added >= limit) return;
           const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
-          const img = $(ic).find('img').first().attr('src');
+          const img = getWrMetaImgSrc($(ic).find('img').first());
           if (lbl && !runes.some((r) => r.nameEn === lbl)) {
-            runes.push(resolveRuneRef(lbl, img, slotKind, tVi, lookups));
+            const ref = resolveRuneRef(lbl, img, slotKind, tVi, lookups);
+            const alts = runeAlternativesByTargetKey.get(normKey(lbl));
+            if (alts && alts.length > 0) ref.alternatives = alts;
+            runes.push(ref);
             added += 1;
           }
         });
@@ -907,7 +1344,6 @@ export function parseWrMetaChampionPageHtml(params: {
       }
     });
 
-  // Fallback nếu communityBuilds nằm trực tiếp trong .wrm2-cb-list-section
   if (communityBuilds.length === 0) {
     const cbSec = buildPanel.find('.wrm2-cb-list-section').first();
     if (cbSec.length > 0) {
@@ -922,7 +1358,7 @@ export function parseWrMetaChampionPageHtml(params: {
             .slice(0, 2)
             .each((__, ic) => {
               const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
-              const img = $(ic).find('img').first().attr('src');
+              const img = getWrMetaImgSrc($(ic).find('img').first());
               if (lbl) cbSpells.push(resolveSpellRef(lbl, img, lookups));
             });
         } else if (gCls.includes('--rune')) {
@@ -931,7 +1367,7 @@ export function parseWrMetaChampionPageHtml(params: {
             .slice(0, 5)
             .each((rIdx, ic) => {
               const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
-              const img = $(ic).find('img').first().attr('src');
+              const img = getWrMetaImgSrc($(ic).find('img').first());
               if (lbl) {
                 cbRunes.push(
                   resolveRuneRef(
@@ -950,7 +1386,7 @@ export function parseWrMetaChampionPageHtml(params: {
             .slice(0, 6)
             .each((__, ic) => {
               const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
-              const img = $(ic).find('img').first().attr('src');
+              const img = getWrMetaImgSrc($(ic).find('img').first());
               if (lbl) fullBuild.push(resolveItemRef(lbl, img, lookups));
             });
         }
@@ -975,35 +1411,40 @@ export function parseWrMetaChampionPageHtml(params: {
     difficulty: champ.difficulty === 'hard' ? 3 : champ.difficulty === 'medium' ? 2 : 1,
   };
   const dnaRatings = parseWrMetaDnaRatings($, wikiRatings);
+  const dnaStats = parseWrMetaDnaStats($);
   const abilities = parseWrMetaAbilities($, champ, mechanics, quickGuides);
 
-  // Đồ khắc chế thật từ #wrm2-guide-panel-counter-items .wrm2-counter-row
+  // Đồ khắc chế thật từ #wrm2-guide-panel-counter-items .wrm2-counter-row (kèm mô tả nhóm & công dụng từng món!)
   const counterItemGroups: ChampionDetailCounterItemGroup[] = [];
   $('#wrm2-guide-panel-counter-items .wrm2-counter-row').each((_, row) => {
     const groupKeyEn = stripChineseCharsOnly($(row).find('h2, h3, h4').first().text())
       .toUpperCase()
       .trim();
+    const rawGroupDesc = stripChineseCharsOnly($(row).find('p').first().text());
+    const groupDescVi = COUNTER_GROUP_DESC_VI[groupKeyEn] ?? (rawGroupDesc || undefined);
     const items: ChampionDetailItemRef[] = [];
     const seen = new Set<string>();
     $(row)
       .find('.wrm2-game-icon')
       .each((__, ic) => {
         const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
-        const img = $(ic).find('img').first().attr('src') ?? $(ic).find('img').first().attr('data-src');
+        const img = getWrMetaImgSrc($(ic).find('img').first());
+        const tip = stripChineseCharsOnly($(ic).find('.wrm2-game-icon__tooltip').first().text());
         if (!lbl || seen.has(lbl)) return;
         seen.add(lbl);
-        items.push(resolveItemRef(lbl, img, lookups));
+        items.push(resolveItemRef(lbl, img, lookups, false, tip));
       });
     if (groupKeyEn && items.length > 0) {
       counterItemGroups.push({
         groupKeyEn,
         groupTitleVi: COUNTER_GROUP_VI[groupKeyEn] ?? groupKeyEn,
+        ...(groupDescVi ? { groupDescVi } : {}),
         items,
       });
     }
   });
 
-  // Kèo đấu & Đồng minh công khai (chọn đúng div.wrm2-matchups-panel, bỏ sạch PRO UNLOCK!)
+  // Kèo đấu & Đồng minh công khai + bộ đếm đủ 8 tab
   const extractMatchupPanelIds = (panelSelector: string): string[] => {
     const ids: string[] = [];
     const panel = $(panelSelector).first();
@@ -1016,17 +1457,24 @@ export function parseWrMetaChampionPageHtml(params: {
     return ids;
   };
 
+  const counts = parseWrMetaMatchupCounts($);
   const publicMatchups = {
     minorThreats: extractMatchupPanelIds('div.wrm2-matchups-panel[id$="-threats-minor"]'),
     evenMatchups: extractMatchupPanelIds('div.wrm2-matchups-panel[id$="-threats-even"]'),
     synergiesLow: extractMatchupPanelIds('div.wrm2-matchups-panel[id$="-synergies-low"]'),
     synergiesOk: extractMatchupPanelIds('div.wrm2-matchups-panel[id$="-synergies-ok"]'),
+    ...(counts ? { counts } : {}),
   };
 
-  const patchChanges = parseWrMetaPatchChanges($, abilities);
+  const combos = parseWrMetaCombos($, champ);
+  const { tipsSections, strengthsVi, weaknessesVi } = parseWrMetaTipsAndCon($, champ);
+  const patchChanges = parseWrMetaPatchChanges($, champ, abilities);
 
   return {
     laneTitleVi,
+    ...(itemStartTipVi ? { itemStartTipVi } : {}),
+    ...(itemCoreTipVi ? { itemCoreTipVi } : {}),
+    ...(runeIntroVi ? { runeIntroVi } : {}),
     summonerSpells: summonerSpells.slice(0, 2),
     startItems,
     coreItems,
@@ -1038,9 +1486,14 @@ export function parseWrMetaChampionPageHtml(params: {
     skillOrderMax,
     levelGrid,
     dnaRatings,
+    ...(dnaStats.length > 0 ? { dnaStats } : {}),
     abilities,
     counterItemGroups,
     publicMatchups,
+    ...(combos ? { combos } : {}),
+    ...(tipsSections ? { tipsSections } : {}),
+    ...(strengthsVi ? { strengthsVi } : {}),
+    ...(weaknessesVi ? { weaknessesVi } : {}),
     patchChanges,
   };
 }

@@ -4,6 +4,12 @@ export interface ChampionDetailItemRef {
   nameEn: string;
   iconUrl: string;
   tierTag?: 'T3';
+  cost?: number;
+  shortEffectVi?: string;
+  statsVi?: string[];
+  passiveVi?: string;
+  tipsVi?: string;
+  alternatives?: ChampionDetailItemRef[];
 }
 
 export interface ChampionDetailRuneRef {
@@ -13,6 +19,11 @@ export interface ChampionDetailRuneRef {
   iconUrl: string;
   slotKind: 'keystone' | 'primary' | 'secondary';
   treeVi?: string;
+  shortTagVi?: string;
+  shortDescVi?: string;
+  detailDescVi?: string;
+  tipsVi?: string;
+  alternatives?: ChampionDetailRuneRef[];
 }
 
 export interface ChampionDetailSpellRef {
@@ -20,6 +31,8 @@ export interface ChampionDetailSpellRef {
   nameVi: string;
   nameEn: string;
   iconUrl: string;
+  cooldownText?: string;
+  descriptionVi?: string;
 }
 
 export interface ChampionDetailCommunityBuild {
@@ -40,12 +53,49 @@ export interface ChampionDetailAbilityWr {
   costText?: string;
   wrStatsLineVi: string;
   descriptionVi: string;
+  tipsVi?: string[];
+  posterUrl?: string;
+  videoUrl?: string;
 }
 
 export interface ChampionDetailCounterItemGroup {
   groupKeyEn: string;
   groupTitleVi: string;
+  groupDescVi?: string;
   items: ChampionDetailItemRef[];
+}
+
+export interface ChampionDetailMatchupCounts {
+  minor: number;
+  even: number;
+  major: number;
+  extreme: number;
+  low: number;
+  ok: number;
+  strong: number;
+  ideal: number;
+}
+
+export interface ChampionDetailComboEntry {
+  tierVi: string;
+  titleVi: string;
+  steps: string[];
+  introVi: string;
+  detailVi: string;
+}
+
+export interface ChampionDetailTipsSection {
+  indexLabel: string;
+  titleVi: string;
+  bulletsVi: string[];
+}
+
+export interface ChampionDetailDnaStat {
+  keyEn: string;
+  labelVi: string;
+  baseVal: number;
+  perLvl: number;
+  suffix?: string;
 }
 
 export interface ChampionDetailPatchSection {
@@ -62,6 +112,9 @@ export interface ChampionDetailPatchEntry {
 
 export interface ChampionDetailWrMetaBlock {
   laneTitleVi: string;
+  itemStartTipVi?: string;
+  itemCoreTipVi?: string;
+  runeIntroVi?: string;
   summonerSpells: ChampionDetailSpellRef[];
   startItems: ChampionDetailItemRef[];
   coreItems: ChampionDetailItemRef[];
@@ -78,6 +131,7 @@ export interface ChampionDetailWrMetaBlock {
     utility: number;
     difficulty: number;
   };
+  dnaStats?: ChampionDetailDnaStat[];
   abilities: ChampionDetailAbilityWr[];
   counterItemGroups: ChampionDetailCounterItemGroup[];
   publicMatchups: {
@@ -85,7 +139,12 @@ export interface ChampionDetailWrMetaBlock {
     evenMatchups: string[];
     synergiesLow: string[];
     synergiesOk: string[];
+    counts?: ChampionDetailMatchupCounts;
   };
+  combos?: ChampionDetailComboEntry[];
+  tipsSections?: ChampionDetailTipsSection[];
+  strengthsVi?: string[];
+  weaknessesVi?: string[];
   patchChanges: ChampionDetailPatchEntry[];
 }
 

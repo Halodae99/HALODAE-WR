@@ -1,25 +1,32 @@
 {
   "championId": "leesin",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-30T16:03:13.092Z",
+  "fetchedAt": "2026-12-30T17:49:02.039Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/6-lee-sin.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/lee-sin/"
   },
   "wrmeta": {
     "laneTitleVi": "Đi Rừng",
+    "itemStartTipVi": "Start your build with Long Sword. Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
+    "itemCoreTipVi": "Finally, for your items, you should build Youmuu's Ghostblade (Increases Movement Speed) as your first item, followed by Gluttonous Greaves (Grants Attack Damage and Omnivamp) (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Trinity Force (Well-Rounded).Maybe now it's time to think about upgrading your boot, invest in Immortal Treds (Deal bonus damage or gain increased healing and shielding).The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
+    "runeIntroVi": "For runes, you should pick Conqueror (Gain stacks of AD or AP when hitting a champion with separate attacks or abilities. Stacks up to 6 times. When fully stacked, gain bonus Omnivamp (Adaptive).) as your keystone, followed by Battle Zeal (While in combat with an enemy champion, gain basic ability damage amplification against them.), Coup de Grace (Increases damage dealt to enemy champions with low Health.) and Legend: Alacrity (Gains Attack Speed.) in the primary tree, as well as Overgrowth (Gains bonus scalable max Health.) in the secondary tree. Below you can see possible options for replacing runes.",
     "summonerSpells": [
       {
         "spellId": "flash",
         "nameVi": "Tốc Biến",
         "nameEn": "Flash",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_09.png",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
       },
       {
         "spellId": "smite",
         "nameVi": "Trừng Phạt",
         "nameEn": "Smite",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_11.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SummonerSkillIcons/zhs_11.png",
+        "cooldownText": "15 giây",
+        "descriptionVi": "Gây sát thương chuẩn cực lớn lên quái rừng và mục tiêu lớn (Rồng/Baron), tăng khả năng dọn rừng và tranh chấp mục tiêu."
       }
     ],
     "startItems": [
@@ -27,7 +34,12 @@
         "itemId": "long-sword",
         "nameVi": "Kiếm Dài",
         "nameEn": "Long Sword",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cj.png",
+        "cost": 500,
+        "shortEffectVi": "+12 SMCK",
+        "statsVi": [
+          "+12 SMCK"
+        ]
       },
       {
         "nameVi": "Trinket: Sweepieng Lens",
@@ -40,19 +52,43 @@
         "itemId": "youmuus-ghostblade",
         "nameVi": "Kiếm Ma Youmuu",
         "nameEn": "Youmuu's Ghostblade",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png",
+        "cost": 3000,
+        "shortEffectVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+        "statsVi": [
+          "+55 SMCK",
+          "+15 Điểm hồi kỹ năng",
+          "Xuyên giáp phẳng",
+          "Tăng tốc chạy đảo đường"
+        ]
       },
       {
         "itemId": "boots-gluttonous",
         "nameVi": "Giày Phàm Ăn",
         "nameEn": "Gluttonous Greaves",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 SMCK",
+          "+7% Hút máu toàn phần"
+        ]
       },
       {
         "itemId": "trinity-force",
         "nameVi": "Tam Hợp Kiếm",
         "nameEn": "Trinity Force",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
+        "cost": 3333,
+        "shortEffectVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
+        "statsVi": [
+          "+30 SMCK",
+          "+30% Tốc đánh",
+          "+250 Máu",
+          "+25 Điểm hồi kỹ năng",
+          "Kiếm Phép"
+        ]
       }
     ],
     "boots": [
@@ -60,7 +96,14 @@
         "itemId": "boots-gluttonous",
         "nameVi": "Giày Phàm Ăn",
         "nameEn": "Gluttonous Greaves",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 SMCK",
+          "+7% Hút máu toàn phần"
+        ]
       },
       {
         "nameVi": "Immortal Treds",
@@ -74,37 +117,181 @@
         "itemId": "youmuus-ghostblade",
         "nameVi": "Kiếm Ma Youmuu",
         "nameEn": "Youmuu's Ghostblade",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymzl.png",
+        "cost": 3000,
+        "shortEffectVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+        "statsVi": [
+          "+55 SMCK",
+          "+15 Điểm hồi kỹ năng",
+          "Xuyên giáp phẳng",
+          "Tăng tốc chạy đảo đường"
+        ]
       },
       {
         "itemId": "boots-gluttonous",
         "nameVi": "Giày Phàm Ăn",
         "nameEn": "Gluttonous Greaves",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 SMCK",
+          "+7% Hút máu toàn phần"
+        ]
       },
       {
         "itemId": "trinity-force",
         "nameVi": "Tam Hợp Kiếm",
         "nameEn": "Trinity Force",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
+        "cost": 3333,
+        "shortEffectVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
+        "statsVi": [
+          "+30 SMCK",
+          "+30% Tốc đánh",
+          "+250 Máu",
+          "+25 Điểm hồi kỹ năng",
+          "Kiếm Phép"
+        ]
       },
       {
         "itemId": "serylda-grudge",
         "nameVi": "Thương Phục Hận Serylda",
         "nameEn": "Serylda’s Grudge",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png",
+        "cost": 3100,
+        "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+        "statsVi": [
+          "+50 SMCK",
+          "+35% Xuyên Giáp",
+          "+15 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+        "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp.",
+        "alternatives": [
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh."
+          },
+          {
+            "itemId": "black-cleaver",
+            "nameVi": "Rìu Đen",
+            "nameEn": "Black Cleaver",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsqgz.png",
+            "cost": 3000,
+            "shortEffectVi": "+40 SMCK, +350 Máu, +20 Điểm hồi kỹ năng, Trừ giáp cả đội địch",
+            "statsVi": [
+              "+40 SMCK",
+              "+350 Máu",
+              "+20 Điểm hồi kỹ năng",
+              "Trừ giáp cả đội địch"
+            ],
+            "passiveVi": "Giảm giáp mục tiêu giúp cả bạn lẫn Xạ thủ đồng minh bắn đau hơn hẳn."
+          }
+        ]
       },
       {
         "itemId": "deaths-dance",
         "nameVi": "Vũ Điệu Tử Thần",
         "nameEn": "Death's Dance",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzw.png",
+        "cost": 3000,
+        "shortEffectVi": "+40 SMCK, +40 Giáp, Trì hoãn sát thương nhận vào & hồi máu khi hạ gục",
+        "statsVi": [
+          "+40 SMCK",
+          "+40 Giáp",
+          "Trì hoãn sát thương nhận vào & hồi máu khi hạ gục"
+        ],
+        "passiveVi": "Tránh bị bốc hơi tức thì trước sát thủ vật lý và lật kèo nhờ hồi máu khi tham gia hạ gục.",
+        "alternatives": [
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mmtwszs.png",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jszy.png",
+            "cost": 2800,
+            "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+50 SMCK",
+              "+15 Xuyên giáp phẳng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi)."
+          }
+        ]
       },
       {
         "itemId": "guardian-angel",
         "nameVi": "Giáp Thiên Thần",
         "nameEn": "Guardian Angel",
-        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_shts.png"
+        "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_shts.png",
+        "cost": 3100,
+        "shortEffectVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+        "statsVi": [
+          "+40 SMCK",
+          "+40 Giáp",
+          "Hồi sinh sau 4 giây khi bị hạ gục"
+        ],
+        "passiveVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi.",
+        "alternatives": [
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zjtkz.png",
+            "cost": 3200,
+            "shortEffectVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+            "statsVi": [
+              "+55 Giáp",
+              "+55 Kháng phép",
+              "Tăng mạnh kích cỡ",
+              "Giáp",
+              "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
+            ],
+            "passiveVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài."
+          },
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tzhs.png",
+            "cost": 3000,
+            "shortEffectVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
+            "statsVi": [
+              "+400 Máu",
+              "Tăng SMCK cơ bản",
+              "Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu"
+            ],
+            "passiveVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương."
+          }
+        ]
       }
     ],
     "situationalItems": [],
@@ -114,14 +301,27 @@
         "nameVi": "Chinh Phục",
         "nameEn": "Conqueror",
         "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Keystone_Conqueror.png",
-        "slotKind": "keystone"
+        "slotKind": "keystone",
+        "shortDescVi": "Tích cộng dồn sát thương thích ứng khi đánh/dùng chiêu, tối đa nhận thêm hút máu toàn phần.",
+        "detailDescVi": "Tích cộng dồn sát thương thích ứng khi đánh/dùng chiêu, tối đa nhận thêm hút máu toàn phần."
       },
       {
         "nameVi": "Battle Zeal",
         "nameEn": "Battle Zeal",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
         "slotKind": "primary",
-        "treeVi": "Chuẩn Xác"
+        "treeVi": "Chuẩn Xác",
+        "alternatives": [
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_Brutal.png",
+            "slotKind": "secondary",
+            "shortDescVi": "Mỗi đòn đánh thường lên tướng gây thêm sát thương vật lý/phép thích ứng cố định.",
+            "detailDescVi": "Mỗi đòn đánh thường lên tướng gây thêm sát thương vật lý/phép thích ứng cố định."
+          }
+        ]
       },
       {
         "runeId": "coup-de-grace",
@@ -129,7 +329,18 @@
         "nameEn": "Coup de Grace",
         "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_CoupdeGrace.png",
         "slotKind": "primary",
-        "treeVi": "Chuẩn Xác"
+        "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Sát Thương Lên Địch Thấp Máu",
+        "shortDescVi": "Gây thêm sát thương lên tướng địch còn ít máu để kết liễu dứt điểm.",
+        "detailDescVi": "Các đòn đánh và kỹ năng của bạn gây thêm 8% sát thương thích ứng lên tướng địch có dưới 40% Máu.",
+        "alternatives": [
+          {
+            "nameVi": "Cut Down",
+            "nameEn": "Cut Down",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+            "slotKind": "secondary"
+          }
+        ]
       },
       {
         "runeId": "legend-alacrity",
@@ -137,7 +348,9 @@
         "nameEn": "Legend: Alacrity",
         "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Precision_LegendAlacrity.png",
         "slotKind": "primary",
-        "treeVi": "Chuẩn Xác"
+        "treeVi": "Chuẩn Xác",
+        "shortDescVi": "Tích điểm hạ gục lính/quái/tướng để nhận thêm tới 20% tốc độ đánh vĩnh viễn.",
+        "detailDescVi": "Tích điểm hạ gục lính/quái/tướng để nhận thêm tới 20% tốc độ đánh vĩnh viễn."
       },
       {
         "runeId": "overgrowth",
@@ -145,7 +358,22 @@
         "nameEn": "Overgrowth",
         "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Defense_Overgrowth.png",
         "slotKind": "secondary",
-        "treeVi": "Kiên Định"
+        "treeVi": "Kiên Định",
+        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
+        "detailDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
+        "alternatives": [
+          {
+            "runeId": "sudden-impact",
+            "nameVi": "Tác Động Bất Chợt",
+            "nameEn": "Sudden Impact",
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/RuneIcons/Offense_SuddenImpact.png",
+            "slotKind": "secondary",
+            "shortTagVi": "Xuyên Giáp / Xuyên Phép Sau Khi Lướt",
+            "shortDescVi": "Kích hoạt sau khi lướt, dịch chuyển hoặc thoát tàng hình để tăng sát thương.",
+            "detailDescVi": "Sau khi rời tàng hình hoặc sử dụng kỹ năng lướt/dịch chuyển (như Phi Hồ R hay Tốc Biến), gây sát thương lên tướng địch trong vòng 4 giây sẽ gây thêm sát thương chuẩn/xuyên kháng.",
+            "tipsVi": "Cực kỳ hợp với tướng có nhiều nhịp lướt như Ahri, tăng mạnh lượng sát thương dồn ngay khi lao vào bắt chủ lực địch."
+          }
+        ]
       }
     ],
     "communityBuilds": [],
@@ -185,6 +413,75 @@
       "utility": 1,
       "difficulty": 3
     },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 66,
+        "perLvl": 4.57
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 660,
+        "perLvl": 132
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 10.5,
+        "perLvl": 0.71
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.04
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 355,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 46,
+        "perLvl": 4.7
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 38,
+        "perLvl": 2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      },
+      {
+        "keyEn": "Energy",
+        "labelVi": "Energy",
+        "baseVal": 175,
+        "perLvl": 0
+      }
+    ],
     "abilities": [
       {
         "slot": "P",
@@ -197,7 +494,12 @@
         ],
         "cooldownText": "Nội tại",
         "wrStatsLineVi": "+10 every 5 levels",
-        "descriptionVi": "Sau khi Lee Sin sử dụng một kỹ năng, 2 đòn đánh kế tiếp tăng Tốc độ Đánh và hồi Nội Năng."
+        "descriptionVi": "Sau khi Lee Sin sử dụng một kỹ năng, 2 đòn đánh kế tiếp tăng Tốc độ Đánh và hồi Nội Năng.",
+        "tipsVi": [
+          "Lee Sin's abilities grant him bonus Attack Speed for 2 attacks within a few seconds. It's really important to make sure you use the Flurry passive to full effect when clearing the jungle. You will be able to stay healthy and clear the jungle a lot quicker. The first attack after using an ability restores energy and the second restores half of that amount."
+        ],
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-p.mp4"
       },
       {
         "slot": "1",
@@ -212,7 +514,12 @@
         "cooldownText": "8/7/6/5 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "60/100/140/180 + 90% SMCK cộng thêm",
-        "descriptionVi": "Sóng Âm: Lee Sin chưởng ra một luồng sóng nghịch âm nhằm định vị mục tiêu, gây sát thương vật lí lên kẻ địch đầu tiên trúng phải. Nếu Sóng Âm trúng mục tiêu, Lee Sin có thể sử dụng Vô Ảnh Cước trong 3 giây kế tiếp. Vô Ảnh Cước: Lee Sin phóng tới kẻ địch trúng phải Sóng Âm, gây sát thương vật lý dựa trên máu đã mất của mục tiêu."
+        "descriptionVi": "Sóng Âm: Lee Sin chưởng ra một luồng sóng nghịch âm nhằm định vị mục tiêu, gây sát thương vật lí lên kẻ địch đầu tiên trúng phải. Nếu Sóng Âm trúng mục tiêu, Lee Sin có thể sử dụng Vô Ảnh Cước trong 3 giây kế tiếp. Vô Ảnh Cước: Lee Sin phóng tới kẻ địch trúng phải Sóng Âm, gây sát thương vật lý dựa trên máu đã mất của mục tiêu.",
+        "tipsVi": [
+          "Lee Sin fires an energy wave that deals physical damage to enemies and reveals them. Hitting an enemy allows (Q2) RESONATING STRIKE to be cast within a few seconds. You can use (Q1) SONIC WAVE as your primary engage tool if you hit an enemy champion, but be careful before recasting (Q1) SONIC WAVE because you might put yourself in a difficult position that you can't get out of.You can also use (Q1) SONIC WAVE to move around the jungle a lot quicker meaning you can clear the jungle faster than the enemy. (Q2) RESONATING STRIKE dashes Lee Sin to the marked enemy target dealing physical damage."
+        ],
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-1.mp4"
       },
       {
         "slot": "2",
@@ -227,7 +534,12 @@
         "cooldownText": "15/14.5/14/13.5 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "100/160/220/280 + 100% SMPT · 26/39/52/65 + 40% SMPT",
-        "descriptionVi": "Hộ Thể: Lee Sin lướt đến một đơn vị đồng minh, bảo vệ bản thân khỏi sát thương. Nếu mục tiêu là tướng đồng minh, cả hai đều được bảo vệ. Sau khi sử dụng Hộ Thể, Lee Sin có thể niệm Kiên Định. Kiên Định: Sự dày công khổ luyện giúp cho Lee Sin tung hoành trên chiến trường. Lee Sin nhận Hút Máu Toàn Phần."
+        "descriptionVi": "Hộ Thể: Lee Sin lướt đến một đơn vị đồng minh, bảo vệ bản thân khỏi sát thương. Nếu mục tiêu là tướng đồng minh, cả hai đều được bảo vệ. Sau khi sử dụng Hộ Thể, Lee Sin có thể niệm Kiên Định. Kiên Định: Sự dày công khổ luyện giúp cho Lee Sin tung hoành trên chiến trường. Lee Sin nhận Hút Máu Toàn Phần.",
+        "tipsVi": [
+          "Lee Sin dashes to a target location. If an enemy is nearby on arrival, Lee Sin shields himself for a few seconds and allows (W2) IRON WILL to be cast within a few seconds. This is Lee Sin's main mobility and defensive tool. (W1) SAFEGUARD cooldown is reduced by just under a second with each attack.This means you want to mainly use (W1) SAFEGUARD at the start when clearing the jungle so you can use it multiple times to stay healthy and get the extra attack speed. (W2) IRON WILL empowers the next two attacks to deal additional damage and gain physical and magic vamp."
+        ],
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-2.mp4"
       },
       {
         "slot": "3",
@@ -241,7 +553,12 @@
         "cooldownText": "8 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "35/70/105/140 + 90% SMCK cộng thêm",
-        "descriptionVi": "Địa Chấn: Lee Sin dậm xuống đất tạo sóng âm gây sát thương phép và làm lộ diện kẻ địch trúng phải. Nếu Địa Chấn đánh trúng một kẻ địch, Lee Sin có thể thi triển Dư Chấn. Dư Chấn: Lee Sin làm tê liệt kẻ địch chịu sát thương từ Địa Chấn, làm giảm Tốc Độ Di Chuyển của chúng. Tốc Độ Di Chuyển sẽ hồi phục dần theo thời gian."
+        "descriptionVi": "Địa Chấn: Lee Sin dậm xuống đất tạo sóng âm gây sát thương phép và làm lộ diện kẻ địch trúng phải. Nếu Địa Chấn đánh trúng một kẻ địch, Lee Sin có thể thi triển Dư Chấn. Dư Chấn: Lee Sin làm tê liệt kẻ địch chịu sát thương từ Địa Chấn, làm giảm Tốc Độ Di Chuyển của chúng. Tốc Độ Di Chuyển sẽ hồi phục dần theo thời gian.",
+        "tipsVi": [
+          "(E1) TEMPEST is an AoE ability that deals magic damage to nearby enemies and reveals them for a few seconds. Hitting an enemy allows (E2) CRIPPLE to be cast within a few seconds. (E2) CRIPPLE slows enemies hit by (E1) TEMPEST decaying over 4 seconds."
+        ],
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-3.mp4"
       },
       {
         "slot": "R",
@@ -255,67 +572,128 @@
         ],
         "cooldownText": "70/60/50 giây",
         "wrStatsLineVi": "",
-        "descriptionVi": "Lee Sin tung cước đá văng mục tiêu về phía sau, gây sát thương vật lí lên nạn nhân và bất cứ kẻ địch nào bị va phải. Những kẻ địch mà bị mục tiêu va phải trên đường bay sẽ bị hất văng lên không trung trong một thời gian ngắn. Chiêu thức này được truyền dạy bởi Jesse Perring, mặc dù Lee Sin không đá văng người chơi ra khỏi bản đồ."
+        "descriptionVi": "Lee Sin tung cước đá văng mục tiêu về phía sau, gây sát thương vật lí lên nạn nhân và bất cứ kẻ địch nào bị va phải. Những kẻ địch mà bị mục tiêu va phải trên đường bay sẽ bị hất văng lên không trung trong một thời gian ngắn. Chiêu thức này được truyền dạy bởi Jesse Perring, mặc dù Lee Sin không đá văng người chơi ra khỏi bản đồ.",
+        "tipsVi": [
+          "Lee Sin kicks an enemy champion dealing physical damage and knocking it away. Lee Sin can also deal damage to enemies that are affected by the kicked champion and knock them up as well for a second. (R) DRAGON'S RAGE is a great way to burst down an enemy target. You can use this at the start of a teamfight to knock an enemy into your team or at the end to finish off for the kill.A basic but effective combo is using (Q1) SONIC WAVE and (Q2) RESONATING STRIKE to travel to the enemy, then use (W1) SAFEGUARD to go behind the enemy so you can use (R) DRAGON'S RAGE to kick them right into your team."
+        ],
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-u.mp4"
       }
     ],
     "counterItemGroups": [
       {
         "groupKeyEn": "ARMOR",
         "groupTitleVi": "Giáp & Giảm Sát Thương Vật Lý",
+        "groupDescVi": "Giáp giúp giảm mạnh lượng sát thương vật lý và đòn đánh thường phải gánh chịu.",
         "items": [
           {
             "itemId": "boots-plated-steelcaps",
             "nameVi": "Giày Thép Gai",
             "nameEn": "Plated Steelcaps",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+35 Giáp",
+              "Giảm mạnh sát thương đòn đánh thường & vật lý"
+            ]
           },
           {
             "itemId": "randuins-omen",
             "nameVi": "Khiên Băng Randuin",
             "nameEn": "Randuin's Omen",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldzz.png",
+            "cost": 2800,
+            "shortEffectVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+            "statsVi": [
+              "+65 Giáp",
+              "+400 Máu",
+              "Hấp thụ & giảm mạnh sát thương chí mạng"
+            ],
+            "passiveVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng."
           },
           {
             "itemId": "thornmail",
             "nameVi": "Giáp Gai",
             "nameEn": "Thornmail",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png",
+            "cost": 2700,
+            "shortEffectVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+            "statsVi": [
+              "+75 Giáp",
+              "+200 Máu",
+              "Phản sát thương đòn đánh & áp Vết Thương Sâu"
+            ],
+            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
           },
           {
             "itemId": "dead-man-s-plate",
             "nameVi": "Giáp Liệt Sĩ",
             "nameEn": "Dead Man's Plate",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzbj.png",
+            "cost": 2800,
+            "shortEffectVi": "+350 Máu, +70 Giáp, +4% Tốc chạy",
+            "statsVi": [
+              "+350 Máu",
+              "+70 Giáp",
+              "+4% Tốc chạy"
+            ]
           },
           {
             "itemId": "frozen-heart",
             "nameVi": "Tim Băng",
             "nameEn": "Frozen Heart",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
           }
         ]
       },
       {
         "groupKeyEn": "REDUCE ATTACK SPEED",
         "groupTitleVi": "Giảm Tốc Độ Đánh",
+        "groupDescVi": "Giảm tốc độ đánh của các tướng chủ lực dựa vào đòn đánh thường.",
         "items": [
           {
             "itemId": "warden-s-mail",
             "nameVi": "Giáp Cai Ngục",
             "nameEn": "Warden's Mail",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_swzkj.png",
+            "cost": 1050,
+            "shortEffectVi": "+35 Giáp",
+            "statsVi": [
+              "+35 Giáp"
+            ]
           },
           {
             "itemId": "frozen-heart",
             "nameVi": "Tim Băng",
             "nameEn": "Frozen Heart",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bszx.png",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh."
           }
         ]
       },
       {
         "groupKeyEn": "REDUCE HEALING",
         "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
             "nameVi": "Ignite",
@@ -326,79 +704,170 @@
             "itemId": "executioners-calling",
             "nameVi": "Gươm Đồ Tể",
             "nameEn": "Executioner's Calling",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxxg.png",
+            "cost": 800,
+            "shortEffectVi": "+15 SMCK",
+            "statsVi": [
+              "+15 SMCK"
+            ]
           },
           {
             "itemId": "oblivion-orb",
             "nameVi": "Ngọc Quên Lãng",
             "nameEn": "Oblivion Orb",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ymbz.png",
+            "cost": 900,
+            "shortEffectVi": "+35 SMPT",
+            "statsVi": [
+              "+35 SMPT"
+            ]
           },
           {
             "itemId": "bramble-vest",
             "nameVi": "Áo Choàng Gai",
             "nameEn": "Bramble Vest",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jcbx.png",
+            "cost": 1000,
+            "shortEffectVi": "+30 Giáp",
+            "statsVi": [
+              "+30 Giáp"
+            ]
           },
           {
             "itemId": "mortal-reminder",
             "nameVi": "Lời Nhắc Tử Vong",
             "nameEn": "Mortal Reminder",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxdtx.png",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh."
           },
           {
             "itemId": "chempunk-chainsword",
             "nameVi": "Cưa Xích Hóa Kỹ",
             "nameEn": "Chempunk Chainsword",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ljpkljj.png",
+            "cost": 2800,
+            "shortEffectVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+250 Máu",
+              "+15 Điểm hồi kỹ năng",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý."
           },
           {
             "itemId": "morellonomicon",
             "nameVi": "Quỷ Thư Morello",
             "nameEn": "Morellonomicon",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mllmd.png",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
           },
           {
             "itemId": "thornmail",
             "nameVi": "Giáp Gai",
             "nameEn": "Thornmail",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jjzj.png",
+            "cost": 2700,
+            "shortEffectVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+            "statsVi": [
+              "+75 Giáp",
+              "+200 Máu",
+              "Phản sát thương đòn đánh & áp Vết Thương Sâu"
+            ],
+            "passiveVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh."
           }
         ]
       },
       {
         "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
         "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
         "items": [
           {
             "itemId": "enchant-quicksilver",
             "nameVi": "Khăn Giải Thuật",
             "nameEn": "Quicksilver Sash",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_sysd.png",
+            "cost": 800,
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "statsVi": [
+              "Giải ngay lập tức mọi hiệu ứng khống chế cứng và tăng tốc chạy thoáng chốc"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
           },
           {
             "itemId": "seeker-s-armguard",
             "nameVi": "Giáp Tay Seeker",
             "nameEn": "Seeker's Armguard",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seekers_Armguard.png",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
           },
           {
             "itemId": "enchant-stasis",
             "nameVi": "Đồng Hồ Cát Zhonya",
             "nameEn": "Zhonya's Hourglass",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_zysl.png",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
           },
           {
             "itemId": "mercurial-scimitar",
             "nameVi": "Đao Thủy Ngân",
             "nameEn": "Mercurial Scimitar",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sywd.png",
+            "cost": 3100,
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
           },
           {
             "itemId": "edge-of-night",
             "nameVi": "Áo Choàng Bóng Tối",
             "nameEn": "Edge of Night",
-            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png"
+            "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yzfr.png",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
           },
           {
             "nameVi": "Thanh Tẩy (Phép bổ trợ)",
@@ -459,8 +928,39 @@
         "rumble",
         "akshan",
         "ambessa"
-      ]
+      ],
+      "counts": {
+        "minor": 7,
+        "even": 17,
+        "major": 4,
+        "extreme": 6,
+        "low": 3,
+        "ok": 16,
+        "strong": 13,
+        "ideal": 11
+      }
     },
+    "combos": [
+      {
+        "tierVi": "Combo WR-Meta",
+        "titleVi": "Lee Sin Protobelt Chinese Insec",
+        "steps": [
+          "W",
+          "W",
+          "R",
+          "R",
+          "FLASH"
+        ],
+        "introVi": "COMBO 1 / HARDLee Sin Protobelt Chinese Insec.",
+        "detailVi": "COMBO 1 / HARDLee Sin Protobelt Chinese Insec"
+      }
+    ],
+    "strengthsVi": [
+      "01 / MATCHUP ANALYSIS"
+    ],
+    "weaknessesVi": [
+      "02 / MATCHUP ANALYSIS"
+    ],
     "patchChanges": [
       {
         "patch": "7.3D",
