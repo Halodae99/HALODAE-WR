@@ -32,10 +32,13 @@ import {
 import {
   determineGamePhase,
   formatClockFromSeconds,
+  parseCompactTeamGold,
   parseGoldValue,
   parseKdaString,
   parseLevelValue,
   parseMatchClockSeconds,
+  parseTeamKillCount,
+  reconcileScoreboardTotals,
 } from '../tactics-engine/live-state-parser.ts';
 
 let cachedWorkerPromise: Promise<Worker> | null = null;
@@ -234,16 +237,30 @@ function scanTeamItemsOnScoreboard(params: {
   };
 }
 
-function drawInvertedCropOntoSheet(
-  sheetCtx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  box: NormalizedBox,
-  destX: number,
-  destY: number,
-  targetH: number,
-  threshold: number,
-  contrastMult = 3.4,
-): number {
+type CellChannelMode = 'luma' | 'adaptive_luma' | 'blue_channel' | 'red_channel' | 'adaptive_maxrgb';
+
+/**
+ * Cắt 1 ô đơn lẻ ra canvas riêng có viền trắng đệm rộng để nhận diện bằng PSM 7 (1 dòng) hoặc PSM 8 (1 từ),
+ * khắc phục triệt để lỗi Tesseract PSM 3 tự bỏ rơi dòng tướng đang chết/tối màu khi ghép nhiều hàng (Spec 010).
+ */
+function renderSingleCellCanvas(params: {
+  img: HTMLImageElement;
+  box: NormalizedBox;
+  targetH: number;
+  mode: CellChannelMode;
+  threshold?: number;
+  contrastMult?: number;
+  maskCircle?: boolean;
+}): HTMLCanvasElement {
+  const {
+    img,
+    box,
+    targetH,
+    mode,
+    threshold = 150,
+    contrastMult = 3.2,
+    maskCircle = false,
+  } = params;
   const origW = img.naturalWidth || img.width;
   const origH = img.naturalHeight || img.height;
   const sx = Math.max(0, Math.floor(box.x * origW));
@@ -251,29 +268,99 @@ function drawInvertedCropOntoSheet(
   const sw = Math.max(1, Math.floor(box.w * origW));
   const sh = Math.max(1, Math.floor(box.h * origH));
   const dw = Math.max(1, Math.round(sw * (targetH / sh)));
+  const pad = 18;
 
   const tmp = document.createElement('canvas');
   tmp.width = dw;
   tmp.height = targetH;
   const tctx = tmp.getContext('2d', { willReadFrequently: true });
-  if (!tctx) return dw;
+
+  const out = document.createElement('canvas');
+  out.width = dw + pad * 2;
+  out.height = targetH + pad * 2;
+  const octx = out.getContext('2d', { willReadFrequently: true });
+  if (!tctx || !octx) {
+    tmp.width = 0;
+    tmp.height = 0;
+    return out;
+  }
+
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, out.width, out.height);
 
   tctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, targetH);
   const imgData = tctx.getImageData(0, 0, dw, targetH);
   const d = imgData.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const v = Math.max(0, Math.min(255, Math.round((threshold - lum) * contrastMult)));
-    d[i] = v;
-    d[i + 1] = v;
-    d[i + 2] = v;
-    d[i + 3] = 255;
+
+  const vals = new Float32Array(dw * targetH);
+  for (let i = 0; i < vals.length; i++) {
+    const r = d[i * 4];
+    const g = d[i * 4 + 1];
+    const b = d[i * 4 + 2];
+    if (mode === 'blue_channel') vals[i] = Math.max(b, g);
+    else if (mode === 'red_channel') vals[i] = r;
+    else if (mode === 'adaptive_maxrgb') vals[i] = Math.max(r, g, b);
+    else vals[i] = 0.299 * r + 0.587 * g + 0.114 * b;
   }
+
+  let effThresh = threshold;
+  let effMult = contrastMult;
+  if (mode === 'adaptive_luma' || mode === 'adaptive_maxrgb') {
+    const sorted = Array.from(vals).sort((a, b) => a - b);
+    const p50 = sorted[Math.floor(sorted.length * 0.5)] ?? 40;
+    const p96 = sorted[Math.floor(sorted.length * 0.96)] ?? 160;
+    effThresh = p50 + (p96 - p50) * 0.48;
+    effMult = 255 / Math.max(16, (p96 - p50) * 0.42);
+  }
+
+  const cx = (dw - 1) / 2;
+  const cy = (targetH - 1) / 2;
+  const maxR = Math.min(dw, targetH) * 0.44;
+  const maxR2 = maxR * maxR;
+
+  for (let y = 0; y < targetH; y++) {
+    for (let x = 0; x < dw; x++) {
+      const idx = y * dw + x;
+      let v: number;
+      if (maskCircle && (x - cx) * (x - cx) + (y - cy) * (y - cy) > maxR2) {
+        // K2: Xóa sạch viền vòng tròn ở 4 góc ô Cấp độ để tránh dính nét thành "81"
+        v = 255;
+      } else {
+        v = Math.max(0, Math.min(255, Math.round((effThresh - vals[idx]) * effMult)));
+      }
+      const p = idx * 4;
+      d[p] = v;
+      d[p + 1] = v;
+      d[p + 2] = v;
+      d[p + 3] = 255;
+    }
+  }
+
   tctx.putImageData(imgData, 0, 0);
-  sheetCtx.drawImage(tmp, destX, destY);
+  octx.drawImage(tmp, pad, pad);
   tmp.width = 0;
   tmp.height = 0;
-  return dw;
+  return out;
+}
+
+async function recognizeSingleCell(params: {
+  img: HTMLImageElement;
+  worker: Worker;
+  box: NormalizedBox;
+  targetH: number;
+  mode: CellChannelMode;
+  threshold?: number;
+  contrastMult?: number;
+  maskCircle?: boolean;
+}): Promise<string> {
+  const canvas = renderSingleCellCanvas(params);
+  try {
+    const res = await params.worker.recognize(canvas);
+    return res.data.text.trim();
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 async function scanLiveMatchStateFromScoreboard(params: {
@@ -299,152 +386,18 @@ async function scanLiveMatchStateFromScoreboard(params: {
 
   const geom = getScoreboardTelemetryGeometry(presetId);
 
-  // C14: Tách làm 2 bảng sạch riêng biệt để đạt 10/10 KDA, 10/10 Cấp độ & 10/10 Vàng (~0.45s):
-  // - Bảng 1: Thời gian + Cấp độ (khung cắt gọn trong vòng tròn cấp) + Vàng
-  // - Bảng 2: Riêng 10 ô KDA với ngưỡng mềm (150, mult 3.0) giữ sắc nét dấu '/'
-  const mainSheet = document.createElement('canvas');
-  mainSheet.width = 620;
-  mainSheet.height = 11 * 68;
-  const mctx = mainSheet.getContext('2d', { willReadFrequently: true });
-
-  const kdaSheet = document.createElement('canvas');
-  kdaSheet.width = 460;
-  kdaSheet.height = 10 * 70;
-  const kctx = kdaSheet.getContext('2d', { willReadFrequently: true });
-
-  let mainOcrText = '';
-  let kdaOcrText = '';
-  try {
-    if (mctx) {
-      mctx.fillStyle = '#ffffff';
-      mctx.fillRect(0, 0, mainSheet.width, mainSheet.height);
-      mctx.fillStyle = '#000000';
-      mctx.font = 'bold 32px Arial, sans-serif';
-      mctx.textBaseline = 'top';
-
-      const drawMainRow = (
-        rowIdx: number,
-        tag: string,
-        boxes: Array<{ box: NormalizedBox; thresh: number; mult: number }>,
-      ) => {
-        const y = rowIdx * 68 + 12;
-        mctx.fillText(tag, 14, y + 4);
-        let curX = 110;
-        for (const item of boxes) {
-          const w = drawInvertedCropOntoSheet(
-            mctx,
-            img,
-            item.box,
-            curX,
-            y,
-            44,
-            item.thresh,
-            item.mult,
-          );
-          curX += w + 54;
-        }
-      };
-
-      drawMainRow(0, 'T', [{ box: geom.clockBox, thresh: 150, mult: 3.2 }]);
-      for (let r = 0; r < 5; r++) {
-        const rowY = geom.startY + r * geom.stepY;
-        drawMainRow(1 + r, `A${r + 1}`, [
-          {
-            box: { x: geom.allyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
-            thresh: 155,
-            mult: 3.2,
-          },
-          {
-            box: { x: geom.allyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
-            thresh: 130,
-            mult: 3.4,
-          },
-        ]);
-        drawMainRow(6 + r, `E${r + 1}`, [
-          {
-            box: { x: geom.enemyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
-            thresh: 155,
-            mult: 3.2,
-          },
-          {
-            box: { x: geom.enemyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
-            thresh: 130,
-            mult: 3.4,
-          },
-        ]);
-      }
-
-      await worker.setParameters({
-        tessedit_char_whitelist: '0123456789:.AET ',
-      });
-      const recMain = await worker.recognize(mainSheet);
-      mainOcrText = recMain.data.text;
-    }
-
-    if (kctx) {
-      kctx.fillStyle = '#ffffff';
-      kctx.fillRect(0, 0, kdaSheet.width, kdaSheet.height);
-      kctx.fillStyle = '#000000';
-      kctx.font = 'bold 32px Arial, sans-serif';
-      kctx.textBaseline = 'top';
-
-      for (let r = 0; r < 5; r++) {
-        const rowY = geom.startY + r * geom.stepY;
-        const ay = r * 70 + 12;
-        kctx.fillText(`A${r + 1}`, 14, ay + 4);
-        drawInvertedCropOntoSheet(
-          kctx,
-          img,
-          { x: geom.allyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
-          110,
-          ay,
-          46,
-          150,
-          3.0,
-        );
-
-        const ey = (5 + r) * 70 + 12;
-        kctx.fillText(`E${r + 1}`, 14, ey + 4);
-        drawInvertedCropOntoSheet(
-          kctx,
-          img,
-          { x: geom.enemyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
-          110,
-          ey,
-          46,
-          150,
-          3.0,
-        );
-      }
-
-      await worker.setParameters({
-        tessedit_char_whitelist: '0123456789/AE ',
-      });
-      const recKda = await worker.recognize(kdaSheet);
-      kdaOcrText = recKda.data.text;
-    }
-
-    // Khôi phục whitelist rỗng để lần quét tên tướng tiếp theo đọc đủ chữ cái A-Z
-    await worker.setParameters({ tessedit_char_whitelist: '' });
-  } catch {
-    try {
-      await worker.setParameters({ tessedit_char_whitelist: '' });
-    } catch {
-      // Bỏ qua lỗi phụ
-    }
-  } finally {
-    mainSheet.width = 0;
-    mainSheet.height = 0;
-    kdaSheet.width = 0;
-    kdaSheet.height = 0;
-  }
-
   let matchTimeSec: number | null = null;
+  let headerAllyKills: number | null = null;
+  let headerEnemyKills: number | null = null;
+  let hudAllyKills: number | null = null;
+  let hudEnemyKills: number | null = null;
+  let headerAllyGold: number | null = null;
+  let headerEnemyGold: number | null = null;
+
   const rowStatsByTag = new Map<
     string,
     { level: number | null; kda: { kills: number; deaths: number; assists: number } | null; gold: number | null }
   >();
-
   const ensureTag = (tag: string) => {
     let entry = rowStatsByTag.get(tag);
     if (!entry) {
@@ -454,25 +407,232 @@ async function scanLiveMatchStateFromScoreboard(params: {
     return entry;
   };
 
-  for (const line of mainOcrText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
-    if (line.startsWith('T') && matchTimeSec === null) {
-      matchTimeSec = parseMatchClockSeconds(line.slice(1));
-      continue;
+  // 1. Đọc đơn ô PSM 7 / PSM 8 kèm ngưỡng thích ứng dự phòng (K1, K2, K4, K6)
+  try {
+    // 1a. Đồng hồ trận (PSM 7)
+    await worker.setParameters({
+      tessedit_char_whitelist: '0123456789:',
+      tessedit_pageseg_mode: '7' as never,
+    });
+    const clockRaw = await recognizeSingleCell({
+      img,
+      worker,
+      box: geom.clockBox,
+      targetH: 52,
+      mode: 'luma',
+      threshold: 150,
+      contrastMult: 3.2,
+    });
+    matchTimeSec = parseMatchClockSeconds(clockRaw);
+    if (matchTimeSec === null) {
+      const clockAd = await recognizeSingleCell({
+        img,
+        worker,
+        box: geom.clockBox,
+        targetH: 52,
+        mode: 'adaptive_luma',
+      });
+      matchTimeSec = parseMatchClockSeconds(clockAd);
     }
-    const tagMatch = line.match(/^([AE])\s*([1-5])\s+(.+)$/);
-    if (!tagMatch) continue;
-    const entry = ensureTag(`${tagMatch[1]}${tagMatch[2]}`);
-    const rest = tagMatch[3];
-    entry.gold = parseGoldValue(rest);
-    const firstToken = rest.split(/\s+/)[0] ?? '';
-    entry.level = firstToken.includes('.') || firstToken.length > 2 ? null : parseLevelValue(firstToken);
-  }
 
-  for (const line of kdaOcrText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
-    const tagMatch = line.match(/^([AE])\s*([1-5])\s+(.+)$/);
-    if (!tagMatch) continue;
-    const entry = ensureTag(`${tagMatch[1]}${tagMatch[2]}`);
-    entry.kda = parseKdaString(tagMatch[3]);
+    // 1b. 10 ô K/D/A (PSM 7 — ưu tiên luma chuẩn 150/3.0, fallback adaptive_luma cho hàng chết/tối màu)
+    await worker.setParameters({
+      tessedit_char_whitelist: '0123456789/ ',
+      tessedit_pageseg_mode: '7' as never,
+    });
+    for (let r = 0; r < 5; r++) {
+      const rowY = geom.startY + r * geom.stepY;
+      for (const side of ['ally', 'enemy'] as const) {
+        const tag = `${side === 'ally' ? 'A' : 'E'}${r + 1}`;
+        const box: NormalizedBox = {
+          x: side === 'ally' ? geom.allyKdaX : geom.enemyKdaX,
+          y: rowY + geom.kdaYOffset,
+          w: geom.kdaW,
+          h: geom.kdaH,
+        };
+        const raw1 = await recognizeSingleCell({
+          img,
+          worker,
+          box,
+          targetH: 52,
+          mode: 'luma',
+          threshold: 150,
+          contrastMult: 3.0,
+        });
+        let kda = parseKdaString(raw1);
+        if (!kda) {
+          const raw2 = await recognizeSingleCell({
+            img,
+            worker,
+            box,
+            targetH: 52,
+            mode: 'adaptive_luma',
+          });
+          kda = parseKdaString(raw2);
+        }
+        ensureTag(tag).kda = kda;
+      }
+    }
+
+    // 1c. 10 ô Vàng từng tướng (PSM 7 — fallback adaptive_luma cứu 100% hàng tướng đang chết như Tryndamere 6.355g)
+    await worker.setParameters({
+      tessedit_char_whitelist: '0123456789., ',
+      tessedit_pageseg_mode: '7' as never,
+    });
+    for (let r = 0; r < 5; r++) {
+      const rowY = geom.startY + r * geom.stepY;
+      for (const side of ['ally', 'enemy'] as const) {
+        const tag = `${side === 'ally' ? 'A' : 'E'}${r + 1}`;
+        const box: NormalizedBox = {
+          x: side === 'ally' ? geom.allyGoldX : geom.enemyGoldX,
+          y: rowY + geom.goldYOffset,
+          w: geom.goldW,
+          h: geom.goldH,
+        };
+        const raw1 = await recognizeSingleCell({
+          img,
+          worker,
+          box,
+          targetH: 52,
+          mode: 'luma',
+          threshold: 130,
+          contrastMult: 3.4,
+        });
+        let gold = parseGoldValue(raw1);
+        if (gold === null) {
+          const raw2 = await recognizeSingleCell({
+            img,
+            worker,
+            box,
+            targetH: 52,
+            mode: 'adaptive_luma',
+          });
+          gold = parseGoldValue(raw2);
+        }
+        ensureTag(tag).gold = gold;
+      }
+    }
+
+    // 1d. Tổng Vàng Thanh Tiêu Đề Bảng Điểm (22,8K vs 26,9K — PSM 7 + adaptive_maxrgb)
+    await worker.setParameters({
+      tessedit_char_whitelist: '0123456789.,Kk',
+      tessedit_pageseg_mode: '7' as never,
+    });
+    const hAllyGoldRaw = await recognizeSingleCell({
+      img,
+      worker,
+      box: geom.headerAllyGoldBox,
+      targetH: 54,
+      mode: 'adaptive_maxrgb',
+    });
+    headerAllyGold = parseCompactTeamGold(hAllyGoldRaw);
+
+    const hEnemyGoldRaw = await recognizeSingleCell({
+      img,
+      worker,
+      box: geom.headerEnemyGoldBox,
+      targetH: 54,
+      mode: 'adaptive_maxrgb',
+    });
+    headerEnemyGold = parseCompactTeamGold(hEnemyGoldRaw);
+
+    // 1e. 10 ô Cấp độ (PSM 8 + maskCircle chống dính viền tròn) & 4 ô Tỉ số mạng Tiêu đề + HUD (tách kênh Xanh/Đỏ)
+    await worker.setParameters({
+      tessedit_char_whitelist: '0123456789',
+      tessedit_pageseg_mode: '8' as never,
+    });
+    for (let r = 0; r < 5; r++) {
+      const rowY = geom.startY + r * geom.stepY;
+      for (const side of ['ally', 'enemy'] as const) {
+        const tag = `${side === 'ally' ? 'A' : 'E'}${r + 1}`;
+        const box: NormalizedBox = {
+          x: side === 'ally' ? geom.allyLevelX : geom.enemyLevelX,
+          y: rowY + geom.levelYOffset,
+          w: geom.levelW,
+          h: geom.levelH,
+        };
+        const raw1 = await recognizeSingleCell({
+          img,
+          worker,
+          box,
+          targetH: 56,
+          mode: 'luma',
+          threshold: 155,
+          contrastMult: 3.2,
+          maskCircle: true,
+        });
+        let lv = parseLevelValue(raw1);
+        if (lv === null) {
+          const raw2 = await recognizeSingleCell({
+            img,
+            worker,
+            box,
+            targetH: 56,
+            mode: 'adaptive_luma',
+            maskCircle: true,
+          });
+          lv = parseLevelValue(raw2);
+        }
+        ensureTag(tag).level = lv;
+      }
+    }
+
+    headerAllyKills = parseTeamKillCount(
+      await recognizeSingleCell({
+        img,
+        worker,
+        box: geom.headerAllyKillsBox,
+        targetH: 56,
+        mode: 'blue_channel',
+        threshold: 155,
+        contrastMult: 3.2,
+      }),
+    );
+    headerEnemyKills = parseTeamKillCount(
+      await recognizeSingleCell({
+        img,
+        worker,
+        box: geom.headerEnemyKillsBox,
+        targetH: 56,
+        mode: 'red_channel',
+        threshold: 155,
+        contrastMult: 3.2,
+      }),
+    );
+    hudAllyKills = parseTeamKillCount(
+      await recognizeSingleCell({
+        img,
+        worker,
+        box: geom.hudAllyKillsBox,
+        targetH: 56,
+        mode: 'blue_channel',
+        threshold: 155,
+        contrastMult: 3.2,
+      }),
+    );
+    hudEnemyKills = parseTeamKillCount(
+      await recognizeSingleCell({
+        img,
+        worker,
+        box: geom.hudEnemyKillsBox,
+        targetH: 56,
+        mode: 'red_channel',
+        threshold: 155,
+        contrastMult: 3.2,
+      }),
+    );
+  } catch {
+    // Bỏ qua lỗi OCR phụ để vẫn giữ kết quả từng ô đã đọc thành công
+  } finally {
+    // K6: Luôn khôi phục tham số Tesseract mặc định cho lần quét tên tướng tiếp theo
+    try {
+      await worker.setParameters({
+        tessedit_char_whitelist: '',
+        tessedit_pageseg_mode: '3' as never,
+      });
+    } catch {
+      // Bỏ qua lỗi reset phụ
+    }
   }
 
   // 2. Quét 10 Ngọc Siêu Cấp + 20 Phép Bổ Trợ bằng dấu vân tay hình ảnh (< 4ms, 0% AI!)
@@ -582,20 +742,26 @@ async function scanLiveMatchStateFromScoreboard(params: {
     tiny.height = 0;
   }
 
-  const allies = players.filter((p) => p.team === 'ally');
-  const enemies = players.filter((p) => p.team === 'enemy');
+  const reconciled = reconcileScoreboardTotals({
+    players,
+    headerAllyKills,
+    headerEnemyKills,
+    hudAllyKills,
+    hudEnemyKills,
+    headerAllyGold,
+    headerEnemyGold,
+  });
 
-  const allyTotalGold = allies.reduce((s, p) => s + (p.gold ?? 0), 0);
-  const enemyTotalGold = enemies.reduce((s, p) => s + (p.gold ?? 0), 0);
-  const allyTotalKills = allies.reduce((s, p) => s + (p.kills ?? 0), 0);
-  const enemyTotalKills = enemies.reduce((s, p) => s + (p.kills ?? 0), 0);
-
-  const knownLevels = players.map((p) => p.level).filter((x): x is number => x !== null);
+  const knownLevels = reconciled.players
+    .map((p) => p.level)
+    .filter((x): x is number => x !== null);
   const avgLv =
     knownLevels.length > 0
       ? knownLevels.reduce((s, x) => s + x, 0) / knownLevels.length
       : null;
-  const knownGolds = players.map((p) => p.gold).filter((x): x is number => x !== null);
+  const knownGolds = reconciled.players
+    .map((p) => p.gold)
+    .filter((x): x is number => x !== null);
   const avgGold =
     knownGolds.length > 0
       ? knownGolds.reduce((s, x) => s + x, 0) / knownGolds.length
@@ -608,12 +774,12 @@ async function scanLiveMatchStateFromScoreboard(params: {
     matchTimeText: formatClockFromSeconds(matchTimeSec),
     phase: phaseInfo.phase,
     phaseLabelVi: phaseInfo.phaseLabelVi,
-    allyTotalKills,
-    enemyTotalKills,
-    allyTotalGold,
-    enemyTotalGold,
-    goldDiff: allyTotalGold - enemyTotalGold,
-    players,
+    allyTotalKills: reconciled.allyTotalKills,
+    enemyTotalKills: reconciled.enemyTotalKills,
+    allyTotalGold: reconciled.allyTotalGold,
+    enemyTotalGold: reconciled.enemyTotalGold,
+    goldDiff: reconciled.goldDiff,
+    players: reconciled.players,
   };
 }
 

@@ -4,6 +4,12 @@ import { isEmptyItemSlot } from './item-matcher.ts';
 
 export interface ScoreboardTelemetryGeometry {
   clockBox: NormalizedBox;
+  headerAllyKillsBox: NormalizedBox;
+  headerEnemyKillsBox: NormalizedBox;
+  headerAllyGoldBox: NormalizedBox;
+  headerEnemyGoldBox: NormalizedBox;
+  hudAllyKillsBox: NormalizedBox;
+  hudEnemyKillsBox: NormalizedBox;
   startY: number;
   stepY: number;
   allySpellX: number;
@@ -38,6 +44,12 @@ export interface ScoreboardTelemetryGeometry {
 const TELEMETRY_GEOMETRY: Record<DevicePresetId, ScoreboardTelemetryGeometry> = {
   ipad_landscape: {
     clockBox: { x: 0.745, y: 0.031, w: 0.048, h: 0.026 },
+    headerAllyKillsBox: { x: 0.425, y: 0.214, w: 0.025, h: 0.025 },
+    headerEnemyKillsBox: { x: 0.495, y: 0.214, w: 0.036, h: 0.025 },
+    headerAllyGoldBox: { x: 0.408, y: 0.238, w: 0.056, h: 0.024 },
+    headerEnemyGoldBox: { x: 0.488, y: 0.238, w: 0.056, h: 0.024 },
+    hudAllyKillsBox: { x: 0.735, y: 0.008, w: 0.028, h: 0.024 },
+    hudEnemyKillsBox: { x: 0.785, y: 0.008, w: 0.032, h: 0.024 },
     startY: 0.3345,
     stepY: 0.1025,
     allySpellX: 0.0205,
@@ -69,6 +81,12 @@ const TELEMETRY_GEOMETRY: Record<DevicePresetId, ScoreboardTelemetryGeometry> = 
   },
   wide_16_9: {
     clockBox: { x: 0.77, y: 0.03, w: 0.048, h: 0.032 },
+    headerAllyKillsBox: { x: 0.435, y: 0.132, w: 0.03, h: 0.032 },
+    headerEnemyKillsBox: { x: 0.498, y: 0.132, w: 0.034, h: 0.032 },
+    headerAllyGoldBox: { x: 0.42, y: 0.164, w: 0.052, h: 0.03 },
+    headerEnemyGoldBox: { x: 0.492, y: 0.164, w: 0.052, h: 0.03 },
+    hudAllyKillsBox: { x: 0.76, y: 0.006, w: 0.026, h: 0.028 },
+    hudEnemyKillsBox: { x: 0.806, y: 0.006, w: 0.03, h: 0.028 },
     startY: 0.268,
     stepY: 0.125,
     allySpellX: 0.102,
@@ -100,6 +118,12 @@ const TELEMETRY_GEOMETRY: Record<DevicePresetId, ScoreboardTelemetryGeometry> = 
   },
   phone_tall: {
     clockBox: { x: 0.78, y: 0.03, w: 0.045, h: 0.035 },
+    headerAllyKillsBox: { x: 0.442, y: 0.128, w: 0.028, h: 0.034 },
+    headerEnemyKillsBox: { x: 0.498, y: 0.128, w: 0.032, h: 0.034 },
+    headerAllyGoldBox: { x: 0.428, y: 0.162, w: 0.048, h: 0.03 },
+    headerEnemyGoldBox: { x: 0.492, y: 0.162, w: 0.048, h: 0.03 },
+    hudAllyKillsBox: { x: 0.77, y: 0.006, w: 0.025, h: 0.03 },
+    hudEnemyKillsBox: { x: 0.812, y: 0.006, w: 0.028, h: 0.03 },
     startY: 0.262,
     stepY: 0.128,
     allySpellX: 0.135,

@@ -96,6 +96,161 @@ export function parseLevelValue(raw: string | null | undefined): number | null {
   return lv;
 }
 
+/**
+ * Đọc tổng vàng dạng rút gọn trên Thanh Tiêu Đề Bảng Điểm Tốc Chiến (VD: "22,8K", "26,9K", "22.8", "104,5k").
+ */
+export function parseCompactTeamGold(raw: string | null | undefined): number | null {
+  if (!raw) return null;
+  const cleaned = raw.trim().replace(/\s+/g, '');
+  // Bắt định dạng thập phân: 22,8K / 22.8k / 22,8 / 104,5K
+  const dec = cleaned.match(/^(\d{1,3})[.,](\d)[Kk]?$/);
+  if (dec) {
+    const val = Math.round(Number(`${dec[1]}.${dec[2]}`) * 1000);
+    if (val >= 1000 && val <= 200000) return val;
+    return null;
+  }
+  // Bắt định dạng nguyên có chữ K rõ ràng: 23K / 105k
+  const intK = cleaned.match(/^(\d{1,3})[Kk]$/);
+  if (intK) {
+    const val = Number(intK[1]) * 1000;
+    if (val >= 1000 && val <= 200000) return val;
+  }
+  return null;
+}
+
+/**
+ * Đọc tổng số mạng hạ gục 1 đội từ Tiêu Đề Bảng Điểm hoặc HUD góc trên phải (0..99).
+ */
+export function parseTeamKillCount(raw: string | null | undefined): number | null {
+  if (!raw) return null;
+  const m = raw.trim().match(/^(\d{1,2})$/);
+  if (!m) return null;
+  const v = Number(m[1]);
+  if (!Number.isFinite(v) || v < 0 || v > 99) return null;
+  return v;
+}
+
+function resolveTeamKills(
+  header: number | null | undefined,
+  hud: number | null | undefined,
+  sumRows: number,
+  knownKdaCount: number,
+): number {
+  const h = typeof header === 'number' && Number.isFinite(header) ? header : null;
+  const u = typeof hud === 'number' && Number.isFinite(hud) ? hud : null;
+
+  // 2 nguồn Tiêu đề + HUD trùng khớp và không thấp hơn tổng các dòng đã đọc -> tin cậy tuyệt đối
+  if (h !== null && u !== null && h === u && h >= sumRows) {
+    return h;
+  }
+
+  // Nếu đã đọc đủ 5/5 KDA từng tướng -> tổng 5 dòng là chuẩn xác nhất (chống header OCR nhầm)
+  if (knownKdaCount >= 5) {
+    return sumRows;
+  }
+
+  const missingCount = Math.max(0, 5 - knownKdaCount);
+  const maxReasonable = sumRows + missingCount * 25 + 3;
+
+  if (h !== null && h >= sumRows && h <= maxReasonable) {
+    return h;
+  }
+  if (u !== null && u >= sumRows && u <= maxReasonable) {
+    return u;
+  }
+  return sumRows;
+}
+
+/**
+ * Đối soát 2 tầng giữa Tiêu đề Bảng Điểm, HUD góc phải và 10 dòng tướng (Spec 010 — C1=A, K4, K5):
+ * - Ưu tiên khớp Tỉ số mạng & Tổng vàng Tiêu đề Bảng Điểm (2 VS 14 · 22,8K vs 26,9K -> -4.100g).
+ * - Chống lỗi OCR tiêu đề đọc nhầm thấp vô lý hơn tổng 5 dòng.
+ * - Tự suy luận bù vàng khi khuyết đúng 1 tướng bị che khuất bởi hiệu ứng game.
+ */
+export function reconcileScoreboardTotals(params: {
+  players: ScannedPlayerStats[];
+  headerAllyKills?: number | null;
+  headerEnemyKills?: number | null;
+  hudAllyKills?: number | null;
+  hudEnemyKills?: number | null;
+  headerAllyGold?: number | null;
+  headerEnemyGold?: number | null;
+}): {
+  players: ScannedPlayerStats[];
+  allyTotalKills: number;
+  enemyTotalKills: number;
+  allyTotalGold: number;
+  enemyTotalGold: number;
+  goldDiff: number;
+} {
+  const reconciledPlayers = params.players.map((p) => ({ ...p }));
+
+  const reconcileTeamGold = (
+    team: 'ally' | 'enemy',
+    headerGold: number | null | undefined,
+  ): number => {
+    const teamPlayers = reconciledPlayers.filter((p) => p.team === team);
+    const known = teamPlayers.filter((p) => p.gold !== null);
+    const missing = teamPlayers.filter((p) => p.championId && p.gold === null);
+    const sumKnown = known.reduce((s, p) => s + (p.gold ?? 0), 0);
+
+    const h =
+      typeof headerGold === 'number' && Number.isFinite(headerGold) ? headerGold : null;
+    const isHeaderValid =
+      h !== null &&
+      h >= 1000 &&
+      h <= 200000 &&
+      (sumKnown === 0 ||
+        (h >= sumKnown * 0.88 && h <= sumKnown + missing.length * 16000 + 2500));
+
+    if (isHeaderValid && h !== null) {
+      // K5: Khuyết đúng 1 tướng trong 5 -> tự suy luận bù vàng từ tổng Tiêu đề
+      if (missing.length === 1 && known.length >= 4) {
+        const diff = h - sumKnown;
+        if (diff >= 500 && diff <= 25000) {
+          missing[0].gold = diff;
+        }
+      }
+      return h;
+    }
+
+    return sumKnown;
+  };
+
+  const allies = reconciledPlayers.filter((p) => p.team === 'ally');
+  const enemies = reconciledPlayers.filter((p) => p.team === 'enemy');
+
+  const allySumKills = allies.reduce((s, p) => s + (p.kills ?? 0), 0);
+  const enemySumKills = enemies.reduce((s, p) => s + (p.kills ?? 0), 0);
+  const allyKnownKda = allies.filter((p) => p.kills !== null).length;
+  const enemyKnownKda = enemies.filter((p) => p.kills !== null).length;
+
+  const allyTotalKills = resolveTeamKills(
+    params.headerAllyKills,
+    params.hudAllyKills,
+    allySumKills,
+    allyKnownKda,
+  );
+  const enemyTotalKills = resolveTeamKills(
+    params.headerEnemyKills,
+    params.hudEnemyKills,
+    enemySumKills,
+    enemyKnownKda,
+  );
+
+  const allyTotalGold = reconcileTeamGold('ally', params.headerAllyGold);
+  const enemyTotalGold = reconcileTeamGold('enemy', params.headerEnemyGold);
+
+  return {
+    players: reconciledPlayers,
+    allyTotalKills,
+    enemyTotalKills,
+    allyTotalGold,
+    enemyTotalGold,
+    goldDiff: allyTotalGold - enemyTotalGold,
+  };
+}
+
 const KNOWN_HEAL_CHAMPS = new Set([
   'aatrox',
   'soraka',
