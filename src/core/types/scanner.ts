@@ -1,4 +1,5 @@
 import type { LaneId, ThreatTag } from './index.ts';
+import type { LiveMatchState } from './tactics.ts';
 
 export type ScanScreenMode = 'scoreboard' | 'champ_select';
 
@@ -103,6 +104,7 @@ export interface ScreenshotScanResult {
   enemyItemRows?: ScannedEnemyItemRow[];
   detectedEnemyItemIds?: string[];
   inferredEnemyItemThreats?: ThreatTag[];
+  liveState?: LiveMatchState;
 }
 
 export interface StaticAxisBreakdown {

@@ -63,12 +63,29 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   const {
     visualFingerprints,
     itemFingerprints,
+    runeSpellFingerprints,
     championMap,
     dictionary,
     saveCalibration,
     pendingTelemetryCount,
     telemetrySyncing,
   } = useAppData();
+
+  const keystoneMap = useMemo(() => {
+    const m = new Map<string, { nameVi: string; iconUrl: string }>();
+    for (const k of runeSpellFingerprints?.keystones ?? []) {
+      m.set(k.id, { nameVi: k.nameVi, iconUrl: k.iconUrl });
+    }
+    return m;
+  }, [runeSpellFingerprints]);
+
+  const spellMap = useMemo(() => {
+    const m = new Map<string, { nameVi: string; iconUrl: string }>();
+    for (const s of runeSpellFingerprints?.spells ?? []) {
+      m.set(s.id, { nameVi: s.nameVi, iconUrl: s.iconUrl });
+    }
+    return m;
+  }, [runeSpellFingerprints]);
 
   const initialPreset = useMemo<DevicePresetId>(() => {
     const dev = detectDeviceKind(navigator.userAgent, navigator.maxTouchPoints ?? 0);
@@ -117,12 +134,15 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
     try {
       if (activeMode === 'scoreboard' && dictionary) {
-        // Bảng Điểm Trong Trận: Tự đọc tên 10 tướng + 6 ô trang bị địch cục bộ (0% AI, KHÔNG CẦN CĂN KHUNG!)
-        setScanStageVi('Đang đọc 10 tướng & trang bị địch trên Bảng Điểm (tự động, 0% AI)...');
+        // Bảng Điểm Trong Trận: Tự đọc 10 tướng + 60 ô đồ + Thời gian/Cấp/KDA/Vàng/Ngọc/Phép (0% AI!)
+        setScanStageVi(
+          'Đang đọc 10 tướng, trang bị, KDA, vàng, ngọc & phép bổ trợ (tự động, 0% AI)...',
+        );
         const { result: res, usedCalibration } = await scanScoreboardWithLocalOcr({
           file,
           champions: dictionary.champions,
           itemFingerprints: itemFingerprints?.items ?? [],
+          runeSpellFingerprints,
         });
         setPresetId(usedCalibration.presetId);
         setCalibration(usedCalibration);
@@ -242,11 +262,23 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
       .filter((s) => s.team === 'enemy' && s.championId)
       .map((s) => s.championId as string);
 
+    const nextLiveState = scanResult.liveState
+      ? {
+          ...scanResult.liveState,
+          players: scanResult.liveState.players.map((p) =>
+            p.team === team && p.slotIndex === slotIndex
+              ? { ...p, championId: newChampId }
+              : p,
+          ),
+        }
+      : undefined;
+
     setScanResult({
       ...scanResult,
       slots: nextSlots,
       allyChampionIds: nextAllyIds,
       enemyChampionIds: nextEnemyIds,
+      liveState: nextLiveState,
     });
 
     onSlotManualCorrected(
@@ -307,7 +339,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
             </span>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng <strong>10 tướng + toàn bộ trang bị 2 đội</strong>, chấm điểm tĩnh &amp; báo đồ khắc chế ngay!
+            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng <strong>10 tướng, đồ 2 đội, thời gian, KDA, vàng, cấp, ngọc &amp; phép bổ trợ</strong> rồi giả lập 1v1 / 5v5 ngay!
           </p>
         </div>
 
@@ -533,6 +565,9 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
               &amp; {scanResult.enemyChampionIds.length} tướng Địch
               {scanResult.detectedEnemyItemIds && scanResult.detectedEnemyItemIds.length > 0
                 ? ` (${scanResult.detectedEnemyItemIds.length} món)`
+                : ''}
+              {scanResult.liveState?.matchTimeText
+                ? ` · ${scanResult.liveState.matchTimeText} (${scanResult.liveState.phaseLabelVi.split(' (')[0]})`
                 : ''}{' '}
               — Độ tin cậy TB: {scanResult.averageConfidence}%:
             </span>
@@ -568,6 +603,20 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                         : scanResult.enemyItemRows?.find(
                             (r) => r.enemySlotIndex === slot.slotIndex,
                           )?.items ?? [];
+                    const livePlayer = scanResult.liveState?.players.find(
+                      (p) => p.team === team && p.slotIndex === slot.slotIndex,
+                    );
+                    const hasLiveTelemetry = Boolean(
+                      livePlayer &&
+                        (livePlayer.level !== null ||
+                          livePlayer.gold !== null ||
+                          livePlayer.kills !== null ||
+                          livePlayer.keystoneId !== null ||
+                          livePlayer.spellIds.length > 0),
+                    );
+                    const ksInfo = livePlayer?.keystoneId
+                      ? keystoneMap.get(livePlayer.keystoneId)
+                      : null;
                     return (
                       <div
                         key={`${team}-${slot.slotIndex}`}
@@ -630,6 +679,58 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                             </select>
                           </div>
                         </div>
+
+                        {hasLiveTelemetry && livePlayer && (
+                          <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/70 pt-1 text-[10px]">
+                            {livePlayer.level !== null && (
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-bold text-sky-200">
+                                Cấp {livePlayer.level}
+                              </span>
+                            )}
+                            {livePlayer.kills !== null &&
+                              livePlayer.deaths !== null &&
+                              livePlayer.assists !== null && (
+                                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-bold text-slate-200">
+                                  {livePlayer.kills}/{livePlayer.deaths}/{livePlayer.assists}
+                                </span>
+                              )}
+                            {livePlayer.gold !== null && (
+                              <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-bold text-amber-300">
+                                {livePlayer.gold.toLocaleString('vi-VN')}g
+                              </span>
+                            )}
+                            {ksInfo && (
+                              <span
+                                title={`Ngọc siêu cấp: ${ksInfo.nameVi}`}
+                                className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-1.5 py-0.5 font-semibold text-indigo-200"
+                              >
+                                <img
+                                  src={ksInfo.iconUrl}
+                                  alt={ksInfo.nameVi}
+                                  className="h-3.5 w-3.5 rounded-full object-cover"
+                                />
+                                <span>{ksInfo.nameVi}</span>
+                              </span>
+                            )}
+                            {livePlayer.spellIds.length > 0 && (
+                              <span className="inline-flex items-center gap-1">
+                                {livePlayer.spellIds.map((sid, idx) => {
+                                  const sp = spellMap.get(sid);
+                                  if (!sp) return null;
+                                  return (
+                                    <img
+                                      key={`${sid}-${idx}`}
+                                      src={sp.iconUrl}
+                                      alt={sp.nameVi}
+                                      title={`Phép bổ trợ: ${sp.nameVi}`}
+                                      className="h-3.5 w-3.5 rounded border border-slate-600 object-cover"
+                                    />
+                                  );
+                                })}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                         {rowItems.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1 border-t border-slate-800/80 pt-1.5">

@@ -15,6 +15,7 @@ import type {
   SyncStatusData,
 } from '../core/types/index.ts';
 import type { GameEncyclopediaData } from '../core/types/encyclopedia.ts';
+import type { RuneSpellFingerprintsData } from '../core/types/tactics.ts';
 import type {
   GridCalibration,
   ItemFingerprintsData,
@@ -58,6 +59,7 @@ export interface AppDataContextValue {
   syncStatus: SyncStatusData | null;
   visualFingerprints: VisualFingerprintsData | null;
   itemFingerprints: ItemFingerprintsData | null;
+  runeSpellFingerprints: RuneSpellFingerprintsData | null;
   encyclopedia: GameEncyclopediaData | null;
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
@@ -100,6 +102,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [syncStatus, setSyncStatus] = useState<SyncStatusData | null>(null);
   const [visualFingerprints, setVisualFingerprints] = useState<VisualFingerprintsData | null>(null);
   const [itemFingerprints, setItemFingerprints] = useState<ItemFingerprintsData | null>(null);
+  const [runeSpellFingerprints, setRuneSpellFingerprints] = useState<RuneSpellFingerprintsData | null>(null);
   const [encyclopedia, setEncyclopedia] = useState<GameEncyclopediaData | null>(null);
   const [personalLab, setPersonalLab] = useState<PersonalLabState>(() =>
     loadPersonalLab(window.localStorage),
@@ -118,7 +121,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const cacheBust = `?t=${Date.now()}`;
     const noCache: RequestInit = { cache: 'no-store' };
     try {
-      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`, noCache).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`, noCache).then((r) => r.json() as Promise<BuildsWrMetaData>),
@@ -134,6 +137,9 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         fetch(`${base}data/game-encyclopedia.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<GameEncyclopediaData>) : null))
           .catch(() => null),
+        fetch(`${base}data/rune-spell-fingerprints.json${cacheBust}`, noCache)
+          .then((r) => (r.ok ? (r.json() as Promise<RuneSpellFingerprintsData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -144,6 +150,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setVisualFingerprints(fps);
       setItemFingerprints(itemFps);
       setEncyclopedia(enc);
+      setRuneSpellFingerprints(rsFps);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -219,6 +226,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     syncStatus,
     visualFingerprints,
     itemFingerprints,
+    runeSpellFingerprints,
     encyclopedia,
     championMap,
     itemMap,

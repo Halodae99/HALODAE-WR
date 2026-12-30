@@ -19,6 +19,7 @@ import type {
   ItemFingerprintsData,
   VisualFingerprintsData,
 } from '../../src/core/types/scanner.ts';
+import type { RuneSpellFingerprintsData } from '../../src/core/types/tactics.ts';
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
 import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
 import { buildItemVisualFingerprints } from './normalizer/item-fingerprint-builder.ts';
@@ -27,6 +28,7 @@ import {
   fetchAllChampionSkillMeta,
 } from './normalizer/skill-icons-builder.ts';
 import { buildGameEncyclopedia } from './normalizer/encyclopedia-builder.ts';
+import { buildRuneSpellFingerprints } from './normalizer/rune-spell-fingerprint-builder.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -148,6 +150,14 @@ async function main(): Promise<void> {
     })),
   };
 
+  const prevRuneSpellFps = await readJsonSafe<RuneSpellFingerprintsData>(
+    'rune-spell-fingerprints.json',
+  );
+  const runeSpellFingerprints = await buildRuneSpellFingerprints({
+    encyclopedia,
+    previous: prevRuneSpellFps,
+  });
+
   await Promise.all([
     writeJson('dictionary.json', result.dictionary),
     writeJson('meta-cn.json', result.metaCn),
@@ -158,6 +168,7 @@ async function main(): Promise<void> {
     writeJson('visual-fingerprints.json', fingerprints),
     writeJson('item-fingerprints.json', itemFpRes.itemFingerprints),
     writeJson('game-encyclopedia.json', encyclopedia),
+    writeJson('rune-spell-fingerprints.json', runeSpellFingerprints),
   ]);
 
   console.log('[HALODAE WR] Đồng bộ hoàn tất!');

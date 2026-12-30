@@ -8,6 +8,11 @@ import type {
   ScannedEnemyItemRow,
   ScreenshotScanResult,
 } from '../types/scanner.ts';
+import type {
+  LiveMatchState,
+  RuneSpellFingerprintsData,
+  ScannedPlayerStats,
+} from '../types/tactics.ts';
 import {
   createDefaultCalibration,
   detectPresetFromImageDimensions,
@@ -20,6 +25,18 @@ import {
   matchItemRgbSamples,
   summarizeDetectedEnemyItems,
 } from './item-matcher.ts';
+import {
+  getScoreboardTelemetryGeometry,
+  matchRuneOrSpellSamples,
+} from './rune-spell-matcher.ts';
+import {
+  determineGamePhase,
+  formatClockFromSeconds,
+  parseGoldValue,
+  parseKdaString,
+  parseLevelValue,
+  parseMatchClockSeconds,
+} from '../tactics-engine/live-state-parser.ts';
 
 let cachedWorkerPromise: Promise<Worker> | null = null;
 
@@ -217,12 +234,329 @@ function scanTeamItemsOnScoreboard(params: {
   };
 }
 
+function drawInvertedCropOntoSheet(
+  sheetCtx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  box: NormalizedBox,
+  destX: number,
+  destY: number,
+  targetH: number,
+  threshold: number,
+): number {
+  const origW = img.naturalWidth || img.width;
+  const origH = img.naturalHeight || img.height;
+  const sx = Math.floor(box.x * origW);
+  const sy = Math.floor(box.y * origH);
+  const sw = Math.max(1, Math.floor(box.w * origW));
+  const sh = Math.max(1, Math.floor(box.h * origH));
+  const dw = Math.max(1, Math.round(sw * (targetH / sh)));
+
+  const tmp = document.createElement('canvas');
+  tmp.width = dw;
+  tmp.height = targetH;
+  const tctx = tmp.getContext('2d', { willReadFrequently: true });
+  if (!tctx) return dw;
+
+  tctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, targetH);
+  const imgData = tctx.getImageData(0, 0, dw, targetH);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const v = Math.max(0, Math.min(255, Math.round((threshold - lum) * 3.6)));
+    d[i] = v;
+    d[i + 1] = v;
+    d[i + 2] = v;
+    d[i + 3] = 255;
+  }
+  tctx.putImageData(imgData, 0, 0);
+  sheetCtx.drawImage(tmp, destX, destY);
+  tmp.width = 0;
+  tmp.height = 0;
+  return dw;
+}
+
+async function scanLiveMatchStateFromScoreboard(params: {
+  img: HTMLImageElement;
+  worker: Worker;
+  presetId: GridCalibration['presetId'];
+  allyChampionIds: string[];
+  enemyChampionIds: string[];
+  allyItemRows?: ScannedEnemyItemRow[];
+  enemyItemRows?: ScannedEnemyItemRow[];
+  runeSpellFingerprints?: RuneSpellFingerprintsData | null;
+}): Promise<LiveMatchState> {
+  const {
+    img,
+    worker,
+    presetId,
+    allyChampionIds,
+    enemyChampionIds,
+    allyItemRows = [],
+    enemyItemRows = [],
+    runeSpellFingerprints,
+  } = params;
+
+  const geom = getScoreboardTelemetryGeometry(presetId);
+
+  // 1. Dựng 1 bảng số ghép duy nhất (11 dòng: T, A1..A5, E1..E5) -> chỉ tốn ~0.3 giây OCR!
+  const sheet = document.createElement('canvas');
+  sheet.width = 760;
+  sheet.height = 11 * 68;
+  const sctx = sheet.getContext('2d', { willReadFrequently: true });
+
+  let ocrText = '';
+  try {
+    if (sctx) {
+      sctx.fillStyle = '#ffffff';
+      sctx.fillRect(0, 0, sheet.width, sheet.height);
+      sctx.fillStyle = '#000000';
+      sctx.font = 'bold 32px Arial, sans-serif';
+      sctx.textBaseline = 'top';
+
+      const drawRow = (
+        rowIdx: number,
+        tag: string,
+        boxes: Array<{ box: NormalizedBox; thresh: number }>,
+      ) => {
+        const y = rowIdx * 68 + 12;
+        sctx.fillText(tag, 14, y + 4);
+        let curX = 100;
+        for (const item of boxes) {
+          const w = drawInvertedCropOntoSheet(sctx, img, item.box, curX, y, 42, item.thresh);
+          curX += w + 46;
+        }
+      };
+
+      drawRow(0, 'T', [{ box: geom.clockBox, thresh: 150 }]);
+      for (let r = 0; r < 5; r++) {
+        const rowY = geom.startY + r * geom.stepY;
+        drawRow(1 + r, `A${r + 1}`, [
+          {
+            box: { x: geom.allyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
+            thresh: 150,
+          },
+          {
+            box: { x: geom.allyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
+            thresh: 165,
+          },
+          {
+            box: { x: geom.allyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
+            thresh: 130,
+          },
+        ]);
+        drawRow(6 + r, `E${r + 1}`, [
+          {
+            box: { x: geom.enemyLevelX, y: rowY + geom.levelYOffset, w: geom.levelW, h: geom.levelH },
+            thresh: 150,
+          },
+          {
+            box: { x: geom.enemyKdaX, y: rowY + geom.kdaYOffset, w: geom.kdaW, h: geom.kdaH },
+            thresh: 165,
+          },
+          {
+            box: { x: geom.enemyGoldX, y: rowY + geom.goldYOffset, w: geom.goldW, h: geom.goldH },
+            thresh: 130,
+          },
+        ]);
+      }
+
+      await worker.setParameters({
+        tessedit_char_whitelist: '0123456789/:.AET ',
+      });
+      const rec = await worker.recognize(sheet);
+      ocrText = rec.data.text;
+      // Khôi phục whitelist rỗng để lần quét tên tướng tiếp theo đọc đủ chữ cái A-Z
+      await worker.setParameters({ tessedit_char_whitelist: '' });
+    }
+  } catch {
+    try {
+      await worker.setParameters({ tessedit_char_whitelist: '' });
+    } catch {
+      // Bỏ qua lỗi phụ
+    }
+  } finally {
+    sheet.width = 0;
+    sheet.height = 0;
+  }
+
+  // Phân tích từng dòng tự gắn nhãn T, A1..A5, E1..E5
+  const lines = ocrText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  let matchTimeSec: number | null = null;
+  const rowStatsByTag = new Map<
+    string,
+    { level: number | null; kda: { kills: number; deaths: number; assists: number } | null; gold: number | null }
+  >();
+
+  for (const line of lines) {
+    if (line.startsWith('T') && matchTimeSec === null) {
+      matchTimeSec = parseMatchClockSeconds(line.slice(1));
+      continue;
+    }
+    const tagMatch = line.match(/^([AE])\s*([1-5])\s+(.+)$/);
+    if (!tagMatch) continue;
+    const tag = `${tagMatch[1]}${tagMatch[2]}`;
+    const rest = tagMatch[3];
+    const kda = parseKdaString(rest);
+    const gold = parseGoldValue(rest);
+    // Tách token đầu tiên cho cấp độ (trước KDA/vàng)
+    const firstToken = rest.split(/\s+/)[0] ?? '';
+    const level = firstToken.includes('/') || firstToken.includes('.') ? null : parseLevelValue(firstToken);
+    rowStatsByTag.set(tag, { level, kda, gold });
+  }
+
+  // 2. Quét 10 Ngọc Siêu Cấp + 20 Phép Bổ Trợ bằng dấu vân tay hình ảnh (< 4ms, 0% AI!)
+  const tiny = document.createElement('canvas');
+  tiny.width = ITEM_GRID_SIZE;
+  tiny.height = ITEM_GRID_SIZE;
+  const tctx = tiny.getContext('2d', { willReadFrequently: true });
+
+  const SHIFTS: ReadonlyArray<[number, number]> = [
+    [0, 0],
+    [-0.0016, 0],
+    [0.0016, 0],
+    [0, -0.0022],
+    [0, 0.0022],
+  ];
+
+  const extractSamples = (box: NormalizedBox): number[][] => {
+    if (!tctx) return [];
+    return SHIFTS.map(([dx, dy]) =>
+      extractSquareBoxRgb8x8(tctx, img, {
+        x: Math.max(0, Math.min(1 - box.w, box.x + dx)),
+        y: Math.max(0, Math.min(1 - box.h, box.y + dy)),
+        w: box.w,
+        h: box.h,
+      }),
+    );
+  };
+
+  const players: ScannedPlayerStats[] = [];
+  try {
+    const keystones = runeSpellFingerprints?.keystones ?? [];
+    const spells = runeSpellFingerprints?.spells ?? [];
+
+    for (const team of ['ally', 'enemy'] as const) {
+      const champList = team === 'ally' ? allyChampionIds : enemyChampionIds;
+      const itemRows = team === 'ally' ? allyItemRows : enemyItemRows;
+      const kx = team === 'ally' ? geom.allyKeystoneX : geom.enemyKeystoneX;
+      const spX = team === 'ally' ? geom.allySpellX : geom.enemySpellX;
+
+      for (let r = 0; r < 5; r++) {
+        const tag = `${team === 'ally' ? 'A' : 'E'}${r + 1}`;
+        const parsed = rowStatsByTag.get(tag);
+        const rowY = geom.startY + r * geom.stepY;
+
+        let keystoneId: string | null = null;
+        const spellIds: string[] = [];
+
+        if (keystones.length > 0) {
+          const ksRes = matchRuneOrSpellSamples(
+            extractSamples({
+              x: kx,
+              y: rowY + geom.keystoneYOffset,
+              w: geom.keystoneW,
+              h: geom.keystoneH,
+            }),
+            keystones,
+          );
+          keystoneId = ksRes.id;
+        }
+
+        if (spells.length > 0) {
+          const s1 = matchRuneOrSpellSamples(
+            extractSamples({
+              x: spX,
+              y: rowY + geom.spellYOffset1,
+              w: geom.spellW,
+              h: geom.spellH,
+            }),
+            spells,
+          );
+          if (s1.id) spellIds.push(s1.id);
+
+          const s2 = matchRuneOrSpellSamples(
+            extractSamples({
+              x: spX,
+              y: rowY + geom.spellYOffset2,
+              w: geom.spellW,
+              h: geom.spellH,
+            }),
+            spells,
+            56,
+            s1.id ? new Set([s1.id]) : undefined,
+          );
+          if (s2.id) spellIds.push(s2.id);
+        }
+
+        const rowItemIds =
+          itemRows.find((ir) => ir.enemySlotIndex === r)?.items.map((it) => it.itemId) ?? [];
+
+        players.push({
+          team,
+          slotIndex: r,
+          championId: champList[r] ?? null,
+          level: parsed?.level ?? null,
+          kills: parsed?.kda?.kills ?? null,
+          deaths: parsed?.kda?.deaths ?? null,
+          assists: parsed?.kda?.assists ?? null,
+          gold: parsed?.gold ?? null,
+          keystoneId,
+          spellIds,
+          itemIds: rowItemIds,
+        });
+      }
+    }
+  } finally {
+    tiny.width = 0;
+    tiny.height = 0;
+  }
+
+  const allies = players.filter((p) => p.team === 'ally');
+  const enemies = players.filter((p) => p.team === 'enemy');
+
+  const allyTotalGold = allies.reduce((s, p) => s + (p.gold ?? 0), 0);
+  const enemyTotalGold = enemies.reduce((s, p) => s + (p.gold ?? 0), 0);
+  const allyTotalKills = allies.reduce((s, p) => s + (p.kills ?? 0), 0);
+  const enemyTotalKills = enemies.reduce((s, p) => s + (p.kills ?? 0), 0);
+
+  const knownLevels = players.map((p) => p.level).filter((x): x is number => x !== null);
+  const avgLv =
+    knownLevels.length > 0
+      ? knownLevels.reduce((s, x) => s + x, 0) / knownLevels.length
+      : null;
+  const knownGolds = players.map((p) => p.gold).filter((x): x is number => x !== null);
+  const avgGold =
+    knownGolds.length > 0
+      ? knownGolds.reduce((s, x) => s + x, 0) / knownGolds.length
+      : null;
+
+  const phaseInfo = determineGamePhase(matchTimeSec, avgLv, avgGold);
+
+  return {
+    matchTimeSec,
+    matchTimeText: formatClockFromSeconds(matchTimeSec),
+    phase: phaseInfo.phase,
+    phaseLabelVi: phaseInfo.phaseLabelVi,
+    allyTotalKills,
+    enemyTotalKills,
+    allyTotalGold,
+    enemyTotalGold,
+    goldDiff: allyTotalGold - enemyTotalGold,
+    players,
+  };
+}
+
 export async function scanScoreboardWithLocalOcr(params: {
   file: Blob;
   champions: Champion[];
   itemFingerprints?: ItemVisualFingerprint[];
+  runeSpellFingerprints?: RuneSpellFingerprintsData | null;
 }): Promise<{ result: ScreenshotScanResult; usedCalibration: GridCalibration }> {
-  const { file, champions, itemFingerprints = [] } = params;
+  const { file, champions, itemFingerprints = [], runeSpellFingerprints = null } = params;
   const url = URL.createObjectURL(file);
 
   const canvasesToFree: HTMLCanvasElement[] = [];
@@ -357,6 +691,21 @@ export async function scanScoreboardWithLocalOcr(params: {
         detectedEnemyItemIds: enemyItemScan.detectedItemIds,
         inferredEnemyItemThreats: enemyItemScan.inferredThreats,
       };
+    }
+
+    // Đọc Hiện Trạng Trận Đấu: Thời gian, KDA, Vàng, Cấp độ, Ngọc Siêu Cấp & 2 Phép Bổ Trợ (0% AI)
+    if (!result.isPortraitWarning && result.shouldAutoApply) {
+      const liveState = await scanLiveMatchStateFromScoreboard({
+        img,
+        worker,
+        presetId,
+        allyChampionIds: result.allyChampionIds,
+        enemyChampionIds: result.enemyChampionIds,
+        allyItemRows: result.allyItemRows,
+        enemyItemRows: result.enemyItemRows,
+        runeSpellFingerprints,
+      });
+      result = { ...result, liveState };
     }
 
     return { result, usedCalibration };
