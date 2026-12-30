@@ -5,6 +5,7 @@ import type {
   RankTierId,
   ThreatTag,
 } from '../types/index.ts';
+import type { MatchupsData } from '../types/matchups.ts';
 import type {
   PowerCurveScore,
   StaticAxisBreakdown,
@@ -130,13 +131,36 @@ function scoreMatchupAdvantage(
   team: Champion[],
   opponents: Champion[],
   builds: BuildsWrMetaData,
+  matchups?: MatchupsData | null,
 ): number {
   if (team.length === 0 || opponents.length === 0) return 50;
   let score = 50;
 
   for (const member of team) {
+    const intel = matchups?.champions[member.id];
     const b = builds.builds[member.id];
     for (const opp of opponents) {
+      if (intel) {
+        const s = intel.strongAgainst.find((e) => e.championId === opp.id);
+        if (s) {
+          score +=
+            typeof s.winRate === 'number'
+              ? clamp(Math.round((s.winRate - 50) * 2.2), 5, 16)
+              : 9;
+          continue;
+        }
+        const w = intel.weakAgainst.find((e) => e.championId === opp.id);
+        if (w) {
+          score -=
+            typeof w.winRate === 'number'
+              ? clamp(Math.round((50 - w.winRate) * 2.2), 5, 16)
+              : 8;
+          continue;
+        }
+        if (intel.evenMatchups.some((e) => e.championId === opp.id)) {
+          continue;
+        }
+      }
       if (b?.strongAgainstIds.includes(opp.id)) score += 9;
       if (b?.weakAgainstIds.includes(opp.id)) score -= 8;
     }
@@ -205,10 +229,11 @@ function buildBreakdown(
   metaCn: MetaCnData,
   builds: BuildsWrMetaData,
   rankTier: RankTierId,
+  matchups?: MatchupsData | null,
 ): StaticAxisBreakdown {
   const damageBalance = scoreDamageBalance(team);
   const teamfightControl = scoreTeamfightControl(team);
-  const matchupAdvantage = scoreMatchupAdvantage(team, opponents, builds);
+  const matchupAdvantage = scoreMatchupAdvantage(team, opponents, builds, matchups);
   const metaStrength = scoreMetaStrength(team, metaCn, rankTier);
   const totalScore = round1(
     0.25 * damageBalance +
@@ -231,6 +256,7 @@ export function evaluateStaticMatchScorecard(params: {
   champions: Champion[];
   metaCn: MetaCnData;
   builds: BuildsWrMetaData;
+  matchups?: MatchupsData | null;
   rankTier?: RankTierId;
 }): StaticMatchScorecard {
   const {
@@ -239,6 +265,7 @@ export function evaluateStaticMatchScorecard(params: {
     champions,
     metaCn,
     builds,
+    matchups,
     rankTier = 'diamond_plus',
   } = params;
 
@@ -277,8 +304,8 @@ export function evaluateStaticMatchScorecard(params: {
     };
   }
 
-  const ally = buildBreakdown(allyTeam, enemyTeam, metaCn, builds, rankTier);
-  const enemy = buildBreakdown(enemyTeam, allyTeam, metaCn, builds, rankTier);
+  const ally = buildBreakdown(allyTeam, enemyTeam, metaCn, builds, rankTier, matchups);
+  const enemy = buildBreakdown(enemyTeam, allyTeam, metaCn, builds, rankTier, matchups);
   const advantageDelta = round1(ally.totalScore - enemy.totalScore);
   const allyCurve = computePowerCurve(allyTeam);
   const enemyCurve = computePowerCurve(enemyTeam);

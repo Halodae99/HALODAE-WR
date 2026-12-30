@@ -24,6 +24,9 @@ import type {
   VisualFingerprintsData,
 } from '../../src/core/types/scanner.ts';
 import type { RuneSpellFingerprintsData } from '../../src/core/types/tactics.ts';
+import type { MatchupsData } from '../../src/core/types/matchups.ts';
+import { fetchWrChinaCounterMatchups } from './adapters/wrchina-counter-adapter.ts';
+import { buildMatchupsDataset } from './normalizer/matchups-builder.ts';
 import { CURATED_QUICK_GUIDES_VI } from './normalizer/curated-guides-vi.ts';
 import { buildChampionVisualFingerprints } from './normalizer/fingerprint-builder.ts';
 import { buildItemVisualFingerprints } from './normalizer/item-fingerprint-builder.ts';
@@ -46,11 +49,11 @@ async function readJsonSafe<T>(filename: string): Promise<T | null> {
   }
 }
 
-async function writeJson(filename: string, data: unknown): Promise<void> {
+async function writeJson(filename: string, data: unknown, compact = false): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(
     path.join(DATA_DIR, filename),
-    JSON.stringify(data, null, 2),
+    compact ? JSON.stringify(data) : JSON.stringify(data, null, 2),
     'utf8',
   );
 }
@@ -176,9 +179,22 @@ async function main(): Promise<void> {
   const prevRuneSpellFps = await readJsonSafe<RuneSpellFingerprintsData>(
     'rune-spell-fingerprints.json',
   );
-  const runeSpellFingerprints = await buildRuneSpellFingerprints({
-    encyclopedia,
-    previous: prevRuneSpellFps,
+  const prevMatchups = await readJsonSafe<MatchupsData>('matchups.json');
+  const [runeSpellFingerprints, wrChinaCounters] = await Promise.all([
+    buildRuneSpellFingerprints({
+      encyclopedia,
+      previous: prevRuneSpellFps,
+    }),
+    fetchWrChinaCounterMatchups(result.dictionary.champions),
+  ]);
+
+  const matchupsData = buildMatchupsDataset({
+    patch: result.syncStatus.patch,
+    champions: result.dictionary.champions,
+    builds: result.builds,
+    wrChinaCounters,
+    riotDetails,
+    previous: prevMatchups,
   });
 
   await Promise.all([
@@ -192,11 +208,18 @@ async function main(): Promise<void> {
     writeJson('item-fingerprints.json', itemFpRes.itemFingerprints),
     writeJson('game-encyclopedia.json', encyclopedia),
     writeJson('rune-spell-fingerprints.json', runeSpellFingerprints),
+    writeJson('matchups.json', matchupsData, true),
   ]);
+
+  const totalMatchupEdges = Object.values(matchupsData.champions).reduce(
+    (s, c) => s + c.strongAgainst.length + c.weakAgainst.length + c.evenMatchups.length,
+    0,
+  );
 
   console.log('[HALODAE WR] Đồng bộ hoàn tất!');
   console.log(`- Phiên bản: ${result.syncStatus.patch}`);
   console.log(`- Tổng số tướng: ${result.dictionary.champions.length} (đủ 5 ảnh kỹ năng/tướng)`);
+  console.log(`- Kho kèo thật matchups.json: ${wrChinaCounters.fetchedCount}/${wrChinaCounters.totalChampions} tướng WRChina · ${totalMatchupEdges} cạnh kèo thật (0 cắt 6/12)`);
   console.log(`- Bách Khoa Game: ${encyclopedia.items.length} trang bị · ${encyclopedia.runes.length} ngọc · ${encyclopedia.spells.length} phép bổ trợ`);
   console.log(`- Dấu vân tay hình ảnh (không AI): ${fingerprints.champions.length} tướng & ${itemFpRes.itemFingerprints.items.length} trang bị`);
   console.log(`- Tổng số dòng thống kê rank CN: ${result.metaCn.rows.length}`);

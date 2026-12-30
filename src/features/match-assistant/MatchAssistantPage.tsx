@@ -51,6 +51,7 @@ export const MatchAssistantPage: React.FC = () => {
     dictionary,
     metaCn,
     builds,
+    matchups,
     itemFingerprints,
     championMap,
     itemMap,
@@ -99,9 +100,10 @@ export const MatchAssistantPage: React.FC = () => {
       champions: dictionary.champions,
       metaCn,
       builds,
+      matchups,
       limit: 8,
     });
-  }, [dictionary, metaCn, builds, userLane, allyIds, enemyIds, enemyLaneId]);
+  }, [dictionary, metaCn, builds, matchups, userLane, allyIds, enemyIds, enemyLaneId]);
 
   const activeChampion = activeMatchChampionId
     ? championMap.get(activeMatchChampionId) ?? null
@@ -119,9 +121,10 @@ export const MatchAssistantPage: React.FC = () => {
       champions: dictionary.champions,
       metaCn,
       builds,
+      matchups,
       rankTier: 'diamond_plus',
     });
-  }, [dictionary, metaCn, builds, allyIds, enemyIds, activeMatchChampionId]);
+  }, [dictionary, metaCn, builds, matchups, allyIds, enemyIds, activeMatchChampionId]);
 
   const handleScanApplied = ({
     result,
@@ -171,6 +174,7 @@ export const MatchAssistantPage: React.FC = () => {
         champions: dictionary.champions,
         metaCn,
         builds,
+        matchups,
       });
 
       const nowIso = new Date().toISOString();

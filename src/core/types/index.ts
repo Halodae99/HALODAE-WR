@@ -151,7 +151,9 @@ export interface WrMetaBuild {
   skillOrder: ('1' | '2' | '3')[];
   strongAgainstIds: string[];
   weakAgainstIds: string[];
+  evenAgainstIds?: string[];
   synergyIds?: string[];
+  synergyTiers?: Record<string, 'ideal' | 'strong' | 'ok' | 'low'>;
   sourceUrl: string;
 }
 

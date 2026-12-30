@@ -17,8 +17,10 @@ const UA = 'Mozilla/5.0 (compatible; HalodaeWR/1.0; +https://github.com/Halodae9
 const WRMETA_SLUG_ALIASES: Record<string, string> = {
   vejgar: 'veigar',
   wukong: 'monkeyking',
+  vukong: 'monkeyking',
   nunuwillump: 'nunu',
   nunuandwillump: 'nunu',
+  nunuampwillump: 'nunu',
   renataglasc: 'renata',
   kaisa: 'kaisa',
   khazix: 'khazix',
@@ -216,28 +218,47 @@ async function parseWrMetaChampionPage(
     }
   }
 
-  // Parser DOM wrm2 chính xác cho kèo Khắc chế (threats) và Đồng minh hợp rơ (synergies)
+  // Parser DOM wrm2 chính xác cho TẤT CẢ kèo Khắc chế (threats: minor + even + major/extreme) và Đồng minh hợp rơ (synergies) — KHÔNG cắt 6/5 (A5 & M2)
   const strongAgainstIds = extractMatchupIdsFromPanel(
     $,
     'section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="minor"] a[href*="wr-meta.com/"]',
     champ.id,
     allChampsByKey,
-    6,
+    200,
+  );
+  const evenAgainstIds = extractMatchupIdsFromPanel(
+    $,
+    'section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="even"] a[href*="wr-meta.com/"]',
+    champ.id,
+    allChampsByKey,
+    200,
   );
   const weakAgainstMajor = extractMatchupIdsFromPanel(
     $,
     'section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="major"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="threats"] [data-wrm2-matchups-panel="extreme"] a[href*="wr-meta.com/"]',
     champ.id,
     allChampsByKey,
-    6,
+    200,
   );
-  const synergyIds = extractMatchupIdsFromPanel(
-    $,
-    'section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="ideal"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="strong"] a[href*="wr-meta.com/"], section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="ok"] a[href*="wr-meta.com/"]',
-    champ.id,
-    allChampsByKey,
-    5,
-  );
+
+  const synergyTiers: Record<string, 'ideal' | 'strong' | 'ok' | 'low'> = {};
+  const synergyIds: string[] = [];
+  const tierPanels: Array<'ideal' | 'strong' | 'ok' | 'low'> = ['ideal', 'strong', 'ok', 'low'];
+  for (const tier of tierPanels) {
+    const found = extractMatchupIdsFromPanel(
+      $,
+      `section[data-wrm2-matchups-type="synergies"] [data-wrm2-matchups-panel="${tier}"] a[href*="wr-meta.com/"]`,
+      champ.id,
+      allChampsByKey,
+      200,
+    );
+    for (const sid of found) {
+      if (!synergyTiers[sid]) {
+        synergyTiers[sid] = tier;
+        synergyIds.push(sid);
+      }
+    }
+  }
 
   // Thử trích thứ tự nâng chiêu Q/W/E (1/2/3) từ trang wr-meta nếu có
   let skillOrder = base.skillOrder;
@@ -274,7 +295,10 @@ async function parseWrMetaChampionPage(
     skillOrder,
     strongAgainstIds: strongAgainstIds.length > 0 ? strongAgainstIds : base.strongAgainstIds,
     weakAgainstIds: weakAgainstMajor.length > 0 ? weakAgainstMajor : base.weakAgainstIds,
+    evenAgainstIds: evenAgainstIds.length > 0 ? evenAgainstIds : base.evenAgainstIds ?? [],
     synergyIds: synergyIds.length > 0 ? synergyIds : base.synergyIds ?? [],
+    synergyTiers:
+      Object.keys(synergyTiers).length > 0 ? synergyTiers : base.synergyTiers ?? {},
     sourceUrl: url,
   };
 }
@@ -385,8 +409,9 @@ export async function fetchWrMetaBuilds(
     }
     sSet.delete(id);
     wSet.delete(id);
-    b.strongAgainstIds = Array.from(sSet).slice(0, 6);
-    b.weakAgainstIds = Array.from(wSet).slice(0, 6);
+    // A5 & M2: Giữ TẤT CẢ các kèo thật — bỏ giới hạn cắt .slice(0, 6)!
+    b.strongAgainstIds = Array.from(sSet);
+    b.weakAgainstIds = Array.from(wSet);
   }
 
   return {

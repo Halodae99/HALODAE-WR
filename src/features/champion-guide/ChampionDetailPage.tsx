@@ -16,6 +16,7 @@ import { mergeQuickGuideWithOverride } from '../../core/guide-engine/index.ts';
 import { buildChampionTwoTrackComparison } from '../../core/meta-engine/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
+import { ChampionMatchupsPanel } from './ChampionMatchupsPanel.tsx';
 import {
   DIFFICULTY_VI,
   LANE_MAP_VI,
@@ -448,6 +449,9 @@ export const ChampionDetailPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Khối 5 (A1 & A5): Toàn bộ Kèo Khắc Chế, Đồng Minh & Mẹo Khắc Chế Từng Kèo ngay Tầng 1 */}
+          <ChampionMatchupsPanel champion={champion} />
 
           {/* Khối 5 & 6: Kế hoạch 3 giai đoạn + Lỗi cần tránh */}
           <div className="grid gap-4 lg:grid-cols-3">

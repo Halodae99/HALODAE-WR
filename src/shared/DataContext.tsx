@@ -16,6 +16,7 @@ import type {
 } from '../core/types/index.ts';
 import type { GameEncyclopediaData } from '../core/types/encyclopedia.ts';
 import type { RuneSpellFingerprintsData } from '../core/types/tactics.ts';
+import type { MatchupsData } from '../core/types/matchups.ts';
 import type {
   DevicePresetId,
   GridCalibration,
@@ -62,6 +63,7 @@ export interface AppDataContextValue {
   itemFingerprints: ItemFingerprintsData | null;
   runeSpellFingerprints: RuneSpellFingerprintsData | null;
   encyclopedia: GameEncyclopediaData | null;
+  matchups: MatchupsData | null;
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
   runeMap: Map<string, Rune>;
@@ -109,6 +111,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [itemFingerprints, setItemFingerprints] = useState<ItemFingerprintsData | null>(null);
   const [runeSpellFingerprints, setRuneSpellFingerprints] = useState<RuneSpellFingerprintsData | null>(null);
   const [encyclopedia, setEncyclopedia] = useState<GameEncyclopediaData | null>(null);
+  const [matchups, setMatchups] = useState<MatchupsData | null>(null);
   const [personalLab, setPersonalLab] = useState<PersonalLabState>(() =>
     loadPersonalLab(window.localStorage),
   );
@@ -131,7 +134,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const cacheBust = `?t=${Date.now()}`;
     const noCache: RequestInit = { cache: 'no-store' };
     try {
-      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps, mch] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`, noCache).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`, noCache).then((r) => r.json() as Promise<BuildsWrMetaData>),
@@ -150,6 +153,9 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         fetch(`${base}data/rune-spell-fingerprints.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<RuneSpellFingerprintsData>) : null))
           .catch(() => null),
+        fetch(`${base}data/matchups.json${cacheBust}`, noCache)
+          .then((r) => (r.ok ? (r.json() as Promise<MatchupsData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -161,6 +167,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setItemFingerprints(itemFps);
       setEncyclopedia(enc);
       setRuneSpellFingerprints(rsFps);
+      setMatchups(mch);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -238,6 +245,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     itemFingerprints,
     runeSpellFingerprints,
     encyclopedia,
+    matchups,
     championMap,
     itemMap,
     runeMap,
