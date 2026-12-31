@@ -33,7 +33,7 @@ jobs:
       - name: Kiểm tra kiểu TypeScript & Chạy 32 bài Test đã khóa
         run: |
           npx tsc --noEmit
-          npm test
+          npx vitest run --fileParallelism=false
 
       - name: Build ứng dụng Web + PWA
         run: npm run build
