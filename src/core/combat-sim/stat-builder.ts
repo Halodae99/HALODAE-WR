@@ -131,7 +131,71 @@ export interface ParsedItemStatBonus {
   magicPenPct: number;
 }
 
+const championMapCache = new WeakMap<Champion[], Map<string, Champion>>();
+const itemMapCache = new WeakMap<Item[], Map<string, Item>>();
+const encMapCache = new WeakMap<EncyclopediaItemEntry[], Map<string, EncyclopediaItemEntry>>();
+const parsedItemStatsCache = new Map<string, ParsedItemStatBonus>();
+
+export function getChampionMap(champions: Champion[]): Map<string, Champion> {
+  let map = championMapCache.get(champions);
+  if (!map) {
+    map = new Map<string, Champion>();
+    for (const c of champions) {
+      if (!map.has(c.id)) map.set(c.id, c);
+    }
+    championMapCache.set(champions, map);
+  }
+  return map;
+}
+
+export function getItemMap(items: Item[]): Map<string, Item> {
+  let map = itemMapCache.get(items);
+  if (!map) {
+    map = new Map<string, Item>();
+    for (const it of items) {
+      map.set(it.id, it);
+    }
+    itemMapCache.set(items, map);
+  }
+  return map;
+}
+
+export function getEncyclopediaMap(
+  encyclopediaItems: EncyclopediaItemEntry[],
+): Map<string, EncyclopediaItemEntry> {
+  let map = encMapCache.get(encyclopediaItems);
+  if (!map) {
+    map = new Map<string, EncyclopediaItemEntry>();
+    for (const e of encyclopediaItems) {
+      map.set(e.itemId ?? e.id ?? '', e);
+    }
+    encMapCache.set(encyclopediaItems, map);
+  }
+  return map;
+}
+
+const EMPTY_ITEM_STATS: ParsedItemStatBonus = Object.freeze({
+  hp: 0,
+  ad: 0,
+  ap: 0,
+  armor: 0,
+  mr: 0,
+  attackSpeedPct: 0,
+  critChancePct: 0,
+  abilityHaste: 0,
+  lifestealPct: 0,
+  omnivampPct: 0,
+  armorPenFlat: 0,
+  armorPenPct: 0,
+  magicPenFlat: 0,
+  magicPenPct: 0,
+});
+
 export function parseVietnameseItemStats(summary: string | undefined | null): ParsedItemStatBonus {
+  if (!summary) return EMPTY_ITEM_STATS;
+  const cached = parsedItemStatsCache.get(summary);
+  if (cached) return cached;
+
   const b: ParsedItemStatBonus = {
     hp: 0,
     ad: 0,
@@ -148,7 +212,6 @@ export function parseVietnameseItemStats(summary: string | undefined | null): Pa
     magicPenFlat: 0,
     magicPenPct: 0,
   };
-  if (!summary) return b;
 
   const lower = summary.toLowerCase();
 
@@ -183,6 +246,9 @@ export function parseVietnameseItemStats(summary: string | undefined | null): Pa
   b.magicPenPct = mrPenPct || (lower.includes('xuyên kháng phép %') ? 35 : 0);
   b.magicPenFlat = mrPenFlat || (lower.includes('xuyên kháng phép') && !mrPenPct && !mrPenFlat ? 12 : 0);
 
+  if (parsedItemStatsCache.size < 2000) {
+    parsedItemStatsCache.set(summary, b);
+  }
   return b;
 }
 
@@ -211,9 +277,8 @@ export function buildCombatantStatSheet(params: {
     mode = '5v5',
   } = params;
 
-  const champ = player.championId
-    ? champions.find((c) => c.id === player.championId)
-    : undefined;
+  const champMap = getChampionMap(champions);
+  const champ = player.championId ? champMap.get(player.championId) : undefined;
   const primaryRole = champ?.roles[0] ?? 'fighter';
   const profile = ROLE_PROFILES[primaryRole] ?? ROLE_PROFILES.fighter;
   const level = Math.max(1, Math.min(15, player.level ?? 8));
@@ -256,8 +321,8 @@ export function buildCombatantStatSheet(params: {
   let magicPenPct = 0;
 
   // C2: Tra chỉ số trang bị ưu tiên từ Bách Khoa (đủ 193 món lớn + mảnh + giày), fallback dictionary
-  const encMap = new Map(encyclopediaItems.map((e) => [e.itemId ?? e.id ?? '', e]));
-  const dictMap = new Map(items.map((it) => [it.id, it]));
+  const encMap = getEncyclopediaMap(encyclopediaItems);
+  const dictMap = getItemMap(items);
 
   for (const iid of player.itemIds) {
     const enc = encMap.get(iid);

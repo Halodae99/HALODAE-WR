@@ -9,7 +9,12 @@ import type {
 } from '../types/combat-sim.ts';
 import { inferThreatsFromEnemyChampions } from '../static-scorer/index.ts';
 import { inferEnemyPlaystyleDirections } from '../tactics-engine/live-state-parser.ts';
-import { SCENARIO_TITLE_VI, runCombatSimulation } from './tick-simulator.ts';
+import {
+  SCENARIO_TITLE_VI,
+  runCombatSimulation,
+  type SimUnitTemplateCacheEntry,
+} from './tick-simulator.ts';
+import { getChampionMap, getItemMap } from './stat-builder.ts';
 
 const THREAT_LABEL_SHORT_VI: Record<ThreatTag, string> = {
   heavy_heal: 'Hồi phục / Hút máu mạnh',
@@ -82,7 +87,7 @@ function analyzeEnemyAdaptation(params: {
   items: Item[];
 }): EnemyAdaptationProfile {
   const { mode, enemyRoster, champions, items } = params;
-  const champMap = new Map(champions.map((c) => [c.id, c]));
+  const champMap = getChampionMap(champions);
   const enemyChampionIds = enemyRoster
     .map((p) => p.championId)
     .filter((id): id is string => Boolean(id));
@@ -165,10 +170,9 @@ function selectCandidateTestItems(params: {
   enemyProfile: EnemyAdaptationProfile;
 }): Array<{ item: Item; counterReasonVi: string }> {
   const { focusPlayer, champions, items, encyclopediaItems = [], enemyProfile } = params;
-  const champ = focusPlayer.championId
-    ? champions.find((c) => c.id === focusPlayer.championId)
-    : undefined;
-  const itemMap = new Map(items.map((it) => [it.id, it]));
+  const champMap = getChampionMap(champions);
+  const champ = focusPlayer.championId ? champMap.get(focusPlayer.championId) : undefined;
+  const itemMap = getItemMap(items);
 
   // Spec 012 (H3): Khi chạy trên dữ liệu thật (có iconUrl), tự chặn mọi món thiếu iconUrl hoặc không thuộc Xếp Hạng
   const hasRealIcons = items.some((it) => /^https?:\/\//.test(it.iconUrl ?? ''));
@@ -312,6 +316,7 @@ export function runAutoTestMatrix(params: {
 
   const baseScenario: TacticalScenarioId =
     mode === '1v1' ? 'duel_all_in' : 'standard_front_to_back';
+  const unitCache = new Map<ScannedPlayerStats, SimUnitTemplateCacheEntry>();
 
   const baseline = runCombatSimulation({
     mode,
@@ -322,6 +327,7 @@ export function runAutoTestMatrix(params: {
     items,
     encyclopediaItems,
     mechanics,
+    unitCache,
   });
 
   const tacticalScenarios: TacticalScenarioId[] =
@@ -408,6 +414,7 @@ export function runAutoTestMatrix(params: {
             encyclopediaItems,
             mechanics,
             recordFrames: false,
+            unitCache,
           });
     rawEntries.push(
       buildEntry(
@@ -431,6 +438,10 @@ export function runAutoTestMatrix(params: {
       enemyProfile,
     });
     const bestTacticalSc: TacticalScenarioId = enemyProfile.recommendedTacticalScenario;
+    const upgradedPlayersByItemId = new Map<string, ScannedPlayerStats[]>();
+    const focusName =
+      (focusAlly.championId ? getChampionMap(champions).get(focusAlly.championId)?.nameVi : undefined) ??
+      'Tướng bạn';
 
     for (const { item: extraItem, counterReasonVi } of candidateItems) {
       const upgradedAllies = allyRoster.map((p) =>
@@ -438,6 +449,7 @@ export function runAutoTestMatrix(params: {
           ? { ...p, itemIds: [...p.itemIds, extraItem.id] }
           : p,
       );
+      upgradedPlayersByItemId.set(extraItem.id, upgradedAllies);
       const sim = runCombatSimulation({
         mode,
         scenarioId: bestTacticalSc,
@@ -450,9 +462,8 @@ export function runAutoTestMatrix(params: {
         testedExtraItemId: extraItem.id,
         testedExtraItemNameVi: extraItem.nameVi,
         recordFrames: false,
+        unitCache,
       });
-      const focusName =
-        champions.find((c) => c.id === focusAlly.championId)?.nameVi ?? 'Tướng bạn';
       rawEntries.push(
         buildEntry(
           `item-${extraItem.id}`,
@@ -464,6 +475,55 @@ export function runAutoTestMatrix(params: {
         ),
       );
     }
+
+    rawEntries.sort((a, b) => b.rankScore - a.rankScore || a.id.localeCompare(b.id));
+    const rankings: AutoTestScenarioRanking[] = rawEntries.map((e, i) => ({
+      ...e,
+      rank: i + 1,
+    }));
+
+    // Ghi đầy đủ khung hình 3D/2D cho phương án tối ưu #1 (nếu khác baseline) để phát ngay lập tức
+    const top = rankings[0];
+    if (top && (!top.simulation.frames || top.simulation.frames.length === 0)) {
+      const topAllies = top.extraItemId
+        ? upgradedPlayersByItemId.get(top.extraItemId) ?? allyRoster
+        : allyRoster;
+      top.simulation = runCombatSimulation({
+        mode,
+        scenarioId: top.scenarioId,
+        allyPlayers: topAllies,
+        enemyPlayers: enemyRoster,
+        champions,
+        items,
+        encyclopediaItems,
+        mechanics,
+        testedExtraItemId: top.extraItemId,
+        testedExtraItemNameVi: top.extraItemNameVi,
+        recordFrames: true,
+        unitCache,
+      });
+    }
+
+    let bestRecommendationVi = 'Chưa đủ dữ liệu tướng hai bên để xếp hạng phương án.';
+    if (top) {
+      if (top.flippedToWin) {
+        bestRecommendationVi = `Phương án tối ưu #1 giúp LẬT KÈO THẮNG: ${top.labelVi} (${top.summaryVi}).`;
+      } else if (top.simulation.winner === 'ally') {
+        bestRecommendationVi = `Phương án thắng chắc nhất (#1): ${top.labelVi} — ${top.summaryVi}.`;
+      } else {
+        bestRecommendationVi = `Hiện tại mọi kịch bản đều đang bất lợi — ít thiệt hại nhất là: ${top.labelVi} (${top.summaryVi}). Nên farm thêm 1 mốc đồ trước khi đánh tổng!`;
+      }
+    }
+
+    const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    return {
+      mode,
+      baseline,
+      rankings,
+      bestRecommendationVi,
+      enemyContextSummaryVi: enemyProfile.summaryVi,
+      elapsedMs: Number(Math.max(0.1, t1 - t0).toFixed(1)),
+    };
   }
 
   rawEntries.sort((a, b) => b.rankScore - a.rankScore || a.id.localeCompare(b.id));
@@ -475,18 +535,10 @@ export function runAutoTestMatrix(params: {
   // Ghi đầy đủ khung hình 3D/2D cho phương án tối ưu #1 (nếu khác baseline) để phát ngay lập tức
   const top = rankings[0];
   if (top && (!top.simulation.frames || top.simulation.frames.length === 0)) {
-    const topAllies =
-      top.extraItemId && focusAlly
-        ? allyRoster.map((p) =>
-            p.slotIndex === focusAlly.slotIndex
-              ? { ...p, itemIds: [...p.itemIds, top.extraItemId!] }
-              : p,
-          )
-        : allyRoster;
     top.simulation = runCombatSimulation({
       mode,
       scenarioId: top.scenarioId,
-      allyPlayers: topAllies,
+      allyPlayers: allyRoster,
       enemyPlayers: enemyRoster,
       champions,
       items,
@@ -495,6 +547,7 @@ export function runAutoTestMatrix(params: {
       testedExtraItemId: top.extraItemId,
       testedExtraItemNameVi: top.extraItemNameVi,
       recordFrames: true,
+      unitCache,
     });
   }
   let bestRecommendationVi = 'Chưa đủ dữ liệu tướng hai bên để xếp hạng phương án.';
