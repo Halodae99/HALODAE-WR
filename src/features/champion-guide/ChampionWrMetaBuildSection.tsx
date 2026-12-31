@@ -17,6 +17,7 @@ import type {
   ChampionDetailSpellRef,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineEntityText, type InlineEntityRef } from '../../shared/InlineEntityText.tsx';
+import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 interface ChampionWrMetaBuildSectionProps {
   champion: Champion;
@@ -47,16 +48,17 @@ const ItemTileSquare: React.FC<{
     <button
       type="button"
       onClick={onSelect}
+      title={`${item.nameVi}${item.shortEffectVi ? ` — ${item.shortEffectVi}` : ''}`}
       className={`group flex flex-col items-center text-center transition ${
-        compact ? 'w-11' : 'w-[78px]'
+        compact ? 'w-11' : 'w-[72px]'
       }`}
     >
       <div
-        className={`relative overflow-hidden border transition ${
-          compact ? 'h-10 w-10 rounded' : 'h-14 w-14 rounded'
+        className={`wrm2-bevel relative overflow-hidden border transition ${
+          compact ? 'h-11 w-11' : 'h-[54px] w-[54px]'
         } ${
           selected
-            ? 'border-[#1cfb8c] ring-2 ring-[#34f5a1]/40'
+            ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
             : 'border-[#43515a] bg-[#0c0f10] group-hover:border-[#1cfb8c]'
         }`}
       >
@@ -104,12 +106,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   onSelectSkillIdx,
 }) => {
   const wm = detail.wrmeta;
-  const [selectedItem, setSelectedItem] = useState<ChampionDetailItemRef | null>(
-    wm.coreItems[0] ?? wm.exampleFullBuild[0] ?? null,
-  );
+  const [selectedItem, setSelectedItem] = useState<ChampionDetailItemRef | null>(null);
   const [selectedSpell, setSelectedSpell] = useState<ChampionDetailSpellRef | null>(null);
   const [openSwapSlotIdx, setOpenSwapSlotIdx] = useState<number | null>(null);
   const [openRuneSwapIdx, setOpenRuneSwapIdx] = useState<number | null>(null);
+  const [expandedRuneIdx, setExpandedRuneIdx] = useState<number | null>(null);
   const [localSkillIdx, setLocalSkillIdx] = useState<number>(0);
   const [dnaLevel, setDnaLevel] = useState<number>(1);
 
@@ -551,6 +552,17 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                 </p>
               )}
               {rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedRuneIdx(expandedRuneIdx === globalIdx ? null : globalIdx)
+                  }
+                  className="font-mono text-[10px] font-bold uppercase text-[#7f8e95] hover:text-[#1cfb8c]"
+                >
+                  {expandedRuneIdx === globalIdx ? 'Thu gọn chi tiết ▲' : 'Xem thông số chi tiết ▼'}
+                </button>
+              )}
+              {expandedRuneIdx === globalIdx && rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
                 <p className="rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs leading-relaxed text-slate-200">
                   {rn.detailDescVi}
                 </p>
@@ -632,642 +644,834 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   };
 
   const passiveAbility = wm.abilities.find((a) => a.slot === 'P');
+  const laneIdForIcon = useMemo(() => {
+    const t = (wm.laneTitleVi ?? '').toLowerCase();
+    if (t.includes('baron')) return 'baron' as const;
+    if (t.includes('rừng')) return 'jungle' as const;
+    if (t.includes('giữa') || t.includes('mid')) return 'mid' as const;
+    if (t.includes('rồng') || t.includes('duo')) return 'dragon' as const;
+    if (t.includes('hỗ trợ')) return 'support' as const;
+    return champion.primaryLanes[0] ?? 'mid';
+  }, [wm.laneTitleVi, champion.primaryLanes]);
 
   return (
-    <div className="space-y-5">
-      {/* 1. TRANG BỊ & PHÉP BỔ TRỢ */}
-      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-        <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
-                HƯỚNG DẪN TƯỚNG / TRANG BỊ &amp; PHÉP BỔ TRỢ
-              </div>
-              <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-                {wm.laneTitleVi} — Trang Bị &amp; Phép Bổ Trợ{' '}
-                <span className="text-[#34f5a1]">{champion.nameVi}</span>
-              </h2>
-            </div>
-            <a
-              href={detail.sources.wrmetaUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
-            >
-              <span>WR-META.COM</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
+    <div className="space-y-4">
+      {/* BANNER MỞ ĐẦU MỤC BUILD CHUẨN WR-META (ẢNH 4) */}
+      <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] px-4 py-3.5 sm:px-5">
+        <div>
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+            HƯỚNG DẪN TƯỚNG / BUILD
           </div>
-
-          {wm.itemStartTipVi && (
-            <p className="mt-3 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
-              <span className="font-bold text-[#1cfb8c]">MẸO KHỞI ĐẦU: </span>
-              <InlineEntityText text={wm.itemStartTipVi} entities={itemTipEntities} />
-            </p>
-          )}
+          <h2 className="mt-1 flex items-center gap-2 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+            <LaneIconSvg lane={laneIdForIcon} className="h-5 w-5 text-[#1cfb8c]" />
+            <span className="text-[#1cfb8c]">{wm.laneTitleVi}</span>
+            <span className="text-[#1cfb8c]">{champion.nameVi}</span>
+            <span>— Bộ Trang Bị</span>
+          </h2>
+          <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+            Trang bị, bảng ngọc, phép bổ trợ và thứ tự nâng kỹ năng tối ưu cho {champion.nameVi} tại{' '}
+            {wm.laneTitleVi}.
+          </p>
         </div>
+        <a
+          href={detail.sources.wrmetaUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
+        >
+          <span>WR-META.COM</span>
+          <ExternalLink className="h-3 w-3" />
+        </a>
+      </div>
 
-        <div className="space-y-5 p-4 sm:p-5">
-          {/* HÀNG 4 CỤM NGANG CHIA TỈ LỆ TỰ NHIÊN — KHÔNG RỚT DÒNG Ô CỐT LÕI (CORE) */}
-          <div className="flex flex-wrap items-stretch gap-3 xl:flex-nowrap">
-            {/* Phép bổ trợ (2 ô) */}
-            <div className="flex flex-1 flex-col items-center rounded border border-[#263036] bg-[#0c0f10] p-3 xl:flex-[1.7]">
-              <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
-                Phép Bổ Trợ
-              </div>
-              <div className="flex items-start justify-center gap-2.5">
-                {wm.summonerSpells.map((sp, i) => {
-                  const dictSp = sp.spellId ? spellMap.get(sp.spellId) : undefined;
-                  const icon = sp.iconUrl || dictSp?.iconUrl || '';
-                  const isSel = selectedSpell?.nameEn === sp.nameEn;
-                  return (
-                    <button
-                      key={`${sp.nameEn}-${i}`}
-                      type="button"
-                      onClick={() => handleSelectSpell(sp)}
-                      className="group flex w-16 flex-col items-center text-center"
-                    >
-                      <div
-                        className={`h-14 w-14 overflow-hidden rounded border transition ${
-                          isSel
-                            ? 'border-[#1cfb8c] ring-2 ring-[#1cfb8c]/40'
-                            : 'border-[#43515a] group-hover:border-[#1cfb8c]'
-                        }`}
-                      >
-                        {icon && (
-                          <img src={icon} alt={sp.nameVi} className="h-full w-full object-cover" />
-                        )}
-                      </div>
-                      <span className="mt-1.5 min-h-[28px] text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
-                        {sp.nameVi}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Khởi đầu (2 ô) */}
-            <div className="flex flex-1 flex-col items-center rounded border border-[#263036] bg-[#0c0f10] p-3 xl:flex-[2]">
-              <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
-                Khởi Đầu
-              </div>
-              <div className="flex flex-nowrap items-start justify-center gap-1.5">
-                {wm.startItems.map((it, i) => (
-                  <React.Fragment key={`st-${it.nameEn}-${i}`}>
-                    <ItemTileSquare
-                      item={it}
-                      selected={selectedItem?.nameEn === it.nameEn}
-                      onSelect={() => handleSelectItem(it)}
-                      itemMap={itemMap}
-                    />
-                    {i < wm.startItems.length - 1 && (
-                      <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-
-            {/* Cốt lõi (Core — 3 ô thẳng tắp 1 hàng ngang) */}
-            <div className="flex flex-1 flex-col items-center rounded border border-[#263036] bg-[#0c0f10] p-3 xl:flex-[3.2]">
-              <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffbc00]">
-                Cốt Lõi (Core)
-              </div>
-              <div className="flex flex-nowrap items-start justify-center gap-1.5">
-                {wm.coreItems.map((it, i) => (
-                  <React.Fragment key={`core-${it.nameEn}-${i}`}>
-                    <ItemTileSquare
-                      item={it}
-                      selected={selectedItem?.nameEn === it.nameEn}
-                      onSelect={() => handleSelectItem(it)}
-                      itemMap={itemMap}
-                    />
-                    {i < wm.coreItems.length - 1 && (
-                      <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-
-            {/* Giày & Nâng cấp T3 (2 ô) */}
-            <div className="flex flex-1 flex-col items-center rounded border border-[#263036] bg-[#0c0f10] p-3 xl:flex-[2]">
-              <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-[#60f0ff]">
-                Giày &amp; Nâng Cấp T3
-              </div>
-              <div className="flex flex-nowrap items-start justify-center gap-1.5">
-                {wm.boots.map((it, i) => (
-                  <React.Fragment key={`bt-${it.nameEn}-${i}`}>
-                    <ItemTileSquare
-                      item={it}
-                      selected={selectedItem?.nameEn === it.nameEn}
-                      onSelect={() => handleSelectItem(it)}
-                      itemMap={itemMap}
-                    />
-                    {i < wm.boots.length - 1 && (
-                      <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">→</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
+      {/* ================================================================= */}
+      {/* BỐ CỤC DESKTOP 2 CỘT SONG SONG Y HỆT WR-META.COM (ẢNH 4–8):       */}
+      {/* CỘT TRÁI (6/12): TRANG BỊ & PHÉP | CỘT PHẢI (6/12): NGỌC + SKILL  */}
+      {/* ================================================================= */}
+      <div className="grid items-start gap-4 xl:grid-cols-12">
+        {/* CỘT TRÁI: TRANG BỊ & PHÉP BỔ TRỢ */}
+        <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214] xl:col-span-6">
+          <div className="border-b border-[#263036] px-4 py-3.5 sm:px-5">
+            <h3 className="text-base font-black uppercase tracking-wide text-white sm:text-lg">
+              {wm.laneTitleVi} — Trang Bị &amp; Phép Bổ Trợ{' '}
+              <span className="text-[#34f5a1]">{champion.nameVi}</span>
+            </h3>
+            {wm.itemStartTipVi && (
+              <p className="mt-2 font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                <span className="font-bold text-[#1cfb8c]">MẸO KHỞI ĐẦU: </span>
+                <InlineEntityText text={wm.itemStartTipVi} entities={itemTipEntities} />
+              </p>
+            )}
           </div>
 
-          {wm.itemCoreTipVi && (
-            <div className="rounded border border-[#263036] bg-[#0c0f10] p-3.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
-              <span className="font-bold text-[#1cfb8c]">MẸO LÊN ĐỒ: </span>
-              <InlineEntityText text={wm.itemCoreTipVi} entities={itemTipEntities} />
-            </div>
-          )}
-
-          {wm.exampleFullBuild.length > 0 && (
-            <div className="rounded border border-[#263036] bg-[#0c0f10] p-4">
-              <div className="mb-3 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#c9c9c9]">
-                Lộ Trình 6 Món Hoàn Chỉnh (Example Build)
+          <div className="space-y-5 p-4 sm:p-5">
+            {/* 4 NHÓM BUILD THOÁNG SẠCH KHÔNG ĐÓNG 4 KHUNG CON DÀY CỘM (ẢNH 4) */}
+            <div className="flex flex-wrap items-start justify-around gap-x-5 gap-y-5 border-b border-[#263036]/75 pb-5">
+              {/* Phép bổ trợ */}
+              <div className="flex flex-col items-center">
+                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
+                  Phép Bổ Trợ
+                </div>
+                <div className="flex items-start justify-center gap-2">
+                  {wm.summonerSpells.map((sp, i) => {
+                    const dictSp = sp.spellId ? spellMap.get(sp.spellId) : undefined;
+                    const icon = sp.iconUrl || dictSp?.iconUrl || '';
+                    const isSel = selectedSpell?.nameEn === sp.nameEn;
+                    return (
+                      <button
+                        key={`${sp.nameEn}-${i}`}
+                        type="button"
+                        onClick={() => handleSelectSpell(sp)}
+                        className="group flex w-16 flex-col items-center text-center"
+                      >
+                        <div
+                          className={`wrm2-bevel h-[54px] w-[54px] overflow-hidden border transition ${
+                            isSel
+                              ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
+                              : 'border-[#ffbc00]/55 group-hover:border-[#1cfb8c]'
+                          }`}
+                        >
+                          {icon && (
+                            <img src={icon} alt={sp.nameVi} className="h-full w-full object-cover" />
+                          )}
+                        </div>
+                        <span className="mt-1.5 min-h-[28px] text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
+                          {sp.nameVi}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex flex-wrap items-start justify-center gap-2 sm:gap-3">
-                {wm.exampleFullBuild.map((it, i) => {
-                  const hasAlts = Boolean(it.alternatives && it.alternatives.length > 0);
-                  const swapOpen = openSwapSlotIdx === i;
-                  return (
-                    <React.Fragment key={`full-${it.nameEn}-${i}`}>
-                      <div className="flex flex-col items-center">
-                        <ItemTileSquare
-                          item={it}
-                          badgeText={`#${i + 1}`}
-                          selected={selectedItem?.nameEn === it.nameEn}
-                          onSelect={() => handleSelectItem(it)}
-                          itemMap={itemMap}
-                        />
-                        {hasAlts && (
-                          <button
-                            type="button"
-                            onClick={() => setOpenSwapSlotIdx(swapOpen ? null : i)}
-                            title={`Xem ${it.alternatives!.length} đồ thay thế cho ${it.nameVi}`}
-                            className={`mt-2 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold transition ${
-                              swapOpen
-                                ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
-                                : 'border-[#43515a] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-[#1cfb8c]'
+
+              {/* Khởi đầu */}
+              <div className="flex flex-col items-center">
+                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
+                  Khởi Đầu
+                </div>
+                <div className="flex flex-nowrap items-start justify-center gap-1.5">
+                  {wm.startItems.map((it, i) => (
+                    <React.Fragment key={`st-${it.nameEn}-${i}`}>
+                      <ItemTileSquare
+                        item={it}
+                        selected={selectedItem?.nameEn === it.nameEn}
+                        onSelect={() => handleSelectItem(it)}
+                        itemMap={itemMap}
+                      />
+                      {i < wm.startItems.length - 1 && (
+                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+
+              {/* Cốt lõi (Core — luôn thẳng tắp 1 hàng ngang) */}
+              <div className="flex flex-col items-center">
+                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffbc00]">
+                  Cốt Lõi (Core)
+                </div>
+                <div className="flex flex-nowrap items-start justify-center gap-1.5">
+                  {wm.coreItems.map((it, i) => (
+                    <React.Fragment key={`core-${it.nameEn}-${i}`}>
+                      <ItemTileSquare
+                        item={it}
+                        selected={selectedItem?.nameEn === it.nameEn}
+                        onSelect={() => handleSelectItem(it)}
+                        itemMap={itemMap}
+                      />
+                      {i < wm.coreItems.length - 1 && (
+                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+
+              {/* Giày & Nâng cấp T3 */}
+              <div className="flex flex-col items-center">
+                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#60f0ff]">
+                  Giày &amp; Nâng Cấp T3
+                </div>
+                <div className="flex flex-nowrap items-start justify-center gap-1.5">
+                  {wm.boots.map((it, i) => (
+                    <React.Fragment key={`bt-${it.nameEn}-${i}`}>
+                      <ItemTileSquare
+                        item={it}
+                        selected={selectedItem?.nameEn === it.nameEn}
+                        onSelect={() => handleSelectItem(it)}
+                        itemMap={itemMap}
+                      />
+                      {i < wm.boots.length - 1 && (
+                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">→</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {wm.itemCoreTipVi && (
+              <p className="font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                <span className="font-bold text-[#1cfb8c]">MẸO LÊN ĐỒ: </span>
+                <InlineEntityText text={wm.itemCoreTipVi} entities={itemTipEntities} />
+              </p>
+            )}
+
+            {/* LỘ TRÌNH 6 MÓN (EXAMPLE BUILD) — BỎ BADGE #1..#6 CHE GÓC ẢNH (ẢNH 5) */}
+            {wm.exampleFullBuild.length > 0 && (
+              <div className="border-t border-[#263036]/75 pt-4">
+                <div className="mb-3 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#c9c9c9]">
+                  Lộ Trình 6 Món Hoàn Chỉnh (Example Build)
+                </div>
+                <div className="flex flex-wrap items-start justify-center gap-1.5 sm:gap-2">
+                  {wm.exampleFullBuild.map((it, i) => {
+                    const hasAlts = Boolean(it.alternatives && it.alternatives.length > 0);
+                    const swapOpen = openSwapSlotIdx === i;
+                    return (
+                      <React.Fragment key={`full-${it.nameEn}-${i}`}>
+                        <div className="flex flex-col items-center">
+                          <ItemTileSquare
+                            item={it}
+                            selected={selectedItem?.nameEn === it.nameEn}
+                            onSelect={() => handleSelectItem(it)}
+                            itemMap={itemMap}
+                          />
+                          {hasAlts && (
+                            <button
+                              type="button"
+                              onClick={() => setOpenSwapSlotIdx(swapOpen ? null : i)}
+                              title={`Xem ${it.alternatives!.length} đồ thay thế cho ${it.nameVi}`}
+                              className={`mt-1.5 flex h-7 w-7 items-center justify-center rounded-full border transition ${
+                                swapOpen
+                                  ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
+                                  : 'border-[#43515a] bg-[#0c0f10] text-[#7f8e95] hover:border-[#1cfb8c] hover:text-[#1cfb8c]'
+                              }`}
+                            >
+                              <ArrowLeftRight className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                        {i < wm.exampleFullBuild.length - 1 && (
+                          <span
+                            className={`mt-4 font-mono text-sm font-black ${
+                              i === 2 ? 'mx-1 text-[#263036]' : 'text-[#1cfb8c]'
                             }`}
                           >
-                            <ArrowLeftRight className="h-3 w-3" />
-                            <span>{it.alternatives!.length}</span>
-                          </button>
+                            {i === 2 ? '|' : i >= 3 ? '↔' : '+'}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+
+                {!selectedItem && !selectedSpell && (
+                  <p className="mt-3 text-center font-mono text-[10px] text-[#536168]">
+                    <Info className="mr-1 inline h-3 w-3" />
+                    Bấm vào bất kỳ trang bị hoặc phép bổ trợ nào để xem chỉ số &amp; công dụng chi tiết
+                  </p>
+                )}
+
+                {openSwapSlotIdx !== null && wm.exampleFullBuild[openSwapSlotIdx]?.alternatives && (
+                  <div className="mt-4 rounded border border-[#1cfb8c]/45 bg-[#0a0d0f] p-3.5">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1cfb8c]">
+                        Đồ Thay Thế Cho {wm.exampleFullBuild[openSwapSlotIdx].nameVi} (
+                        {wm.exampleFullBuild[openSwapSlotIdx].alternatives!.length} lựa chọn)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setOpenSwapSlotIdx(null)}
+                        className="text-[#7f8e95] hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-2">
+                      {wm.exampleFullBuild[openSwapSlotIdx].alternatives!.map((alt, aIdx) => {
+                        const dictAlt = alt.itemId ? itemMap.get(alt.itemId) : undefined;
+                        const altIcon = alt.iconUrl || dictAlt?.iconUrl || '';
+                        return (
+                          <div
+                            key={`alt-${alt.nameEn}-${aIdx}`}
+                            className="rounded border border-[#263036] bg-[#0e1214] p-3"
+                          >
+                            <div className="flex items-start gap-2.5">
+                              {altIcon && (
+                                <img
+                                  src={altIcon}
+                                  alt={alt.nameVi}
+                                  className="wrm2-bevel h-11 w-11 shrink-0 border border-[#43515a] object-cover"
+                                />
+                              )}
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-xs font-black uppercase text-white">
+                                    {alt.nameVi}
+                                  </span>
+                                  {alt.cost && (
+                                    <span className="font-mono text-[11px] font-bold text-[#ffbc00]">
+                                      {alt.cost}g
+                                    </span>
+                                  )}
+                                </div>
+                                {alt.shortEffectVi && (
+                                  <div className="mt-0.5 text-[11px] font-semibold text-[#1cfb8c]">
+                                    {alt.shortEffectVi}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            {alt.statsVi && alt.statsVi.length > 0 && (
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {alt.statsVi.map((st, si) => (
+                                  <span
+                                    key={si}
+                                    className="rounded bg-[#12181b] px-1.5 py-0.5 font-mono text-[10px] text-[#60f0ff]"
+                                  >
+                                    {st}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                            {alt.passiveVi && (
+                              <p className="mt-2 text-[11px] leading-relaxed text-slate-200">
+                                {alt.passiveVi}
+                              </p>
+                            )}
+                            {alt.tipsVi && (
+                              <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
+                                {alt.tipsVi}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Hộp chi tiết công dụng món đồ (mở khi bấm chọn, đóng bằng ×) */}
+            {selectedItem && (
+              <div className="rounded border border-[#1cfb8c]/45 bg-[#0a0d0f] p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    {(selectedItem.iconUrl ||
+                      (selectedItem.itemId ? itemMap.get(selectedItem.itemId)?.iconUrl : '')) && (
+                      <img
+                        src={
+                          selectedItem.iconUrl ||
+                          (selectedItem.itemId ? itemMap.get(selectedItem.itemId)?.iconUrl : '')
+                        }
+                        alt={selectedItem.nameVi}
+                        className="wrm2-bevel h-12 w-12 border border-[#1cfb8c]/55 object-cover"
+                      />
+                    )}
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1cfb8c]">
+                          CHI TIẾT TRANG BỊ
+                        </span>
+                        {selectedItem.cost && (
+                          <span className="rounded bg-[#ffbc00]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#ffbc00]">
+                            {selectedItem.cost} Vàng
+                          </span>
                         )}
                       </div>
-                      {i < wm.exampleFullBuild.length - 1 && (
-                        <span className="mt-5 font-mono text-sm font-black text-[#1cfb8c]">
-                          {i >= 3 ? '⇄' : '+'}
+                      <h4 className="text-sm font-black uppercase text-white">
+                        {selectedItem.nameVi}{' '}
+                        <span className="font-mono text-xs font-normal text-[#7f8e95]">
+                          ({selectedItem.nameEn})
                         </span>
+                      </h4>
+                      {selectedItem.shortEffectVi && (
+                        <div className="mt-0.5 text-xs font-semibold text-[#1cfb8c]">
+                          {selectedItem.shortEffectVi}
+                        </div>
                       )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItem(null)}
+                    aria-label="Đóng chi tiết trang bị"
+                    className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:border-[#1cfb8c] hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {selectedItem.statsVi && selectedItem.statsVi.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {selectedItem.statsVi.map((st, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded border border-[#60f0ff]/35 bg-[#60f0ff]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#60f0ff]"
+                      >
+                        {st}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {selectedItem.passiveVi && (
+                  <p className="mt-2.5 rounded border border-[#263036] bg-[#0e1214] p-2.5 text-xs leading-relaxed text-slate-200">
+                    <strong className="text-[#ffbc00]">Nội tại / Kích hoạt: </strong>
+                    {selectedItem.passiveVi}
+                  </p>
+                )}
+
+                {selectedItem.tipsVi && (
+                  <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">
+                    <strong className="text-[#1cfb8c]">Công dụng: </strong>
+                    {selectedItem.tipsVi}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {selectedSpell && (
+              <div className="rounded border border-[#60f0ff]/45 bg-[#0a0d0f] p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    {selectedSpell.iconUrl && (
+                      <img
+                        src={selectedSpell.iconUrl}
+                        alt={selectedSpell.nameVi}
+                        className="wrm2-bevel h-10 w-10 border border-[#60f0ff]/45"
+                      />
+                    )}
+                    <div>
+                      <div className="text-sm font-black uppercase text-white">
+                        {selectedSpell.nameVi} ({selectedSpell.nameEn})
+                      </div>
+                      {selectedSpell.cooldownText && (
+                        <div className="font-mono text-[11px] font-bold text-[#60f0ff]">
+                          Hồi chiêu: {selectedSpell.cooldownText}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSpell(null)}
+                    aria-label="Đóng chi tiết phép bổ trợ"
+                    className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                {selectedSpell.descriptionVi && (
+                  <p className="mt-2 text-xs leading-relaxed text-slate-200">
+                    {selectedSpell.descriptionVi}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* CỘT PHẢI: XẾP CHỒNG BẢNG NGỌC + THỨ TỰ NÂNG KỸ NĂNG (ẢNH 6 & 8) */}
+        <div className="space-y-4 xl:col-span-6">
+          {/* 2. BẢNG NGỌC 5 Ô TRỤC DỌC XUYÊN TÂM */}
+          <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+            <div className="border-b border-[#263036] px-4 py-3.5 sm:px-5">
+              <h3 className="text-base font-black uppercase tracking-wide text-white sm:text-lg">
+                Bảng Ngọc {wm.laneTitleVi}
+              </h3>
+              {wm.runeIntroVi && (
+                <p className="mt-2 font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                  <InlineEntityText text={wm.runeIntroVi} entities={runeTipEntities} />
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-5 p-4 sm:p-5">
+              {keystoneRune && (
+                <div className="border-b border-[#263036] pb-5">
+                  {renderRuneRow(keystoneRune, 0, 'border-[#ff1c5c]', 'text-[#ff1c5c]')}
+                </div>
+              )}
+
+              {primaryRunes.length > 0 && (
+                <div className="relative space-y-4 border-b border-[#263036] pb-5">
+                  {/* Trục dọc sáng xanh xuyên tâm nối icon nhánh chính qua 3 vòng tròn ngọc */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-10 left-[27px] top-10 w-[2px] bg-[#6093ff]/55"
+                  />
+                  <div className="relative flex items-center gap-3.5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#6093ff] bg-[#0c0f10] text-[#6093ff]">
+                        <Shield className="h-4 w-4" />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6093ff]">
+                        NHÁNH CHÍNH
+                      </div>
+                      <div className="font-mono text-sm font-black uppercase text-white">
+                        {primaryRunes[0]?.treeVi || 'PHÁP THUẬT'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {primaryRunes.map((rn, idx) =>
+                    renderRuneRow(rn, idx + 1, 'border-[#6093ff]', 'text-[#6093ff]'),
+                  )}
+                </div>
+              )}
+
+              {secondaryRune && (
+                <div className="relative space-y-4">
+                  {/* Trục dọc vàng nối icon nhánh phụ xuống vòng tròn ngọc phụ */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-10 left-[27px] top-10 w-[2px] bg-[#ffbc00]/55"
+                  />
+                  <div className="relative flex items-center gap-3.5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#ffbc00] bg-[#0c0f10] text-[#ffbc00]">
+                        <Sparkles className="h-4 w-4" />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffbc00]">
+                        NHÁNH PHỤ
+                      </div>
+                      <div className="font-mono text-sm font-black uppercase text-white">
+                        {secondaryRune.treeVi || 'CHUẨN XÁC'}
+                      </div>
+                    </div>
+                  </div>
+                  {renderRuneRow(secondaryRune, 4, 'border-[#ffbc00]', 'text-[#ffbc00]')}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* 3. BẢNG THỨ TỰ NÂNG KỸ NĂNG DÀI KÍN 100% Ô (0 KHOẢNG TRỐNG ĐEN — ẢNH 8 & ẢNH CỘNG SKILL) */}
+          <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3 sm:px-5">
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#1cfb8c]" />
+                <h3 className="text-base font-black uppercase tracking-wide text-white">
+                  Thứ Tự Nâng Kỹ Năng ({wm.laneTitleVi})
+                </h3>
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-xs font-bold">
+                <span className="text-[#7f8e95]">Max:</span>
+                {wm.skillOrderMax.map((sk, idx) => {
+                  const letter = sk === '1' ? 'Q' : sk === '2' ? 'W' : 'E';
+                  const toneCls =
+                    letter === 'Q'
+                      ? 'text-[#ffbc00]'
+                      : letter === 'W'
+                        ? 'text-[#60f0ff]'
+                        : 'text-[#2bff65]';
+                  return (
+                    <React.Fragment key={sk}>
+                      <span className={toneCls}>{letter}</span>
+                      {idx < 2 && <span className="text-[#536168]">→</span>}
                     </React.Fragment>
                   );
                 })}
               </div>
-
-              {openSwapSlotIdx !== null && wm.exampleFullBuild[openSwapSlotIdx]?.alternatives && (
-                <div className="mt-4 rounded border border-[#1cfb8c]/45 bg-[#0a0d0f] p-3.5">
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1cfb8c]">
-                      Đồ Thay Thế Cho {wm.exampleFullBuild[openSwapSlotIdx].nameVi} (
-                      {wm.exampleFullBuild[openSwapSlotIdx].alternatives!.length} lựa chọn)
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setOpenSwapSlotIdx(null)}
-                      className="text-[#7f8e95] hover:text-white"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                  <div className="grid gap-3 md:grid-cols-2">
-                    {wm.exampleFullBuild[openSwapSlotIdx].alternatives!.map((alt, aIdx) => {
-                      const dictAlt = alt.itemId ? itemMap.get(alt.itemId) : undefined;
-                      const altIcon = alt.iconUrl || dictAlt?.iconUrl || '';
-                      return (
-                        <div
-                          key={`alt-${alt.nameEn}-${aIdx}`}
-                          className="rounded border border-[#263036] bg-[#0e1214] p-3"
-                        >
-                          <div className="flex items-start gap-2.5">
-                            {altIcon && (
-                              <img
-                                src={altIcon}
-                                alt={alt.nameVi}
-                                className="h-11 w-11 shrink-0 rounded border border-[#43515a] object-cover"
-                              />
-                            )}
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-black uppercase text-white">
-                                  {alt.nameVi}
-                                </span>
-                                {alt.cost && (
-                                  <span className="font-mono text-[11px] font-bold text-[#ffbc00]">
-                                    {alt.cost}g
-                                  </span>
-                                )}
-                              </div>
-                              {alt.shortEffectVi && (
-                                <div className="mt-0.5 text-[11px] font-semibold text-[#1cfb8c]">
-                                  {alt.shortEffectVi}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          {alt.statsVi && alt.statsVi.length > 0 && (
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              {alt.statsVi.map((st, si) => (
-                                <span
-                                  key={si}
-                                  className="rounded bg-[#12181b] px-1.5 py-0.5 font-mono text-[10px] text-[#60f0ff]"
-                                >
-                                  {st}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                          {alt.passiveVi && (
-                            <p className="mt-2 text-[11px] leading-relaxed text-slate-200">
-                              {alt.passiveVi}
-                            </p>
-                          )}
-                          {alt.tipsVi && (
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
-                              {alt.tipsVi}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </div>
-          )}
 
-          {/* Chi tiết công dụng món đồ */}
-          {selectedItem && (
-            <div className="rounded border border-[#1cfb8c]/40 bg-[#0a0d0f] p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  {(selectedItem.iconUrl ||
-                    (selectedItem.itemId ? itemMap.get(selectedItem.itemId)?.iconUrl : '')) && (
-                    <img
-                      src={
-                        selectedItem.iconUrl ||
-                        (selectedItem.itemId ? itemMap.get(selectedItem.itemId)?.iconUrl : '')
-                      }
-                      alt={selectedItem.nameVi}
-                      className="h-12 w-12 rounded border border-[#1cfb8c]/55 object-cover"
-                    />
-                  )}
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1cfb8c]">
-                        CHI TIẾT TRANG BỊ
-                      </span>
-                      {selectedItem.cost && (
-                        <span className="rounded bg-[#ffbc00]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#ffbc00]">
-                          {selectedItem.cost} Vàng
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-sm font-black uppercase text-white">
-                      {selectedItem.nameVi}{' '}
-                      <span className="font-mono text-xs font-normal text-[#7f8e95]">
-                        ({selectedItem.nameEn})
-                      </span>
-                    </h3>
-                    {selectedItem.shortEffectVi && (
-                      <div className="mt-0.5 text-xs font-semibold text-[#1cfb8c]">
-                        {selectedItem.shortEffectVi}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#7f8e95]">
-                  <Info className="h-3 w-3" /> Bấm vào món bất kỳ ở trên để xem
-                </span>
-              </div>
-
-              {selectedItem.statsVi && selectedItem.statsVi.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {selectedItem.statsVi.map((st, idx) => (
+            <div className="overflow-x-auto p-4 sm:p-5">
+              <div className="min-w-[500px] w-full">
+                {/* Hàng tiêu đề cấp 1 -> 15 trải đều kín 100% bề ngang */}
+                <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036] pb-2 text-center font-mono text-[10px]">
+                  <span className="text-left text-[#536168]">LV</span>
+                  {LEVELS_1_TO_15.map((lv) => (
                     <span
-                      key={idx}
-                      className="rounded border border-[#60f0ff]/35 bg-[#60f0ff]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#60f0ff]"
+                      key={lv}
+                      className={
+                        lv === 5 || lv === 9 || lv === 13
+                          ? 'font-black text-[#ff1c5c]'
+                          : 'text-[#7f8e95]'
+                      }
                     >
-                      {st}
+                      {lv}
                     </span>
                   ))}
                 </div>
-              )}
 
-              {selectedItem.passiveVi && (
-                <p className="mt-2.5 rounded border border-[#263036] bg-[#0e1214] p-2.5 text-xs leading-relaxed text-slate-200">
-                  <strong className="text-[#ffbc00]">Nội tại / Kích hoạt: </strong>
-                  {selectedItem.passiveVi}
-                </p>
-              )}
-
-              {selectedItem.tipsVi && (
-                <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">
-                  <strong className="text-[#1cfb8c]">Công dụng: </strong>
-                  {selectedItem.tipsVi}
-                </p>
-              )}
-            </div>
-          )}
-
-          {selectedSpell && (
-            <div className="rounded border border-[#60f0ff]/40 bg-[#0a0d0f] p-4">
-              <div className="flex items-center gap-2.5">
-                {selectedSpell.iconUrl && (
-                  <img
-                    src={selectedSpell.iconUrl}
-                    alt={selectedSpell.nameVi}
-                    className="h-10 w-10 rounded border border-[#60f0ff]/45"
-                  />
-                )}
-                <div>
-                  <div className="text-sm font-black uppercase text-white">
-                    {selectedSpell.nameVi} ({selectedSpell.nameEn})
-                  </div>
-                  {selectedSpell.cooldownText && (
-                    <div className="font-mono text-[11px] font-bold text-[#60f0ff]">
-                      Hồi chiêu: {selectedSpell.cooldownText}
-                    </div>
-                  )}
-                </div>
-              </div>
-              {selectedSpell.descriptionVi && (
-                <p className="mt-2 text-xs leading-relaxed text-slate-200">
-                  {selectedSpell.descriptionVi}
-                </p>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 2. BẢNG NGỌC 5 Ô TRỤC DỌC 3 TẦNG */}
-      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-        <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
-            HƯỚNG DẪN TƯỚNG / BẢNG NGỌC
-          </div>
-          <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-            Bảng Ngọc {wm.laneTitleVi}
-          </h2>
-          {wm.runeIntroVi && (
-            <p className="mt-2.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
-              <InlineEntityText text={wm.runeIntroVi} entities={runeTipEntities} />
-            </p>
-          )}
-        </div>
-
-        <div className="space-y-6 p-4 sm:p-5">
-          {keystoneRune && (
-            <div className="border-b border-[#263036] pb-5">
-              <div className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff1c5c]">
-                NGỌC SIÊU CẤP (KEYSTONE)
-              </div>
-              {renderRuneRow(keystoneRune, 0, 'border-[#ff1c5c]', 'text-[#ff1c5c]')}
-            </div>
-          )}
-
-          {primaryRunes.length > 0 && (
-            <div className="border-b border-[#263036] pb-5">
-              <div className="mb-3 flex items-center gap-2">
-                <Shield className="h-4 w-4 text-[#6093ff]" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#6093ff]">
-                  NHÁNH CHÍNH{primaryRunes[0]?.treeVi ? ` · ${primaryRunes[0].treeVi}` : ''}
-                </span>
-              </div>
-              <div className="relative space-y-5 pl-2 before:absolute before:bottom-6 before:left-9 before:top-6 before:w-[2px] before:bg-[#6093ff]/30">
-                {primaryRunes.map((rn, idx) =>
-                  renderRuneRow(rn, idx + 1, 'border-[#6093ff]', 'text-[#6093ff]'),
-                )}
-              </div>
-            </div>
-          )}
-
-          {secondaryRune && (
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#ffbc00]" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ffbc00]">
-                  NHÁNH PHỤ{secondaryRune.treeVi ? ` · ${secondaryRune.treeVi}` : ''}
-                </span>
-              </div>
-              {renderRuneRow(secondaryRune, 4, 'border-[#ffbc00]', 'text-[#ffbc00]')}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 3. BẢNG THỨ TỰ NÂNG KỸ NĂNG 5 HÀNG (P/Q/W/E/R) + VIỀN MÀU RIÊNG TỪNG PHÍM */}
-      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-        <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-[#1cfb8c]" />
-            <h2 className="font-mono text-xs font-black uppercase tracking-[0.18em] text-white">
-              Thứ Tự Nâng Kỹ Năng ({wm.laneTitleVi})
-            </h2>
-          </div>
-          <div className="flex items-center gap-1.5 font-mono text-xs font-bold">
-            <span className="text-[#7f8e95]">ƯU TIÊN TỐI ĐA:</span>
-            {wm.skillOrderMax.map((sk, idx) => {
-              const letter = sk === '1' ? 'Q' : sk === '2' ? 'W' : 'E';
-              const toneCls =
-                letter === 'Q'
-                  ? 'border-[#ffbc00]/60 bg-[#ffbc00]/10 text-[#ffbc00]'
-                  : letter === 'W'
-                    ? 'border-[#60f0ff]/60 bg-[#60f0ff]/10 text-[#60f0ff]'
-                    : 'border-[#2bff65]/60 bg-[#2bff65]/10 text-[#2bff65]';
-              return (
-                <React.Fragment key={sk}>
-                  <span className={`rounded border px-1.5 py-0.5 ${toneCls}`}>{letter}</span>
-                  {idx < 2 && <span className="text-[#536168]">→</span>}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="overflow-x-auto p-4 sm:p-5">
-          <table className="w-full min-w-[620px] border-collapse text-center text-[11px]">
-            <thead>
-              <tr className="border-b border-[#263036]">
-                <th className="py-2 pr-3 text-left font-mono text-[10px] uppercase text-[#7f8e95]">
-                  Kỹ năng
-                </th>
-                {LEVELS_1_TO_15.map((lv) => (
-                  <th
-                    key={lv}
-                    className={`w-8 border-x border-[#263036]/40 py-2 font-mono text-[10px] ${
-                      lv === 5 || lv === 9 || lv === 13
-                        ? 'font-black text-[#ff1c5c]'
-                        : 'text-[#7f8e95]'
-                    }`}
-                  >
-                    {lv}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#263036]/60">
-              {/* Hàng Nội tại (P) trên cùng giống WR-Meta */}
-              {passiveAbility && (
-                <tr className="bg-[#0c0f10]/50">
-                  <td className="py-2 pr-3 text-left">
-                    <div className="flex items-center gap-2">
+                {/* Hàng Nội tại (P) */}
+                {passiveAbility && (
+                  <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1.5">
+                    <div
+                      title={`Nội tại (P): ${passiveAbility.nameVi}`}
+                      className="flex items-center"
+                    >
                       {passiveAbility.iconUrl && (
                         <img
                           src={passiveAbility.iconUrl}
                           alt={passiveAbility.nameVi}
-                          className="h-7 w-7 shrink-0 rounded border border-[#1cfb8c]/50 object-cover"
+                          className="h-8 w-8 rounded border border-[#a56cff]/65 object-cover"
                         />
                       )}
-                      <div className="min-w-0">
-                        <div className="truncate font-mono text-[11px] font-bold text-[#1cfb8c]">
-                          Nội tại (P)
-                        </div>
-                        <div className="truncate text-[10px] text-[#7f8e95]">
-                          {passiveAbility.nameVi}
-                        </div>
-                      </div>
                     </div>
-                  </td>
-                  {LEVELS_1_TO_15.map((lv) => (
-                    <td key={`p-${lv}`} className="border-x border-[#263036]/30 p-1">
-                      <span className="font-mono text-[10px] text-[#536168]">
-                        {lv === 1 ? 'P' : '·'}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              )}
+                    {LEVELS_1_TO_15.map((lv) => (
+                      <div
+                        key={`p-${lv}`}
+                        className="flex h-8 items-center justify-center border-l border-[#263036]/30"
+                      >
+                        <span className="font-mono text-[10px] text-[#536168]">
+                          {lv === 1 ? 'P' : ''}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
-              {/* 4 Hàng Q / W / E / R với khung viền màu riêng từng phím */}
-              {(['1', '2', '3', 'R'] as const).map((slot) => {
-                const ab = wm.abilities.find((a) => a.slot === slot);
-                const picks = new Set(wm.levelGrid[slot]);
-                const letter = slot === '1' ? 'Q' : slot === '2' ? 'W' : slot === '3' ? 'E' : 'R';
-                const activeCellCls =
-                  slot === '1'
-                    ? 'border-[#ffbc00] bg-[#ffbc00]/12 text-[#ffbc00]'
-                    : slot === '2'
-                      ? 'border-[#60f0ff] bg-[#60f0ff]/12 text-[#60f0ff]'
-                      : slot === '3'
-                        ? 'border-[#2bff65] bg-[#2bff65]/12 text-[#2bff65]'
-                        : 'border-[#ff1c5c] bg-[#ff1c5c]/15 text-[#ff1c5c]';
-                return (
-                  <tr key={slot}>
-                    <td className="py-2 pr-3 text-left">
-                      <div className="flex items-center gap-2">
+                {/* 4 Hàng Q / W / E / R trải đều kín 100% chiều rộng */}
+                {(['1', '2', '3', 'R'] as const).map((slot) => {
+                  const ab = wm.abilities.find((a) => a.slot === slot);
+                  const picks = new Set(wm.levelGrid[slot]);
+                  const letter = slot === '1' ? 'Q' : slot === '2' ? 'W' : slot === '3' ? 'E' : 'R';
+                  const iconBorderCls =
+                    slot === '1'
+                      ? 'border-[#ffbc00]/75'
+                      : slot === '2'
+                        ? 'border-[#60f0ff]/75'
+                        : slot === '3'
+                          ? 'border-[#2bff65]/75'
+                          : 'border-[#ff1c5c]/80';
+                  const activeCellCls =
+                    slot === '1'
+                      ? 'border-[#ffbc00] bg-[#ffbc00]/12 text-[#ffbc00]'
+                      : slot === '2'
+                        ? 'border-[#60f0ff] bg-[#60f0ff]/12 text-[#60f0ff]'
+                        : slot === '3'
+                          ? 'border-[#2bff65] bg-[#2bff65]/12 text-[#2bff65]'
+                          : 'border-[#ff1c5c] bg-[#ff1c5c]/15 text-[#ff1c5c]';
+                  return (
+                    <div
+                      key={slot}
+                      className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1.5 last:border-b-0"
+                    >
+                      <div
+                        title={`${letter}: ${ab?.nameVi ?? ''}`}
+                        className="flex items-center"
+                      >
                         {ab?.iconUrl && (
                           <img
                             src={ab.iconUrl}
                             alt={ab.nameVi}
-                            className="h-7 w-7 shrink-0 rounded border border-[#43515a] object-cover"
+                            className={`h-8 w-8 rounded border object-cover ${iconBorderCls}`}
                           />
                         )}
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-bold text-white">
-                            {slot === 'R' ? 'Chiêu cuối (R)' : `Chiêu ${slot} (${letter})`}
-                          </div>
-                          <div className="truncate text-[10px] text-[#7f8e95]">{ab?.nameVi}</div>
-                        </div>
                       </div>
-                    </td>
-                    {LEVELS_1_TO_15.map((lv) => {
-                      const active = picks.has(lv);
-                      return (
-                        <td key={lv} className="border-x border-[#263036]/35 p-1">
-                          {active ? (
-                            <div
-                              className={`mx-auto flex h-6 w-6 items-center justify-center rounded border font-mono text-[10px] font-black ${activeCellCls}`}
-                            >
-                              {letter}
-                            </div>
-                          ) : (
-                            <span className="font-mono text-[10px] text-[#263036]">·</span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      {LEVELS_1_TO_15.map((lv) => {
+                        const active = picks.has(lv);
+                        return (
+                          <div
+                            key={lv}
+                            className="flex h-8 items-center justify-center border-l border-[#263036]/30"
+                          >
+                            {active ? (
+                              <div
+                                className={`flex h-6 w-6 items-center justify-center rounded border font-mono text-[10px] font-black ${activeCellCls}`}
+                              >
+                                {letter}
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
-      {/* 4. BỘ TRANG BỊ CỘNG ĐỒNG */}
+      {/* ================================================================= */}
+      {/* 4. BỘ TRANG BỊ CỘNG ĐỒNG — 4 CỘT NGANG ĐỦ ICON LỚN (ẢNH 8)        */}
+      {/* ================================================================= */}
       {wm.communityBuilds.length > 0 && (
-        <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-          <div className="wrm2-grid-header flex items-center gap-2 border-b border-[#263036] px-4 py-3 sm:px-5">
-            <Users className="h-4 w-4 text-[#1cfb8c]" />
-            <h2 className="font-mono text-xs font-black uppercase tracking-[0.18em] text-[#1cfb8c]">
-              Bộ Trang Bị Cộng Đồng ({wm.laneTitleVi})
-            </h2>
+        <section
+          id="wrm2-community-builds"
+          className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]"
+        >
+          <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
+            <div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+                HƯỚNG DẪN TƯỚNG / BỘ TRANG BỊ CỘNG ĐỒNG
+              </div>
+              <h2 className="mt-0.5 flex items-center gap-2 text-lg font-black uppercase tracking-wide text-white">
+                <LaneIconSvg lane={laneIdForIcon} className="h-5 w-5 text-[#1cfb8c]" />
+                <span className="text-[#1cfb8c]">{wm.laneTitleVi}</span>
+                <span className="text-[#1cfb8c]">{champion.nameVi}</span>
+                <span>— Bộ Trang Bị Cộng Đồng</span>
+              </h2>
+              <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+                {wm.communityBuilds.length} BỘ TRANG BỊ CỘNG ĐỒNG ĐƯỢC CHỌN LỌC
+              </p>
+            </div>
+            <Users className="h-5 w-5 text-[#1cfb8c]" />
           </div>
-          <div className="grid gap-3 p-4 sm:p-5 md:grid-cols-2">
+
+          <div className="space-y-3 p-4 sm:p-5">
             {wm.communityBuilds.map((cb, idx) => (
               <div
                 key={idx}
-                className="space-y-3 rounded border border-[#263036] bg-[#0c0f10] p-3.5"
+                className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase text-white">{cb.titleVi}</span>
-                  <div className="flex items-center gap-1.5">
-                    {cb.summonerSpells.map((sp, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0e1214] px-1.5 py-0.5 text-[10px] font-bold text-[#c9c9c9]"
-                      >
-                        {sp.iconUrl && (
-                          <img src={sp.iconUrl} alt={sp.nameVi} className="h-4 w-4 rounded" />
-                        )}
-                        <span>{sp.nameVi}</span>
+                {/* Tiêu đề bộ trang bị */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <LaneIconSvg lane={laneIdForIcon} className="h-4 w-4 text-[#1cfb8c]" />
+                    <span className="text-sm font-black uppercase tracking-wide text-white">
+                      {cb.titleVi}
+                    </span>
+                    {wm.wrmetaPatchLabel && (
+                      <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#1cfb8c]">
+                        BẢN {wm.wrmetaPatchLabel}
                       </span>
-                    ))}
+                    )}
+                  </div>
+                  <span className="font-mono text-[10px] uppercase text-[#7f8e95]">
+                    Bấm trang bị để xem chỉ số
+                  </span>
+                </div>
+
+                {/* 4 NHÓM NGANG CHUẨN ẢNH 8: TRANG BỊ ĐẦY ĐỦ | BẢNG NGỌC | PHÉP BỔ TRỢ | ƯU TIÊN KỸ NĂNG */}
+                <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,2.3fr)_minmax(0,1.7fr)_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-center">
+                  {/* 1. TRANG BỊ ĐẦY ĐỦ */}
+                  <div>
+                    <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+                      TRANG BỊ ĐẦY ĐỦ
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {cb.fullBuild.map((it, iIdx) => (
+                        <ItemTileSquare
+                          key={`${idx}-${it.nameEn}-${iIdx}`}
+                          item={it}
+                          onSelect={() => handleSelectItem(it)}
+                          itemMap={itemMap}
+                          compact
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 2. BẢNG NGỌC (5 VÒNG TRÒN ICON NGỌC THẬT) */}
+                  <div>
+                    <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+                      BẢNG NGỌC
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {cb.runes.map((rn, rIdx) => {
+                        const dictRn = rn.runeId ? runeMap.get(rn.runeId) : undefined;
+                        const rIcon = rn.iconUrl || dictRn?.iconUrl || '';
+                        const ringCls =
+                          rn.slotKind === 'keystone'
+                            ? 'border-[#ff1c5c]'
+                            : rn.slotKind === 'secondary'
+                              ? 'border-[#2bff65]'
+                              : 'border-[#ff1c5c]/75';
+                        return (
+                          <div
+                            key={`${idx}-r-${rIdx}`}
+                            title={`${rn.nameVi}${rn.shortDescVi ? `: ${rn.shortDescVi}` : ''}`}
+                            className={`flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0e1214] p-1 transition hover:scale-105 ${ringCls}`}
+                          >
+                            {rIcon ? (
+                              <img
+                                src={rIcon}
+                                alt={rn.nameVi}
+                                className="h-full w-full rounded-full object-contain"
+                              />
+                            ) : (
+                              <span className="font-mono text-[9px] font-bold text-white">
+                                {rn.nameVi.slice(0, 2)}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 3. PHÉP BỔ TRỢ (2 Ô ẢNH VUÔNG LỚN) */}
+                  <div>
+                    <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+                      PHÉP BỔ TRỢ
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {cb.summonerSpells.map((sp, sIdx) => {
+                        const dictSp = sp.spellId ? spellMap.get(sp.spellId) : undefined;
+                        const sIcon = sp.iconUrl || dictSp?.iconUrl || '';
+                        return (
+                          <button
+                            key={`${idx}-sp-${sIdx}`}
+                            type="button"
+                            onClick={() => handleSelectSpell(sp)}
+                            title={sp.nameVi}
+                            className="wrm2-bevel h-11 w-11 overflow-hidden border border-[#ffbc00]/60 bg-[#0e1214] transition hover:border-[#1cfb8c]"
+                          >
+                            {sIcon && (
+                              <img
+                                src={sIcon}
+                                alt={sp.nameVi}
+                                className="h-full w-full object-cover"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 4. ƯU TIÊN KỸ NĂNG (3 Ô ẢNH KỸ NĂNG + MŨI TÊN XANH NEON) */}
+                  <div>
+                    <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+                      ƯU TIÊN KỸ NĂNG
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {wm.skillOrderMax.map((slotKey, sIdx) => {
+                        const ab = wm.abilities.find((a) => a.slot === slotKey);
+                        const letter = slotKey === '1' ? 'Q' : slotKey === '2' ? 'W' : 'E';
+                        const borderCls =
+                          letter === 'Q'
+                            ? 'border-[#ffbc00]/75'
+                            : letter === 'W'
+                              ? 'border-[#60f0ff]/75'
+                              : 'border-[#2bff65]/75';
+                        return (
+                          <React.Fragment key={`${idx}-sk-${slotKey}`}>
+                            <div
+                              title={`${letter}: ${ab?.nameVi ?? ''}`}
+                              className={`relative h-11 w-11 overflow-hidden rounded border bg-[#0e1214] ${borderCls}`}
+                            >
+                              {ab?.iconUrl && (
+                                <img
+                                  src={ab.iconUrl}
+                                  alt={ab.nameVi}
+                                  className="h-full w-full object-cover"
+                                />
+                              )}
+                              <span className="absolute right-0 top-0 rounded-bl bg-black/90 px-1 font-mono text-[9px] font-black text-white">
+                                {letter}
+                              </span>
+                            </div>
+                            {sIdx < wm.skillOrderMax.length - 1 && (
+                              <span className="font-mono text-xs font-black text-[#1cfb8c]">→</span>
+                            )}
+                          </React.Fragment>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {cb.fullBuild.map((it, iIdx) => (
-                    <ItemTileSquare
-                      key={`${idx}-${it.nameEn}-${iIdx}`}
-                      item={it}
-                      onSelect={() => handleSelectItem(it)}
-                      itemMap={itemMap}
-                      compact
-                    />
-                  ))}
-                </div>
-                {cb.runes.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#263036] pt-2">
-                    {cb.runes.map((rn, rIdx) => (
-                      <span
-                        key={`${idx}-r-${rIdx}`}
-                        className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0e1214] px-2 py-0.5 text-[10px] font-semibold text-[#c9c9c9]"
-                      >
-                        {rn.iconUrl && (
-                          <img
-                            src={rn.iconUrl}
-                            alt={rn.nameVi}
-                            className="h-3.5 w-3.5 rounded-full object-contain"
-                          />
-                        )}
-                        <span>{rn.nameVi}</span>
-                      </span>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
           </div>

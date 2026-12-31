@@ -61,6 +61,18 @@
   clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
 }
 
+/* Góc vát chéo Cyber-Bevel trên khung icon trang bị / phép chuẩn wr-meta.com */
+.wrm2-bevel {
+  clip-path: polygon(
+    7px 0%,
+    100% 0%,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0% 100%,
+    0% 7px
+  );
+}
+
 /* Đường line tiến trình neon xanh chạy ngang đáy thanh Tab */
 .wrm2-tab-rail {
   position: relative;

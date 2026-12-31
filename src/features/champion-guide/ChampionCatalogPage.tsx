@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 import type { ChampionRole, DifficultyLevel, LaneId } from '../../core/types/index.ts';
 import { searchChampions } from '../../core/search/index.ts';
@@ -12,10 +12,20 @@ import {
 
 export const ChampionCatalogPage: React.FC = () => {
   const { dictionary } = useAppData();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
-  const [lane, setLane] = useState<LaneId | 'all'>('all');
-  const [role, setRole] = useState<ChampionRole | 'all'>('all');
+  const urlLane = searchParams.get('lane') as LaneId | null;
+  const [lane, setLane] = useState<LaneId | 'all'>(urlLane ?? 'all');
+  const urlRole = searchParams.get('role') as ChampionRole | null;
+  const [role, setRole] = useState<ChampionRole | 'all'>(urlRole ?? 'all');
   const [difficulty, setDifficulty] = useState<DifficultyLevel | 'all'>('all');
+
+  useEffect(() => {
+    const r = searchParams.get('role') as ChampionRole | null;
+    const l = searchParams.get('lane') as LaneId | null;
+    setRole(r ?? 'all');
+    if (l) setLane(l);
+  }, [searchParams]);
 
   const filtered = useMemo(() => {
     if (!dictionary) return [];
@@ -70,7 +80,12 @@ export const ChampionCatalogPage: React.FC = () => {
             </div>
             <select
               value={role}
-              onChange={(e) => setRole(e.target.value as ChampionRole | 'all')}
+              onChange={(e) => {
+                const next = e.target.value as ChampionRole | 'all';
+                setRole(next);
+                if (next === 'all') setSearchParams({});
+                else setSearchParams({ role: next });
+              }}
               className="rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#1cfb8c]"
             >
               <option value="all">Tất cả vai trò</option>

@@ -3,20 +3,26 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   BookMarked,
   BookOpen,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Dices,
   Flame,
   Menu,
   MessageSquarePlus,
+  PanelLeftClose,
+  PanelLeftOpen,
   RefreshCw,
   Search,
   Swords,
   X,
 } from 'lucide-react';
+import type { ChampionRole } from '../core/types/index.ts';
 import { useAppData } from './DataContext.tsx';
 import { searchChampions, searchItems } from '../core/search/index.ts';
 import { ChampionAvatar } from './ChampionAvatar.tsx';
 import { LANE_MAP_VI } from './constants-vi.ts';
+import { RoleIconSvg } from './WrMetaIcons.tsx';
 import { PostMatchFeedbackBox } from '../features/match-assistant/PostMatchFeedbackBox.tsx';
 
 interface SidebarNavItem {
@@ -28,10 +34,13 @@ interface SidebarNavItem {
   end: boolean;
 }
 
-const DISCOVER_ITEMS: SidebarNavItem[] = [
-  { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', badge: 'LIVE', icon: Swords, end: true },
-  { to: '/tuong', label: 'Hướng Dẫn Tướng', shortLabel: 'Tướng', icon: BookOpen, end: false },
-  { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
+const CHAMPION_ROLE_SUBITEMS: Array<{ role: ChampionRole; label: string }> = [
+  { role: 'assassin', label: 'Sát Thủ' },
+  { role: 'fighter', label: 'Đấu Sĩ' },
+  { role: 'mage', label: 'Pháp Sư' },
+  { role: 'marksman', label: 'Xạ Thủ' },
+  { role: 'support', label: 'Hỗ Trợ' },
+  { role: 'tank', label: 'Đỡ Đòn' },
 ];
 
 const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
@@ -41,10 +50,10 @@ const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
 ];
 
 const MOBILE_NAV_ITEMS: SidebarNavItem[] = [
-  DISCOVER_ITEMS[0],
+  { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', icon: Swords, end: true },
   RANKED_TOOL_ITEMS[0],
-  DISCOVER_ITEMS[1],
-  DISCOVER_ITEMS[2],
+  { to: '/tuong', label: 'Hướng Dẫn Tướng', shortLabel: 'Tướng', icon: BookOpen, end: false },
+  { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
   RANKED_TOOL_ITEMS[1],
 ];
 
@@ -61,6 +70,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [championsOpen, setChampionsOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1280 : false,
+  );
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -75,6 +88,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const hasErrorSource = syncStatus
     ? Object.values(syncStatus.sources).some((s) => s.status === 'error')
     : false;
+
+  const activeRoleQuery = useMemo(() => {
+    const sp = new URLSearchParams(location.search);
+    return sp.get('role');
+  }, [location.search]);
 
   const breadcrumbs = useMemo(() => {
     const p = location.pathname;
@@ -107,43 +125,117 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     return [{ label: 'TỔNG QUAN' }];
   }, [location.pathname, championMap]);
 
-  const renderSidebarLinks = (items: SidebarNavItem[], closeDrawer?: boolean) =>
-    items.map(({ to, label, badge, icon: Icon, end }) => (
+  const isChampionsRoute = location.pathname.startsWith('/tuong');
+
+  const renderLinkItem = (item: SidebarNavItem, mini: boolean, closeDrawer?: boolean) => {
+    const Icon = item.icon;
+    return (
       <NavLink
-        key={to}
-        to={to}
-        end={end}
+        key={item.to}
+        to={item.to}
+        end={item.end}
+        title={item.label}
         onClick={() => {
           if (closeDrawer) setMobileMenuOpen(false);
         }}
         className={({ isActive }) =>
-          `group relative flex items-center justify-between gap-2 rounded px-3 py-2 font-mono text-xs font-bold tracking-wide transition ${
+          `group relative flex items-center ${
+            mini ? 'justify-center px-0 py-2.5' : 'justify-between gap-2 px-3 py-2'
+          } rounded font-mono text-xs font-bold tracking-wide transition ${
             isActive
-              ? 'border border-[#1cfb8c]/45 bg-[#1cfb8c]/12 text-[#1cfb8c] shadow-[inset_3px_0_0_#1cfb8c]'
+              ? 'border border-[#1cfb8c]/45 bg-[#1cfb8c]/12 text-white shadow-[inset_3px_0_0_#1cfb8c]'
               : 'border border-transparent text-[#c9c9c9] hover:border-[#263036] hover:bg-[#12181b] hover:text-white'
           }`
         }
       >
-        <span className="flex min-w-0 items-center gap-2.5">
-          <Icon className="h-4 w-4 shrink-0" />
-          <span className="truncate">{label}</span>
+        <span className={`flex min-w-0 items-center ${mini ? '' : 'gap-2.5'}`}>
+          <Icon className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+          {!mini && <span className="truncate">{item.label}</span>}
         </span>
-        {badge && (
+        {!mini && item.badge && (
           <span className="shrink-0 rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-1.5 py-0.5 text-[9px] font-black uppercase text-[#1cfb8c]">
-            {badge}
+            {item.badge}
           </span>
         )}
       </NavLink>
-    ));
+    );
+  };
+
+  const renderChampionsAccordion = (mini: boolean, closeDrawer?: boolean) => (
+    <div className="space-y-0.5">
+      <div
+        className={`flex items-center rounded border transition ${
+          isChampionsRoute
+            ? 'border-[#1cfb8c]/45 bg-[#1cfb8c]/12 text-white shadow-[inset_3px_0_0_#1cfb8c]'
+            : 'border-transparent text-[#c9c9c9] hover:border-[#263036] hover:bg-[#12181b] hover:text-white'
+        }`}
+      >
+        <NavLink
+          to="/tuong"
+          title="Hướng Dẫn Tướng"
+          onClick={() => {
+            if (closeDrawer) setMobileMenuOpen(false);
+          }}
+          className={`flex min-w-0 flex-1 items-center font-mono text-xs font-bold tracking-wide ${
+            mini ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2'
+          }`}
+        >
+          <BookOpen className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+          {!mini && <span className="truncate">Hướng Dẫn Tướng</span>}
+        </NavLink>
+        {!mini && (
+          <button
+            type="button"
+            onClick={() => setChampionsOpen((v) => !v)}
+            aria-label={championsOpen ? 'Thu gọn 6 vai trò tướng' : 'Mở rộng 6 vai trò tướng'}
+            className="px-2.5 py-2 text-[#1cfb8c] hover:text-white"
+          >
+            {championsOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
+      </div>
+
+      {!mini && championsOpen && (
+        <div className="space-y-0.5 border-l border-[#263036] py-1 pl-3 ml-3">
+          {CHAMPION_ROLE_SUBITEMS.map(({ role, label }) => {
+            const active = location.pathname === '/tuong' && activeRoleQuery === role;
+            return (
+              <Link
+                key={role}
+                to={`/tuong?role=${role}`}
+                onClick={() => {
+                  if (closeDrawer) setMobileMenuOpen(false);
+                }}
+                className={`flex items-center gap-2.5 rounded px-2.5 py-1.5 font-mono text-xs font-bold transition ${
+                  active
+                    ? 'bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                    : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+                }`}
+              >
+                <RoleIconSvg role={role} className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-[#0c0f10] pb-20 text-[#c9c9c9] lg:pb-8">
+    <div className="min-h-screen bg-[#0c0f10] pb-20 text-[#c9c9c9] md:pb-8">
       {/* =================================================================== */}
-      {/* SIDEBAR DỌC CỐ ĐỊNH BÊN TRÁI CHUẨN WR-META.COM + ĐƯỜNG RAY NEON     */}
+      {/* SIDEBAR DỌC CỐ ĐỊNH TỪ md: (768px+) — THU GỌN 60px ↔ MỞ RỘNG 232px */}
       {/* =================================================================== */}
       <aside
         aria-label="Điều hướng chính HALODAE WR"
-        className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col bg-[#0a0e13] lg:flex"
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0a0e13] transition-[width] duration-200 md:flex ${
+          sidebarCollapsed ? 'w-[60px]' : 'w-[232px]'
+        }`}
       >
         {/* Đường ray neon xanh phát sáng chạy dọc rìa phải Sidebar */}
         <div
@@ -151,81 +243,142 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           className="wrm2-sidebar-rail pointer-events-none absolute inset-y-0 right-0 w-[2px]"
         />
 
-        {/* Logo thương hiệu */}
-        <div className="flex h-14 items-center justify-between border-b border-[#263036] bg-[#0c0f10] px-4">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img
-              src="./icon.svg"
-              alt="HALODAE WR"
-              className="h-8 w-8 rounded border border-[#1cfb8c]/55 bg-[#0c0f10]"
-            />
-            <div className="leading-tight">
-              <div className="flex items-center gap-1">
-                <span className="font-mono text-sm font-black tracking-wider text-white">
+        {/* Đầu Sidebar: Logo + Nút Thu gọn / Mở rộng [|<] giống wr-meta.com */}
+        <div
+          className={`flex h-14 items-center border-b border-[#263036] bg-[#0c0f10] ${
+            sidebarCollapsed ? 'justify-center px-1.5' : 'justify-between px-3.5'
+          }`}
+        >
+          {!sidebarCollapsed ? (
+            <Link to="/" className="flex min-w-0 items-center gap-2">
+              <img
+                src="./icon.svg"
+                alt="HALODAE WR"
+                className="h-7 w-7 shrink-0 rounded border border-[#1cfb8c]/55 bg-[#0c0f10]"
+              />
+              <div className="min-w-0 leading-tight">
+                <div className="truncate font-mono text-sm font-black tracking-wider text-white">
                   HALODAE<span className="text-[#1cfb8c]">WR</span>
-                </span>
+                </div>
+                <p className="truncate font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#7f8e95]">
+                  TỐC CHIẾN HUD
+                </p>
               </div>
-              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#7f8e95]">
-                TỐC CHIẾN HUD
-              </p>
-            </div>
-          </Link>
-          <span className="rounded border border-[#34f5a1]/45 bg-[#34f5a1]/10 px-1.5 py-0.5 font-mono text-[9px] font-black text-[#34f5a1]">
-            VN
-          </span>
+            </Link>
+          ) : (
+            <Link to="/" title="HALODAE WR" className="shrink-0">
+              <img
+                src="./icon.svg"
+                alt="HALODAE WR"
+                className="h-7 w-7 rounded border border-[#1cfb8c]/55 bg-[#0c0f10]"
+              />
+            </Link>
+          )}
+
+          {!sidebarCollapsed && (
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(true)}
+              title="Thu gọn thanh bên"
+              aria-label="Thu gọn thanh bên"
+              className="rounded border border-[#263036] bg-[#0e1214] p-1 text-[#7f8e95] hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
+            >
+              <PanelLeftClose className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
+        {/* Nút mở rộng nhanh khi ở chế độ Mini Sidebar */}
+        {sidebarCollapsed && (
+          <div className="flex justify-center border-b border-[#263036]/70 py-1.5">
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              title="Mở rộng thanh bên"
+              aria-label="Mở rộng thanh bên"
+              className="rounded border border-[#263036] bg-[#0e1214] p-1 text-[#1cfb8c] hover:border-[#1cfb8c]"
+            >
+              <PanelLeftOpen className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Các nhóm mục điều hướng */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        <div
+          className={`flex-1 space-y-5 overflow-y-auto py-4 ${
+            sidebarCollapsed ? 'px-1.5' : 'px-3'
+          }`}
+        >
           <div className="space-y-1">
-            <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
-              KHÁM PHÁ
-            </div>
-            <nav className="space-y-1">{renderSidebarLinks(DISCOVER_ITEMS)}</nav>
+            {!sidebarCollapsed && (
+              <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                KHÁM PHÁ
+              </div>
+            )}
+            <nav className="space-y-1">
+              {renderLinkItem(
+                { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', badge: 'LIVE', icon: Swords, end: true },
+                sidebarCollapsed,
+              )}
+              {renderChampionsAccordion(sidebarCollapsed)}
+              {renderLinkItem(
+                { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
+                sidebarCollapsed,
+              )}
+            </nav>
           </div>
 
           <div className="space-y-1">
-            <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
-              XẾP HẠNG &amp; CÔNG CỤ
-            </div>
-            <nav className="space-y-1">{renderSidebarLinks(RANKED_TOOL_ITEMS)}</nav>
+            {!sidebarCollapsed && (
+              <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                XẾP HẠNG &amp; CÔNG CỤ
+              </div>
+            )}
+            <nav className="space-y-1">
+              {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, sidebarCollapsed))}
+            </nav>
           </div>
         </div>
 
         {/* Đáy Sidebar: Góp ý & trạng thái kho dữ liệu */}
-        <div className="space-y-2 border-t border-[#263036] bg-[#0c0f10] p-3">
+        <div className={`space-y-2 border-t border-[#263036] bg-[#0c0f10] ${sidebarCollapsed ? 'p-1.5' : 'p-3'}`}>
           <button
             type="button"
             onClick={() => openFeedbackModal()}
-            className="flex w-full items-center justify-center gap-2 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1cfb8c] transition hover:bg-[#1cfb8c]/20"
+            title="Góp ý sau trận"
+            className={`flex w-full items-center justify-center rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1cfb8c] transition hover:bg-[#1cfb8c]/20 ${
+              sidebarCollapsed ? 'p-2' : 'gap-2 px-3 py-2'
+            }`}
           >
-            <MessageSquarePlus className="h-3.5 w-3.5" />
-            <span>Góp ý sau trận</span>
+            <MessageSquarePlus className="h-3.5 w-3.5 shrink-0" />
+            {!sidebarCollapsed && <span>Góp ý sau trận</span>}
           </button>
 
-          <div className="flex items-center justify-between rounded border border-[#263036] bg-[#0e1214] px-2.5 py-1.5 font-mono text-[10px]">
-            <span className="text-[#7f8e95]">KHO DỮ LIỆU</span>
-            <span
-              className={`flex items-center gap-1.5 font-bold ${
-                hasErrorSource ? 'text-[#ffbc00]' : 'text-[#1cfb8c]'
-              }`}
-            >
+          {!sidebarCollapsed && (
+            <div className="flex items-center justify-between rounded border border-[#263036] bg-[#0e1214] px-2.5 py-1.5 font-mono text-[10px]">
+              <span className="text-[#7f8e95]">KHO DỮ LIỆU</span>
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  hasErrorSource ? 'bg-[#ffbc00]' : 'bg-[#1cfb8c]'
+                className={`flex items-center gap-1.5 font-bold ${
+                  hasErrorSource ? 'text-[#ffbc00]' : 'text-[#34f5a1]'
                 }`}
-              />
-              {hasErrorSource ? 'CẦN KIỂM TRA' : 'SẴN SÀNG'}
-            </span>
-          </div>
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    hasErrorSource ? 'bg-[#ffbc00]' : 'bg-[#1cfb8c]'
+                  }`}
+                />
+                {hasErrorSource ? 'CẦN KIỂM TRA' : 'SẴN SÀNG'}
+              </span>
+            </div>
+          )}
         </div>
       </aside>
 
       {/* =================================================================== */}
-      {/* DRAWER TRƯỢT CHO ĐIỆN THOẠI / TABLET (< lg)                         */}
+      {/* DRAWER TRƯỢT CHO ĐIỆN THOẠI (< md)                                  */}
       {/* =================================================================== */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex md:hidden">
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
@@ -249,13 +402,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
                   KHÁM PHÁ
                 </div>
-                {renderSidebarLinks(DISCOVER_ITEMS, true)}
+                {renderLinkItem(
+                  { to: '/', label: 'Vào Trận', shortLabel: 'Vào Trận', badge: 'LIVE', icon: Swords, end: true },
+                  false,
+                  true,
+                )}
+                {renderChampionsAccordion(false, true)}
+                {renderLinkItem(
+                  { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
+                  false,
+                  true,
+                )}
               </div>
               <div className="space-y-1">
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
                   XẾP HẠNG &amp; CÔNG CỤ
                 </div>
-                {renderSidebarLinks(RANKED_TOOL_ITEMS, true)}
+                {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, false, true))}
               </div>
             </div>
           </div>
@@ -265,21 +428,25 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* =================================================================== */}
       {/* KHUNG PHẢI: TOP UTILITY BAR MẢNH + NỘI DUNG CHÍNH                   */}
       {/* =================================================================== */}
-      <div className="lg:pl-[232px]">
+      <div
+        className={`transition-[padding] duration-200 ${
+          sidebarCollapsed ? 'md:pl-[60px]' : 'md:pl-[232px]'
+        }`}
+      >
         <header className="sticky top-0 z-30 border-b border-[#263036] bg-[#0c0f10]/95 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-3 px-3 sm:px-6">
-            {/* Nút mở drawer trên mobile */}
+          <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:px-5">
+            {/* Nút mở drawer trên điện thoại (< md) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Mở menu điều hướng"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-[#1cfb8c] lg:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-[#1cfb8c] md:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            {/* Logo rút gọn trên mobile */}
-            <Link to="/" className="flex shrink-0 items-center gap-2 lg:hidden">
+            {/* Logo rút gọn trên điện thoại (< md) */}
+            <Link to="/" className="flex shrink-0 items-center gap-2 md:hidden">
               <img
                 src="./icon.svg"
                 alt="HALODAE WR"
@@ -290,8 +457,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </span>
             </Link>
 
-            {/* Breadcrumb đường dẫn chuẩn WR-Meta (desktop) */}
-            <div className="hidden min-w-0 items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#7f8e95] lg:flex">
+            {/* Breadcrumb đường dẫn chuẩn WR-Meta (từ md: trở lên) */}
+            <div className="hidden min-w-0 items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#7f8e95] md:flex">
               <Link to="/" className="text-[#536168] hover:text-[#1cfb8c]">
                 HALODAE-WR
               </Link>
@@ -448,7 +615,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </header>
 
         {/* Nội dung trang chính */}
-        <main className="mx-auto max-w-[1360px] px-3 py-4 sm:px-6 sm:py-6">{children}</main>
+        <main className="mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-5">{children}</main>
       </div>
 
       {/* Modal Góp Ý Sau Trận toàn cục */}
@@ -459,8 +626,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         presetId={feedbackModalContext.presetId}
       />
 
-      {/* Thanh điều hướng đáy cố định cho Điện thoại (< lg) */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#263036] bg-[#0a0e13]/95 backdrop-blur-md lg:hidden">
+      {/* Thanh điều hướng đáy chỉ hiện trên điện thoại (< md) */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#263036] bg-[#0a0e13]/95 backdrop-blur-md md:hidden">
         <div className="grid grid-cols-5 gap-1 px-1 py-1.5">
           {MOBILE_NAV_ITEMS.map(({ to, shortLabel, icon: Icon, end }) => (
             <NavLink
