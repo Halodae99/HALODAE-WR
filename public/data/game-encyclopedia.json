@@ -1,7 +1,7 @@
 {
   "version": 1,
   "patch": "7.0c",
-  "updatedAt": "2026-12-30T10:39:32.504Z",
+  "updatedAt": "2026-12-31T00:19:43.634Z",
   "items": [
     {
       "itemId": "drill-lance-aram",
@@ -814,7 +814,8 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+105 SMPT, +40 Kháng phép",
+      "statsSummaryVi": "+105 SMPT, +40 Kháng phép, Khiên Phép chặn 1 kỹ năng địch & hồi máu khi vỡ khiên",
+      "counterTipVi": "Lớp Khiên Phép Vô Hình cực mạnh giúp Pháp sư chống bắt lẻ, chặn kỹ năng mở giao tranh & sốc phép.",
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_burst"
@@ -930,6 +931,33 @@
         "Kiếm Phép Chân Băng: Sau khi sử dụng một kỹ năng, Đòn Đánh Thường tiếp theo (khi đánh trúng) gây thêm sát thương vật lý bằng 125% Sức Mạnh Công Kích cơ bản lên kẻ địch gần mục tiêu, đồng thời tạo ra một vùng quanh mục tiêu trong 2 giây, làm chậm Tốc Độ Di Chuyển của kẻ địch đi 30% (2 giây hồi chiêu, vùng hiệu ứng nhỏ hơn nếu là tướng đánh xa)."
       ],
       "combineCost": 200
+    },
+    {
+      "itemId": "sundered-sky",
+      "nameVi": "Giáo Thiên Ly",
+      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ft.png",
+      "cost": 3000,
+      "tier": "completed",
+      "group": "physical",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
+      "statsSummaryVi": "+300 Máu, +40 SMCK, +15 Điểm hồi kỹ năng, Đòn đánh đầu lên mỗi địch tự chí mạng & hồi máu",
+      "counterTipVi": "Cực khỏe cho Đấu sĩ giao tranh dài nhờ đòn đánh đầu tự chí mạng kèm hồi phục theo máu đã mất.",
+      "enemyThreatSignals": [
+        "heavy_heal",
+        "heavy_hp"
+      ],
+      "buildFromIds": [
+        "caulfield-s-warhammer",
+        "jaurims-fist"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Đòn Thánh Khiên: Đòn Đánh đầu tiên lên tướng địch sẽ Chí Mạng và hồi lại Máu."
+      ],
+      "combineCost": 600
     },
     {
       "itemId": "experimental-hexplate-aram",
@@ -1637,31 +1665,6 @@
       "combineCost": 350
     },
     {
-      "itemId": "sundered-sky",
-      "nameVi": "Giáo Thiên Ly",
-      "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ft.png",
-      "cost": 2900,
-      "tier": "completed",
-      "group": "physical",
-      "gameModes": [
-        "ranked",
-        "aram"
-      ],
-      "statsSummaryVi": "+40 SMCK, +350 Máu",
-      "enemyThreatSignals": [
-        "heavy_hp"
-      ],
-      "buildFromIds": [
-        "caulfield-s-warhammer",
-        "jaurims-fist"
-      ],
-      "buildsIntoIds": [],
-      "passivesVi": [
-        "Nội tại — Đòn Thánh Khiên: Đòn Đánh đầu tiên lên tướng địch sẽ Chí Mạng và hồi lại Máu."
-      ],
-      "combineCost": 500
-    },
-    {
       "itemId": "sunfire-aegis",
       "nameVi": "Khiên Thái Dương",
       "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rydp.png",
@@ -1957,7 +1960,8 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+400 Máu, +40 Kháng phép",
+      "statsSummaryVi": "+400 Máu, +40 Kháng phép, Thiêu đốt phép diện rộng xung quanh bản thân",
+      "counterTipVi": "Vừa chống phép vừa đẩy lính và gây sát thương đốt phép diện rộng ổn định trong giao tranh.",
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
@@ -2170,7 +2174,8 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+350 Máu, +80 Kháng phép",
+      "statsSummaryVi": "+350 Máu, +80 Kháng phép, Tạo lớp Khiên Phép dày hấp thụ sát thương phép",
+      "counterTipVi": "Lớp Khiên Phép & +80 Kháng phép khắc chế triệt để đội hình 2–3 Pháp sư sốc sát thương phép.",
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
@@ -2196,7 +2201,8 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+250 Máu, +50 Giáp, +30 Kháng phép",
+      "statsSummaryVi": "+250 Máu, +50 Giáp, +30 Kháng phép, Đốt sát thương phép theo % máu tối đa địch",
+      "counterTipVi": "Bổ sung đồng đều cả Giáp lẫn Kháng phép kèm sát thương đốt % máu cực mạnh vào tuyến đầu địch.",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp",

@@ -1,6 +1,6 @@
 {
   "patch": "7.0c",
-  "updatedAt": "2026-12-30T14:14:13.445Z",
+  "updatedAt": "2026-12-31T00:21:25.483Z",
   "guides": {
     "aatrox": {
       "championId": "aatrox",
@@ -158,8 +158,7 @@
           "stepsVi": [
             "Chiêu 3 (E)",
             "Chiêu 1 (Q)",
-            "Chiêu 2 (W)",
-            "Chiêu cuối (R)"
+            "Chiêu 2 (W)"
           ],
           "noteVi": "Charm (E) vào Orb of Deception (Q), Fox-Fire (W), rồi đánh thường - khóa mục tiêu tại chỗ trước để phần còn lại của combo trúng đích không cản trở, và để đòn Q lúc quay về tiếp tục gây sát thương khi họ cố chạy."
         },
@@ -174,9 +173,8 @@
         {
           "titleVi": "Combo thực chiến #3 của Ahri",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)",
-            "Chiêu 1 (Q)"
+            "Nhịp mở combo #3",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Tung Orb of Deception (Q) đi, chờ đòn quay về, rồi mới Charm - ném Q trước để dụ đối thủ né hoặc bước lên, nên bạn chỉ dùng E khi đã chắc chắn nó sẽ trúng."
         }
@@ -275,7 +273,6 @@
           "titleVi": "Combo thực chiến #3 của Akali",
           "stepsVi": [
             "Chiêu 2 (W)",
-            "Chiêu cuối (R)",
             "Chiêu 1 (Q)"
           ],
           "noteVi": "Twilight Shroud (W) để áp sát, rồi Five Point Strike (Q) hoặc Shuriken Flip (E), vào lượt đầu của Perfect Execution (R) - tiếp cận vô hình và nhanh hơn bên trong Shroud thay vì đi lộ liễu, rồi phá tàng hình bằng một đòn poke hoặc đánh dấu trước khi cam kết vào pha kết liễu bằng đòn lao giao tranh của R."
@@ -557,18 +554,16 @@
         {
           "titleVi": "Combo thực chiến #1 của Ambessa",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu 1 (Q)"
+            "Nhịp mở combo #1",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Q vào Q (Sundering Slam) - trúng Cunning Sweep ở mép ngoài lưỡi kiếm để nhận sát thương cộng thêm, rồi kích hoạt lại trong vòng 3.5 giây để tung Sundering Slam, một đòn theo đường thẳng mạnh hơn nhắm vào cùng mục tiêu."
         },
         {
           "titleVi": "Combo thực chiến #2 của Ambessa",
           "stepsVi": [
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)",
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)"
+            "Nhịp mở combo #2",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "E vào một đòn lao-giả rồi lại E - tung Lacerate để làm chậm diện rộng, lập tức di chuyển cần điều khiển để kích hoạt Drakehound's Step, và Lacerate sẽ tự động bắn lần hai ngay khi đòn lao kết thúc để có thêm một đợt làm chậm và sát thương."
         },
@@ -724,35 +719,35 @@
           "nameVi": "Hỏa Cuồng",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Sau khi dùng kỹ năng 4 lần, kỹ năng công kích tiếp theo của Annie sẽ làm choáng mục tiêu. Nhận sẵn Hỏa Cuồng khi Annie bắt đầu trận đấu và sau khi hồi sinh.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360001_annie_beidong.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Annie_Passive.png"
         },
         {
           "slot": "1",
           "nameVi": "Hỏa Cầu",
           "roleTagVi": "Sát thương chính",
           "plainSummaryVi": "Annie phóng một quả cầu lửa gây sát thương, và hồi lại năng lượng tổn thất nếu kết liễu được mục tiêu.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360201_annie_1.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AnnieQ.png"
         },
         {
           "slot": "2",
           "nameVi": "Thiêu Cháy",
           "roleTagVi": "Sát thương chính",
           "plainSummaryVi": "Annie chưởng lửa theo hình nón, gây sát thương lên tất cả kẻ địch trong vùng ảnh hưởng.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360301_annie_2.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AnnieW.png"
         },
         {
           "slot": "3",
           "nameVi": "Khiên Lửa",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Tạo cho Annie hoặc một đồng minh lớp lá chắn, gia tăng Tốc Độ Di Chuyển và gây sát thương lên những kẻ địch tấn công cô bé bằng đòn đánh hoặc kỹ năng.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360401_annie_3.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AnnieE.png"
         },
         {
           "slot": "R",
           "nameVi": "Triệu Hồi: Tibbers",
           "roleTagVi": "Sát thương chính",
           "plainSummaryVi": "Annie gọi chú gấu Tibbers của mình ra, gây sát thương lên vùng ảnh hưởng. Tibbers có thể đánh và thiêu đốt kẻ địch quanh nó.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360501_annie_4.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AnnieR.png"
         }
       ],
       "combos": [
@@ -769,8 +764,6 @@
           "titleVi": "R, dùng lại R, rồi Q",
           "stepsVi": [
             "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
             "Chiêu 1 (Q)"
           ],
           "noteVi": "thả Tibbers lên mục tiêu, tái kích hoạt ngay lập tức để nó lao tới vồ mồi gây thêm sát thương và hất tung, rồi tung Disintegrate để dứt điểm trong lúc mục tiêu vẫn còn lơ lửng trên không."
@@ -778,9 +771,8 @@
         {
           "titleVi": "E, quấy rối lính, rồi mới vào giao tranh",
           "stepsVi": [
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)"
+            "E, quấy rối lính, rồi mới vào giao tranh",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "ngoài lúc chiến đấu, lồng Molten Shield cùng một chiêu quấy rối lên lính để tích stack nội tại an toàn, để cú choáng đã sẵn sàng ngay khoảnh khắc bạn thực sự dấn thân vào trận."
         }
@@ -861,16 +853,16 @@
         {
           "titleVi": "Đánh thường x4 rồi vào Q, sau đó tiếp tục đánh",
           "stepsVi": [
-            "Chiêu cuối (R)",
-            "Chiêu 1 (Q)"
+            "Đánh thường x4 rồi vào Q, sau đó tiếp tục đánh",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "tích stack Ranger's Focus qua các đòn đánh thường, kích hoạt để nhận 20% tốc độ đánh, và liên tục đánh thường trong lúc hiệu ứng còn hoạt động để tối đa hóa sát thương và thời gian làm chậm."
         },
         {
           "titleVi": "W rồi tiến lên đánh thường",
           "stepsVi": [
-            "Chiêu 2 (W)",
-            "Chiêu cuối (R)"
+            "W rồi tiến lên đánh thường",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "quấy rối bằng Volley trước để áp làm chậm và bào máu, sau đó chỉ tiến lại gần vừa đủ để tiếp tục đánh thường một mục tiêu đã bị làm chậm."
         },
@@ -1023,35 +1015,35 @@
           "nameVi": "Thanh Tẩy Linh Hồn",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Đòn đánh và kỹ năng của Aurora sẽ thanh tẩy linh hồn trên những kẻ địch mà cô gây sát thương lên. Các linh hồn được thanh tẩy sẽ đi theo Aurora và hồi máu cho cô.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850001_Icon_Aurora_Passive.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/AuroraPassive.png"
         },
         {
           "slot": "1",
           "nameVi": "Bùa Chú Tâm Linh",
           "roleTagVi": "Sát thương chính",
           "plainSummaryVi": "Aurora bắn ra một bùa chú, nguyền rủa bất cứ kẻ địch nào trúng chiêu. Cô ấy có thể tái kích hoạt kỹ năng này để thu những lời nguyền đang kích hoạt về bản thân, gây sát thương lên những kẻ địch trúng chiêu trên đường thu về.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850201_Icon_Aurora_Q1.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AuroraQ.png"
         },
         {
           "slot": "2",
           "nameVi": "Bên Kia Bức Màn",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Aurora nhảy về hướng chỉ định, bước vào cõi linh giới khi tới nơi, trở nên tàng hình và nhận thêm Tốc Độ Di Chuyển trong một khoảng thời gian ngắn.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850301_Icon_Aurora_W.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AuroraW.png"
         },
         {
           "slot": "3",
           "nameVi": "Hiện Tượng Lạ Kỳ",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Aurora hội tụ cõi linh giới, giải phóng năng lượng linh hồn, gây sát thương phép và làm chậm những kẻ địch trúng chiêu. Sau đó cô ấy sẽ nhảy lùi lại để vào vị trí an toàn.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850401_Icon_Aurora_E.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AuroraE.png"
         },
         {
           "slot": "R",
           "nameVi": "Giữa Hai Thế Giới",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Aurora nhảy về hướng chỉ định, phóng ra một sóng âm gây sát thương và làm chậm những kẻ địch trúng chiêu. Sau đó, cô ấy tạo ra một khu vực làm chậm kẻ địch bên trong và cho phép Aurora dịch chuyển từ đầu này sang đầu kia.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850501_Icon_Aurora_R.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/AuroraR.png"
         }
       ],
       "combos": [
@@ -1420,35 +1412,35 @@
           "nameVi": "Đánh Ngất Ngư",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Đòn đánh của Braum gây hiệu ứng Đánh Ngất Ngư. Sau khi đã kích phát điểm tích trữ đầu tiên, các đòn đánh từ đồng minh cũng sẽ cộng dồn hiệu ứng Đánh Ngất Ngư. Khi đã đủ 4 điểm, mục tiêu sẽ bị choáng và chịu sát thương phép.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210001_Braum_beidong.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Braum_Passive.png"
         },
         {
           "slot": "1",
           "nameVi": "Tuyết Tê Tái",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Braum phóng băng từ chiếc khiên của hắn, gây sát thương phép và làm chậm. Gây một điểm tích trữ hiệu ứng Đánh Ngất Ngư.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210301_Braum_1.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/BraumQ.png"
         },
         {
           "slot": "2",
           "nameVi": "Nấp Sau Ta",
           "roleTagVi": "Phòng thủ",
           "plainSummaryVi": "Braum phóng tới một mục tiêu tướng hoặc lính đồng minh. Khi đến nơi Braum và đơn vị đồng minh đó sẽ được nhận thêm Giáp và Kháng Phép trong vài giây.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210401_Braum_2.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/BraumW.png"
         },
         {
           "slot": "3",
           "nameVi": "Tối Kiên Cường",
           "roleTagVi": "Sát thương chính",
           "plainSummaryVi": "Braum giương chiếc khiên của mình lên theo một phương hướng trong vài giây, tất cả các tia đạn đạo bay về phía đấy khi va vào hắn sẽ bị tiêu hủy hoàn toàn.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210501_Braum_3.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/BraumE.png"
         },
         {
           "slot": "R",
           "nameVi": "Băng Địa Chấn",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Braum dậm mạnh xuống mặt đất, hất văng những kẻ địch cạnh bên, và trong đường thẳng phía trước hắn lên không. Một vệt rạn nứt sẽ hiện ra theo đường thẳng đó gây hiệu ứng làm chậm lên các nạn nhân.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210601_Braum_4.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/BraumRWrapper.png"
         }
       ],
       "combos": [
@@ -1879,8 +1871,8 @@
         {
           "titleVi": "Auto-weave (xen auto giữa các chiêu) để làm mới R, rồi xả hết",
           "stepsVi": [
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)"
+            "Auto-weave (xen auto giữa các chiêu) để làm mới R, rồi xả hết",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "mỗi đòn auto-attack lên tướng địch giảm 2 giây hồi chiêu của Missile Barrage, nên hãy tiếp tục auto giữa các lần poke để có đủ cả 4 lượt, bao gồm một \"Big One\", sẵn sàng cho một pha pick hoặc công trụ."
         }
@@ -1927,35 +1919,35 @@
           "nameVi": "Xuất Huyết",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Đòn đánh và kỹ năng sát thương của Darius khiến kẻ địch xuất huyết, chịu sát thương vật lý trong vòng 5 giây, cộng dồn tối đa 5 lần. Khi tướng địch đạt tối đa cộng dồn, Darius hóa cuồng và nhận lượng lớn Sức mạnh Công kích.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710001_darius_passive.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Darius_Icon_Hemorrhage.png"
         },
         {
           "slot": "1",
           "nameVi": "Tàn Sát",
           "roleTagVi": "Hồi phục",
           "plainSummaryVi": "Darius múa rìu xung quanh mình. Những kẻ địch trúng phải lưỡi rìu sẽ cho nhiều sát thương hơn những kẻ bị trúng phải cán rìu. Darius sẽ hồi máu lại dựa vào số tướng và quái to bị lưỡi rìu chém phải.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710201_darius_q.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DariusCleave.png"
         },
         {
           "slot": "2",
           "nameVi": "Đánh Thọt",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Đòn đánh tiếp theo của Darius nhắm vào động mạch kẻ địch. Khi bị chảy máu trầm trọng, Tốc Độ Di Chuyển của chúng sẽ chậm đi đáng kể.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710301_darius_w.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DariusNoxianTacticsONH.png"
         },
         {
           "slot": "3",
           "nameVi": "Bắt Giữ",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Darius cường hóa chiếc rìu của mình, khiến sát thương vật lí của hắn bỏ qua một số phần trăm Giáp của mục tiêu. Khi được kích hoạt, Darius sẽ quét kẻ địch bằng chiếc rìu của mình và kéo chúng đến cạnh bên hắn.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710401_darius_e.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DariusAxeGrabCone.png"
         },
         {
           "slot": "R",
           "nameVi": "Máy Chém Noxus",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Darius nhảy xổ vào một tướng địch rồi tấn công bằng một cú bổ chí tử, gây sát thương chuẩn. Lượng sát thương sẽ gia tăng dựa trên những điểm cộng dồn Xuất Huyết trên mục tiêu.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710501_darius_r.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DariusExecute.png"
         }
       ],
       "combos": [
@@ -2031,35 +2023,35 @@
           "nameVi": "Gươm Ánh Trăng",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Mỗi đòn đánh thứ ba sẽ lan sang các mục tiêu xung quanh, gây thêm sát thương phép. Sau khi sử dụng một kỹ năng, Diana được tăng Tốc Độ Đánh trong 5 giây.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130501_Diana_P.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Diana_Passive_LunarBlade.png"
         },
         {
           "slot": "1",
           "nameVi": "Trăng Lưỡi Liềm",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Phóng thích một tia chớp năng lượng mặt trăng theo hình cung, gây sát thương phép. Đặt Ánh Trăng lên kẻ địch trúng phải, làm lộ diện chúng nếu chúng không tàng hình trong 3 giây.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130201_Diana_Q.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DianaQ.png"
         },
         {
           "slot": "2",
           "nameVi": "Thác Bạc",
           "roleTagVi": "Phòng thủ",
           "plainSummaryVi": "Diana tạo ra 3 quả cầu quay quanh mình. Chúng phát nổ khi chạm vào kẻ địch, gây sát thương trên một vùng nhỏ. Cô cũng nhận được một lá chắn tạm thời. Nếu quả cầu thứ ba nổ, lá chắn được tăng thêm giá trị.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130301_Diana_W.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DianaOrbs.png"
         },
         {
           "slot": "3",
           "nameVi": "Trăng Non",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Biến thành hiện thân của mặt trăng báo thù, lao vào kẻ địch và gây sát thương phép. Trăng Mờ không có hồi chiêu khi lướt vào kẻ địch đang có hiệu ứng Ánh Trăng. Xóa bỏ Ánh Trăng trên tất cả kẻ địch dù chúng có là mục tiêu của Trăng Mờ hay không.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130401_Diana_E.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DianaTeleport.png"
         },
         {
           "slot": "R",
           "nameVi": "Trăng Mờ",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Diana làm lộ diện và kéo tất cả kẻ địch xung quanh lại, đồng thời làm chậm chúng. Nếu Diana kéo được tướng, ánh trăng sẽ bao phủ cô sau khoảng trễ ngắn, gây sát thương phép ra xung quanh, tăng thêm với mỗi mục tiêu kéo được sau mục tiêu đầu.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130701_Diana_R.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/DianaR.png"
         }
       ],
       "combos": [
@@ -2338,35 +2330,35 @@
           "nameVi": "Động Cơ Z Cộng Hưởng",
           "roleTagVi": "Nội tại",
           "plainSummaryVi": "Mỗi đòn đánh hoặc kỹ năng sát thương thứ ba lên cùng mục tiêu sẽ khiến chúng chịu thêm sát thương phép, và tăng cho Ekko lượng lớn tốc độ di chuyển nếu đó là tướng.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110001_Ekko_Passive.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/passive/Ekko_P.png"
         },
         {
           "slot": "1",
           "nameVi": "Dây Cót Thời Gian",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Ekko tung ra một quả lựu đạn, thứ sẽ phát nổ tạo ra một trường thời gian bóp méo khi trúng một tướng địch, làm chậm và gây sát thương lên mọi đơn vị bên trong. Sau đó, nó sẽ quay trở lại với Ekko, gây sát thương trên đường về.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110201_Ekko_Q.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/EkkoQ.png"
         },
         {
           "slot": "2",
           "nameVi": "Lưỡng Giới Đồng Quy",
           "roleTagVi": "Khống chế",
           "plainSummaryVi": "Đòn đánh của Ekko gây thêm sát thương phép lên các kẻ địch thấp máu. Cậu có thể dùng Lưỡng Giới Đồng Quy để tạo ra một vùng thời không sau vài giây giúp làm chậm kẻ địch đứng trong đó. Nếu Ekko đi vào vùng thời không, cậu có lá chắn và làm choáng kẻ địch.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110301_Ekko_W.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/EkkoW.png"
         },
         {
           "slot": "3",
           "nameVi": "Biến Chuyển Pha",
           "roleTagVi": "Cơ động",
           "plainSummaryVi": "Ekko lướt đi né tránh sát thương và kích hoạt Động Cơ Zero. Đòn tấn công tiếp theo của cậu sẽ gây thêm sát thương và bóp méo thời gian, dịch chuyển tức thời cậu đến mục tiêu.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110401_Ekko_E.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/EkkoE.png"
         },
         {
           "slot": "R",
           "nameVi": "Đột Phá Thời Gian",
           "roleTagVi": "Hồi phục",
           "plainSummaryVi": "Ekko tự đảo lộn dòng thời gian của bản thân, khiến cậu trở nên không thể bị chọn làm mục tiêu và quay về thời điểm thích hợp trong quá khứ. Cậu ta biến trở lại địa điểm vài giây trước, và hồi máu một phần sát thương nhận vào trong thời gian đó.",
-          "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110501_Ekko_R.png"
+          "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/EkkoR.png"
         }
       ],
       "combos": [
@@ -2485,7 +2477,6 @@
           "titleVi": "Combo thực chiến #2 của Evelynn",
           "stepsVi": [
             "Chiêu 2 (W)",
-            "Chiêu cuối (R)",
             "Chiêu 1 (Q)"
           ],
           "noteVi": "Allure (W) rồi đánh thường hoặc Hate Spike (Q) ngay lập tức - từ bỏ Charm để lấy hiệu ứng làm chậm 65% tức thì khi không đủ thời gian chờ 2,5 giây, hữu ích để bảo vệ đồng minh hoặc bắt kịp mục tiêu đang chạy."
@@ -2775,9 +2766,7 @@
           "titleVi": "Combo thực chiến #1 của Fiora",
           "stepsVi": [
             "Chiêu 1 (Q)",
-            "Chiêu cuối (R)",
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)"
+            "Chiêu 3 (E)"
           ],
           "noteVi": "Q rồi đánh thường, sau đó E rồi thêm hai đòn đánh thường nữa - Lunge thu hẹp khoảng cách (và hoàn thời gian hồi chiêu nếu trúng), một đòn đánh thường duy trì đồng hồ Vital đang chạy, và buff tốc độ đánh của Bladework biến hai đòn tiếp theo thành một đòn làm chậm rồi một đòn chí mạng đảm bảo trúng."
         },
@@ -2792,7 +2781,6 @@
         {
           "titleVi": "Combo thực chiến #3 của Fiora",
           "stepsVi": [
-            "Chiêu cuối (R)",
             "Chiêu cuối (R)",
             "Chiêu 1 (Q)"
           ],
@@ -2877,11 +2865,8 @@
           "titleVi": "Combo thực chiến #1 của Fizz",
           "stepsVi": [
             "Chiêu 3 (E)",
-            "Chiêu cuối (R)",
             "Chiêu 1 (Q)",
-            "Chiêu cuối (R)",
-            "Chiêu 2 (W)",
-            "Chiêu cuối (R)"
+            "Chiêu 2 (W)"
           ],
           "noteVi": "Playful/Trickster (E) rồi Urchin Strike (Q) rồi Rending Wave (W) rồi đánh thường - nhảy lên mục tiêu trong lúc miễn nhiễm mục tiêu, lướt xuyên qua để kích hoạt hiệu ứng on-hit và có góc tấn công sạch hơn, sau đó tăng cường đòn đánh thường tiếp theo để lấy burst thực sự."
         },
@@ -2889,11 +2874,8 @@
           "titleVi": "Combo thực chiến #2 của Fizz",
           "stepsVi": [
             "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
             "Chiêu 3 (E)",
-            "Chiêu cuối (R)",
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Chum the Waters (R) rồi Playful/Trickster (E) rồi Urchin Strike (Q) rồi Rending Wave (W) - đánh dấu mục tiêu từ xa bằng con cá, canh thời điểm nhảy sao cho đáp xuống đúng lúc cá mập chạm đích, sau đó lướt xuyên qua và tăng cường để kết liễu một mục tiêu đã bị làm chậm và bào mòn sẵn."
         },
@@ -2901,10 +2883,7 @@
           "titleVi": "Combo thực chiến #3 của Fizz",
           "stepsVi": [
             "Chiêu 2 (W)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Rending Wave (W) rồi đánh thường (hạ gục) rồi Urchin Strike (Q) rồi lại Rending Wave (W) - khi một đòn đánh thường tăng cường hạ gục được mục tiêu, thời gian hồi chiêu của W tụt xuống còn 1 giây, nên bạn có thể ngay lập tức lướt tới mục tiêu máu thấp tiếp theo và tăng cường lần nữa để chuỗi kết liễu tiếp diễn."
         }
@@ -3894,8 +3873,8 @@
         {
           "titleVi": "Q vào Q",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu 1 (Q)"
+            "Q vào Q",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Bladesurge xuyên qua lính hoặc tướng bị đánh dấu sẽ làm mới thời gian hồi chiêu khi trúng đòn hoặc hạ gục, nên một pha đọc tình huống chuẩn xác cho phép cô lao xuyên qua hai hoặc ba mục tiêu liên tiếp để rút ngắn khoảng cách hoặc dọn dẹp một giao tranh."
         },
@@ -5295,7 +5274,6 @@
           "titleVi": "Combo thực chiến #1 của Kayn",
           "stepsVi": [
             "Chiêu 1 (Q)",
-            "Chiêu cuối (R)",
             "Chiêu 2 (W)"
           ],
           "noteVi": "Reaping Slash (Q) lao vào, đánh thường, rồi Blade's Reach (W) - cú lướt của Q mở màn trao đổi bằng hai đòn 70 sát thương vật lý mỗi đòn, một đòn đánh thường duy trì đà sát thương, và 105 sát thương vật lý cùng 90% làm chậm của W (hoặc hất tung của Rhaast) ngăn mục tiêu đơn giản đi ra khỏi tầm trước khi bạn kết liễu họ."
@@ -5305,7 +5283,6 @@
           "stepsVi": [
             "Chiêu 3 (E)",
             "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
             "Chiêu 3 (E)"
           ],
           "noteVi": "Shadow Step (E) xuyên tường rồi Umbral Trespass (R) - vượt địa hình bằng E để xuất hiện từ một góc không ai để ý, rồi xâm nhập mục tiêu bằng R để trở nên không thể bị nhắm mục tiêu trong khi 200 sát thương vật lý đếm ngược, biến một pha gank bình thường thành gần như không thể tránh khỏi."
@@ -5314,8 +5291,7 @@
           "titleVi": "Combo thực chiến #3 của Kayn",
           "stepsVi": [
             "Chiêu cuối (R)",
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Umbral Trespass (R) để tiếp cận, Reaping Slash (Q) khi bung ra, rồi Blade's Reach (W) để kết liễu - xâm nhập trước cho phép bạn vượt khoảng cách hoàn toàn an toàn trong lúc 200 sát thương đang tích tụ để phát nổ, đòn đánh kép của Q cộng thêm sát thương ngay khoảnh khắc bạn xuất hiện lại bên cạnh họ, và làm chậm của W (hoặc hất tung của Rhaast) chặn đường thoát của họ trước khi sát thương kết liễu ập tới."
         }
@@ -7311,8 +7287,8 @@
         {
           "titleVi": "Tidecaller's Blessing rồi một đòn auto của đồng minh rồi Aqua Prison",
           "stepsVi": [
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)"
+            "Nhịp mở combo #2",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "tăng cường đòn đánh của carry bằng E, để hiệu ứng làm chậm từ đòn auto đầu tiên trúng đích, rồi 'nhốt bong bóng' mục tiêu đã bị làm chậm đó để dễ trúng đòn hơn nhiều."
         },
@@ -8123,8 +8099,8 @@
         {
           "titleVi": "Q hồi chiêu là dùng khi đi rừng",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Q hồi chiêu là dùng khi đi rừng",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "tung Consume lên mọi trại rừng mỗi khi có thể, vì sát thương chuẩn gần như không quan trọng trong đấu tay đôi nhưng lại thắng cuộc đua tốc độ dọn rừng."
         }
@@ -9628,8 +9604,7 @@
           "titleVi": "Combo thực chiến #1 của Ryze",
           "stepsVi": [
             "Chiêu 3 (E)",
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Spell Flux (E) vào Overload (Q) - đánh dấu mục tiêu bằng Flux, rồi kích nổ bằng Overload để nhận sát thương cộng thêm (25%, 50% khi nội tại đã mở khóa) nhảy sang mọi kẻ địch khác mang dấu Flux gần đó; combo burst và dọn wave cốt lõi."
         },
@@ -9637,8 +9612,7 @@
           "titleVi": "Combo thực chiến #2 của Ryze",
           "stepsVi": [
             "Chiêu 3 (E)",
-            "Chiêu 2 (W)",
-            "Chiêu cuối (R)"
+            "Chiêu 2 (W)"
           ],
           "noteVi": "Spell Flux (E) vào Rune Prison (W) - áp dấu Flux, rồi tiêu thụ nó bằng Rune Prison để có một pha trói cứng thay vì chỉ làm chậm, biến một hiệu ứng chậm nhẹ thành một pha khóa chặt thực sự cho đồng đội theo sau."
         },
@@ -9647,8 +9621,7 @@
           "stepsVi": [
             "Chiêu 3 (E)",
             "Chiêu 2 (W)",
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Spell Flux (E) vào Rune Prison (W) vào Overload (Q), rồi đánh thường - Flux đánh dấu và lan ra trận đấu, Rune Prison trói mục tiêu chính nhờ dấu ấn đó, Overload bắn lại vì W đã làm mới hồi chiêu của nó, và một đòn đánh thường khép lại pha trao đổi."
         }
@@ -9746,8 +9719,7 @@
           "titleVi": "Combo thực chiến #3 của Samira",
           "stepsVi": [
             "Chiêu cuối (R)",
-            "Chiêu 1 (Q)",
-            "nội tại"
+            "Chiêu 1 (Q)"
           ],
           "noteVi": "Inferno Trigger (R) vào Flair (Q) - một khi hạng của bạn là S và nội tại đang bắn, dùng Flair giữa lúc kênh chiêu sẽ biến nó thành một phát bắn xuyên đường thẳng trúng tất cả những ai trên đường đi thay vì chỉ mục tiêu đầu tiên, chồng thêm sát thương lên trên loạt đạn."
         }
@@ -10671,7 +10643,7 @@
           "Những cấp độ đầu của Skarner là để dọn rừng gọn gàng chứ không phải ép giao tranh: buff tốc độ đánh của Q cùng sát thương cộng thêm theo sau giúp anh xử lý trại nhanh, còn sát thương diện rộng cùng khiên của W giữ cho anh khỏe mạnh qua những trại khó như Raptor hay bùa xanh. Bộ kỹ năng của anh chỉ thực sự phát huy khi E và R mở khóa, nên hãy đi rừng cẩn thận và tránh những lộ trình phản rừng rõ ràng trước những người đi rừng sắc bén đầu game như Lee Sin. Khi E mở khóa, hãy tìm cơ hội gank những người đi đường dâng cao gần tường, vì cú kéo chỉ gây choáng nếu bạn thực sự đập mục tiêu vào địa hình."
         ],
         "mid": [
-          "Hoàn thành món cốt lõi đầu tiên (Giáp Máu Warmog): Thời điểm Skarner tăng tốc snowball và gây áp lực mạnh nhất.",
+          "Hoàn thành món cốt lõi đầu tiên (Khiên Thái Dương): Thời điểm Skarner tăng tốc snowball và gây áp lực mạnh nhất.",
           "Từ giữa game trở đi, nhiệm vụ của Skarner là lao qua hàng đầu và loại bỏ mối đe dọa lớn nhất thay vì trao đổi sát thương với tank địch. Dùng E để rút ngắn khoảng cách hoặc kéo một mục tiêu dâng cao về phía đội nhà, rồi tiếp nối bằng R để khống chế tối đa ba kẻ địch cùng lúc và kéo họ đến đúng nơi đội bạn có thể dồn sát thương hạ gục. Trúng R cũng cho một đợt tốc độ di chuyển và tự động hoàn thành lượt ném Q đang hoạt động, nên lồng ghép chiêu cuối vào giao tranh một cách hợp lý sẽ đem lại hiệu quả tốt hơn là giữ nó như phương án cuối cùng. Giữ vị trí ngay sau hàng đầu cho đến khi thấy cơ hội tiếp cận sạch sẽ, vì độ trâu bò của anh chỉ có giá trị nếu pha engage thực sự thành công."
         ],
         "late": [
@@ -10942,8 +10914,8 @@
         {
           "titleVi": "E lên kẻ dive, rồi để hiệu ứng trói chân kết liễu",
           "stepsVi": [
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)"
+            "E lên kẻ dive, rồi để hiệu ứng trói chân kết liễu",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "thả Equinox dưới chân kẻ dive để câm lặng chiêu lao vào hay chiêu cuối của chúng, rồi để đội bạn dồn sát thương hạ gục ngay khi 1.5 giây trói chân giữ chúng tại chỗ."
         },
@@ -11340,8 +11312,8 @@
         {
           "titleVi": "Combo thực chiến #1 của Taliyah",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu 1 (Q)"
+            "Nhịp mở combo #1",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Threaded Volley nối chính nó (Q vào Q) - trúng đợt bắn đầu tiên, sau đó bắn Q lần nữa lên vùng đất đã xử lý mà nó để lại; lần kích hoạt lại tốn mana thay vì hồi chiêu thêm và phóng ra một tảng đá làm chậm và gây sát thương mạnh hơn nhiều so với những mảnh đá ban đầu - đây mới là khung burst đơn mục tiêu thực sự của cô."
         },
@@ -11737,8 +11709,7 @@
           "titleVi": "Combo thực chiến #1 của Tristana",
           "stepsVi": [
             "Chiêu 2 (W)",
-            "Chiêu 3 (E)",
-            "Chiêu cuối (R)"
+            "Chiêu 3 (E)"
           ],
           "noteVi": "Rocket Jump (W) nối Explosive Charge (E), rồi đánh thường để kích nổ - nhảy vào mục tiêu, gắn quả bom ngay lập tức, rồi tiếp tục đánh họ (đánh thường hoặc bất kỳ kỹ năng nào khác đều được tính) để cộng dồn lên 4 lớp trước khi nó nổ để có đòn đánh lớn nhất."
         },
@@ -11943,27 +11914,24 @@
         {
           "titleVi": "Combo thực chiến #2 của Twisted Fate",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu cuối (R)",
-            "Chiêu 1 (Q)"
+            "Nhịp mở combo #2",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Wild Cards (Q) vào đánh thường lá bài Xanh dương hoặc Đỏ, rồi các đòn Q còn lại trúng đích - mở đầu ở tầm xa tối đa bằng Wild Cards, tiếp nối bằng lá bài đang có sẵn (Xanh dương cho sát thương và hồi mana, Đỏ cho hiệu ứng làm chậm diện rộng), rồi để các lá bài còn lại kết thúc pha trao đổi chiêu."
         },
         {
           "titleVi": "Combo thực chiến #3 của Twisted Fate",
           "stepsVi": [
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)"
+            "Nhịp mở combo #3",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "Destiny (R) lộ diện rồi roam rồi dịch chuyển bằng Destiny rồi đánh thường lá bài Vàng rồi Wild Cards (Q) - dùng lần kích hoạt đầu để trinh sát một mục tiêu máu thấp ở bất kỳ đâu trên bản đồ, dịch chuyển tới đó bằng lần kích hoạt thứ hai, gây choáng bằng đòn đánh thường tăng cường, rồi burst hạ gục trước khi họ kịp phản ứng."
         }
       ],
       "skillOrder": [
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "spellIds": [
         "flash",
@@ -12657,8 +12625,6 @@
           "stepsVi": [
             "Chiêu 3 (E)",
             "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
-            "Chiêu cuối (R)",
             "Chiêu 3 (E)"
           ],
           "noteVi": "Looming Darkness (E) vào Shadow Surge (R), rồi recast R - E làm chậm và đánh dấu Gloom lên mục tiêu, cú dash đầu tiên của R chạm vào họ, và recast ngay lập tức kích nổ gây sát thương thật sự; đây là combo all-in và kết liễu cốt lõi của cô từ cấp 5 trở đi."
@@ -13058,9 +13024,8 @@
         {
           "titleVi": "Q vào Q vào Q tăng cường (Crimson Rush)",
           "stepsVi": [
-            "Chiêu 1 (Q)",
-            "Chiêu 1 (Q)",
-            "Chiêu 1 (Q)"
+            "Q vào Q vào Q tăng cường (Crimson Rush)",
+            "Bồi sát thương & giữ vị trí"
           ],
           "noteVi": "trúng hai lần Transfusion sẽ lấp đầy stack Bloodthirst và mở khóa một đợt tăng tốc độ di chuyển cộng thêm một đòn Q tăng cường mạnh hơn 75% - đây là pha trade đường cốt lõi của hắn khi đã đủ stack."
         },
