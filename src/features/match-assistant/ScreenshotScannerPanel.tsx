@@ -338,45 +338,46 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-teal-500/30 bg-[#0d1628] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+      <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-extrabold text-white sm:text-base">
+            <h2 className="font-mono text-sm font-black uppercase tracking-wide text-white sm:text-base">
               Đọc Ảnh Trận Đấu Tự Động (Không Cần Căn Khung)
             </h2>
-            <span className="rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#1cfb8c]">
               Hoạt động mọi iPad / Điện thoại / Skin
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Gửi ảnh <strong>Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded bg-slate-800 px-1 text-slate-200">Ctrl+V</kbd>) — web tự đọc thẳng <strong>10 tướng, đồ 2 đội, thời gian, KDA, vàng, cấp, ngọc &amp; phép bổ trợ</strong> rồi giả lập 1v1 / 5v5 ngay!
+          <p className="mt-0.5 text-xs text-[#7f8e95]">
+            Gửi ảnh <strong className="text-white">Bảng Điểm Trong Trận</strong> (hoặc dán <kbd className="rounded border border-[#263036] bg-[#12181b] px-1 font-mono text-[#1cfb8c]">Ctrl+V</kbd>) — web tự đọc thẳng <strong className="text-white">10 tướng, đồ 2 đội, thời gian, KDA, vàng, cấp, ngọc &amp; phép bổ trợ</strong> rồi giả lập 1v1 / 5v5 ngay.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-300">
+        <div className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 font-mono text-[11px] text-[#c9c9c9]">
           {telemetrySyncing ? (
             <>
-              <Cloud className="h-3.5 w-3.5 animate-pulse text-teal-400" />
+              <Cloud className="h-3.5 w-3.5 animate-pulse text-[#60f0ff]" />
               <span>Đang gửi về Server...</span>
             </>
           ) : pendingTelemetryCount > 0 ? (
             <>
-              <CloudOff className="h-3.5 w-3.5 text-amber-400" />
+              <CloudOff className="h-3.5 w-3.5 text-[#ffbc00]" />
               <span>Chờ gửi bù ({pendingTelemetryCount})</span>
             </>
           ) : (
             <>
-              <Cloud className="h-3.5 w-3.5 text-emerald-400" />
+              <Cloud className="h-3.5 w-3.5 text-[#1cfb8c]" />
               <span>Server Antigravity: Đã kết nối</span>
             </>
           )}
         </div>
       </div>
+      <div className="space-y-3 p-4">
 
       {/* Thanh hành động siêu gọn: Loại ảnh + Nút chọn ảnh */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex rounded-xl border border-slate-700 bg-slate-950 p-0.5 text-xs">
+        <div className="flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => {
@@ -411,7 +412,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         {screenMode === 'scoreboard' && (
           <div
             title="Mặc định chỉ nhận diện trang bị Xếp Hạng để tránh nhầm đồ ARAM; bật ARAM / AAA ARAM khi chơi chế độ ARAM"
-            className="flex rounded-xl border border-slate-700 bg-slate-950 p-0.5 text-[11px]"
+            className="flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]"
           >
             <button
               type="button"
@@ -448,14 +449,14 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={scanning}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-110 active:scale-[0.99]"
+          className="inline-flex items-center gap-1.5 rounded bg-gradient-to-r from-teal-400 to-emerald-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-110 active:scale-[0.99]"
         >
           <Camera className="h-4 w-4" />
           <span>{scanning ? 'Đang đọc ảnh...' : 'Chọn Ảnh Chụp Màn Hình'}</span>
         </button>
 
         {scanResult && (
-          <span className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300">
+          <span className="inline-flex items-center rounded border border-[#263036]/80 bg-[#0e1214]/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300">
             {PRESET_SHORT_VI[scanResult.presetId]} · {scanResult.imageWidth}×{scanResult.imageHeight}
           </span>
         )}
@@ -469,9 +470,9 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
               setTapAlly1(null);
               setTapStep(tapStep === 0 ? 1 : 0);
             }}
-            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-bold ${
+            className={`inline-flex items-center gap-1 rounded border px-3 py-2 text-xs font-bold ${
               !previewUrl
-                ? 'cursor-not-allowed border-slate-800 bg-slate-900/50 text-slate-500'
+                ? 'cursor-not-allowed border-[#263036] bg-[#0e1214]/50 text-slate-500'
                 : tapStep > 0
                   ? 'border-amber-400 bg-amber-400/20 text-amber-200'
                   : 'border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
@@ -496,20 +497,20 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
       </div>
 
       {scanning && scanStageVi && (
-        <div className="flex items-center gap-2 rounded-xl border border-teal-400/35 bg-teal-500/10 px-3 py-2 text-xs font-semibold text-teal-200">
+        <div className="flex items-center gap-2 rounded border border-teal-400/35 bg-teal-500/10 px-3 py-2 text-xs font-semibold text-teal-200">
           <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-teal-300/30 border-t-teal-300" />
           <span>{scanStageVi}</span>
         </div>
       )}
 
       {errorVi && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+        <div className="rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
           {errorVi}
         </div>
       )}
 
       {scanResult?.warningVi && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/45 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-amber-400/45 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{scanResult.warningVi}</span>
@@ -528,7 +529,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
       {/* Chế độ Chạm 2 Điểm siêu dễ cho Cấm/Chọn (KHÔNG CÒN 4 THANH TRƯỢT!) */}
       {previewUrl && screenMode === 'champ_select' && tapStep > 0 && (
-        <div className="space-y-2.5 rounded-xl border border-amber-400/45 bg-slate-950/90 p-3">
+        <div className="space-y-2.5 rounded border border-amber-400/45 bg-[#0c0f10]/90 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-extrabold text-amber-200">
               {tapStep === 1
@@ -545,7 +546,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                 setTapAlly1(null);
                 if (imageFile) void runScan(imageFile, 'champ_select', def);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#263036] px-2 py-1 text-[11px] text-slate-300"
             >
               <RotateCcw className="h-3 w-3" /> Đặt lại mặc định
             </button>
@@ -553,7 +554,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
           <div
             onClick={handleImageTap}
-            className="relative mx-auto max-w-2xl cursor-crosshair overflow-hidden rounded-xl border-2 border-amber-400/60"
+            className="relative mx-auto max-w-2xl cursor-crosshair overflow-hidden rounded border-2 border-amber-400/60"
           >
             <img
               src={previewUrl}
@@ -595,7 +596,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
       )}
 
       {savedToast && (
-        <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-200">
+        <div className="inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-200">
           <Check className="h-4 w-4" />
           <span>Đã căn chuẩn 2 điểm, tự quét lại và lưu nhớ cho máy này!</span>
         </div>
@@ -603,7 +604,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
 
       {/* Kết quả 10 ô nhận diện + Chạm sửa 1 giây */}
       {scanResult && dictionary && (
-        <div className="space-y-2.5 border-t border-slate-800 pt-3">
+        <div className="space-y-2.5 border-t border-[#263036] pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-200">
               Web đã đọc được {scanResult.allyChampionIds.length} tướng Ta
@@ -628,7 +629,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
               return (
                 <div
                   key={team}
-                  className={`space-y-1.5 rounded-xl border p-2.5 ${
+                  className={`space-y-1.5 rounded border p-2.5 ${
                     team === 'ally'
                       ? 'border-teal-500/30 bg-teal-500/5'
                       : 'border-rose-500/30 bg-rose-500/5'
@@ -668,7 +669,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                     return (
                       <div
                         key={`${team}-${slot.slotIndex}`}
-                        className="space-y-1.5 rounded-lg border border-slate-800 bg-slate-950/80 px-2.5 py-1.5"
+                        className="space-y-1.5 rounded-lg border border-[#263036] bg-[#0c0f10]/80 px-2.5 py-1.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
@@ -701,7 +702,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                                   onClick={() =>
                                     handleQuickCorrect(team, slot.slotIndex, cand.championId)
                                   }
-                                  className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:border-amber-400 hover:text-amber-200"
+                                  className="rounded-md border border-[#263036] bg-[#0e1214] px-1.5 py-0.5 text-[10px] text-slate-300 hover:border-amber-400 hover:text-amber-200"
                                 >
                                   {cc.nameVi}?
                                 </button>
@@ -716,7 +717,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                                   e.target.value || null,
                                 )
                               }
-                              className="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-200"
+                              className="rounded-md border border-[#263036] bg-[#0e1214] px-1.5 py-0.5 text-[10px] text-slate-200"
                             >
                               <option value="">-- Trống --</option>
                               {dictionary.champions.map((c) => (
@@ -729,16 +730,16 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                         </div>
 
                         {hasLiveTelemetry && livePlayer && (
-                          <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/70 pt-1 text-[10px]">
+                          <div className="flex flex-wrap items-center gap-1.5 border-t border-[#263036]/70 pt-1 text-[10px]">
                             {livePlayer.level !== null && (
-                              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-bold text-sky-200">
+                              <span className="rounded bg-[#12181b] px-1.5 py-0.5 font-bold text-sky-200">
                                 Cấp {livePlayer.level}
                               </span>
                             )}
                             {livePlayer.kills !== null &&
                               livePlayer.deaths !== null &&
                               livePlayer.assists !== null && (
-                                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-bold text-slate-200">
+                                <span className="rounded bg-[#12181b] px-1.5 py-0.5 font-bold text-slate-200">
                                   {livePlayer.kills}/{livePlayer.deaths}/{livePlayer.assists}
                                 </span>
                               )}
@@ -750,7 +751,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                             {ksInfo && (
                               <span
                                 title={`Ngọc siêu cấp: ${ksInfo.nameVi}`}
-                                className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-1.5 py-0.5 font-semibold text-indigo-200"
+                                className="inline-flex items-center gap-1 rounded bg-[#60f0ff]/15 px-1.5 py-0.5 font-semibold text-indigo-200"
                               >
                                 <img
                                   src={ksInfo.iconUrl}
@@ -781,7 +782,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                         )}
 
                         {rowItems.length > 0 && (
-                          <div className="space-y-1.5 border-t border-slate-800/80 pt-2">
+                          <div className="space-y-1.5 border-t border-[#263036]/80 pt-2">
                             <div
                               className={`text-[10px] font-bold ${
                                 team === 'ally' ? 'text-teal-300/90' : 'text-amber-300/90'
@@ -813,6 +814,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };

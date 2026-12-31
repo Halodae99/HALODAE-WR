@@ -17,18 +17,18 @@ export const ChampionAvatar: React.FC<{
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-xl border border-amber-400/25 bg-slate-800 ${sizeClass} ${className}`}
+      className={`relative shrink-0 overflow-hidden rounded border border-[#263036] bg-[#12181b] ${sizeClass} ${className}`}
     >
       <img
         src={champion.avatarUrl}
         alt={champion.nameVi}
         loading="lazy"
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover object-top"
         onError={(e) => {
           (e.currentTarget as HTMLImageElement).style.display = 'none';
         }}
       />
-      <span className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center font-bold text-amber-300">
+      <span className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center font-mono font-black text-[#1cfb8c]">
         {champion.nameVi.slice(0, 2).toUpperCase()}
       </span>
     </div>

@@ -141,7 +141,7 @@ export const BattleArena2D: React.FC<BattleArena2DProps> = ({
   };
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-indigo-400/35 bg-[#070d1a] p-3">
+    <div className="space-y-2.5 rounded border border-[#60f0ff]/35 bg-[#0c0f10] p-3">
       {/* Thanh tiêu đề Sân Đấu 2D */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-1.5 font-extrabold text-indigo-200">
@@ -162,7 +162,7 @@ export const BattleArena2D: React.FC<BattleArena2DProps> = ({
       </div>
 
       {/* Sân Đấu SVG 2D (viewBox 1000x420 — sắc nét mọi màn hình iPad & PC) */}
-      <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-[#060b16]">
+      <div className="relative overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
         <svg
           viewBox="0 0 1000 420"
           className="block h-auto w-full select-none"
@@ -526,7 +526,7 @@ export const BattleArena2D: React.FC<BattleArena2DProps> = ({
       </div>
 
       {/* Thanh điều khiển phát lại (Play/Pause · Replay · Speed 0.5x/1x/2x · Thanh tua thời gian) */}
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/90 px-2.5 py-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#263036] bg-[#0c0f10]/90 px-2.5 py-2">
         <button
           type="button"
           onClick={handleTogglePlay}
@@ -539,13 +539,13 @@ export const BattleArena2D: React.FC<BattleArena2DProps> = ({
         <button
           type="button"
           onClick={handleReplay}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-200 hover:border-slate-500"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#263036] bg-[#0e1214] px-2.5 py-1 text-xs font-bold text-slate-200 hover:border-slate-500"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Từ đầu</span>
         </button>
 
-        <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 p-0.5">
+        <div className="flex items-center gap-1 rounded-lg border border-[#263036] bg-[#0e1214] p-0.5">
           {SPEED_OPTIONS.map((sp) => (
             <button
               key={sp}

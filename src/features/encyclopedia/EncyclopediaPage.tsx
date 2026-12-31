@@ -50,27 +50,27 @@ const RUNE_TREE_TABS: Array<{
   label: string;
   accent: string;
 }> = [
-  { id: 'all', label: 'Tất cả (55)', accent: 'text-slate-200 border-slate-700' },
-  { id: 'keystone', label: 'Ngọc Siêu Cấp', accent: 'text-amber-200 border-amber-400/50' },
-  { id: 'domination', label: 'Áp Đảo', accent: 'text-rose-200 border-rose-400/50' },
-  { id: 'precision', label: 'Chuẩn Xác', accent: 'text-yellow-200 border-yellow-400/50' },
-  { id: 'resolve', label: 'Kiên Định', accent: 'text-emerald-200 border-emerald-400/50' },
-  { id: 'inspiration', label: 'Pháp Thuật / Cảm Hứng', accent: 'text-sky-200 border-sky-400/50' },
+  { id: 'all', label: 'Tất cả (55)', accent: 'text-[#c9c9c9] border-[#263036]' },
+  { id: 'keystone', label: 'Ngọc Siêu Cấp', accent: 'text-[#ffbc00] border-[#ffbc00]/45' },
+  { id: 'domination', label: 'Áp Đảo', accent: 'text-[#ff1c5c] border-[#ff1c5c]/45' },
+  { id: 'precision', label: 'Chuẩn Xác', accent: 'text-[#ffaa38] border-[#ffaa38]/45' },
+  { id: 'resolve', label: 'Kiên Định', accent: 'text-[#1cfb8c] border-[#1cfb8c]/45' },
+  { id: 'inspiration', label: 'Pháp Thuật / Cảm Hứng', accent: 'text-[#60f0ff] border-[#60f0ff]/45' },
 ];
 
 const RUNE_TREE_BADGE: Record<EncyclopediaRuneTree, { label: string; cls: string }> = {
-  keystone: { label: 'Siêu Cấp', cls: 'border-amber-400/45 bg-amber-400/15 text-amber-200' },
-  domination: { label: 'Áp Đảo', cls: 'border-rose-400/45 bg-rose-500/15 text-rose-200' },
-  precision: { label: 'Chuẩn Xác', cls: 'border-yellow-400/45 bg-yellow-500/15 text-yellow-200' },
-  resolve: { label: 'Kiên Định', cls: 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200' },
-  inspiration: { label: 'Pháp Thuật / Cảm Hứng', cls: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
+  keystone: { label: 'Siêu Cấp', cls: 'border-[#ffbc00]/45 bg-[#ffbc00]/12 text-[#ffbc00]' },
+  domination: { label: 'Áp Đảo', cls: 'border-[#ff1c5c]/45 bg-[#ff1c5c]/12 text-[#ff1c5c]' },
+  precision: { label: 'Chuẩn Xác', cls: 'border-[#ffaa38]/45 bg-[#ffaa38]/12 text-[#ffaa38]' },
+  resolve: { label: 'Kiên Định', cls: 'border-[#1cfb8c]/45 bg-[#1cfb8c]/12 text-[#1cfb8c]' },
+  inspiration: { label: 'Pháp Thuật / Cảm Hứng', cls: 'border-[#60f0ff]/45 bg-[#60f0ff]/12 text-[#60f0ff]' },
 };
 
 const TIER_BADGE_VI: Record<ItemFingerprintTier, { label: string; cls: string }> = {
-  completed: { label: 'Trang bị lớn', cls: 'border-amber-400/35 bg-amber-400/10 text-amber-200' },
-  boots: { label: 'Giày', cls: 'border-sky-400/35 bg-sky-400/10 text-sky-200' },
-  enchant: { label: 'Phù phép', cls: 'border-purple-400/35 bg-purple-400/10 text-purple-200' },
-  component: { label: 'Mảnh ghép', cls: 'border-slate-700 bg-slate-900 text-slate-300' },
+  completed: { label: 'Trang bị lớn', cls: 'border-[#ffbc00]/45 bg-[#ffbc00]/10 text-[#ffbc00]' },
+  boots: { label: 'Giày', cls: 'border-[#60f0ff]/45 bg-[#60f0ff]/10 text-[#60f0ff]' },
+  enchant: { label: 'Phù phép', cls: 'border-[#a56cff]/45 bg-[#a56cff]/10 text-[#a56cff]' },
+  component: { label: 'Mảnh ghép', cls: 'border-[#263036] bg-[#12181b] text-[#c9c9c9]' },
 };
 
 const GROUP_LABEL_VI: Record<EncyclopediaItemGroup, string> = {
@@ -111,7 +111,6 @@ export const EncyclopediaPage: React.FC = () => {
   useEffect(() => {
     if (selectedItemId && itemById.has(selectedItemId)) {
       setTab('items');
-      // E9: Mở link trực tiếp tới đồ độc quyền ARAM tự chuyển sang tab ARAM / AAA ARAM
       const target = itemById.get(selectedItemId);
       if (target?.aramExclusive) {
         setItemMode('aram');
@@ -179,7 +178,7 @@ export const EncyclopediaPage: React.FC = () => {
 
   if (!encyclopedia) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#0e1526] p-6 text-center text-sm text-slate-400">
+      <div className="rounded border border-[#263036] bg-[#0e1214] p-6 text-center font-mono text-xs text-[#7f8e95]">
         Đang tải kho Bách Khoa Tốc Chiến...
       </div>
     );
@@ -187,68 +186,71 @@ export const EncyclopediaPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Header Bách Khoa Tốc Chiến */}
-      <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#121c33] via-[#0d1424] to-[#0a101d] p-4 sm:p-5">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Header Bách Khoa Tốc Chiến chuẩn WR-Meta Tactical Dark HUD */}
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-col gap-3 border-b border-[#263036] px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-                Bách Khoa Cơ Bản Tốc Chiến
-              </h1>
-              <span className="rounded-md border border-teal-400/35 bg-teal-500/15 px-2 py-0.5 text-[11px] font-bold text-teal-200">
-                Bản {encyclopedia.patch} · 100% Tiếng Việt
-              </span>
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              01 / BÁCH KHOA TRANG BỊ, NGỌC &amp; PHÉP
             </div>
-            <p className="mt-1 text-xs text-slate-400">
-              Tra cứu trọn bộ {encyclopedia.items.length} trang bị, {encyclopedia.runes.length} ngọc tái tổ hợp, {encyclopedia.spells.length} phép bổ trợ và kiến thức nền tảng Tốc Chiến.
+            <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
+              Bách Khoa <span className="text-[#1cfb8c]">Tốc Chiến</span>
+            </h1>
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+              Trọn bộ {encyclopedia.items.length} trang bị, {encyclopedia.runes.length} ngọc tái tổ hợp, {encyclopedia.spells.length} phép bổ trợ &amp; kiến thức nền tảng.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1 sm:grid-cols-4">
-            {(
-              [
-                { id: 'items', label: `Trang Bị (${encyclopedia.items.length})`, icon: Swords },
-                { id: 'runes', label: `Bảng Ngọc (${encyclopedia.runes.length})`, icon: Sparkles },
-                { id: 'spells', label: `Phép (${encyclopedia.spells.length})`, icon: Zap },
-                { id: 'basics', label: 'Cơ Bản Game', icon: BookMarked },
-              ] as const
-            ).map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setTab(id)}
-                className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition ${
-                  tab === id
-                    ? 'bg-amber-400 text-slate-950 shadow-sm'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{label}</span>
-              </button>
-            ))}
-          </div>
+          <span className="self-start rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#1cfb8c] lg:self-center">
+            100% TIẾNG VIỆT
+          </span>
         </div>
-      </div>
+
+        {/* 4 Tab ngang với đường neon WR-Meta */}
+        <div className="wrm2-tab-rail grid grid-cols-2 bg-[#0c0f10] font-mono sm:grid-cols-4">
+          {(
+            [
+              { id: 'items', label: `Trang Bị (${encyclopedia.items.length})`, icon: Swords },
+              { id: 'runes', label: `Bảng Ngọc (${encyclopedia.runes.length})`, icon: Sparkles },
+              { id: 'spells', label: `Phép (${encyclopedia.spells.length})`, icon: Zap },
+              { id: 'basics', label: 'Cơ Bản Game', icon: BookMarked },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              className={`flex items-center justify-center gap-1.5 border-r border-[#263036] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition last:border-r-0 ${
+                tab === id
+                  ? 'wrm2-neon-tab-active bg-[#1cfb8c]/12 text-[#1cfb8c]'
+                  : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* ========================================================= */}
       {/* TAB 1: TOÀN BỘ TRANG BỊ TỐC CHIẾN                         */}
       {/* ========================================================= */}
       {tab === 'items' && (
         <div className="space-y-3">
-          {/* 2 Tab Chế độ rõ ràng: Chế độ Xếp Hạng (mặc định, sạch 100%) vs Chế độ ARAM / AAA ARAM (A1) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-400/30 bg-[#0d1527] p-3">
-            <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950 p-1 sm:w-auto">
+          {/* Chế độ Xếp Hạng vs ARAM */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3">
+            <div className="grid w-full grid-cols-2 gap-1.5 rounded border border-[#263036] bg-[#0c0f10] p-1 font-mono sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   setItemMode('ranked');
                   setOnlyAramExclusive(false);
                 }}
-                className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${
+                className={`rounded px-3.5 py-2 text-xs font-black uppercase transition ${
                   itemMode === 'ranked'
-                    ? 'bg-gradient-to-r from-amber-400 to-teal-300 text-slate-950 shadow-sm'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#1cfb8c] text-[#0c0f10]'
+                    : 'text-[#c9c9c9] hover:text-white'
                 }`}
               >
                 Chế Độ Xếp Hạng ({modeCounts.ranked})
@@ -259,10 +261,10 @@ export const EncyclopediaPage: React.FC = () => {
                   setItemMode('aram');
                   setItemTier('all');
                 }}
-                className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${
+                className={`rounded px-3.5 py-2 text-xs font-black uppercase transition ${
                   itemMode === 'aram'
-                    ? 'bg-gradient-to-r from-fuchsia-400 to-indigo-400 text-slate-950 shadow-sm'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#a56cff] text-white'
+                    : 'text-[#c9c9c9] hover:text-white'
                 }`}
               >
                 Chế Độ ARAM / AAA ARAM ({modeCounts.aramAll})
@@ -270,14 +272,14 @@ export const EncyclopediaPage: React.FC = () => {
             </div>
 
             {itemMode === 'aram' ? (
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 font-mono">
                 <button
                   type="button"
                   onClick={() => setOnlyAramExclusive(false)}
-                  className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                  className={`rounded border px-2.5 py-1.5 text-[11px] font-bold uppercase transition ${
                     !onlyAramExclusive
-                      ? 'border-fuchsia-400 bg-fuchsia-500/20 text-fuchsia-200'
-                      : 'border-slate-800 bg-slate-900 text-slate-300'
+                      ? 'border-[#a56cff] bg-[#a56cff]/20 text-white'
+                      : 'border-[#263036] bg-[#0c0f10] text-[#7f8e95]'
                   }`}
                 >
                   Tất cả đồ ARAM ({modeCounts.aramAll})
@@ -285,44 +287,45 @@ export const EncyclopediaPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setOnlyAramExclusive(true)}
-                  className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                  className={`rounded border px-2.5 py-1.5 text-[11px] font-bold uppercase transition ${
                     onlyAramExclusive
-                      ? 'border-fuchsia-400 bg-fuchsia-500/25 text-white shadow-sm'
-                      : 'border-slate-800 bg-slate-900 text-fuchsia-200/80 hover:border-fuchsia-400/50'
+                      ? 'border-[#a56cff] bg-[#a56cff]/25 text-white'
+                      : 'border-[#263036] bg-[#0c0f10] text-[#a56cff] hover:border-[#a56cff]'
                   }`}
                 >
                   Chỉ đồ độc quyền ARAM / AAA ({modeCounts.aramOnly})
                 </button>
               </div>
             ) : (
-              <span className="text-[11px] font-semibold text-teal-200/90">
+              <span className="font-mono text-[11px] text-[#7f8e95]">
                 Chỉ hiển thị trang bị chuẩn cửa hàng Đánh Xếp Hạng (đã tách sạch đồ ARAM)
               </span>
             )}
           </div>
 
-          <div className="space-y-2.5 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5">
+          {/* Tìm kiếm & Lọc bậc + hệ */}
+          <div className="space-y-2.5 rounded border border-[#263036] bg-[#0e1214] p-3.5">
             <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <div className="relative max-w-md flex-1">
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#1cfb8c]" />
                 <input
                   type="text"
                   value={itemQuery}
                   onChange={(e) => setItemQuery(e.target.value)}
                   placeholder="Tìm tên trang bị hoặc chỉ số (VD: Tam Hợp, xuyên giáp, hồi máu)..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] py-2 pl-9 pr-3 font-mono text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
                 />
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 font-mono">
                 {ITEM_TIER_TABS.map((t) => (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => setItemTier(t.id)}
-                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                    className={`rounded border px-2.5 py-1.5 text-xs font-bold uppercase transition ${
                       itemTier === t.id
-                        ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                        : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600'
+                        ? 'border-[#ffbc00] bg-[#ffbc00]/15 text-[#ffbc00]'
+                        : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
                     }`}
                   >
                     {t.label}
@@ -331,26 +334,26 @@ export const EncyclopediaPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#263036] pt-2.5 font-mono">
               <div className="flex flex-wrap gap-1.5">
                 {ITEM_GROUP_TABS.map((g) => (
                   <button
                     key={g.id}
                     type="button"
                     onClick={() => setItemGroup(g.id)}
-                    className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                    className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase transition ${
                       itemGroup === g.id
-                        ? 'bg-teal-400 text-slate-950'
-                        : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                        ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                        : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
                     }`}
                   >
                     {g.label}
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] font-semibold text-slate-400">
-                Hiển thị {filteredItems.length} /{' '}
-                {itemMode === 'ranked' ? modeCounts.ranked : modeCounts.aramAll} trang bị
+              <span className="text-[11px] text-[#7f8e95]">
+                HIỂN THỊ {filteredItems.length} /{' '}
+                {itemMode === 'ranked' ? modeCounts.ranked : modeCounts.aramAll} TRANG BỊ
               </span>
             </div>
           </div>
@@ -363,55 +366,55 @@ export const EncyclopediaPage: React.FC = () => {
                   key={it.itemId}
                   type="button"
                   onClick={() => openItemDetail(it.itemId, false)}
-                  className="group flex flex-col justify-between gap-2 rounded-2xl border border-slate-800 bg-[#0d1526] p-3.5 text-left transition hover:border-amber-400/55 hover:bg-[#111b31] active:scale-[0.99]"
+                  className="group flex flex-col justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3.5 text-left transition hover:border-[#1cfb8c] hover:bg-[#12181b]"
                 >
                   <div className="flex w-full items-start gap-3">
                     <img
                       src={it.iconUrl}
                       alt={it.nameVi}
                       loading="lazy"
-                      className="h-12 w-12 shrink-0 rounded-xl border border-amber-400/35 bg-slate-950 object-cover shadow-sm"
+                      className="h-12 w-12 shrink-0 rounded border border-[#43515a] bg-[#0c0f10] object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-extrabold text-white group-hover:text-amber-200">
+                        <h3 className="text-sm font-black uppercase text-white group-hover:text-[#1cfb8c]">
                           {it.nameVi}
                         </h3>
-                        <span className="shrink-0 rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-extrabold text-amber-300">
+                        <span className="shrink-0 rounded border border-[#ffbc00]/40 bg-[#ffbc00]/10 px-1.5 py-0.5 font-mono text-[11px] font-black text-[#ffbc00]">
                           {it.cost}g
                         </span>
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1">
+                      <div className="mt-1 flex flex-wrap items-center gap-1 font-mono">
                         <span
-                          className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${tb.cls}`}
+                          className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${tb.cls}`}
                         >
                           {tb.label}
                         </span>
-                        <span className="inline-block rounded border border-slate-700/80 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300">
+                        <span className="inline-block rounded border border-[#263036] bg-[#0c0f10] px-1.5 py-0.5 text-[10px] text-[#7f8e95]">
                           {GROUP_LABEL_VI[it.group]}
                         </span>
                         {it.aramExclusive && (
-                          <span className="inline-block rounded border border-fuchsia-400/45 bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-bold text-fuchsia-200">
-                            Độc quyền ARAM / AAA
+                          <span className="inline-block rounded border border-[#a56cff]/45 bg-[#a56cff]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#a56cff]">
+                            ARAM / AAA
                           </span>
                         )}
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-teal-200/90">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#60f0ff]">
                         {it.statsSummaryVi}
                       </p>
                     </div>
                   </div>
-                  <div className="flex w-full items-center justify-between border-t border-slate-800/80 pt-2 text-[11px] text-slate-400">
+                  <div className="flex w-full items-center justify-between border-t border-[#263036]/80 pt-2 font-mono text-[11px] text-[#7f8e95]">
                     <span>
                       {it.buildFromIds.length > 0
                         ? `Ghép từ ${it.buildFromIds.length} mảnh`
                         : it.aramExclusive
-                          ? 'Đồ đặc biệt ARAM / AAA ARAM'
+                          ? 'Đồ đặc biệt ARAM / AAA'
                           : it.buildsIntoIds.length > 0
                             ? `Ghép lên ${it.buildsIntoIds.length} trang bị`
                             : 'Xem mô tả chi tiết'}
                     </span>
-                    <span className="inline-flex items-center gap-0.5 font-bold text-amber-300 group-hover:translate-x-0.5 transition">
+                    <span className="inline-flex items-center gap-0.5 font-bold uppercase text-[#1cfb8c] transition group-hover:translate-x-0.5">
                       Chi tiết <ChevronRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -427,32 +430,32 @@ export const EncyclopediaPage: React.FC = () => {
       {/* ========================================================= */}
       {tab === 'runes' && (
         <div className="space-y-3">
-          <div className="space-y-2.5 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5">
+          <div className="space-y-2.5 rounded border border-[#263036] bg-[#0e1214] p-3.5">
             <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <div className="relative max-w-md flex-1">
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#1cfb8c]" />
                 <input
                   type="text"
                   value={runeQuery}
                   onChange={(e) => setRuneQuery(e.target.value)}
                   placeholder="Tìm tên ngọc hoặc hiệu ứng (VD: Chinh Phục, lá chắn, tốc đánh)..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] py-2 pl-9 pr-3 font-mono text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
                 />
               </div>
-              <span className="text-xs font-semibold text-slate-400">
-                Hiển thị {filteredRunes.length} / {encyclopedia.runes.length} viên ngọc
+              <span className="font-mono text-xs text-[#7f8e95]">
+                HIỂN THỊ {filteredRunes.length} / {encyclopedia.runes.length} VIÊN NGỌC
               </span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 font-mono">
               {RUNE_TREE_TABS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setRuneTree(t.id)}
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                  className={`rounded border px-2.5 py-1.5 text-xs font-bold uppercase transition ${
                     runeTree === t.id
-                      ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                      : `bg-slate-900/90 ${t.accent} hover:brightness-125`
+                      ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                      : `bg-[#0c0f10] ${t.accent} hover:brightness-125`
                   }`}
                 >
                   {t.label}
@@ -467,31 +470,31 @@ export const EncyclopediaPage: React.FC = () => {
               return (
                 <div
                   key={r.id}
-                  className="flex flex-col gap-2 rounded-2xl border border-slate-800 bg-[#0d1526] p-3.5 transition hover:border-amber-400/40"
+                  className="flex flex-col gap-2 rounded border border-[#263036] bg-[#0e1214] p-3.5 transition hover:border-[#1cfb8c]/70"
                 >
                   <div className="flex items-start gap-3">
                     <img
                       src={r.iconUrl}
                       alt={r.nameVi}
                       loading="lazy"
-                      className="h-12 w-12 shrink-0 rounded-full border border-amber-400/40 bg-slate-950 object-contain p-0.5 shadow"
+                      className="h-12 w-12 shrink-0 rounded-full border-2 border-[#43515a] bg-[#0c0f10] object-contain p-1"
                     />
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-extrabold text-white">{r.nameVi}</h3>
-                      <div className="mt-1 flex flex-wrap gap-1">
+                      <h3 className="text-sm font-black uppercase text-white">{r.nameVi}</h3>
+                      <div className="mt-1 flex flex-wrap gap-1 font-mono">
                         <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${badge.cls}`}
+                          className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.cls}`}
                         >
                           {badge.label}
                         </span>
-                        <span className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300">
+                        <span className="rounded border border-[#263036] bg-[#0c0f10] px-1.5 py-0.5 text-[10px] text-[#7f8e95]">
                           {r.slotLabelVi}
                         </span>
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs font-semibold text-slate-100">{r.summaryVi}</p>
-                  <p className="text-xs leading-relaxed text-slate-400">{r.detailVi}</p>
+                  <p className="text-xs font-semibold text-white">{r.summaryVi}</p>
+                  <p className="text-xs leading-relaxed text-[#7f8e95]">{r.detailVi}</p>
                 </div>
               );
             })}
@@ -504,19 +507,19 @@ export const EncyclopediaPage: React.FC = () => {
       {/* ========================================================= */}
       {tab === 'spells' && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5">
-            <div className="relative flex-1 max-w-md">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3.5">
+            <div className="relative max-w-md flex-1">
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#1cfb8c]" />
               <input
                 type="text"
                 value={spellQuery}
                 onChange={(e) => setSpellQuery(e.target.value)}
                 placeholder="Tìm phép bổ trợ (VD: Tốc Biến, Trừng Phạt, Kiệt Sức, Thanh Tẩy)..."
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
+                className="w-full rounded border border-[#263036] bg-[#0c0f10] py-2 pl-9 pr-3 font-mono text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
               />
             </div>
-            <span className="text-xs font-semibold text-slate-400">
-              {filteredSpells.length} phép bổ trợ
+            <span className="font-mono text-xs text-[#7f8e95]">
+              {filteredSpells.length} PHÉP BỔ TRỢ
             </span>
           </div>
 
@@ -524,31 +527,32 @@ export const EncyclopediaPage: React.FC = () => {
             {filteredSpells.map((sp) => (
               <div
                 key={sp.id}
-                className="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-[#0d1526] p-4 transition hover:border-teal-400/40"
+                className="flex flex-col gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-4 transition hover:border-[#1cfb8c]/70"
               >
                 <div className="flex items-start gap-3.5">
                   <img
                     src={sp.iconUrl}
                     alt={sp.nameVi}
-                    className="h-14 w-14 shrink-0 rounded-xl border border-teal-400/40 bg-slate-950 object-cover shadow"
+                    className="h-14 w-14 shrink-0 rounded border border-[#43515a] bg-[#0c0f10] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-base font-extrabold text-white">{sp.nameVi}</h3>
-                      <span className="rounded-lg border border-amber-400/35 bg-amber-400/10 px-2 py-0.5 text-xs font-bold text-amber-200">
+                      <h3 className="text-base font-black uppercase text-white">{sp.nameVi}</h3>
+                      <span className="rounded border border-[#ffbc00]/40 bg-[#ffbc00]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#ffbc00]">
                         Hồi chiêu: {sp.cooldownSec}s
                       </span>
                     </div>
-                    <div className="mt-1 text-[11px] font-semibold text-teal-300">
+                    <div className="mt-1 font-mono text-[11px] font-bold text-[#1cfb8c]">
                       {sp.modesVi}
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
                       {sp.summaryVi}
                     </p>
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-3 py-2 text-xs text-slate-300">
-                  <strong className="text-amber-300">Khi nào nên cầm:</strong> {sp.whenToPickVi}
+                <div className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs text-[#c9c9c9]">
+                  <strong className="font-mono uppercase text-[#ffbc00]">Khi nào nên cầm:</strong>{' '}
+                  {sp.whenToPickVi}
                 </div>
               </div>
             ))}
@@ -564,47 +568,47 @@ export const EncyclopediaPage: React.FC = () => {
           {encyclopedia.basics.map((section) => (
             <div
               key={section.id}
-              className="space-y-3 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4"
+              className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]"
             >
-              <div className="flex items-start gap-2.5">
+              <div className="wrm2-grid-header flex items-start gap-2.5 border-b border-[#263036] px-4 py-3">
                 {section.id === 'objective-timers' ? (
-                  <Flame className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+                  <Flame className="mt-0.5 h-5 w-5 shrink-0 text-[#ffbc00]" />
                 ) : section.id === 'core-stats' ? (
-                  <Shield className="mt-0.5 h-5 w-5 shrink-0 text-teal-400" />
+                  <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#1cfb8c]" />
                 ) : (
-                  <BookMarked className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+                  <BookMarked className="mt-0.5 h-5 w-5 shrink-0 text-[#60f0ff]" />
                 )}
                 <div>
-                  <h2 className="text-sm font-extrabold text-white sm:text-base">
+                  <h2 className="text-sm font-black uppercase text-white sm:text-base">
                     {section.titleVi}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">{section.subtitleVi}</p>
+                  <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">{section.subtitleVi}</p>
                 </div>
               </div>
 
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3 p-4 md:grid-cols-2">
                 {section.cards.map((card, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5"
+                    className="rounded border border-[#263036] bg-[#0c0f10] p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-xs font-extrabold text-amber-200 sm:text-sm">
+                      <h3 className="font-mono text-xs font-black uppercase text-[#1cfb8c] sm:text-sm">
                         {card.titleVi}
                       </h3>
                       {card.badgeVi && (
-                        <span className="rounded-md border border-teal-400/35 bg-teal-500/10 px-2 py-0.5 text-[10px] font-bold text-teal-200">
+                        <span className="rounded border border-[#60f0ff]/40 bg-[#60f0ff]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#60f0ff]">
                           {card.badgeVi}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                    <p className="mt-1.5 text-xs leading-relaxed text-white">
                       {card.summaryVi}
                     </p>
-                    <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                    <ul className="mt-2 space-y-1 text-xs text-[#7f8e95]">
                       {card.bulletsVi.map((b, bIdx) => (
                         <li key={bIdx} className="flex items-start gap-1.5">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1cfb8c]" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -616,75 +620,73 @@ export const EncyclopediaPage: React.FC = () => {
           ))}
         </div>
       )}
+
       {/* Modal Chi Tiết Trang Bị: Mô tả nội tại & Công thức ghép đồ tương tác */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-2 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={closeItemDetail}
         >
           <div
-            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-400/40 bg-[#0d1527] shadow-2xl"
+            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded border border-[#1cfb8c]/55 bg-[#0e1214] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header Modal */}
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+            <div className="wrm2-grid-header flex items-center justify-between gap-3 border-b border-[#263036] px-4 py-3">
               <div className="flex items-center gap-2">
                 {itemHistory.length > 0 && (
                   <button
                     type="button"
                     onClick={goBackItem}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-300 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] px-2 py-1 font-mono text-xs font-bold text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-white"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" /> Quay lại
                   </button>
                 )}
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                <span className="font-mono text-xs font-black uppercase tracking-wider text-[#1cfb8c]">
                   Chi Tiết &amp; Công Thức Trang Bị
                 </span>
               </div>
               <button
                 type="button"
                 onClick={closeItemDetail}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:border-[#1cfb8c] hover:text-white"
                 aria-label="Đóng"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Thân Modal cuộn mượt */}
             <div className="space-y-4 overflow-y-auto p-4">
-              {/* Tổng quan trang bị */}
               <div className="flex items-start gap-3.5">
                 <img
                   src={selectedItem.iconUrl}
                   alt={selectedItem.nameVi}
-                  className="h-16 w-16 shrink-0 rounded-2xl border-2 border-amber-400/50 bg-slate-950 object-cover shadow-md"
+                  className="h-16 w-16 shrink-0 rounded border-2 border-[#1cfb8c]/55 bg-[#0c0f10] object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-lg font-extrabold text-white">{selectedItem.nameVi}</h2>
-                    <span className="rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-sm font-extrabold text-amber-300">
+                    <h2 className="text-lg font-black uppercase text-white">{selectedItem.nameVi}</h2>
+                    <span className="rounded border border-[#ffbc00]/50 bg-[#ffbc00]/15 px-3 py-1 font-mono text-sm font-black text-[#ffbc00]">
                       {selectedItem.cost} vàng
                     </span>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  <div className="mt-1.5 flex flex-wrap gap-1.5 font-mono">
                     <span
-                      className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${
+                      className={`rounded border px-2 py-0.5 text-[11px] font-bold uppercase ${
                         TIER_BADGE_VI[selectedItem.tier].cls
                       }`}
                     >
                       {TIER_BADGE_VI[selectedItem.tier].label}
                     </span>
-                    <span className="rounded-md border border-teal-400/35 bg-teal-500/10 px-2 py-0.5 text-[11px] font-bold text-teal-200">
+                    <span className="rounded border border-[#60f0ff]/40 bg-[#60f0ff]/10 px-2 py-0.5 text-[11px] font-bold text-[#60f0ff]">
                       Hệ: {GROUP_LABEL_VI[selectedItem.group]}
                     </span>
                     {selectedItem.aramExclusive ? (
-                      <span className="rounded-md border border-fuchsia-400/45 bg-fuchsia-500/20 px-2 py-0.5 text-[11px] font-bold text-fuchsia-200">
+                      <span className="rounded border border-[#a56cff]/45 bg-[#a56cff]/15 px-2 py-0.5 text-[11px] font-bold text-[#a56cff]">
                         Độc quyền ARAM / AAA ARAM
                       </span>
                     ) : (
-                      <span className="rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-200">
+                      <span className="rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-2 py-0.5 text-[11px] font-bold text-[#1cfb8c]">
                         Xếp Hạng &amp; ARAM
                       </span>
                     )}
@@ -692,51 +694,48 @@ export const EncyclopediaPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Chỉ số cộng thêm */}
-              <div className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+              <div className="rounded border border-[#1cfb8c]/35 bg-[#0c0f10] p-3">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#1cfb8c]">
                   Chỉ số cộng thêm
                 </div>
                 <p className="mt-1 text-sm font-bold text-white">{selectedItem.statsSummaryVi}</p>
               </div>
 
-              {/* Nội tại & Mô tả chi tiết */}
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              <div className="space-y-2 rounded border border-[#263036] bg-[#0c0f10] p-3.5">
+                <div className="font-mono text-xs font-black uppercase tracking-wider text-[#ffbc00]">
                   Nội tại &amp; Mô tả chi tiết
                 </div>
-                <ul className="space-y-2 text-xs leading-relaxed text-slate-200">
+                <ul className="space-y-2 text-xs leading-relaxed text-[#c9c9c9]">
                   {selectedItem.passivesVi.map((line, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1cfb8c]" />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
                 {selectedItem.counterTipVi && (
-                  <div className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-100">
-                    <strong className="text-amber-300">Mẹo khắc chế:</strong>{' '}
+                  <div className="mt-2 rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-3 py-2 text-xs text-white">
+                    <strong className="font-mono uppercase text-[#ffbc00]">Mẹo khắc chế:</strong>{' '}
                     {selectedItem.counterTipVi}
                   </div>
                 )}
               </div>
 
-              {/* Công thức ghép từ các mảnh (hoặc nhãn đồ đặc biệt ARAM / AAA ARAM - E7) */}
               {selectedItem.buildFromIds.length === 0 && selectedItem.aramExclusive && (
-                <div className="rounded-xl border border-fuchsia-400/35 bg-fuchsia-500/10 px-3.5 py-2.5 text-xs font-semibold text-fuchsia-200">
+                <div className="rounded border border-[#a56cff]/40 bg-[#a56cff]/10 px-3.5 py-2.5 text-xs font-semibold text-white">
                   Trang bị đặc biệt chế độ ARAM / AAA ARAM (mua hoặc nhận trực tiếp, không ghép từ mảnh nhỏ).
                 </div>
               )}
 
               {selectedItem.buildFromIds.length > 0 && (
-                <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
+                <div className="space-y-2.5 rounded border border-[#263036] bg-[#0c0f10] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#1cfb8c]">
                       Công thức ghép đồ (Chạm từng mảnh để xem tiếp)
                     </span>
                     {typeof selectedItem.combineCost === 'number' && (
-                      <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-amber-300">
-                        Tiền hợp thành: {selectedItem.combineCost} vàng
+                      <span className="rounded border border-[#263036] bg-[#12181b] px-2 py-0.5 text-[11px] font-bold text-[#ffbc00]">
+                        Tiền hợp thành: {selectedItem.combineCost}g
                       </span>
                     )}
                   </div>
@@ -749,22 +748,22 @@ export const EncyclopediaPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openItemDetail(comp.itemId, true)}
-                            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-left transition hover:border-amber-400 hover:bg-slate-800"
+                            className="inline-flex items-center gap-2 rounded border border-[#263036] bg-[#0e1214] px-2.5 py-2 text-left transition hover:border-[#1cfb8c] hover:bg-[#12181b]"
                           >
                             <img
                               src={comp.iconUrl}
                               alt={comp.nameVi}
-                              className="h-9 w-9 rounded-lg border border-amber-400/35 object-cover"
+                              className="h-9 w-9 rounded border border-[#43515a] object-cover"
                             />
                             <div>
                               <div className="text-xs font-bold text-white">{comp.nameVi}</div>
-                              <div className="text-[10px] font-semibold text-amber-300">
-                                {comp.cost} vàng
+                              <div className="font-mono text-[10px] font-bold text-[#ffbc00]">
+                                {comp.cost}g
                               </div>
                             </div>
                           </button>
                           {idx < selectedItem.buildFromIds.length - 1 && (
-                            <span className="text-sm font-extrabold text-slate-500">+</span>
+                            <span className="font-mono text-sm font-black text-[#1cfb8c]">+</span>
                           )}
                         </React.Fragment>
                       );
@@ -773,10 +772,9 @@ export const EncyclopediaPage: React.FC = () => {
                 </div>
               )}
 
-              {/* Có thể ghép lên thành các trang bị lớn hơn */}
               {selectedItem.buildsIntoIds.length > 0 && (
-                <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                <div className="space-y-2.5 rounded border border-[#263036] bg-[#0c0f10] p-3.5">
+                  <div className="font-mono text-xs font-black uppercase tracking-wider text-[#60f0ff]">
                     Có thể ghép lên thành ({selectedItem.buildsIntoIds.length} trang bị)
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -788,19 +786,19 @@ export const EncyclopediaPage: React.FC = () => {
                           key={up.itemId}
                           type="button"
                           onClick={() => openItemDetail(up.itemId, true)}
-                          className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-left transition hover:border-sky-400/60 hover:bg-slate-800"
+                          className="flex items-center gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-2 text-left transition hover:border-[#60f0ff] hover:bg-[#12181b]"
                         >
                           <img
                             src={up.iconUrl}
                             alt={up.nameVi}
-                            className="h-9 w-9 shrink-0 rounded-lg border border-amber-400/35 object-cover"
+                            className="h-9 w-9 shrink-0 rounded border border-[#43515a] object-cover"
                           />
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-xs font-bold text-white">
                               {up.nameVi}
                             </div>
-                            <div className="text-[10px] font-semibold text-amber-300">
-                              {up.cost} vàng · {GROUP_LABEL_VI[up.group]}
+                            <div className="font-mono text-[10px] font-bold text-[#ffbc00]">
+                              {up.cost}g · {GROUP_LABEL_VI[up.group]}
                             </div>
                           </div>
                         </button>

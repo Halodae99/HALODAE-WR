@@ -1026,7 +1026,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
   const isFinished = playTimeSec >= maxTime - 0.01;
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-indigo-400/40 bg-[#060b16] p-3">
+    <div className="space-y-2.5 rounded border border-[#60f0ff]/40 bg-[#0c0f10] p-3">
       {/* Thanh tiêu đề Sân Đấu 3D */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-1.5 font-extrabold text-indigo-200">
@@ -1044,7 +1044,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
             className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 transition ${
               showLabels
                 ? 'border-sky-400/50 bg-sky-500/20 text-sky-100'
-                : 'border-slate-700 bg-slate-900 text-slate-400 hover:text-white'
+                : 'border-[#263036] bg-[#0e1214] text-slate-400 hover:text-white'
             }`}
           >
             {showLabels ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
@@ -1055,7 +1055,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
             type="button"
             onClick={() => adjustZoom(-2.2)}
             title="Phóng to 3D"
-            className="rounded-md border border-slate-700 bg-slate-900 p-1 text-slate-300 hover:text-white"
+            className="rounded-md border border-[#263036] bg-[#0e1214] p-1 text-slate-300 hover:text-white"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -1063,7 +1063,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
             type="button"
             onClick={() => adjustZoom(2.2)}
             title="Thu nhỏ 3D"
-            className="rounded-md border border-slate-700 bg-slate-900 p-1 text-slate-300 hover:text-white"
+            className="rounded-md border border-[#263036] bg-[#0e1214] p-1 text-slate-300 hover:text-white"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -1082,7 +1082,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
 
       {/* Khung WebGL 3D + lớp HUD 3D->2D siêu nét */}
       <div
-        className="relative h-[360px] w-full cursor-grab overflow-hidden rounded-xl border border-slate-800 bg-[#060b16] active:cursor-grabbing sm:h-[400px]"
+        className="relative h-[360px] w-full cursor-grab overflow-hidden rounded border border-[#263036] bg-[#0c0f10] active:cursor-grabbing sm:h-[400px]"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -1125,7 +1125,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
                     {badges.slice(0, 2).map((b) => (
                       <span
                         key={b}
-                        className="rounded bg-slate-950/90 px-1 py-[1px] text-[8px] font-black tracking-tight text-amber-200 ring-1 ring-amber-400/50"
+                        className="rounded bg-[#0c0f10]/90 px-1 py-[1px] text-[8px] font-black tracking-tight text-amber-200 ring-1 ring-amber-400/50"
                       >
                         {b}
                       </span>
@@ -1133,7 +1133,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center gap-1 rounded bg-slate-950/85 px-1.5 py-[1px] text-[9px] font-extrabold text-white">
+                <div className="flex items-center gap-1 rounded bg-[#0c0f10]/85 px-1.5 py-[1px] text-[9px] font-extrabold text-white">
                   <span
                     className={
                       unit.team === 'ally' ? 'text-teal-300' : 'text-rose-300'
@@ -1144,7 +1144,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
                   <span className="text-[8px] text-slate-400">Lv{unit.level}</span>
                 </div>
 
-                <div className="mt-0.5 h-2 w-16 overflow-hidden rounded-full border border-slate-700 bg-slate-950 shadow">
+                <div className="mt-0.5 h-2 w-16 overflow-hidden rounded-full border border-[#263036] bg-[#0c0f10] shadow">
                   <div className="relative h-full w-full">
                     <div
                       className={`h-full transition-all duration-75 ${
@@ -1173,7 +1173,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
               }}
               className={`absolute left-0 top-0 whitespace-nowrap font-extrabold drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] ${
                 item.isLabel
-                  ? 'rounded-full border border-white/20 bg-slate-950/85 px-2 py-0.5 text-[9px]'
+                  ? 'rounded-full border border-white/20 bg-[#0c0f10]/85 px-2 py-0.5 text-[9px]'
                   : item.isUlt
                     ? 'text-sm'
                     : 'text-[11px]'
@@ -1184,7 +1184,7 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
           ))}
         </div>
 
-        <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-slate-950/75 px-2 py-0.5 text-[10px] text-slate-300">
+        <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-[#0c0f10]/75 px-2 py-0.5 text-[10px] text-slate-300">
           Kéo xoay góc nhìn 3D · Cuộn chuột / bấm +/- để phóng to thu nhỏ
         </div>
       </div>
@@ -1213,13 +1213,13 @@ export const BattleArena3D: React.FC<BattleArena3DProps> = ({
             setPlayTimeSec(0);
             setIsPlaying(true);
           }}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-slate-500"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#263036] bg-[#0e1214] px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-slate-500"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Từ đầu</span>
         </button>
 
-        <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[11px] font-bold">
+        <div className="flex items-center gap-1 rounded-lg border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px] font-bold">
           {SPEED_OPTIONS.map((sp) => (
             <button
               key={sp}

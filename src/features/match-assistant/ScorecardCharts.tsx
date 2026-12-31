@@ -122,7 +122,7 @@ export const ScorecardCharts: React.FC<ScorecardChartsProps> = ({ scorecard }) =
   return (
     <div className="grid gap-3 lg:grid-cols-2">
       {/* KHỐI 1: BIỂU ĐỒ RADAR TỨ GIÁC 2 LỚP ĐÈ LÊN NHAU */}
-      <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+      <div className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
         <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-300">
             <Compass className="h-4 w-4 text-amber-400" />
@@ -266,7 +266,7 @@ export const ScorecardCharts: React.FC<ScorecardChartsProps> = ({ scorecard }) =
       </div>
 
       {/* KHỐI 2: TRỤC 5 — BIỂU ĐỒ ĐƯỜNG CONG 2 LỚP ĐÈ LÊN NHAU (ĐẦU → GIỮA → CUỐI) */}
-      <div className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+      <div className="flex flex-col justify-between rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
         <div>
           <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-300">
@@ -416,7 +416,7 @@ export const ScorecardCharts: React.FC<ScorecardChartsProps> = ({ scorecard }) =
             {phaseKeys.map((k, i) => {
               const diff = scorecard.allyCurve[k] - scorecard.enemyCurve[k];
               return (
-                <div key={k} className="rounded-lg border border-slate-800 bg-slate-900/90 px-2 py-1.5">
+                <div key={k} className="rounded-lg border border-[#263036] bg-[#0e1214]/90 px-2 py-1.5">
                   <div className="text-[10px] text-slate-400">{phaseLabels[i]}</div>
                   <div
                     className={`font-extrabold ${

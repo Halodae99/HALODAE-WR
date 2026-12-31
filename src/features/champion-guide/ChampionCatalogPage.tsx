@@ -29,7 +29,7 @@ export const ChampionCatalogPage: React.FC = () => {
 
   if (!dictionary) {
     return (
-      <div className="rounded-lg border border-white/10 bg-[#0a0e13] p-6 text-center font-mono text-xs text-slate-400">
+      <div className="rounded border border-[#263036] bg-[#0a0e13] p-6 text-center font-mono text-xs text-[#7f8e95]">
         Đang tải danh sách tướng...
       </div>
     );
@@ -37,41 +37,41 @@ export const ChampionCatalogPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-lg border border-white/10 bg-[#0a0e13] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-4 sm:px-5">
           <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#34f5a1]">
-              WR-META / DANH SÁCH TƯỚNG
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              01 / DANH SÁCH TƯỚNG TỐC CHIẾN
             </div>
             <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
-              Hướng Dẫn Tướng Tốc Chiến ({dictionary.champions.length})
+              Hướng Dẫn Tướng <span className="text-[#1cfb8c]">({dictionary.champions.length})</span>
             </h1>
-            <p className="mt-0.5 font-mono text-xs text-slate-400">
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
               Chọn tướng để mở đầy đủ trang bị, bảng ngọc, kỹ năng, kèo khắc chế, combo và bản vá.
             </p>
           </div>
-          <span className="rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-3 py-1 font-mono text-xs font-bold uppercase text-[#34f5a1]">
+          <span className="rounded border border-[#34f5a1]/45 bg-[#34f5a1]/10 px-3 py-1 font-mono text-xs font-bold uppercase text-[#34f5a1]">
             {filtered.length} / {dictionary.champions.length} TƯỚNG
           </span>
         </div>
 
         {/* Thanh tìm & lọc phong cách WR-Meta Tactical Dark */}
-        <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+        <div className="space-y-3 bg-[#0a0e13] p-4 sm:p-5">
           <div className="grid gap-2 sm:grid-cols-3">
             <div className="relative sm:col-span-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#1cfb8c]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm tên tướng (có dấu / không dấu)..."
-                className="w-full rounded border border-white/15 bg-[#0e141b] py-2 pl-9 pr-3 text-xs text-white outline-none focus:border-[#34f5a1]"
+                className="w-full rounded border border-[#263036] bg-[#0e1214] py-2 pl-9 pr-3 font-mono text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
               />
             </div>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as ChampionRole | 'all')}
-              className="rounded border border-white/15 bg-[#0e141b] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#34f5a1]"
+              className="rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#1cfb8c]"
             >
               <option value="all">Tất cả vai trò</option>
               {ROLES_VI.map((r) => (
@@ -83,7 +83,7 @@ export const ChampionCatalogPage: React.FC = () => {
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value as DifficultyLevel | 'all')}
-              className="rounded border border-white/15 bg-[#0e141b] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#34f5a1]"
+              className="rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#1cfb8c]"
             >
               <option value="all">Mọi độ khó</option>
               <option value="easy">Dễ</option>
@@ -98,8 +98,8 @@ export const ChampionCatalogPage: React.FC = () => {
               onClick={() => setLane('all')}
               className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                 lane === 'all'
-                  ? 'border-[#34f5a1] bg-[#34f5a1] text-slate-950'
-                  : 'border-white/15 bg-[#0e141b] text-slate-300 hover:border-[#34f5a1]/60 hover:text-white'
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                  : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
               }`}
             >
               Tất cả ({dictionary.champions.length})
@@ -111,8 +111,8 @@ export const ChampionCatalogPage: React.FC = () => {
                 onClick={() => setLane(l.id)}
                 className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                   lane === l.id
-                    ? 'border-[#34f5a1] bg-[#34f5a1] text-slate-950'
-                    : 'border-white/15 bg-[#0e141b] text-slate-300 hover:border-[#34f5a1]/60 hover:text-white'
+                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                    : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
                 }`}
               >
                 {l.shortLabel}
@@ -124,7 +124,7 @@ export const ChampionCatalogPage: React.FC = () => {
 
       {/* Lưới thẻ chân dung tướng lớn kiểu WR-Meta */}
       {filtered.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-white/15 bg-[#0a0e13] p-8 text-center font-mono text-xs text-slate-400">
+        <div className="rounded border border-dashed border-[#263036] bg-[#0e1214] p-8 text-center font-mono text-xs text-[#7f8e95]">
           Không tìm thấy tướng khớp bộ lọc hiện tại.
         </div>
       ) : (
@@ -133,31 +133,31 @@ export const ChampionCatalogPage: React.FC = () => {
             <Link
               key={c.id}
               to={`/tuong/${c.id}`}
-              className="group relative flex flex-col overflow-hidden rounded border border-white/15 bg-[#0e141b] transition hover:border-[#34f5a1]"
+              className="group relative flex flex-col overflow-hidden rounded border border-[#263036] bg-[#0e1214] transition hover:border-[#1cfb8c]"
             >
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#121923]">
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#12181b]">
                 {c.avatarUrl ? (
                   <img
                     src={c.avatarUrl}
                     alt={c.nameVi}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-slate-400">
+                  <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-[#1cfb8c]">
                     {c.nameVi.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090d12] to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0c0f10] to-transparent" />
               </div>
-              <div className="bg-[#090d12] px-2 py-1.5">
+              <div className="border-t border-[#263036]/80 bg-[#0c0f10] px-2 py-1.5">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="truncate font-mono text-[11px] font-bold uppercase text-slate-100 group-hover:text-[#34f5a1]">
+                  <span className="truncate font-mono text-[11px] font-bold uppercase text-white group-hover:text-[#1cfb8c]">
                     {c.nameVi}
                   </span>
                   <ArrowUpRight className="h-3 w-3 shrink-0 text-[#34f5a1]" />
                 </div>
-                <div className="truncate font-mono text-[9px] uppercase text-slate-500">
+                <div className="truncate font-mono text-[9px] uppercase text-[#7f8e95]">
                   {c.primaryLanes.map((l) => LANE_MAP_VI[l]).join(' · ')}
                 </div>
               </div>

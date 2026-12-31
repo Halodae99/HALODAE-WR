@@ -1,0 +1,9 @@
+# TASKS 018 — Danh Sách Công Việc Chi Tiết
+
+1. **T18.1 (Test Lock — SDD Bước 7):** Tạo `tests/32-full-site-wrmeta-hud-and-zero-gtimg-media.test.ts`, chạy xác nhận TDD RED, ghi SHA-256 vào `docs/tasks/018-test-lock-manifest.md` và xin duyệt khóa Gate 2.
+2. **T18.2 (Media Catalog — 0 `game.gtimg.cn`):** Viết `scripts/sync/adapters/wrmeta-media-catalog.ts`, tích hợp vào `scripts/sync/run-sync.ts`, chạy cập nhật `public/data/dictionary.json` & `public/data/game-encyclopedia.json` (144/144 tướng, 62/62 đồ dictionary, 100% đồ Xếp Hạng + 11/11 phép + 55/55 ngọc sạch `game.gtimg.cn`).
+3. **T18.3 (CSS Tokens + Global Shell + Route Fix):** Cập nhật `src/index.css`, `src/shared/Layout.tsx` (Sidebar dọc cố định + đường ray neon `#1cfb8c`/`#34f5a1` + Topbar Breadcrumb/Search + Mobile Drawer), `src/App.tsx` (thêm `/trong-tran`), `src/shared/ChampionAvatar.tsx`.
+4. **T18.4 (5 Điểm Tinh Chỉnh Trang Ahri):** Cập nhật `src/features/champion-guide/ChampionDetailPage.tsx` & `ChampionWrMetaBuildSection.tsx`.
+5. **T18.5 (Lột Xác Nhóm Vào Trận):** Chuyển 100% sang WR-Meta Tactical Dark HUD cho `MatchAssistantPage.tsx`, `ScreenshotScannerPanel.tsx`, `TacticalSimulatorPanel.tsx`, `StaticScorecardView.tsx`, `ScorecardCharts.tsx`, `BattleArena2D.tsx`, `BattleArena3D.tsx`, `EquippedItemTile.tsx`, `PostMatchFeedbackBox.tsx`.
+6. **T18.6 (Lột Xác Các Trang Còn Lại):** Chuyển 100% sang WR-Meta Tactical Dark HUD cho `MetaLabPage.tsx`, `ChampionCatalogPage.tsx`, `EncyclopediaPage.tsx`, `FunRandomPage.tsx`, `SyncCenterPage.tsx`.
+7. **T18.7 (Converge & Live Visual Audit — SDD Bước 9):** Chạy `npx tsc --noEmit`, `npm test` (32/32 suites), `npm run build`, kiểm tra 28/28 khóa SHA-256, đẩy `origin main`, chờ GitHub Actions `conclusion=success`, mở trình duyệt live kiểm chứng ảnh & giao diện tất cả các trang!

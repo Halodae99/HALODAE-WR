@@ -371,7 +371,7 @@ export const MatchAssistantPage: React.FC = () => {
 
   if (!dictionary || !metaCn || !builds) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-center text-sm text-slate-400">
+      <div className="rounded border border-[#263036] bg-[#0e1214]/60 p-6 text-center text-sm text-slate-400">
         Đang tải dữ liệu trận đấu...
       </div>
     );
@@ -424,55 +424,59 @@ export const MatchAssistantPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Thanh tiêu đề & chuyển nhanh Cấm/Chọn <-> Trong Trận */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#10182b] via-[#0d1424] to-[#0a101d] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-            Trợ Lý Vào Trận Tốc Chiến
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Cấm/Chọn tìm tướng vừa khắc chế địch vừa hợp đội hình — vào trận đọc đồ địch để lên đồ counter ngay.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/80 p-1">
-            <button
-              type="button"
-              onClick={() => setTab('draft')}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition sm:text-sm ${
-                tab === 'draft'
-                  ? 'bg-amber-400 text-slate-950 shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Swords className="h-4 w-4" />
-              <span>Cấm / Chọn</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab('ingame')}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition sm:text-sm ${
-                tab === 'ingame'
-                  ? 'bg-teal-400 text-slate-950 shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Shield className="h-4 w-4" />
-              <span>Trong Trận (Counter)</span>
-            </button>
+      {/* Thanh tiêu đề & chuyển nhanh Cấm/Chọn <-> Trong Trận chuẩn WR-Meta HUD */}
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-col gap-3 border-b border-[#263036] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div>
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              01 / CHIẾN THUẬT TRỰC TIẾP · CẤM CHỌN &amp; TRONG TRẬN
+            </div>
+            <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
+              Trợ Lý <span className="text-[#1cfb8c]">Vào Trận</span> Tốc Chiến
+            </h1>
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+              Cấm/Chọn tìm tướng vừa khắc chế địch vừa hợp đội hình — vào trận đọc đồ địch để lên đồ counter &amp; giả lập 3D/2D ngay.
+            </p>
           </div>
           <button
             type="button"
             onClick={() =>
               openFeedbackModal({ matchId: currentMatchId, presetId: activePresetId })
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/20 px-3 py-2 text-xs font-extrabold text-indigo-100 hover:bg-indigo-500/30"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-3 py-2 font-mono text-xs font-bold uppercase text-[#1cfb8c] transition hover:bg-[#1cfb8c]/20 sm:self-center"
           >
-            <MessageSquarePlus className="h-4 w-4 text-indigo-300" />
+            <MessageSquarePlus className="h-4 w-4" />
             <span>Góp ý sau trận</span>
           </button>
         </div>
-      </div>
+
+        <div className="wrm2-tab-rail grid grid-cols-2 bg-[#0c0f10] font-mono">
+          <button
+            type="button"
+            onClick={() => setTab('draft')}
+            className={`flex items-center justify-center gap-2 border-r border-[#263036] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm ${
+              tab === 'draft'
+                ? 'wrm2-neon-tab-active bg-[#1cfb8c]/12 text-[#1cfb8c]'
+                : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+            }`}
+          >
+            <Swords className="h-4 w-4" />
+            <span>Cấm / Chọn</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('ingame')}
+            className={`flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm ${
+              tab === 'ingame'
+                ? 'wrm2-neon-tab-active bg-[#60f0ff]/12 text-[#60f0ff]'
+                : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+            }`}
+          >
+            <Shield className="h-4 w-4" />
+            <span>Trong Trận (Counter)</span>
+          </button>
+        </div>
+      </section>
 
       {/* Khung Quét Ảnh Tự Động (iPad / PC) + Bảng Chấm Điểm Tĩnh 5 Trục */}
       <ScreenshotScannerPanel
@@ -506,7 +510,7 @@ export const MatchAssistantPage: React.FC = () => {
         scannedEnemyItemNames.length > 0 &&
         counterResult.recommendedItems.length > 0 &&
         tab === 'draft' && (
-          <div className="space-y-2.5 rounded-2xl border border-amber-400/40 bg-gradient-to-br from-[#141c2f] to-[#0c1322] p-4">
+          <div className="space-y-2.5 rounded border border-amber-400/40 bg-[#0e1214] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-extrabold text-amber-300">
@@ -520,7 +524,7 @@ export const MatchAssistantPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setTab('ingame')}
-                className="rounded-xl bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:brightness-110"
+                className="rounded bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:brightness-110"
               >
                 Mở bảng Trong Trận (Counter) →
               </button>
@@ -529,7 +533,7 @@ export const MatchAssistantPage: React.FC = () => {
               {counterResult.recommendedItems.slice(0, 3).map((rec, idx) => (
                 <div
                   key={rec.item.id}
-                  className="rounded-xl border border-slate-800 bg-slate-950/85 p-2.5"
+                  className="rounded border border-[#263036] bg-[#0c0f10]/85 p-2.5"
                 >
                   <div className="flex items-center gap-2">
                     {rec.item.iconUrl && (
@@ -566,7 +570,7 @@ export const MatchAssistantPage: React.FC = () => {
       {tab === 'draft' && draftResult && (
         <div className="space-y-4">
           {/* Chọn đường của bạn (hỗ trợ ngay Chọn Đầu Theo Lane - C2) */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5">
+          <div className="rounded border border-[#263036]/90 bg-[#0e1214] p-3.5">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
                 1. Chọn Đường bạn đánh (hỗ trợ Chọn Đầu Theo Lane)
@@ -582,7 +586,7 @@ export const MatchAssistantPage: React.FC = () => {
                     setLiveStateFromScan(false);
                     setDismissedAutoThreats([]);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#263036] px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Làm mới bàn chọn
@@ -595,10 +599,10 @@ export const MatchAssistantPage: React.FC = () => {
                   key={l.id}
                   type="button"
                   onClick={() => setUserLane(l.id)}
-                  className={`rounded-xl border px-2 py-2 text-center text-xs font-bold transition sm:text-sm ${
+                  className={`rounded border px-2 py-2 text-center text-xs font-bold transition sm:text-sm ${
                     userLane === l.id
                       ? 'border-amber-400/70 bg-amber-400/15 text-amber-200'
-                      : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                      : 'border-[#263036] bg-[#0e1214]/70 text-slate-300 hover:border-slate-600'
                   }`}
                 >
                   <span className="sm:hidden">{l.shortLabel}</span>
@@ -611,7 +615,7 @@ export const MatchAssistantPage: React.FC = () => {
           {/* 2 cánh Đội hình ta & Đội hình địch */}
           <div className="grid gap-3 md:grid-cols-2">
             {/* Đội hình ta */}
-            <div className="rounded-2xl border border-teal-500/25 bg-[#0d1627] p-3.5">
+            <div className="rounded border border-teal-500/25 bg-[#0e1214] p-3.5">
               <div className="mb-2.5 flex items-center justify-between">
                 <h2 className="text-sm font-bold text-teal-300">
                   Đội hình đồng minh ({allyIds.length}/4)
@@ -631,7 +635,7 @@ export const MatchAssistantPage: React.FC = () => {
                 )}
               </div>
               {allyIds.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-700/80 py-4 text-center text-xs text-slate-400">
+                <p className="rounded border border-dashed border-[#263036]/80 py-4 text-center text-xs text-slate-400">
                   Chưa chọn đồng minh — nếu bạn chọn đầu (First Pick), xem ngay bảng Gợi ý Chọn Đầu Theo Đường bên dưới.
                 </p>
               ) : (
@@ -642,7 +646,7 @@ export const MatchAssistantPage: React.FC = () => {
                     return (
                       <div
                         key={id}
-                        className="flex items-center gap-2 rounded-xl border border-teal-500/30 bg-slate-900/90 py-1.5 pl-1.5 pr-2.5"
+                        className="flex items-center gap-2 rounded border border-teal-500/30 bg-[#0e1214]/90 py-1.5 pl-1.5 pr-2.5"
                       >
                         <ChampionAvatar champion={c} size="xs" />
                         <span className="text-xs font-semibold text-white">{c.nameVi}</span>
@@ -662,7 +666,7 @@ export const MatchAssistantPage: React.FC = () => {
 
               {/* Cảnh báo cấu trúc đội hình ta */}
               {draftResult.teamGaps.length > 0 && (
-                <div className="mt-3 space-y-1.5 border-t border-slate-800 pt-2.5">
+                <div className="mt-3 space-y-1.5 border-t border-[#263036] pt-2.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-300">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     Đội hình ta đang thiếu:
@@ -682,7 +686,7 @@ export const MatchAssistantPage: React.FC = () => {
             </div>
 
             {/* Đội hình địch */}
-            <div className="rounded-2xl border border-rose-500/25 bg-[#0d1627] p-3.5">
+            <div className="rounded border border-rose-500/25 bg-[#0e1214] p-3.5">
               <div className="mb-2.5 flex items-center justify-between">
                 <h2 className="text-sm font-bold text-rose-300">
                   Đội hình đối thủ ({enemyIds.length}/5)
@@ -702,7 +706,7 @@ export const MatchAssistantPage: React.FC = () => {
                 )}
               </div>
               {enemyIds.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-700/80 py-4 text-center text-xs text-slate-400">
+                <p className="rounded border border-dashed border-[#263036]/80 py-4 text-center text-xs text-slate-400">
                   Chạm "Thêm tướng địch" ngay khi thấy đối thủ khóa tướng (bấm vào tướng địch để đánh dấu kèo cùng đường).
                 </p>
               ) : (
@@ -714,10 +718,10 @@ export const MatchAssistantPage: React.FC = () => {
                     return (
                       <div
                         key={id}
-                        className={`flex items-center gap-2 rounded-xl border py-1.5 pl-1.5 pr-2.5 ${
+                        className={`flex items-center gap-2 rounded border py-1.5 pl-1.5 pr-2.5 ${
                           isLaneOpp
                             ? 'border-amber-400 bg-amber-400/15'
-                            : 'border-rose-500/30 bg-slate-900/90'
+                            : 'border-rose-500/30 bg-[#0e1214]/90'
                         }`}
                       >
                         <button
@@ -754,7 +758,7 @@ export const MatchAssistantPage: React.FC = () => {
           </div>
 
           {/* Bảng Gợi Ý Tướng Tối Ưu */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
+          <div className="rounded border border-[#263036]/90 bg-[#0e1214] p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber-400" />
@@ -764,7 +768,7 @@ export const MatchAssistantPage: React.FC = () => {
                     : `Top Tướng Khắc Chế & Hợp Đội Hình — ${LANE_MAP_VI[userLane]}`}
                 </h2>
               </div>
-              <span className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">
+              <span className="rounded-lg border border-[#263036] bg-[#0e1214] px-2.5 py-1 text-[11px] text-slate-300">
                 {draftResult.noticeVi}
               </span>
             </div>
@@ -773,7 +777,7 @@ export const MatchAssistantPage: React.FC = () => {
               {draftResult.suggestions.map((s, idx) => (
                 <div
                   key={s.champion.id}
-                  className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-amber-400/40"
+                  className="flex flex-col justify-between gap-3 rounded border border-[#263036] bg-[#0c0f10]/75 p-3.5 transition hover:border-amber-400/40"
                 >
                   <div className="flex items-start gap-3">
                     <div className="relative">
@@ -788,7 +792,7 @@ export const MatchAssistantPage: React.FC = () => {
                           <div className="text-sm font-bold text-white">{s.champion.nameVi}</div>
                           <div className="text-[11px] text-slate-400">{s.champion.titleVi}</div>
                         </div>
-                        <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-right">
+                        <div className="rounded border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-right">
                           <div className="text-sm font-extrabold text-amber-300">
                             {s.totalScore}
                           </div>
@@ -799,14 +803,14 @@ export const MatchAssistantPage: React.FC = () => {
                       </div>
 
                       <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
-                        <div className="rounded-lg bg-slate-900 px-2 py-1 text-slate-300">
+                        <div className="rounded-lg bg-[#0e1214] px-2 py-1 text-slate-300">
                           {draftResult.mode === 'blind_pick' ? 'An toàn' : 'Khắc chế'}:{' '}
                           <strong className="text-rose-300">{s.counterScore}</strong>
                         </div>
-                        <div className="rounded-lg bg-slate-900 px-2 py-1 text-slate-300">
+                        <div className="rounded-lg bg-[#0e1214] px-2 py-1 text-slate-300">
                           Hợp đội: <strong className="text-teal-300">{s.synergyScore}</strong>
                         </div>
-                        <div className="rounded-lg bg-slate-900 px-2 py-1 text-slate-300">
+                        <div className="rounded-lg bg-[#0e1214] px-2 py-1 text-slate-300">
                           Meta CN: <strong className="text-amber-300">{s.metaScore}</strong>
                         </div>
                       </div>
@@ -822,10 +826,10 @@ export const MatchAssistantPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 border-t border-slate-800/80 pt-2.5">
+                  <div className="flex flex-wrap gap-2 border-t border-[#263036]/80 pt-2.5">
                     <Link
                       to={`/tuong/${s.champion.id}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-200"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded border border-[#263036] bg-[#0e1214] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-200"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       Dạy chơi 30 giây
@@ -836,7 +840,7 @@ export const MatchAssistantPage: React.FC = () => {
                         setActiveMatchChampionId(s.champion.id);
                         setTab('ingame');
                       }}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-500/20 px-3 py-1.5 text-xs font-bold text-teal-200 ring-1 ring-teal-400/40 hover:bg-teal-500/30"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded bg-teal-500/20 px-3 py-1.5 text-xs font-bold text-teal-200 ring-1 ring-teal-400/40 hover:bg-teal-500/30"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Chốt → Sang Trong Trận
@@ -855,7 +859,7 @@ export const MatchAssistantPage: React.FC = () => {
       {tab === 'ingame' && counterResult && (
         <div className="space-y-4">
           {/* Bước 1: Tướng hoặc Chất tướng bạn đang cầm */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
+          <div className="rounded border border-[#263036]/90 bg-[#0e1214] p-4">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-teal-300">
                 1. Tướng hoặc Chất tướng bạn đang cầm
@@ -881,7 +885,7 @@ export const MatchAssistantPage: React.FC = () => {
                   className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
                     !activeChampion && !selectedRole
                       ? 'border-teal-400 bg-teal-400/20 text-teal-100 shadow-sm'
-                      : 'border-slate-700 bg-slate-900/70 text-slate-300 hover:border-teal-400/50 hover:text-white'
+                      : 'border-[#263036] bg-[#0e1214]/70 text-slate-300 hover:border-teal-400/50 hover:text-white'
                   }`}
                 >
                   Xem đủ mọi hệ
@@ -890,7 +894,7 @@ export const MatchAssistantPage: React.FC = () => {
             </div>
 
             {activeChampion ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-400/35 bg-teal-500/10 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-teal-400/35 bg-teal-500/10 p-3">
                 <div className="flex items-center gap-3">
                   <ChampionAvatar champion={activeChampion} size="sm" />
                   <div>
@@ -902,7 +906,7 @@ export const MatchAssistantPage: React.FC = () => {
                 </div>
                 <Link
                   to={`/tuong/${activeChampion.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-200 ring-1 ring-amber-400/40 hover:bg-amber-400/25"
+                  className="inline-flex items-center gap-1.5 rounded bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-200 ring-1 ring-amber-400/40 hover:bg-amber-400/25"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   Mở dạy chơi 30 giây
@@ -915,10 +919,10 @@ export const MatchAssistantPage: React.FC = () => {
                     key={r.id}
                     type="button"
                     onClick={() => setSelectedRole(selectedRole === r.id ? null : r.id)}
-                    className={`rounded-xl border px-2 py-2 text-xs font-bold transition ${
+                    className={`rounded border px-2 py-2 text-xs font-bold transition ${
                       selectedRole === r.id
                         ? 'border-teal-400 bg-teal-400/20 text-teal-200'
-                        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600'
+                        : 'border-[#263036] bg-[#0e1214]/80 text-slate-300 hover:border-slate-600'
                     }`}
                   >
                     {r.label}
@@ -930,7 +934,7 @@ export const MatchAssistantPage: React.FC = () => {
 
           {/* Bước 2: Chạm tình huống địch & đồ địch đang lên */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
+            <div className="rounded border border-[#263036]/90 bg-[#0e1214] p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-300">
                   2A. Địch đang đánh kiểu gì?
@@ -954,10 +958,10 @@ export const MatchAssistantPage: React.FC = () => {
 
               {/* Trạng thái thông minh: chưa có thông tin -> bấm tay; có tướng/đồ -> tự phân tích hướng đánh địch */}
               <div
-                className={`mb-2.5 rounded-xl border px-3 py-2 text-[11px] font-semibold ${
+                className={`mb-2.5 rounded border px-3 py-2 text-[11px] font-semibold ${
                   hasEnemyContext && autoInferredThreats.length > 0
                     ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200'
-                    : 'border-slate-700/80 bg-slate-900/80 text-slate-300'
+                    : 'border-[#263036]/80 bg-[#0e1214]/80 text-slate-300'
                 }`}
               >
                 {hasEnemyContext && autoInferredThreats.length > 0
@@ -978,12 +982,12 @@ export const MatchAssistantPage: React.FC = () => {
                       key={t.id}
                       type="button"
                       onClick={() => toggleThreat(t.id)}
-                      className={`rounded-xl border p-2.5 text-left transition ${
+                      className={`rounded border p-2.5 text-left transition ${
                         active
                           ? autoInfo?.severity === 'high'
                             ? 'border-rose-400 bg-rose-500/20 text-white shadow-sm'
                             : 'border-rose-400/70 bg-rose-500/15 text-white'
-                          : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                          : 'border-[#263036] bg-[#0e1214]/70 text-slate-300 hover:border-slate-600'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1 text-xs font-bold">
@@ -1020,7 +1024,7 @@ export const MatchAssistantPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800/90 bg-[#0e1526] p-4">
+            <div className="rounded border border-[#263036]/90 bg-[#0e1214] p-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
                 2B. Hoặc chạm món đồ chủ lực địch đang lên
               </span>
@@ -1031,7 +1035,7 @@ export const MatchAssistantPage: React.FC = () => {
                   value={itemQuery}
                   onChange={(e) => setItemQuery(e.target.value)}
                   placeholder="Gõ tên món đồ địch (VD: Huyết Kiếm, Giáp Gai, Trái Tim...)"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-8 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400/60"
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] py-2 pl-8 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400/60"
                 />
               </div>
               <div className="mt-2.5 flex max-h-56 flex-wrap gap-1.5 overflow-y-auto">
@@ -1042,10 +1046,10 @@ export const MatchAssistantPage: React.FC = () => {
                       key={it.id}
                       type="button"
                       onClick={() => toggleEnemyItem(it.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition ${
                         chosen
                           ? 'border-amber-400 bg-amber-400/20 text-amber-100'
-                          : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600'
+                          : 'border-[#263036] bg-[#0e1214] text-slate-300 hover:border-slate-600'
                       }`}
                     >
                       {it.iconUrl && (
@@ -1070,7 +1074,7 @@ export const MatchAssistantPage: React.FC = () => {
           </div>
 
           {/* Bước 3: Kết quả Đồ Counter & Mẹo Xử Lý (Đồng bộ thống nhất với Quét Tự Động 2D — R11) */}
-          <div className="rounded-2xl border border-teal-500/30 bg-[#0d1627] p-4">
+          <div className="rounded border border-teal-500/30 bg-[#0e1214] p-4">
             <h2 className="text-sm font-extrabold text-white sm:text-base">
               3. Đồ Khắc Chế Ưu Tiên &amp; Cách Xử Lý Ngay Trong Trận
             </h2>
@@ -1085,7 +1089,7 @@ export const MatchAssistantPage: React.FC = () => {
 
               if (counterResult.resolvedThreats.length === 0 && !simTopItem) {
                 return (
-                  <p className="mt-3 rounded-xl border border-dashed border-slate-700 py-6 text-center text-xs text-slate-400">
+                  <p className="mt-3 rounded border border-dashed border-[#263036] py-6 text-center text-xs text-slate-400">
                     Hãy chạm ít nhất 1 lối đánh hoặc 1 món đồ địch ở trên (hoặc bấm Chạy Quét Tự Động ở Sân Đấu 2D) để nhận gợi ý trang bị khắc chế ngay tức thì.
                   </p>
                 );
@@ -1095,7 +1099,7 @@ export const MatchAssistantPage: React.FC = () => {
                 <div className="mt-3 space-y-4">
                   {/* Đồng bộ Phương án #1 đã kiểm chứng trực tiếp từ Quét Tự Động 2D */}
                   {simTopItemRank && simTopItem && (
-                    <div className="rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-teal-500/10 p-3.5">
+                    <div className="rounded border border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-teal-500/10 p-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
                           <Sparkles className="h-4 w-4 text-amber-300" />
@@ -1114,7 +1118,7 @@ export const MatchAssistantPage: React.FC = () => {
                           <img
                             src={simTopItem.iconUrl}
                             alt={simTopItem.nameVi}
-                            className="h-12 w-12 shrink-0 rounded-xl border border-amber-400/60 object-cover shadow-md"
+                            className="h-12 w-12 shrink-0 rounded border border-amber-400/60 object-cover shadow-md"
                           />
                         )}
                         <div className="min-w-0 flex-1 space-y-1">
@@ -1139,7 +1143,7 @@ export const MatchAssistantPage: React.FC = () => {
 
                   {/* Mẹo xử lý giao tranh */}
                   {counterResult.tacticalTipsVi.length > 0 && (
-                    <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
+                    <div className="rounded border border-amber-400/30 bg-amber-400/10 p-3">
                       <div className="text-xs font-bold text-amber-200">
                         Mẹo xử lý nhanh khi biến về &amp; vào giao tranh:
                       </div>
@@ -1161,7 +1165,7 @@ export const MatchAssistantPage: React.FC = () => {
                         {counterResult.recommendedEnchants.slice(0, 2).map((enc) => (
                           <div
                             key={enc.item.id}
-                            className="rounded-xl border border-purple-500/30 bg-purple-500/10 p-3"
+                            className="rounded border border-purple-500/30 bg-purple-500/10 p-3"
                           >
                             <div className="flex items-center justify-between text-xs font-bold text-purple-200">
                               <span>{enc.item.nameVi}</span>
@@ -1191,7 +1195,7 @@ export const MatchAssistantPage: React.FC = () => {
                               {list.slice(0, 4).map((rec, idx) => (
                                 <div
                                   key={`${cls}-${rec.item.id}`}
-                                  className="rounded-xl border border-slate-800 bg-slate-950/80 p-3"
+                                  className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3"
                                 >
                                   <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2">
@@ -1199,7 +1203,7 @@ export const MatchAssistantPage: React.FC = () => {
                                         <img
                                           src={rec.item.iconUrl}
                                           alt={rec.item.nameVi}
-                                          className="h-7 w-7 rounded-lg border border-slate-700 object-cover"
+                                          className="h-7 w-7 rounded-lg border border-[#263036] object-cover"
                                         />
                                       )}
                                       <span className="text-sm font-bold text-white">
@@ -1229,10 +1233,10 @@ export const MatchAssistantPage: React.FC = () => {
                         .map((rec, idx) => (
                           <div
                             key={rec.item.id}
-                            className={`rounded-xl border p-3.5 ${
+                            className={`rounded border p-3.5 ${
                               idx === 0 && !simItemId
                                 ? 'border-amber-400/60 bg-amber-400/10'
-                                : 'border-slate-800 bg-slate-950/80'
+                                : 'border-[#263036] bg-[#0c0f10]/80'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -1286,7 +1290,7 @@ export const MatchAssistantPage: React.FC = () => {
         onClick={() =>
           openFeedbackModal({ matchId: currentMatchId, presetId: activePresetId })
         }
-        className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-indigo-300/40 bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-xl shadow-indigo-950/70 transition hover:brightness-110 active:scale-95 md:bottom-5 md:right-5"
+        className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded border border-[#1cfb8c]/65 bg-[#0e1214]/95 px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.22)] backdrop-blur-md transition hover:bg-[#1cfb8c] hover:text-[#0c0f10] active:scale-95 lg:bottom-5 lg:right-5"
       >
         <MessageSquarePlus className="h-4 w-4" />
         <span>Góp ý sau trận</span>
@@ -1299,10 +1303,10 @@ export const MatchAssistantPage: React.FC = () => {
           onClick={() => setPickerTarget(null)}
         >
           <div
-            className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0f172a] shadow-2xl"
+            className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded border border-[#263036] bg-[#0e1214] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-[#263036] px-4 py-3">
               <h3 className="text-sm font-bold text-white">
                 {pickerTarget === 'ally'
                   ? 'Chọn tướng đồng minh'
@@ -1313,13 +1317,13 @@ export const MatchAssistantPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPickerTarget(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-1 text-slate-400 hover:bg-[#12181b] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="space-y-2 border-b border-slate-800 p-3">
+            <div className="space-y-2 border-b border-[#263036] p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
@@ -1328,7 +1332,7 @@ export const MatchAssistantPage: React.FC = () => {
                   value={pickerQuery}
                   onChange={(e) => setPickerQuery(e.target.value)}
                   placeholder="Gõ tên tướng tiếng Việt hoặc không dấu..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-amber-400"
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-amber-400"
                 />
               </div>
               <div className="flex flex-wrap gap-1">
@@ -1338,7 +1342,7 @@ export const MatchAssistantPage: React.FC = () => {
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                     pickerLane === 'all'
                       ? 'bg-amber-400 text-slate-950'
-                      : 'bg-slate-900 text-slate-300'
+                      : 'bg-[#0e1214] text-slate-300'
                   }`}
                 >
                   Tất cả
@@ -1351,7 +1355,7 @@ export const MatchAssistantPage: React.FC = () => {
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                       pickerLane === l.id
                         ? 'bg-amber-400 text-slate-950'
-                        : 'bg-slate-900 text-slate-300'
+                        : 'bg-[#0e1214] text-slate-300'
                     }`}
                   >
                     {l.shortLabel}
@@ -1370,10 +1374,10 @@ export const MatchAssistantPage: React.FC = () => {
                     type="button"
                     disabled={taken}
                     onClick={() => handlePickChampion(c.id)}
-                    className={`flex flex-col items-center gap-1.5 rounded-xl border p-2 text-center transition ${
+                    className={`flex flex-col items-center gap-1.5 rounded border p-2 text-center transition ${
                       taken
-                        ? 'cursor-not-allowed border-slate-800 bg-slate-900/40 opacity-40'
-                        : 'border-slate-800 bg-slate-900/90 hover:border-amber-400/60 hover:bg-slate-800'
+                        ? 'cursor-not-allowed border-[#263036] bg-[#0e1214]/40 opacity-40'
+                        : 'border-[#263036] bg-[#0e1214]/90 hover:border-amber-400/60 hover:bg-[#12181b]'
                     }`}
                   >
                     <ChampionAvatar champion={c} size="sm" />

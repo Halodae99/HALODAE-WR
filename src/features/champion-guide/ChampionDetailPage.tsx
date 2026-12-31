@@ -130,12 +130,12 @@ export const ChampionDetailPage: React.FC = () => {
       ? wm.abilities[heroQuickSkillIdx]
       : null;
 
-  const tierTone =
+  const tierHexBg =
     metaStats?.tier.startsWith('S')
-      ? 'border-[#ff1c5c]/70 bg-[#ff1c5c]/15 text-[#ff1c5c]'
+      ? 'bg-[#ff1c5c] text-white'
       : metaStats?.tier === 'A'
-        ? 'border-[#ffbc00]/70 bg-[#ffbc00]/15 text-[#ffbc00]'
-        : 'border-[#60f0ff]/60 bg-[#60f0ff]/15 text-[#60f0ff]';
+        ? 'bg-[#ffbc00] text-[#0c0f10]'
+        : 'bg-[#60f0ff] text-[#0c0f10]';
 
   const trendPositive = metaStats ? !metaStats.trendText.trim().startsWith('-') : true;
 
@@ -168,15 +168,15 @@ export const ChampionDetailPage: React.FC = () => {
       {/* HERO HEADER Y HỆT .champ-profile-hero CỦA WR-META.COM             */}
       {/* ================================================================= */}
       <header className="relative overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-        {/* Ảnh splash nền rõ nét ở góc phải */}
+        {/* Ảnh splash nền sáng rõ ở góc phải giống wr-meta.com/1-ahri.html */}
         {heroSplashUrl && (
           <div className="pointer-events-none absolute inset-0">
             <img
               src={heroSplashUrl}
               alt={champion.nameVi}
-              className="h-full w-full object-cover object-top opacity-30"
+              className="h-full w-full object-cover object-top opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0f10] via-[#0c0f10]/85 to-[#0c0f10]/55" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0f10] via-[#0c0f10]/75 to-[#0c0f10]/30" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f10] via-transparent to-transparent" />
           </div>
         )}
@@ -216,9 +216,9 @@ export const ChampionDetailPage: React.FC = () => {
                   )}
                 </div>
 
-                <h1 className="text-2xl font-black uppercase tracking-wide text-white sm:text-3xl">
-                  <span className="text-[#1cfb8c]">{champion.nameVi}</span> — Hướng Dẫn Lên Đồ &amp;
-                  Cách Chơi
+                <h1 className="text-2xl font-black uppercase leading-tight tracking-wide text-white sm:text-[28px]">
+                  <span className="text-[#1cfb8c]">{champion.nameVi}</span>{' '}
+                  <span className="text-white">— Hướng Dẫn Lên Đồ</span>
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
@@ -289,22 +289,22 @@ export const ChampionDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Cột phải: Bảng 6 ô chỉ số Meta thật từ WR-Meta (Hạng · Thắng · Chọn · Cấm · Xu hướng · Điểm) */}
+            {/* Cột phải: Bảng 6 ô chỉ số Meta bán trong suốt đè trực tiếp trên Splash Art */}
             {metaStats && (
               <div className="lg:col-span-4">
-                <div className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]/90">
-                  <div className="flex items-center justify-between border-b border-[#263036] bg-[#12181b] px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
+                <div className="overflow-hidden rounded border border-[#263036]/90 bg-[#0c0f10]/55 backdrop-blur-sm">
+                  <div className="flex items-center justify-between border-b border-[#263036]/80 bg-[#0c0f10]/70 px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
                     <span>HIỆU SUẤT XẾP HẠNG</span>
                     <span className="text-[#1cfb8c]">{metaStats.rankLabelVi ?? 'Kim Cương+'}</span>
                   </div>
-                  <div className="grid grid-cols-2 divide-x divide-y divide-[#263036] text-center font-mono">
+                  <div className="grid grid-cols-2 divide-x divide-y divide-[#263036]/75 text-center font-mono">
                     <div className="flex flex-col items-center justify-center p-2.5">
                       <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded border text-base font-black ${tierTone}`}
+                        className={`wrm2-hex-badge inline-flex h-9 w-9 items-center justify-center text-base font-black shadow-[0_0_18px_rgba(255,188,0,0.45)] ${tierHexBg}`}
                       >
                         {metaStats.tier}
                       </span>
-                      <span className="mt-1 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                      <span className="mt-1 text-[9px] uppercase tracking-wider text-[#c9c9c9]">
                         HẠNG (TIER)
                       </span>
                     </div>
@@ -429,7 +429,7 @@ export const ChampionDetailPage: React.FC = () => {
           {/* =============================================================== */}
           <nav
             aria-label="Mục hướng dẫn tướng WR-Meta"
-            className="mt-5 flex overflow-x-auto border border-[#263036] bg-[#0c0f10]"
+            className="wrm2-tab-rail mt-5 flex overflow-x-auto border border-[#263036] bg-[#0c0f10]"
           >
             {WRMETA_TABS.map((tab) => {
               const active = activeTab === tab.id;

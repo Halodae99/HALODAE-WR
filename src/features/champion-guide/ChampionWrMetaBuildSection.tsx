@@ -76,7 +76,7 @@ const ItemTileSquare: React.FC<{
           <span
             className={`absolute right-0.5 top-0.5 rounded px-1 py-0.5 font-mono text-[9px] font-black leading-none ${
               item.tierTag
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-[#a56cff] text-white'
                 : 'bg-black/85 text-[#1cfb8c] ring-1 ring-[#1cfb8c]/45'
             }`}
           >
@@ -85,7 +85,7 @@ const ItemTileSquare: React.FC<{
         )}
       </div>
       {!compact && (
-        <span className="mt-1.5 line-clamp-2 w-full text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
+        <span className="mt-1.5 line-clamp-2 min-h-[28px] w-full text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
           {item.nameVi}
         </span>
       )}
@@ -698,7 +698,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                           <img src={icon} alt={sp.nameVi} className="h-full w-full object-cover" />
                         )}
                       </div>
-                      <span className="mt-1.5 text-[11px] font-medium text-[#c9c9c9] group-hover:text-[#1cfb8c]">
+                      <span className="mt-1.5 min-h-[28px] text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
                         {sp.nameVi}
                       </span>
                     </button>

@@ -104,29 +104,29 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
       onClick={(e) => e.stopPropagation()}
       className={
         isModal
-          ? 'flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-indigo-400/45 bg-[#0e1526] shadow-2xl shadow-black/70'
-          : 'space-y-3 rounded-2xl border border-indigo-500/30 bg-[#0e1526] p-4'
+          ? 'flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded border border-[#1cfb8c]/55 bg-[#0e1214] shadow-2xl shadow-black/80'
+          : 'space-y-3 rounded border border-[#263036] bg-[#0e1214] p-4'
       }
     >
-      {/* Thanh tiêu đề modal */}
+      {/* Thanh tiêu đề modal chuẩn WR-Meta Tactical Dark HUD */}
       <div
         className={
           isModal
-            ? 'flex items-center justify-between gap-2 border-b border-slate-800 bg-gradient-to-r from-indigo-500/15 via-[#0e1526] to-[#0e1526] px-4 py-3.5'
+            ? 'wrm2-grid-header flex items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5'
             : 'flex flex-wrap items-center justify-between gap-2'
         }
       >
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 ring-1 ring-indigo-400/35">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/12 text-[#1cfb8c]">
             <MessageSquarePlus className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-extrabold text-white sm:text-base">
+            <h2 className="font-mono text-sm font-black uppercase tracking-wide text-white sm:text-base">
               Góp Ý Sau Trận — Gửi Về Server Web
             </h2>
-            <p className="text-[11px] text-slate-400">
-              Tự gửi thẳng cho Antigravity (0 cần cài đặt) · Thiết bị:{' '}
-              <strong className="text-indigo-200">{deviceLabel}</strong> ({screenResolution})
+            <p className="font-mono text-[11px] text-[#7f8e95]">
+              Tự gửi thẳng cho Antigravity · Thiết bị:{' '}
+              <strong className="text-[#1cfb8c]">{deviceLabel}</strong> ({screenResolution})
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng bảng góp ý"
-            className="rounded-xl border border-slate-700/80 bg-slate-900 p-1.5 text-slate-300 hover:border-slate-500 hover:text-white"
+            className="rounded border border-[#263036] bg-[#0c0f10] p-1.5 text-[#7f8e95] hover:border-[#1cfb8c] hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -145,29 +145,31 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
       {/* Nội dung biểu mẫu */}
       <div className={isModal ? 'space-y-3.5 overflow-y-auto p-4' : 'space-y-3'}>
         <div className="grid gap-3 sm:grid-cols-2">
-          {/* Tên người test */}
-          <label className="text-xs text-slate-300">
-            <span className="mb-1 block font-semibold">Tên người test (nhớ sẵn)</span>
+          <label className="text-xs text-[#c9c9c9]">
+            <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+              Tên người test (nhớ sẵn)
+            </span>
             <input
               type="text"
               value={testerName}
               onChange={(e) => setTesterName(e.target.value)}
               placeholder="VD: HaloDae / Bạn A"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-indigo-400"
+              className="w-full rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1cfb8c]"
             />
           </label>
 
-          {/* Kết quả Thắng / Thua */}
-          <div className="text-xs text-slate-300">
-            <span className="mb-1 block font-semibold">Kết quả trận vừa rồi</span>
-            <div className="grid grid-cols-2 gap-1.5">
+          <div className="text-xs text-[#c9c9c9]">
+            <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+              Kết quả trận vừa rồi
+            </span>
+            <div className="grid grid-cols-2 gap-1.5 font-mono">
               <button
                 type="button"
                 onClick={() => setOutcome(outcome === 'win' ? 'unknown' : 'win')}
-                className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-extrabold transition ${
+                className={`flex items-center justify-center gap-1 rounded border py-2 text-xs font-black uppercase transition ${
                   outcome === 'win'
-                    ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                    : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
+                    ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
+                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
                 }`}
               >
                 <Trophy className="h-3.5 w-3.5" /> Thắng
@@ -175,10 +177,10 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
               <button
                 type="button"
                 onClick={() => setOutcome(outcome === 'loss' ? 'unknown' : 'loss')}
-                className={`rounded-xl border py-2 text-xs font-extrabold transition ${
+                className={`rounded border py-2 text-xs font-black uppercase transition ${
                   outcome === 'loss'
-                    ? 'border-rose-400 bg-rose-500/20 text-rose-200'
-                    : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
+                    ? 'border-[#ff1c5c] bg-[#ff1c5c]/20 text-[#ff1c5c]'
+                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
                 }`}
               >
                 Thua
@@ -186,10 +188,11 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
             </div>
           </div>
 
-          {/* Chấm sao Quét ảnh */}
-          <div className="text-xs text-slate-300">
-            <span className="mb-1 block font-semibold">Độ chuẩn đọc ảnh (tướng, đồ, KDA)</span>
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-3 py-1.5">
+          <div className="text-xs text-[#c9c9c9]">
+            <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+              Độ chuẩn đọc ảnh (tướng, đồ, KDA)
+            </span>
+            <div className="flex items-center justify-between rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5">
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
@@ -202,23 +205,24 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
                     <Star
                       className={`h-5 w-5 ${
                         scanRating && n <= scanRating
-                          ? 'fill-amber-400 text-amber-400'
-                          : 'text-slate-600'
+                          ? 'fill-[#ffbc00] text-[#ffbc00]'
+                          : 'text-[#43515a]'
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] font-semibold text-slate-400">
+              <span className="font-mono text-[11px] font-bold text-[#7f8e95]">
                 {scanRating ? `${scanRating}/5` : 'Chưa chấm'}
               </span>
             </div>
           </div>
 
-          {/* Chấm sao Lời khuyên & Giả lập */}
-          <div className="text-xs text-slate-300">
-            <span className="mb-1 block font-semibold">Lời khuyên &amp; Giả lập hữu ích</span>
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-3 py-1.5">
+          <div className="text-xs text-[#c9c9c9]">
+            <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+              Lời khuyên &amp; Giả lập hữu ích
+            </span>
+            <div className="flex items-center justify-between rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5">
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
@@ -231,38 +235,39 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
                     <Star
                       className={`h-5 w-5 ${
                         adviceRating && n <= adviceRating
-                          ? 'fill-teal-400 text-teal-400'
-                          : 'text-slate-600'
+                          ? 'fill-[#1cfb8c] text-[#1cfb8c]'
+                          : 'text-[#43515a]'
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] font-semibold text-slate-400">
+              <span className="font-mono text-[11px] font-bold text-[#7f8e95]">
                 {adviceRating ? `${adviceRating}/5` : 'Chưa chấm'}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Ô nhập ý kiến đa dòng dễ gõ trên iPad & PC */}
-        <label className="block text-xs text-slate-300">
-          <span className="mb-1 block font-semibold">Nội dung đóng góp / Báo lỗi (không bắt buộc)</span>
+        <label className="block text-xs text-[#c9c9c9]">
+          <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+            Nội dung đóng góp / Báo lỗi (không bắt buộc)
+          </span>
           <textarea
             rows={3}
             value={commentVi}
             onChange={(e) => setCommentVi(e.target.value)}
             placeholder="VD: Ảnh đọc sai món đồ X, phần giả lập 1v1 rất đúng, muốn thêm mục Y..."
-            className="w-full resize-none rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-400"
+            className="w-full resize-none rounded border border-[#263036] bg-[#0c0f10] px-3 py-2.5 text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
           />
         </label>
 
         {statusMsg && (
           <div
-            className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs ${
+            className={`flex flex-wrap items-center justify-between gap-2 rounded border px-3 py-2.5 font-mono text-xs ${
               statusMsg.ok
-                ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                ? 'border-[#1cfb8c]/45 bg-[#1cfb8c]/10 text-[#1cfb8c]'
+                : 'border-[#ff1c5c]/45 bg-[#ff1c5c]/10 text-[#ff1c5c]'
             }`}
           >
             <span>{statusMsg.text}</span>
@@ -270,7 +275,7 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
               <button
                 type="button"
                 onClick={handleCopyShare}
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950"
+                className="inline-flex items-center gap-1 rounded bg-[#1cfb8c] px-2.5 py-1 text-[11px] font-black text-[#0c0f10]"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Đã sao chép!' : 'Sao chép góp ý gửi Zalo'}
@@ -284,22 +289,22 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
       <div
         className={
           isModal
-            ? 'flex items-center justify-end gap-2 border-t border-slate-800 bg-slate-950/60 px-4 py-3'
-            : 'flex justify-end'
+            ? 'flex items-center justify-end gap-2 border-t border-[#263036] bg-[#0c0f10] px-4 py-3 font-mono'
+            : 'flex justify-end font-mono'
         }
       >
         {isModal && (
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300 hover:border-slate-500 hover:text-white"
+            className="rounded border border-[#263036] bg-[#0e1214] px-4 py-2 text-xs font-bold uppercase text-[#c9c9c9] hover:border-[#43515a] hover:text-white"
           >
             Đóng
           </button>
         )}
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-400 to-violet-400 px-5 py-2 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-110 active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-1.5 rounded bg-[#1cfb8c] px-5 py-2 text-xs font-black uppercase text-[#0c0f10] transition hover:brightness-110"
         >
           <Send className="h-4 w-4" />
           <span>Gửi đóng góp ngay</span>
@@ -315,7 +320,7 @@ export const PostMatchFeedbackBox: React.FC<PostMatchFeedbackBoxProps> = ({
         aria-modal="true"
         aria-label="Bảng góp ý sau trận"
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4"
       >
         {formContent}
       </div>

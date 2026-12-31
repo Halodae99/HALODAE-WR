@@ -50,7 +50,6 @@ export const SyncCenterPage: React.FC = () => {
     }
   };
 
-  // Chống bấm đè liên tiếp (A4)
   const handleTriggerGithubSync = async () => {
     if (syncing) return;
     setSyncing(true);
@@ -129,22 +128,25 @@ export const SyncCenterPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#10182b] via-[#0d1424] to-[#0a101d] p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-col gap-3 border-b border-[#263036] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
-            <h1 className="text-lg font-extrabold text-white sm:text-xl">
-              Trung Tâm Đồng Bộ 3 Nguồn & Sao Lưu Cá Nhân
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              01 / HỆ THỐNG DỮ LIỆU &amp; SAO LƯU
+            </div>
+            <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
+              Trung Tâm <span className="text-[#1cfb8c]">Đồng Bộ</span> &amp; Sao Lưu Cá Nhân
             </h1>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
               Tự động đồng bộ mỗi ngày trên GitHub Actions lúc 02:00 giờ VN — và hỗ trợ bấm Đồng bộ ngay bất cứ lúc nào.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 font-mono">
             <button
               type="button"
               disabled={syncing}
               onClick={handleTriggerGithubSync}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-4 py-2 text-xs font-black uppercase text-[#0c0f10] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
               <span>{syncing ? 'Đang xử lý...' : 'Đồng bộ ngay'}</span>
@@ -153,20 +155,20 @@ export const SyncCenterPage: React.FC = () => {
               href={`https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-200"
+              className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs font-bold uppercase text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
             >
-              <span>Mở GitHub Actions</span>
+              <span>GitHub Actions</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
 
         {syncMsg && (
-          <div className="mt-3 rounded-xl border border-teal-400/35 bg-teal-500/10 p-3 text-xs text-teal-100">
+          <div className="m-4 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 p-3 font-mono text-xs text-[#1cfb8c]">
             {syncMsg}
           </div>
         )}
-      </div>
+      </section>
 
       {/* Trạng thái chi tiết 3 nguồn */}
       {syncStatus && (
@@ -177,26 +179,28 @@ export const SyncCenterPage: React.FC = () => {
             return (
               <div
                 key={key}
-                className={`rounded-2xl border p-4 ${
+                className={`rounded border p-4 ${
                   ok
-                    ? 'border-emerald-500/30 bg-[#0d1627]'
-                    : 'border-amber-500/40 bg-amber-500/5'
+                    ? 'border-[#263036] bg-[#0e1214]'
+                    : 'border-[#ffbc00]/50 bg-[#ffbc00]/5'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-white">{rec.labelVi}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-black uppercase text-white">
+                    {rec.labelVi}
+                  </span>
                   {ok ? (
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Thành công
+                    <span className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#1cfb8c]">
+                      <CheckCircle2 className="h-3 w-3" /> Thành công
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-300">
-                      <AlertTriangle className="h-3.5 w-3.5" /> Đang dùng bản cũ
+                    <span className="inline-flex items-center gap-1 rounded border border-[#ffbc00]/45 bg-[#ffbc00]/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#ffbc00]">
+                      <AlertTriangle className="h-3 w-3" /> Bản gần nhất
                     </span>
                   )}
                 </div>
-                <p className="mt-2 text-xs text-slate-300">{rec.messageVi}</p>
-                <div className="mt-3 flex items-center justify-between border-t border-slate-800 pt-2 text-[11px] text-slate-400">
+                <p className="mt-2 text-xs text-[#c9c9c9]">{rec.messageVi}</p>
+                <div className="mt-3 flex items-center justify-between border-t border-[#263036] pt-2 font-mono text-[11px] text-[#7f8e95]">
                   <span>Bản ghi: {rec.itemCount}</span>
                   <span>
                     {rec.updatedAt ? new Date(rec.updatedAt).toLocaleString('vi-VN') : 'Chưa cập nhật'}
@@ -208,18 +212,18 @@ export const SyncCenterPage: React.FC = () => {
         </div>
       )}
 
-      {/* Cấu hình Token cục bộ (1 lần duy nhất cho iPad/PC: tự gửi Data trận về Antigravity + Đồng bộ ngay) */}
-      <div className="space-y-3 rounded-2xl border border-teal-500/35 bg-[#0d1627] p-4">
+      {/* Server Web Trung Tâm */}
+      <div className="space-y-3 rounded border border-[#263036] bg-[#0e1214] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-white">
-            <Cloud className="h-5 w-5 text-emerald-400" />
+          <div className="flex items-center gap-2 font-mono text-xs font-black uppercase text-white">
+            <Cloud className="h-4 w-4 text-[#1cfb8c]" />
             <span>Server Web Trung Tâm (Tự Gửi Data iPad &amp; Bạn Bè Về Antigravity)</span>
           </div>
           <button
             type="button"
             disabled={telemetrySyncing || pendingTelemetryCount === 0}
             onClick={() => void flushTelemetryNow()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-3 py-1.5 font-mono text-xs font-black uppercase text-[#0c0f10] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${telemetrySyncing ? 'animate-spin' : ''}`} />
             <span>
@@ -230,50 +234,50 @@ export const SyncCenterPage: React.FC = () => {
           </button>
         </div>
 
-        <p className="text-xs text-emerald-200/90">
-          Đã kết nối sẵn <strong>Server Supabase (Singapore)</strong> — mọi thiết bị (iPad của bạn &amp; điện thoại của bạn bè) <strong>không cần dán bất kỳ Token nào</strong>, cứ quét ảnh hoặc bấm Gửi đóng góp là tự động gửi thẳng về Server để Antigravity tổng hợp nâng cấp web!
+        <p className="text-xs text-[#c9c9c9]">
+          Đã kết nối sẵn <strong className="text-[#1cfb8c]">Server Supabase (Singapore)</strong> — mọi thiết bị (iPad &amp; điện thoại) <strong>không cần dán bất kỳ Token nào</strong>, cứ quét ảnh hoặc bấm Gửi đóng góp là tự động gửi thẳng về Server để tổng hợp nâng cấp web.
         </p>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-center text-xs">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
-            <div className="text-[11px] text-slate-400">Trận đã lưu</div>
-            <div className="mt-0.5 text-lg font-extrabold text-white">
+        <div className="grid grid-cols-2 gap-2 text-center font-mono text-xs sm:grid-cols-4">
+          <div className="rounded border border-[#263036] bg-[#0c0f10] p-2.5">
+            <div className="text-[10px] uppercase text-[#7f8e95]">Trận đã lưu</div>
+            <div className="mt-0.5 text-lg font-black text-white">
               {telemetrySummary.totalMatches}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
-            <div className="text-[11px] text-slate-400">Góp ý cuối trận</div>
-            <div className="mt-0.5 text-lg font-extrabold text-indigo-300">
+          <div className="rounded border border-[#263036] bg-[#0c0f10] p-2.5">
+            <div className="text-[10px] uppercase text-[#7f8e95]">Góp ý cuối trận</div>
+            <div className="mt-0.5 text-lg font-black text-[#60f0ff]">
               {telemetrySummary.totalFeedbacks}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
-            <div className="text-[11px] text-slate-400">Độ chuẩn quét</div>
-            <div className="mt-0.5 text-lg font-extrabold text-emerald-300">
+          <div className="rounded border border-[#263036] bg-[#0c0f10] p-2.5">
+            <div className="text-[10px] uppercase text-[#7f8e95]">Độ chuẩn quét</div>
+            <div className="mt-0.5 text-lg font-black text-[#1cfb8c]">
               {telemetrySummary.estimatedScanAccuracyPercent}%
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5">
-            <div className="text-[11px] text-slate-400">Chờ gửi bù</div>
-            <div className="mt-0.5 text-lg font-extrabold text-amber-300">
+          <div className="rounded border border-[#263036] bg-[#0c0f10] p-2.5">
+            <div className="text-[10px] uppercase text-[#7f8e95]">Chờ gửi bù</div>
+            <div className="mt-0.5 text-lg font-black text-[#ffbc00]">
               {pendingTelemetryCount}
             </div>
           </div>
         </div>
 
         {lastTelemetrySyncVi && (
-          <div className="rounded-xl border border-teal-400/30 bg-teal-500/10 px-3 py-2 text-xs text-teal-100">
+          <div className="rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-3 py-2 font-mono text-xs text-[#1cfb8c]">
             {lastTelemetrySyncVi}
           </div>
         )}
 
-        <div className="border-t border-slate-800 pt-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
-            <KeyRound className="h-4 w-4 text-slate-400" />
-            <span>Tùy chọn nâng cao: GitHub Token cho nút bấm "Đồng bộ ngay 3 nguồn" (Không bắt buộc)</span>
+        <div className="border-t border-[#263036] pt-3">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#c9c9c9]">
+            <KeyRound className="h-4 w-4 text-[#7f8e95]" />
+            <span>Tùy chọn nâng cao: GitHub Token cho nút &quot;Đồng bộ ngay 3 nguồn&quot; (Không bắt buộc)</span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            Hệ thống đã tự động đồng bộ 3 nguồn Tốc Chiến mỗi ngày lúc 02:00 sáng và đã tự gửi Data iPad về Server Supabase mà không cần mục này. Chỉ cần điền nếu bạn muốn tự bấm nút "Đồng bộ ngay" chạy GitHub Actions tức thì.
+          <p className="mt-1 text-xs text-[#7f8e95]">
+            Hệ thống đã tự động đồng bộ 3 nguồn Tốc Chiến mỗi ngày lúc 02:00 sáng và đã tự gửi Data về Server Supabase mà không cần mục này.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <input
@@ -281,27 +285,27 @@ export const SyncCenterPage: React.FC = () => {
               value={githubToken}
               onChange={(e) => handleSaveToken(e.target.value)}
               placeholder="github_pat_... (không bắt buộc)"
-              className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
+              className="w-full max-w-md rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1cfb8c]"
             />
           </div>
         </div>
       </div>
 
-      {/* Sao lưu & chuyển dữ liệu cá nhân Máy tính <-> Điện thoại (A5) */}
-      <div className="rounded-2xl border border-indigo-500/30 bg-[#0e1526] p-4">
-        <h2 className="text-sm font-extrabold text-white">
-          Sao Lưu & Chuyển Sổ Tay Cá Nhân (Máy Tính ↔ Điện Thoại)
+      {/* Sao lưu & chuyển dữ liệu cá nhân */}
+      <div className="rounded border border-[#263036] bg-[#0e1214] p-4">
+        <h2 className="font-mono text-xs font-black uppercase tracking-wider text-[#60f0ff]">
+          Sao Lưu &amp; Chuyển Sổ Tay Cá Nhân (Máy Tính ↔ Điện Thoại)
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
-          Hiện thiết bị này đang lưu <strong>{personalLab.playbooks.length} giáo án riêng</strong> và{' '}
-          <strong>{Object.keys(personalLab.guideOverrides).length} ghi chú cẩm nang tướng</strong>. Toàn bộ dữ liệu này nằm riêng trên máy bạn và không bao giờ bị mất khi đồng bộ 3 nguồn.
+        <p className="mt-1 text-xs text-[#7f8e95]">
+          Hiện thiết bị này đang lưu <strong className="text-white">{personalLab.playbooks.length} giáo án riêng</strong> và{' '}
+          <strong className="text-white">{Object.keys(personalLab.guideOverrides).length} ghi chú cẩm nang tướng</strong>. Toàn bộ dữ liệu này nằm riêng trên máy bạn và không bao giờ bị mất khi đồng bộ 3 nguồn.
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 font-mono">
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-400 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-indigo-300"
+            className="inline-flex items-center gap-1.5 rounded bg-[#60f0ff] px-4 py-2 text-xs font-black uppercase text-[#0c0f10] hover:brightness-110"
           >
             <Download className="h-4 w-4" />
             Xuất tệp sao lưu (.json)
@@ -310,10 +314,10 @@ export const SyncCenterPage: React.FC = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/40 bg-indigo-500/15 px-4 py-2 text-xs font-bold text-indigo-200 hover:bg-indigo-500/25"
+            className="inline-flex items-center gap-1.5 rounded border border-[#60f0ff]/45 bg-[#60f0ff]/10 px-4 py-2 text-xs font-bold uppercase text-[#60f0ff] hover:bg-[#60f0ff]/20"
           >
             <Upload className="h-4 w-4" />
-            Nhập & gộp tệp sao lưu (.json)
+            Nhập &amp; gộp tệp sao lưu (.json)
           </button>
           <input
             ref={fileInputRef}
@@ -326,10 +330,10 @@ export const SyncCenterPage: React.FC = () => {
 
         {backupMsg && (
           <div
-            className={`mt-3 rounded-xl border p-3 text-xs ${
+            className={`mt-3 rounded border p-3 font-mono text-xs ${
               backupMsg.ok
-                ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                ? 'border-[#1cfb8c]/45 bg-[#1cfb8c]/10 text-[#1cfb8c]'
+                : 'border-[#ff1c5c]/45 bg-[#ff1c5c]/10 text-[#ff1c5c]'
             }`}
           >
             {backupMsg.text}

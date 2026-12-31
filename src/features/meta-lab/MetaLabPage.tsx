@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowUpRight,
   BookMarked,
   Compass,
   Flame,
@@ -29,11 +30,18 @@ import {
   LANES_VI,
   PLAYSTYLE_TRACK_VI,
   RANK_TIERS_VI,
-  TIER_COLORS,
 } from '../../shared/constants-vi.ts';
 
 type MetaSection = 'standard_meta' | 'off_meta' | 'notebook';
 type OffMetaSub = 'hidden_gems' | 'off_role' | 'rising';
+
+function tierHexClass(tier: string): string {
+  if (tier.startsWith('S+')) return 'bg-[#ff1c5c] text-white';
+  if (tier.startsWith('S')) return 'bg-[#ffaa38] text-[#0c0f10]';
+  if (tier === 'A') return 'bg-[#ffbc00] text-[#0c0f10]';
+  if (tier === 'B') return 'bg-[#60f0ff] text-[#0c0f10]';
+  return 'bg-[#263036] text-[#c9c9c9]';
+}
 
 export const MetaLabPage: React.FC = () => {
   const {
@@ -54,11 +62,9 @@ export const MetaLabPage: React.FC = () => {
     'strengthScore',
   );
 
-  // Ngưỡng tùy chỉnh Ngọc thô ẩn giấu
   const [minWinRate, setMinWinRate] = useState(51.5);
   const [maxPickRate, setMaxPickRate] = useState(4.0);
 
-  // Bộ lọc & Form Sổ tay giáo án cá nhân
   const [notebookFilter, setNotebookFilter] = useState<'all' | PlaystyleTrack>('all');
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [formChampId, setFormChampId] = useState('malphite');
@@ -95,7 +101,7 @@ export const MetaLabPage: React.FC = () => {
 
   if (!dictionary || !metaCn) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-center text-sm text-slate-400">
+      <div className="rounded border border-[#263036] bg-[#0e1214] p-6 text-center font-mono text-xs text-[#7f8e95]">
         Đang tải dữ liệu thống kê Meta...
       </div>
     );
@@ -135,69 +141,83 @@ export const MetaLabPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Header 2 Nhánh + Sổ Tay */}
-      <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#10182b] via-[#0d1424] to-[#0a101d] p-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Header 2 Nhánh + Sổ Tay theo chuẩn WR-Meta Tactical Dark HUD */}
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-col gap-3 border-b border-[#263036] px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="text-lg font-extrabold text-white sm:text-xl">
-              Phòng Nghiên Cứu Sâu: Chuẩn Meta & Hay Nhưng Độc Lạ
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              01 / XẾP HẠNG &amp; PHÂN TÍCH META
+            </div>
+            <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
+              Bảng Xếp Hạng <span className="text-[#1cfb8c]">Chuẩn Meta</span> &amp; Hay Nhưng Độc Lạ
             </h1>
-            <p className="mt-0.5 text-xs text-slate-400">
-              Dữ liệu máy chủ Trung Quốc ngày {metaCn.latestDate} (Bản {metaCn.patch}) — đối chiếu 2 nhánh lối chơi tách biệt.
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+              Thống kê rank máy chủ Trung Quốc ngày {metaCn.latestDate} — tách bạch 2 nhánh lối chơi &amp; sổ tay cá nhân.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1">
-            <button
-              type="button"
-              onClick={() => setSection('standard_meta')}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition ${
-                section === 'standard_meta'
-                  ? 'bg-teal-400 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Flame className="h-3.5 w-3.5" />
-              <span>Chuẩn Meta</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('off_meta')}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition ${
-                section === 'off_meta'
-                  ? 'bg-amber-400 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Hay & Độc Lạ</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('notebook')}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition ${
-                section === 'notebook'
-                  ? 'bg-indigo-400 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <BookMarked className="h-3.5 w-3.5" />
-              <span>Sổ Tay ({personalLab.playbooks.length})</span>
-            </button>
+
+          <div className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+            <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-bold uppercase text-[#1cfb8c]">
+              {dictionary.champions.length} TƯỚNG
+            </span>
+            <span className="rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 font-bold text-[#c9c9c9]">
+              {metaCn.latestDate}
+            </span>
           </div>
         </div>
-      </div>
 
-      {/* Bộ lọc Đường & Bậc Rank dùng chung cho Nhánh 1 & 2 */}
+        {/* Thanh Tab Ngang có đường neon WR-Meta */}
+        <div className="wrm2-tab-rail grid grid-cols-3 bg-[#0c0f10] font-mono">
+          <button
+            type="button"
+            onClick={() => setSection('standard_meta')}
+            className={`flex items-center justify-center gap-1.5 border-r border-[#263036] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition ${
+              section === 'standard_meta'
+                ? 'wrm2-neon-tab-active bg-[#1cfb8c]/12 text-[#1cfb8c]'
+                : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+            }`}
+          >
+            <Flame className="h-3.5 w-3.5" />
+            <span>Chuẩn Meta</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSection('off_meta')}
+            className={`flex items-center justify-center gap-1.5 border-r border-[#263036] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition ${
+              section === 'off_meta'
+                ? 'wrm2-neon-tab-active bg-[#ffbc00]/12 text-[#ffbc00]'
+                : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Hay &amp; Độc Lạ</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSection('notebook')}
+            className={`flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition ${
+              section === 'notebook'
+                ? 'wrm2-neon-tab-active bg-[#60f0ff]/12 text-[#60f0ff]'
+                : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+            }`}
+          >
+            <BookMarked className="h-3.5 w-3.5" />
+            <span>Sổ Tay ({personalLab.playbooks.length})</span>
+          </button>
+        </div>
+      </section>
+
+      {/* Bộ lọc Đường & Bậc Rank */}
       {section !== 'notebook' && (
-        <div className="flex flex-col gap-2.5 rounded-2xl border border-slate-800/90 bg-[#0e1526] p-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-1.5 font-mono">
             <button
               type="button"
               onClick={() => setLane('all')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                 lane === 'all'
-                  ? 'bg-amber-400 text-slate-950'
-                  : 'bg-slate-900 text-slate-300 hover:text-white'
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                  : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
               }`}
             >
               Tất cả đường
@@ -207,10 +227,10 @@ export const MetaLabPage: React.FC = () => {
                 key={l.id}
                 type="button"
                 onClick={() => setLane(l.id)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                   lane === l.id
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-slate-900 text-slate-300 hover:text-white'
+                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
                 }`}
               >
                 {l.shortLabel}
@@ -218,11 +238,11 @@ export const MetaLabPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 font-mono">
             <select
               value={rankTier}
               onChange={(e) => setRankTier(e.target.value as RankTierId)}
-              className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-amber-400"
+              className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
             >
               {RANK_TIERS_VI.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -238,7 +258,7 @@ export const MetaLabPage: React.FC = () => {
                     e.target.value as 'strengthScore' | 'winRate' | 'pickRate' | 'banRate',
                   )
                 }
-                className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-amber-400"
+                className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
               >
                 <option value="strengthScore">Sắp xếp: Điểm Meta</option>
                 <option value="winRate">Sắp xếp: Tỉ lệ thắng</option>
@@ -251,82 +271,85 @@ export const MetaLabPage: React.FC = () => {
       )}
 
       {/* ========================================================= */}
-      {/* NHÁNH 1: CHUẨN META (CHƠI HAY LEO RANK)                   */}
+      {/* NHÁNH 1: CHUẨN META (TIER LIST WR-META STYLE)             */}
       {/* ========================================================= */}
       {section === 'standard_meta' && standardResult && (
-        <div className="overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0e1526]">
+        <div className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-slate-800 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#263036] bg-[#0c0f10] font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
                 <tr>
                   <th className="px-3 py-3">#</th>
                   <th className="px-3 py-3">Tướng</th>
                   <th className="px-3 py-3">Đường</th>
-                  <th className="px-3 py-3">Hạng</th>
+                  <th className="px-3 py-3 text-center">Hạng</th>
                   <th className="px-3 py-3">Tỉ lệ thắng</th>
                   <th className="px-3 py-3">Tỉ lệ chọn</th>
                   <th className="hidden px-3 py-3 sm:table-cell">Tỉ lệ cấm</th>
-                  <th className="px-3 py-3 text-right">Nghiên cứu</th>
+                  <th className="px-3 py-3 text-right">Chi tiết</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[#263036]/80">
                 {standardResult.rows.slice(0, 50).map((row, idx) => (
                   <tr
                     key={`${row.champion.id}-${row.stat.lane}`}
-                    className="transition hover:bg-slate-800/40"
+                    className="transition hover:bg-[#12181b]"
                   >
-                    <td className="px-3 py-2.5 font-mono text-xs text-slate-500">{idx + 1}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-[#536168]">{idx + 1}</td>
                     <td className="px-3 py-2.5">
                       <Link
                         to={`/tuong/${row.champion.id}`}
-                        className="flex items-center gap-2.5"
+                        className="group flex items-center gap-2.5"
                       >
                         <ChampionAvatar champion={row.champion} size="sm" />
                         <div>
-                          <div className="font-bold text-white hover:text-amber-300">
+                          <div className="font-bold uppercase tracking-wide text-white group-hover:text-[#1cfb8c]">
                             {row.champion.nameVi}
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[#7f8e95]">
                             {row.champion.titleVi}
                           </div>
                         </div>
                       </Link>
                     </td>
-                    <td className="px-3 py-2.5 text-xs text-slate-300">
+                    <td className="px-3 py-2.5 font-mono text-xs text-[#c9c9c9]">
                       {LANE_MAP_VI[row.stat.lane]}
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-2.5 text-center">
                       <span
-                        className={`inline-block rounded-lg border px-2 py-0.5 text-xs font-extrabold ${
-                          TIER_COLORS[row.stat.tier]
-                        }`}
+                        className={`wrm2-hex-badge inline-flex h-7 w-7 items-center justify-center font-mono text-[11px] font-black ${tierHexClass(
+                          row.stat.tier,
+                        )}`}
                       >
                         {row.stat.tier}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-2.5 font-mono">
                       <span
-                        className={`font-bold ${
+                        className={`font-black ${
                           row.stat.winRate >= 52
-                            ? 'text-emerald-300'
+                            ? 'text-[#1cfb8c]'
                             : row.stat.winRate < 49
-                              ? 'text-rose-300'
-                              : 'text-slate-100'
+                              ? 'text-[#ff1c5c]'
+                              : 'text-white'
                         }`}
                       >
                         {row.stat.winRate.toFixed(2)}%
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 text-slate-300">{row.stat.pickRate.toFixed(2)}%</td>
-                    <td className="hidden px-3 py-2.5 text-slate-400 sm:table-cell">
+                    <td className="px-3 py-2.5 font-mono text-[#c9c9c9]">
+                      {row.stat.pickRate.toFixed(2)}%
+                    </td>
+                    <td className="hidden px-3 py-2.5 font-mono text-[#7f8e95] sm:table-cell">
                       {row.stat.banRate.toFixed(2)}%
                     </td>
                     <td className="px-3 py-2.5 text-right">
                       <Link
-                        to={`/tuong/${row.champion.id}?tab=deep`}
-                        className="inline-block rounded-lg border border-teal-400/35 bg-teal-500/10 px-2.5 py-1 text-xs font-semibold text-teal-200 hover:bg-teal-500/20"
+                        to={`/tuong/${row.champion.id}`}
+                        className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
                       >
-                        Soi 3 nguồn
+                        <span>Xem hướng dẫn</span>
+                        <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     </td>
                   </tr>
@@ -346,58 +369,58 @@ export const MetaLabPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setOffMetaSub('hidden_gems')}
-              className={`flex items-center gap-2 rounded-2xl border p-3 text-left transition ${
+              className={`flex items-center gap-2.5 rounded border p-3 text-left transition ${
                 offMetaSub === 'hidden_gems'
-                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-100'
-                  : 'border-slate-800 bg-[#0e1526] text-slate-300 hover:border-slate-600'
+                  ? 'border-[#ffbc00] bg-[#ffbc00]/12 text-white'
+                  : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#43515a]'
               }`}
             >
-              <Sparkles className="h-5 w-5 shrink-0 text-amber-400" />
+              <Sparkles className="h-5 w-5 shrink-0 text-[#ffbc00]" />
               <div>
-                <div className="text-xs font-extrabold">Ngọc Thô Ẩn Giấu</div>
-                <div className="text-[11px] text-slate-400">Ít người chơi nhưng tỉ lệ thắng cao</div>
+                <div className="font-mono text-xs font-black uppercase">Ngọc Thô Ẩn Giấu</div>
+                <div className="text-[11px] text-[#7f8e95]">Ít người chơi nhưng tỉ lệ thắng cao</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setOffMetaSub('off_role')}
-              className={`flex items-center gap-2 rounded-2xl border p-3 text-left transition ${
+              className={`flex items-center gap-2.5 rounded border p-3 text-left transition ${
                 offMetaSub === 'off_role'
-                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-100'
-                  : 'border-slate-800 bg-[#0e1526] text-slate-300 hover:border-slate-600'
+                  ? 'border-[#60f0ff] bg-[#60f0ff]/12 text-white'
+                  : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#43515a]'
               }`}
             >
-              <Compass className="h-5 w-5 shrink-0 text-teal-400" />
+              <Compass className="h-5 w-5 shrink-0 text-[#60f0ff]" />
               <div>
-                <div className="text-xs font-extrabold">Đi Trái Đường Hiệu Quả</div>
-                <div className="text-[11px] text-slate-400">Mang sang đường lạ nhưng đánh vẫn hay</div>
+                <div className="font-mono text-xs font-black uppercase">Đi Trái Đường Hiệu Quả</div>
+                <div className="text-[11px] text-[#7f8e95]">Mang sang đường lạ nhưng đánh vẫn hay</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setOffMetaSub('rising')}
-              className={`flex items-center gap-2 rounded-2xl border p-3 text-left transition ${
+              className={`flex items-center gap-2.5 rounded border p-3 text-left transition ${
                 offMetaSub === 'rising'
-                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-100'
-                  : 'border-slate-800 bg-[#0e1526] text-slate-300 hover:border-slate-600'
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c]/12 text-white'
+                  : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#43515a]'
               }`}
             >
-              <TrendingUp className="h-5 w-5 shrink-0 text-emerald-400" />
+              <TrendingUp className="h-5 w-5 shrink-0 text-[#1cfb8c]" />
               <div>
-                <div className="text-xs font-extrabold">Đang Bùng Nổ (Trend Mới)</div>
-                <div className="text-[11px] text-slate-400">Tỉ lệ thắng đang vọt lên gần đây</div>
+                <div className="font-mono text-xs font-black uppercase">Đang Bùng Nổ (Trend Mới)</div>
+                <div className="text-[11px] text-[#7f8e95]">Tỉ lệ thắng đang vọt lên gần đây</div>
               </div>
             </button>
           </div>
 
           {offMetaSub === 'hidden_gems' && (
-            <div className="grid gap-3 rounded-2xl border border-slate-800 bg-[#0e1526] p-3.5 sm:grid-cols-2">
-              <label className="text-xs text-slate-300">
+            <div className="grid gap-3 rounded border border-[#263036] bg-[#0e1214] p-3.5 sm:grid-cols-2">
+              <label className="font-mono text-xs text-[#c9c9c9]">
                 <div className="mb-1 flex justify-between">
-                  <span>Tỉ lệ thắng tối thiểu:</span>
-                  <strong className="text-emerald-300">{minWinRate.toFixed(1)}%</strong>
+                  <span>TỈ LỆ THẮNG TỐI THIỂU:</span>
+                  <strong className="text-[#1cfb8c]">{minWinRate.toFixed(1)}%</strong>
                 </div>
                 <input
                   type="range"
@@ -406,13 +429,13 @@ export const MetaLabPage: React.FC = () => {
                   step={0.5}
                   value={minWinRate}
                   onChange={(e) => setMinWinRate(Number(e.target.value))}
-                  className="w-full accent-amber-400"
+                  className="w-full accent-[#1cfb8c]"
                 />
               </label>
-              <label className="text-xs text-slate-300">
+              <label className="font-mono text-xs text-[#c9c9c9]">
                 <div className="mb-1 flex justify-between">
-                  <span>Tỉ lệ chọn tối đa (càng thấp càng độc lạ):</span>
-                  <strong className="text-amber-300">{maxPickRate.toFixed(1)}%</strong>
+                  <span>TỈ LỆ CHỌN TỐI ĐA:</span>
+                  <strong className="text-[#ffbc00]">{maxPickRate.toFixed(1)}%</strong>
                 </div>
                 <input
                   type="range"
@@ -421,15 +444,15 @@ export const MetaLabPage: React.FC = () => {
                   step={0.5}
                   value={maxPickRate}
                   onChange={(e) => setMaxPickRate(Number(e.target.value))}
-                  className="w-full accent-amber-400"
+                  className="w-full accent-[#ffbc00]"
                 />
               </label>
             </div>
           )}
 
           {offMetaResult.isEmpty ? (
-            <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0e1526] p-8 text-center">
-              <p className="text-sm text-slate-300">{offMetaResult.emptyMessageVi}</p>
+            <div className="rounded border border-dashed border-[#263036] bg-[#0e1214] p-8 text-center">
+              <p className="text-sm text-[#c9c9c9]">{offMetaResult.emptyMessageVi}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -437,7 +460,7 @@ export const MetaLabPage: React.FC = () => {
                   setMaxPickRate(4.0);
                   setLane('all');
                 }}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950"
+                className="mt-3 inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-4 py-2 font-mono text-xs font-black uppercase text-[#0c0f10]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Đặt lại ngưỡng mặc định
@@ -448,25 +471,25 @@ export const MetaLabPage: React.FC = () => {
               {offMetaResult.rows.slice(0, 24).map((row) => (
                 <Link
                   key={`${row.champion.id}-${row.stat.lane}`}
-                  to={`/tuong/${row.champion.id}?tab=deep`}
-                  className="flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-[#0e1526] p-3.5 transition hover:border-amber-400/55"
+                  to={`/tuong/${row.champion.id}`}
+                  className="group flex items-start gap-3 rounded border border-[#263036] bg-[#0e1214] p-3.5 transition hover:border-[#1cfb8c]"
                 >
                   <ChampionAvatar champion={row.champion} size="md" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-bold text-white">
+                      <span className="truncate text-sm font-black uppercase text-white group-hover:text-[#1cfb8c]">
                         {row.champion.nameVi}
                       </span>
-                      <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-xs font-extrabold text-emerald-300">
+                      <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-1.5 py-0.5 font-mono text-xs font-black text-[#1cfb8c]">
                         {row.stat.winRate.toFixed(1)}% WR
                       </span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">
+                    <div className="mt-0.5 font-mono text-[11px] text-[#7f8e95]">
                       {LANE_MAP_VI[row.stat.lane]} · Chọn {row.stat.pickRate.toFixed(2)}%
                       {row.trendDeltaWinRate !== 0 && (
                         <span
-                          className={`ml-1.5 font-semibold ${
-                            row.trendDeltaWinRate > 0 ? 'text-emerald-300' : 'text-rose-300'
+                          className={`ml-1.5 font-bold ${
+                            row.trendDeltaWinRate > 0 ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'
                           }`}
                         >
                           ({row.trendDeltaWinRate > 0 ? '+' : ''}
@@ -478,7 +501,7 @@ export const MetaLabPage: React.FC = () => {
                       {row.badgesVi.map((b, i) => (
                         <span
                           key={i}
-                          className="rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200"
+                          className="rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#ffbc00]"
                         >
                           {b}
                         </span>
@@ -493,12 +516,12 @@ export const MetaLabPage: React.FC = () => {
       )}
 
       {/* ========================================================= */}
-      {/* SỔ TAY GIÁO ÁN CÁ NHÂN (CHUẨN META & HAY NHƯNG ĐỘC LẠ)    */}
+      {/* SỔ TAY GIÁO ÁN CÁ NHÂN                                    */}
       {/* ========================================================= */}
       {section === 'notebook' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex gap-1.5">
+            <div className="flex gap-1.5 font-mono">
               {(
                 [
                   { id: 'all', label: 'Tất cả giáo án' },
@@ -510,10 +533,10 @@ export const MetaLabPage: React.FC = () => {
                   key={f.id}
                   type="button"
                   onClick={() => setNotebookFilter(f.id)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold ${
+                  className={`rounded border px-3 py-1.5 text-xs font-bold uppercase ${
                     notebookFilter === f.id
-                      ? 'bg-indigo-400 text-slate-950'
-                      : 'bg-slate-900 text-slate-300 hover:text-white'
+                      ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                      : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:text-white'
                   }`}
                 >
                   {f.label}
@@ -523,7 +546,7 @@ export const MetaLabPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowCreateForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+              className="inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-3.5 py-2 font-mono text-xs font-black uppercase text-[#0c0f10] hover:brightness-110"
             >
               <Plus className="h-4 w-4" />
               {showCreateForm ? 'Đóng form' : 'Tạo giáo án mới'}
@@ -533,18 +556,18 @@ export const MetaLabPage: React.FC = () => {
           {showCreateForm && (
             <form
               onSubmit={handleSavePlaybook}
-              className="space-y-3 rounded-2xl border border-amber-400/35 bg-[#0f172a] p-4"
+              className="space-y-3 rounded border border-[#1cfb8c]/45 bg-[#0e1214] p-4"
             >
-              <h3 className="text-sm font-bold text-amber-200">
+              <h3 className="font-mono text-xs font-black uppercase tracking-wider text-[#1cfb8c]">
                 Lưu giáo án riêng (không bao giờ bị mất khi đồng bộ 3 nguồn)
               </h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <label className="text-xs text-slate-300">
-                  <span className="mb-1 block font-semibold">Tướng</span>
+                <label className="text-xs text-[#c9c9c9]">
+                  <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">Tướng</span>
                   <select
                     value={formChampId}
                     onChange={(e) => setFormChampId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 font-mono text-xs text-white"
                   >
                     {dictionary.champions.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -553,23 +576,23 @@ export const MetaLabPage: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs text-slate-300">
-                  <span className="mb-1 block font-semibold">Thuộc nhánh lối chơi</span>
+                <label className="text-xs text-[#c9c9c9]">
+                  <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">Nhánh lối chơi</span>
                   <select
                     value={formTrack}
                     onChange={(e) => setFormTrack(e.target.value as PlaystyleTrack)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 font-mono text-xs text-white"
                   >
                     <option value="off_meta_viable">Hay Nhưng Độc Lạ</option>
                     <option value="standard_meta">Chuẩn Meta (Leo Rank)</option>
                   </select>
                 </label>
-                <label className="text-xs text-slate-300">
-                  <span className="mb-1 block font-semibold">Đường đi</span>
+                <label className="text-xs text-[#c9c9c9]">
+                  <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">Đường đi</span>
                   <select
                     value={formLane}
                     onChange={(e) => setFormLane(e.target.value as LaneId)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 font-mono text-xs text-white"
                   >
                     {LANES_VI.map((l) => (
                       <option key={l.id} value={l.id}>
@@ -578,24 +601,24 @@ export const MetaLabPage: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs text-slate-300">
-                  <span className="mb-1 block font-semibold">Tên giáo án</span>
+                <label className="text-xs text-[#c9c9c9]">
+                  <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">Tên giáo án</span>
                   <input
                     type="text"
                     required
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="VD: Malphite Giữa Sốc Phép"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs text-white"
                   />
                 </label>
               </div>
 
               <div>
-                <div className="mb-1 text-xs font-semibold text-slate-300">
+                <div className="mb-1 font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
                   Chọn nhanh bộ trang bị cốt lõi ({formItemIds.length}/5)
                 </div>
-                <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950 p-2">
+                <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded border border-[#263036] bg-[#0c0f10] p-2">
                   {completedItems.map((it) => {
                     const selected = formItemIds.includes(it.id);
                     return (
@@ -611,10 +634,10 @@ export const MetaLabPage: React.FC = () => {
                                 : prev,
                           )
                         }
-                        className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                        className={`rounded border px-2 py-1 font-mono text-[11px] font-bold ${
                           selected
-                            ? 'border-amber-400 bg-amber-400/20 text-amber-100'
-                            : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                            ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
+                            : 'border-[#263036] bg-[#0e1214] text-[#7f8e95] hover:text-white'
                         }`}
                       >
                         {it.nameVi}
@@ -624,22 +647,22 @@ export const MetaLabPage: React.FC = () => {
                 </div>
               </div>
 
-              <label className="block text-xs text-slate-300">
-                <span className="mb-1 block font-semibold">
-                  Lý do mạnh & Điều kiện mang ra đánh
+              <label className="block text-xs text-[#c9c9c9]">
+                <span className="mb-1 block font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+                  Lý do mạnh &amp; Điều kiện mang ra đánh
                 </span>
                 <textarea
                   rows={3}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="Ghi chú kèo thuận lợi, ngưỡng sức mạnh, mẹo combo..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-xs text-white"
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] p-2.5 text-xs text-white"
                 />
               </label>
 
               <button
                 type="submit"
-                className="rounded-xl bg-teal-400 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-teal-300"
+                className="rounded bg-[#1cfb8c] px-4 py-2 font-mono text-xs font-black uppercase text-[#0c0f10] hover:brightness-110"
               >
                 Lưu vào Sổ Tay Cá Nhân
               </button>
@@ -647,8 +670,8 @@ export const MetaLabPage: React.FC = () => {
           )}
 
           {filteredPlaybooks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0e1526] p-8 text-center text-xs text-slate-400">
-              Chưa có giáo án nào trong mục này — bạn có thể bấm "Tạo giáo án mới" hoặc lưu trực tiếp từ mục Random!
+            <div className="rounded border border-dashed border-[#263036] bg-[#0e1214] p-8 text-center font-mono text-xs text-[#7f8e95]">
+              Chưa có giáo án nào trong mục này — bạn có thể bấm &quot;Tạo giáo án mới&quot; hoặc lưu trực tiếp từ mục Random!
             </div>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
@@ -658,25 +681,25 @@ export const MetaLabPage: React.FC = () => {
                 return (
                   <div
                     key={pb.id}
-                    className="rounded-2xl border border-slate-800 bg-[#0e1526] p-4"
+                    className="rounded border border-[#263036] bg-[#0e1214] p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         {champ && <ChampionAvatar champion={champ} size="sm" />}
                         <div>
-                          <div className="text-sm font-bold text-white">{pb.titleVi}</div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span className={`rounded-md border px-1.5 py-0.5 font-semibold ${trackStyle.color}`}>
+                          <div className="text-sm font-black uppercase text-white">{pb.titleVi}</div>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                            <span className={`rounded border px-1.5 py-0.5 font-bold ${trackStyle.color}`}>
                               {trackStyle.label}
                             </span>
-                            <span className="text-slate-400">{LANE_MAP_VI[pb.lane]}</span>
+                            <span className="text-[#7f8e95]">{LANE_MAP_VI[pb.lane]}</span>
                           </div>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => removePlaybook(pb.id)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
+                        className="rounded border border-[#263036] p-1.5 text-[#7f8e95] hover:border-[#ff1c5c]/50 hover:text-[#ff1c5c]"
                         title="Xóa giáo án"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -687,7 +710,7 @@ export const MetaLabPage: React.FC = () => {
                         {pb.itemIds.map((id) => (
                           <span
                             key={id}
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] text-amber-200"
+                            className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-0.5 font-mono text-[11px] text-[#ffbc00]"
                           >
                             {itemMap.get(id)?.nameVi ?? id}
                           </span>
@@ -695,7 +718,7 @@ export const MetaLabPage: React.FC = () => {
                       </div>
                     )}
                     {pb.notesVi && (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-300">{pb.notesVi}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">{pb.notesVi}</p>
                     )}
                   </div>
                 );

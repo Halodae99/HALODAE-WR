@@ -44,6 +44,53 @@
   box-shadow: inset 0 -2px 0 var(--wrm2-mint), 0 6px 20px -10px rgba(28, 251, 140, 0.65);
 }
 
+/* Đường ray dọc neon xanh đặc trưng sát mép phải Sidebar của wr-meta.com */
+.wrm2-sidebar-rail {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 251, 140, 0.14) 0%,
+    #1cfb8c 28%,
+    #34f5a1 58%,
+    rgba(28, 251, 140, 0.18) 100%
+  );
+  box-shadow: 0 0 14px rgba(28, 251, 140, 0.55), 0 0 4px rgba(52, 245, 161, 0.85);
+}
+
+/* Huy hiệu Hạng Tier hình lục giác chuẩn WR-Meta */
+.wrm2-hex-badge {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+/* Đường line tiến trình neon xanh chạy ngang đáy thanh Tab */
+.wrm2-tab-rail {
+  position: relative;
+}
+.wrm2-tab-rail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 251, 140, 0.7) 0%,
+    rgba(28, 251, 140, 0.25) 45%,
+    rgba(38, 48, 54, 0.45) 100%
+  );
+}
+
+.wrm2-panel {
+  background-color: var(--wrm2-panel);
+  border: 1px solid var(--wrm2-line);
+}
+
+.wrm2-panel-elevated {
+  background-color: var(--wrm2-panel2);
+  border: 1px solid var(--wrm2-line);
+}
+
 /* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

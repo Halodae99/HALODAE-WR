@@ -16,8 +16,8 @@ const AppRoutes: React.FC = () => {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-amber-400/20 border-t-amber-400" />
-        <p className="text-sm font-semibold text-slate-300">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#1cfb8c]/20 border-t-[#1cfb8c]" />
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#7f8e95]">
           Đang tải kho dữ liệu Tốc Chiến HALODAE WR...
         </p>
       </div>
@@ -26,12 +26,12 @@ const AppRoutes: React.FC = () => {
 
   if (errorVi) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-rose-500/35 bg-rose-500/10 p-6 text-center">
-        <p className="text-sm font-semibold text-rose-200">{errorVi}</p>
+      <div className="mx-auto max-w-md rounded border border-[#ff1c5c]/45 bg-[#0e1214] p-6 text-center">
+        <p className="text-sm font-semibold text-[#ff1c5c]">{errorVi}</p>
         <button
           type="button"
           onClick={() => void reloadData()}
-          className="mt-3 rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950"
+          className="mt-3 rounded bg-[#1cfb8c] px-4 py-2 font-mono text-xs font-black uppercase text-[#0c0f10]"
         >
           Thử tải lại
         </button>
@@ -42,12 +42,14 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<MatchAssistantPage />} />
+      <Route path="/trong-tran" element={<MatchAssistantPage />} />
       <Route path="/meta" element={<MetaLabPage />} />
       <Route path="/tuong" element={<ChampionCatalogPage />} />
       <Route path="/tuong/:id" element={<ChampionDetailPage />} />
       <Route path="/bach-khoa" element={<EncyclopediaPage />} />
       <Route path="/random" element={<FunRandomPage />} />
       <Route path="/dong-bo" element={<SyncCenterPage />} />
+      <Route path="*" element={<MatchAssistantPage />} />
     </Routes>
   );
 };

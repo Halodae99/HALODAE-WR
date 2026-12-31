@@ -265,29 +265,30 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
   );
 
   return (
-    <div className="space-y-4 rounded-2xl border border-indigo-400/35 bg-gradient-to-br from-[#10182d] via-[#0d1424] to-[#0b1120] p-4">
+    <div className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
       {/* ===================================================== */}
-      {/* PHẦN A: THANH HIỆN TRẠNG TRẬN ĐẤU (SẠCH GỌN · KHÔNG FORM SỬA TAY) */}
+      {/* PHẦN A: THANH HIỆN TRẠNG TRẬN ĐẤU (WR-META HUD)       */}
       {/* ===================================================== */}
-      <div className="flex flex-wrap items-start justify-between gap-2">
+      <div className="wrm2-grid-header flex flex-wrap items-start justify-between gap-2 border-b border-[#263036] px-4 py-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-extrabold text-white sm:text-base">
+            <h2 className="font-mono text-sm font-black uppercase tracking-wide text-white sm:text-base">
               Hiện Trạng Trận &amp; Sân Đấu Giả Lập Giao Tranh 3D / 2D
             </h2>
-            <span className="rounded-md border border-indigo-400/40 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-200">
+            <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#1cfb8c]">
               {isFromScan ? 'Đọc trực tiếp từ ảnh bảng điểm' : 'Mô phỏng theo đội hình đã chọn'}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Mô phỏng trực quan <strong>3D WebGL / 2D từng nhịp 0.25s</strong> với đủ 720 công thức chiêu thật, 29 cơ chế tướng đặc thù, 28 nội tại trang bị/giày &amp; 12 Ngọc Siêu Cấp → tự xoay đồ khắc chế sát trận nhất.
+          <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+            Mô phỏng trực quan <strong className="text-white">3D WebGL / 2D từng nhịp 0.25s</strong> với đủ 720 công thức chiêu thật, 29 cơ chế tướng đặc thù, 28 nội tại trang bị/giày &amp; 12 Ngọc Siêu Cấp → tự xoay đồ khắc chế sát trận nhất.
           </p>
         </div>
       </div>
 
+      <div className="space-y-4 p-4">
       {/* 4 ô tóm tắt Hiện trạng (chỉ đọc sạch sẽ theo A3 & C11) */}
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
             <Clock className="h-3.5 w-3.5 text-sky-400" />
             <span>Thời gian trận</span>
@@ -297,7 +298,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
           <div className="text-[11px] font-semibold text-slate-400">Giai đoạn trận đấu</div>
           <div className="mt-1.5">
             <span
@@ -308,7 +309,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
             <Swords className="h-3.5 w-3.5 text-rose-400" />
             <span>Tỉ số mạng toàn đội</span>
@@ -324,7 +325,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+        <div className="rounded border border-[#263036] bg-[#0c0f10]/80 p-3">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
             <Coins className="h-3.5 w-3.5 text-amber-400" />
             <span>Chênh lệch vàng</span>
@@ -353,7 +354,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
       {/* ===================================================== */}
       {/* PHẦN B: CHUYỂN TAB SOLO 1v1 <-> GIAO TRANH 5v5        */}
       {/* ===================================================== */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-1">
+      <div className="grid grid-cols-2 gap-1.5 rounded border border-[#263036] bg-[#0c0f10]/90 p-1">
         <button
           type="button"
           onClick={() => setSimTab('5v5')}
@@ -381,14 +382,14 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
       </div>
 
       {allyPlayers.length === 0 || enemyPlayers.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-700 py-5 text-center text-xs text-slate-400">
+        <div className="rounded border border-dashed border-[#263036] py-5 text-center text-xs text-slate-400">
           Cần ít nhất 1 tướng Đội Ta và 1 tướng Đội Địch để chạy mô phỏng giao tranh Bot TFT.
         </div>
       ) : (
         <div className="space-y-3">
           {/* Chọn tướng trọng tâm (1v1 chọn cặp đấu · 5v5 chọn tướng bạn cầm để Quét Tự Động lắp thử đồ) */}
           <div className={`grid gap-3 ${simTab === '1v1' ? 'md:grid-cols-2' : ''}`}>
-            <div className="rounded-xl border border-teal-500/25 bg-teal-500/5 p-2.5">
+            <div className="rounded border border-teal-500/25 bg-teal-500/5 p-2.5">
               <div className="mb-1.5 text-[11px] font-extrabold text-teal-300">
                 {simTab === '1v1'
                   ? 'Chọn Tướng Đội Ta đấu 1v1:'
@@ -404,10 +405,10 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                       key={`ally-pick-${p.slotIndex}`}
                       type="button"
                       onClick={() => setSelectedAllySlot(p.slotIndex)}
-                      className={`flex items-center gap-1.5 rounded-xl border px-2 py-1 text-xs font-bold transition ${
+                      className={`flex items-center gap-1.5 rounded border px-2 py-1 text-xs font-bold transition ${
                         active
                           ? 'border-teal-400 bg-teal-400/20 text-white shadow-sm'
-                          : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-teal-500/50'
+                          : 'border-[#263036] bg-[#0c0f10]/80 text-slate-300 hover:border-teal-500/50'
                       }`}
                     >
                       <ChampionAvatar champion={c} size="xs" />
@@ -420,7 +421,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
             </div>
 
             {simTab === '1v1' && (
-              <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 p-2.5">
+              <div className="rounded border border-rose-500/25 bg-rose-500/5 p-2.5">
                 <div className="mb-1.5 text-[11px] font-extrabold text-rose-300">
                   Chọn Tướng Đội Địch muốn solo 1v1:
                 </div>
@@ -434,10 +435,10 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                         key={`enemy-pick-${p.slotIndex}`}
                         type="button"
                         onClick={() => setSelectedEnemySlot(p.slotIndex)}
-                        className={`flex items-center gap-1.5 rounded-xl border px-2 py-1 text-xs font-bold transition ${
+                        className={`flex items-center gap-1.5 rounded border px-2 py-1 text-xs font-bold transition ${
                           active
                             ? 'border-rose-400 bg-rose-400/20 text-white shadow-sm'
-                            : 'border-slate-800 bg-slate-950/80 text-slate-300 hover:border-rose-500/50'
+                            : 'border-[#263036] bg-[#0c0f10]/80 text-slate-300 hover:border-rose-500/50'
                         }`}
                       >
                         <ChampionAvatar champion={c} size="xs" />
@@ -452,7 +453,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           </div>
 
           {/* Thanh Kịch bản giao tranh + Nút CHẠY QUÉT TỰ ĐỘNG (A4) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0c0f10]/75 p-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
               {(simTab === '1v1' ? SCENARIOS_1V1 : SCENARIOS_5V5).map((sc) => {
                 const active =
@@ -470,7 +471,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                       active
                         ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                        : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600'
+                        : 'border-[#263036] bg-[#0e1214] text-slate-300 hover:border-slate-600'
                     }`}
                   >
                     {SCENARIO_TITLE_VI[sc]}
@@ -482,7 +483,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
             <button
               type="button"
               onClick={handleRunAutoMatrix}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 active:scale-[0.98]"
             >
               <Sparkles className="h-4 w-4" />
               <span>Chạy Quét Tự Động (Tìm Đồ &amp; Chiến Thuật Tối Ưu)</span>
@@ -491,7 +492,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
 
           {/* KẾT QUẢ QUÉT TỰ ĐỘNG (XẾP HẠNG TĨNH TRƯỚC vs SAU + ẢNH ĐỒ & THÍCH ỨNG ĐỊCH) */}
           {autoMatrix && (
-            <div className="space-y-2.5 rounded-xl border border-amber-400/45 bg-amber-500/10 p-3">
+            <div className="space-y-2.5 rounded border border-amber-400/45 bg-amber-500/10 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-200">
                   <Zap className="h-4 w-4 text-amber-300" />
@@ -539,10 +540,10 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => setInspectedRankingId(r.id)}
-                        className={`flex w-full items-start justify-between gap-2.5 rounded-xl border p-2.5 text-left transition ${
+                        className={`flex w-full items-start justify-between gap-2.5 rounded border p-2.5 text-left transition ${
                           selected
-                            ? 'border-amber-300 bg-slate-950 shadow-md ring-1 ring-amber-300/40'
-                            : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/50'
+                            ? 'border-amber-300 bg-[#0c0f10] shadow-md ring-1 ring-amber-300/40'
+                            : 'border-[#263036] bg-[#0c0f10]/75 hover:border-amber-400/50'
                         }`}
                       >
                         {/* Ảnh món đồ 40x40 thật khi là phương án lắp đồ, hoặc huy hiệu chiến thuật */}
@@ -551,14 +552,14 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                             <img
                               src={extraItem.iconUrl}
                               alt={extraItem.nameVi}
-                              className="h-11 w-11 rounded-xl border border-amber-400/60 bg-slate-900 object-cover shadow"
+                              className="h-11 w-11 rounded border border-amber-400/60 bg-[#0e1214] object-cover shadow"
                             />
-                            <span className="absolute -bottom-1 -right-1 rounded bg-slate-950/95 px-1 text-[9px] font-black text-amber-300 ring-1 ring-amber-400/40">
+                            <span className="absolute -bottom-1 -right-1 rounded bg-[#0c0f10]/95 px-1 text-[9px] font-black text-amber-300 ring-1 ring-amber-400/40">
                               {extraItem.cost}g
                             </span>
                           </div>
                         ) : (
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/40 bg-indigo-500/15 text-indigo-300">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[#60f0ff]/40 bg-[#60f0ff]/15 text-indigo-300">
                             <Swords className="h-5 w-5" />
                           </div>
                         )}
@@ -602,7 +603,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
 
                       {/* Popover cây mảnh đồ ghép khi rê chuột vào phương án lắp đồ */}
                       {tooltipData && (
-                        <div className="pointer-events-none absolute left-2 top-full z-30 mt-1.5 w-64 rounded-xl border border-amber-400/50 bg-[#0b1324] p-2.5 shadow-2xl">
+                        <div className="pointer-events-none absolute left-2 top-full z-30 mt-1.5 w-64 rounded border border-amber-400/50 bg-[#0e1214] p-2.5 shadow-2xl">
                           <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
                             <span>{tooltipData.nameVi}</span>
                             <span className="text-amber-300">{tooltipData.cost}g</span>
@@ -611,7 +612,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                             {tooltipData.statsSummaryVi}
                           </div>
                           {tooltipData.components.length > 0 && (
-                            <div className="mt-2 border-t border-slate-800 pt-1.5">
+                            <div className="mt-2 border-t border-[#263036] pt-1.5">
                               <div className="mb-1 text-[10px] font-bold text-slate-400">
                                 Mảnh ghép (+{tooltipData.combineCost}g):
                               </div>
@@ -619,7 +620,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                                 {tooltipData.components.map((comp, idx) => (
                                   <span
                                     key={`${comp.id}-${idx}`}
-                                    className="inline-flex items-center gap-1 rounded bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-200"
+                                    className="inline-flex items-center gap-1 rounded bg-[#0e1214] px-1.5 py-0.5 text-[10px] text-slate-200"
                                   >
                                     {comp.iconUrl && (
                                       <img
@@ -647,10 +648,10 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           {/* SÂN ĐẤU GIẢ LẬP 3D / 2D + BÁO CÁO HẬU TRẬN            */}
           {/* ===================================================== */}
           {displayedSim && (
-            <div className="space-y-3.5 rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
+            <div className="space-y-3.5 rounded border border-[#263036] bg-[#0c0f10]/90 p-3.5">
               {/* Bộ chuyển nhanh góc nhìn 3D Nghiêng | 3D Trên Cao | 2D (Spec 011 — Q1=A) */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex rounded-xl border border-slate-800 bg-slate-900/90 p-1 text-[11px] font-extrabold">
+                <div className="inline-flex rounded border border-[#263036] bg-[#0e1214]/90 p-1 text-[11px] font-extrabold">
                   <button
                     type="button"
                     onClick={() => {
@@ -684,7 +685,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                     onClick={() => setArenaViewMode('2d')}
                     className={`rounded-lg px-2.5 py-1 transition ${
                       arenaViewMode === '2d'
-                        ? 'bg-indigo-500 text-white shadow'
+                        ? 'bg-[#60f0ff] text-white shadow'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
@@ -703,7 +704,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
               ) : (
                 <Suspense
                   fallback={
-                    <div className="flex h-[380px] items-center justify-center rounded-xl border border-indigo-400/30 bg-[#060b16] text-xs font-bold text-sky-200">
+                    <div className="flex h-[380px] items-center justify-center rounded border border-[#60f0ff]/30 bg-[#0c0f10] text-xs font-bold text-sky-200">
                       Đang khởi tạo Sân Đấu 3D WebGL...
                     </div>
                   }
@@ -719,7 +720,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
               {/* Banner kết luận */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div
-                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-extrabold ${
+                  className={`flex-1 rounded border px-3 py-2 text-xs font-extrabold ${
                     displayedSim.winner === 'ally'
                       ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
                       : displayedSim.winner === 'enemy'
@@ -738,7 +739,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                       : ''}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-right">
+                <div className="rounded border border-[#263036] bg-[#0e1214] px-3 py-2 text-right">
                   <div className="text-sm font-black text-white">
                     {displayedSim.durationSec.toFixed(2)}s
                   </div>
@@ -780,7 +781,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                   return (
                     <div
                       key={team}
-                      className={`space-y-2 rounded-xl border p-2.5 ${
+                      className={`space-y-2 rounded border p-2.5 ${
                         team === 'ally'
                           ? 'border-teal-500/30 bg-teal-500/5'
                           : 'border-rose-500/30 bg-rose-500/5'
@@ -805,7 +806,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                         return (
                           <div
                             key={`${team}-${rep.slotIndex}-${rep.championId}`}
-                            className="space-y-1.5 rounded-lg border border-slate-800 bg-slate-950/85 p-2"
+                            className="space-y-1.5 rounded-lg border border-[#263036] bg-[#0c0f10]/85 p-2"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
@@ -825,7 +826,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                                     )}
                                   </div>
                                   {/* Thanh máu còn lại */}
-                                  <div className="mt-1 h-1.5 w-36 overflow-hidden rounded-full bg-slate-800">
+                                  <div className="mt-1 h-1.5 w-36 overflow-hidden rounded-full bg-[#12181b]">
                                     <div
                                       style={{ width: `${rep.remainingHpPct}%` }}
                                       className={`h-full ${
@@ -845,7 +846,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                             </div>
 
                             {/* Thanh Sát thương 3 màu chuẩn TFT */}
-                            <div className="flex h-2.5 w-full overflow-hidden rounded-md bg-slate-900">
+                            <div className="flex h-2.5 w-full overflow-hidden rounded-md bg-[#0e1214]">
                               {physW > 0 && (
                                 <div
                                   style={{ width: `${physW}%` }}
@@ -906,7 +907,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
                                 {rep.triggeredEffectsVi.map((ef) => (
                                   <span
                                     key={ef}
-                                    className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-semibold text-indigo-200"
+                                    className="rounded bg-[#12181b] px-1.5 py-0.5 text-[9px] font-semibold text-indigo-200"
                                   >
                                     {ef}
                                   </span>
@@ -923,7 +924,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
 
               {/* Nhật Ký Hiệu Ứng Kích Hoạt Theo Giây */}
               {displayedSim.events.length > 0 && (
-                <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/75 p-3">
+                <div className="space-y-1.5 rounded border border-[#263036] bg-[#0e1214]/75 p-3">
                   <div className="flex items-center gap-1.5 text-xs font-extrabold text-indigo-200">
                     <Activity className="h-3.5 w-3.5 text-indigo-400" />
                     <span>Nhật Ký Hiệu Ứng &amp; Diễn Biến Giao Tranh (Theo Giây)</span>
@@ -947,6 +948,7 @@ export const TacticalSimulatorPanel: React.FC<TacticalSimulatorPanelProps> = ({
           )}
         </div>
       )}
+      </div>
     </div>
   );
 };

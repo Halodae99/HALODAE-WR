@@ -9,6 +9,7 @@ import type {
   SyncStatusData,
 } from '../../src/core/types/index.ts';
 import { buildQuickGuidesForAllChampions } from '../../src/core/guide-engine/index.ts';
+import { preserveCleanMediaUrls } from './adapters/wrmeta-media-catalog.ts';
 
 export interface SyncAdapterBundle {
   fetchCn: () => Promise<{ dictionary: DictionaryData; metaCn: MetaCnData }>;
@@ -105,7 +106,7 @@ export async function executeResilientSync(params: {
     if (!cnRes.dictionary?.champions?.length) {
       throw new Error('Danh sách tướng từ nguồn Trung Quốc trống.');
     }
-    dictionary = cnRes.dictionary;
+    dictionary = preserveCleanMediaUrls(cnRes.dictionary, previous.dictionary);
     metaCn = {
       ...cnRes.metaCn,
       history: mergeSnapshotHistory(previous.metaCn?.history ?? [], cnRes.metaCn),

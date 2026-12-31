@@ -42,6 +42,11 @@ import {
   REMOVED_ITEM_REPLACEMENTS,
   sanitizeItemIdList,
 } from './normalizer/catalog-vi.ts';
+import {
+  applyCleanMediaCatalogToDictionary,
+  applyCleanMediaCatalogToEncyclopedia,
+  fetchCleanMediaCatalog,
+} from './adapters/wrmeta-media-catalog.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../public/data');
@@ -242,6 +247,16 @@ async function main(): Promise<void> {
   result.builds = deepFusion.updatedBuilds;
   result.quickGuides = deepFusion.updatedQuickGuides;
 
+  // Spec 018: Thay sạch mọi URL game.gtimg.cn (bị lỗi ORB trên GitHub Pages) sang WR-Meta / Data Dragon / Wild Rift Wiki
+  let cleanEncyclopedia = encyclopedia;
+  try {
+    const cleanCatalog = await fetchCleanMediaCatalog();
+    result.dictionary = applyCleanMediaCatalogToDictionary(result.dictionary, cleanCatalog);
+    cleanEncyclopedia = applyCleanMediaCatalogToEncyclopedia(encyclopedia, cleanCatalog);
+  } catch (err) {
+    console.warn('[HALODAE WR] Không tải được danh mục ảnh sạch WR-Meta/DDragon:', err);
+  }
+
   const matchupsData = buildMatchupsDataset({
     patch: result.syncStatus.patch,
     champions: result.dictionary.champions,
@@ -260,7 +275,7 @@ async function main(): Promise<void> {
     writeJson('sync-status.json', result.syncStatus),
     writeJson('visual-fingerprints.json', fingerprints),
     writeJson('item-fingerprints.json', itemFpRes.itemFingerprints),
-    writeJson('game-encyclopedia.json', encyclopedia),
+    writeJson('game-encyclopedia.json', cleanEncyclopedia),
     writeJson('rune-spell-fingerprints.json', runeSpellFingerprints),
     writeJson('matchups.json', matchupsData, true),
     writeJson('deep-guides.json', deepFusion.deepGuides, true),
