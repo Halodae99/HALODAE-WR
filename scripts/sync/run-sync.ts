@@ -199,6 +199,17 @@ export async function executeResilientSync(params: {
     };
   }
 
+  // Đảm bảo lane trong builds-wrmeta khớp đường chính của dictionary.champions
+  const primaryLaneByChamp = new Map(
+    dictionary.champions.map((c) => [c.id, c.primaryLanes[0]]),
+  );
+  const syncedBuilds: BuildsWrMetaData['builds'] = {};
+  for (const [cid, b] of Object.entries(builds.builds)) {
+    const canonical = primaryLaneByChamp.get(cid);
+    syncedBuilds[cid] = canonical ? { ...b, lane: canonical } : b;
+  }
+  builds = { ...builds, builds: syncedBuilds };
+
   // 4. Sinh Cẩm nang dạy chơi 30 giây phủ 100% tướng
   const guidesMap = buildQuickGuidesForAllChampions({
     champions: dictionary.champions,

@@ -3,6 +3,8 @@ import type {
   BuildsWrMetaData,
   Champion,
   DictionaryData,
+  LaneId,
+  MetaCnData,
   WrMetaBuild,
 } from '../../../src/core/types/index.ts';
 import {
@@ -131,9 +133,98 @@ function defaultBuildForChampion(champ: Champion, sourceUrl: string): WrMetaBuil
   };
 }
 
+const WRMETA_LANE_MAP: Record<string, LaneId> = {
+  solo: 'baron',
+  jungle: 'jungle',
+  mid: 'mid',
+  duo: 'dragon',
+  support: 'support',
+};
+
 function normalizeSlugKey(s: string): string {
   const k = s.toLowerCase().replace(/[^a-z0-9]/g, '');
   return WRMETA_SLUG_ALIASES[k] ?? k;
+}
+
+/**
+ * Đọc bảng phân đường chuẩn từ https://wr-meta.com/meta/ (a.wrm2-meta-card[data-lane]).
+ * Ánh xạ solo -> baron, jungle -> jungle, mid -> mid, duo -> dragon, support -> support.
+ */
+export async function fetchWrMetaLaneDirectory(): Promise<Map<string, LaneId[]>> {
+  const bySlug = new Map<string, LaneId[]>();
+  const html = await fetchHtmlWithRetry('https://wr-meta.com/meta/');
+  if (!html) return bySlug;
+  const $ = cheerio.load(html);
+  $('a.wrm2-meta-card[data-lane]').each((_, el) => {
+    const rawLane = ($(el).attr('data-lane') ?? '').trim().toLowerCase();
+    const lane = WRMETA_LANE_MAP[rawLane];
+    const href = $(el).attr('href') ?? '';
+    const m = href.match(/\/\d+-([a-z0-9-]+)\.html/i);
+    if (!lane || !m) return;
+    const key = normalizeSlugKey(m[1]);
+    const list = bySlug.get(key) ?? [];
+    if (!list.includes(lane)) list.push(lane);
+    bySlug.set(key, list);
+  });
+  return bySlug;
+}
+
+/**
+ * Đối chiếu chuẩn đường đi (primaryLanes) của 144 tướng theo wr-meta.com/meta/
+ * kết hợp dữ liệu rank meta-cn.json để đảm bảo 0 tướng AD thuần bị đẩy nhầm vào baron.
+ */
+export function reconcileChampionLanesWithWrMeta(
+  dictionary: DictionaryData,
+  wrMetaLanes: Map<string, LaneId[]>,
+  metaCn?: MetaCnData | null,
+): DictionaryData {
+  const metaLanesByChamp = new Map<string, Set<LaneId>>();
+  for (const row of metaCn?.rows ?? []) {
+    const set = metaLanesByChamp.get(row.championId) ?? new Set<LaneId>();
+    set.add(row.lane);
+    metaLanesByChamp.set(row.championId, set);
+  }
+
+  const champions = dictionary.champions.map((champ) => {
+    const wm =
+      wrMetaLanes.get(normalizeSlugKey(champ.enSlug)) ??
+      wrMetaLanes.get(normalizeSlugKey(champ.id)) ??
+      wrMetaLanes.get(normalizeSlugKey(champ.nameVi));
+    const cnMeta = metaLanesByChamp.get(champ.id) ?? new Set<LaneId>();
+
+    // Nhóm AD trên wr-meta.com/meta/ (data-lane="duo" -> dragon)
+    if (wm && wm.includes('dragon')) {
+      const next: LaneId[] = ['dragon'];
+      for (const existing of champ.primaryLanes) {
+        if (existing === 'dragon') continue;
+        // Bỏ hẳn 'baron' rơi dự phòng cũ khỏi AD thuần nếu wr-meta.com không xếp ở đường Baron (solo)
+        if (existing === 'baron' && !wm.includes('baron')) continue;
+        if (!next.includes(existing)) next.push(existing);
+      }
+      return { ...champ, primaryLanes: next };
+    }
+
+    // Nhóm Xạ Thủ đánh cả Đường Rồng & Đường Baron (vd: Kalista, Vayne)
+    if (champ.roles.includes('marksman') && cnMeta.has('dragon')) {
+      const next: LaneId[] = ['dragon'];
+      for (const l of [...(wm ?? []), ...champ.primaryLanes]) {
+        if (!next.includes(l)) next.push(l);
+      }
+      return { ...champ, primaryLanes: next };
+    }
+
+    // Senna: Hỗ trợ chính + Đường Rồng phụ
+    if (champ.id === 'senna') {
+      return { ...champ, primaryLanes: ['support', 'dragon'] as LaneId[] };
+    }
+
+    return champ;
+  });
+
+  return {
+    ...dictionary,
+    champions,
+  };
 }
 
 async function fetchHtmlWithRetry(url: string): Promise<string | null> {
@@ -176,7 +267,10 @@ async function parseWrMetaChampionPage(
   allChampsByKey: Map<string, Champion>,
   previousBuild?: WrMetaBuild,
 ): Promise<WrMetaBuild> {
-  const base = previousBuild ? { ...previousBuild, sourceUrl: url } : defaultBuildForChampion(champ, url);
+  const canonicalLane: LaneId = champ.primaryLanes[0] ?? 'baron';
+  const base = previousBuild
+    ? { ...previousBuild, lane: canonicalLane, sourceUrl: url }
+    : defaultBuildForChampion(champ, url);
   const html = await fetchHtmlWithRetry(url);
   if (!html) return base;
   const $ = cheerio.load(html);
@@ -402,19 +496,20 @@ export async function fetchWrMetaBuilds(
   const liveTargets: Array<{ champ: Champion; url: string }> = [];
 
   for (const champ of dictionary.champions) {
+    const canonicalLane: LaneId = champ.primaryLanes[0] ?? 'baron';
     const url =
       urlMap.get(normalizeSlugKey(champ.enSlug)) ??
       urlMap.get(normalizeSlugKey(champ.id)) ??
       urlMap.get(normalizeSlugKey(champ.nameVi));
     if (url) {
       builds[champ.id] = previousBuilds?.[champ.id]
-        ? { ...previousBuilds[champ.id], sourceUrl: url }
+        ? { ...previousBuilds[champ.id], lane: canonicalLane, sourceUrl: url }
         : defaultBuildForChampion(champ, url);
       liveTargets.push({ champ, url });
     } else {
-      builds[champ.id] =
-        previousBuilds?.[champ.id] ??
-        defaultBuildForChampion(champ, 'https://wr-meta.com/');
+      builds[champ.id] = previousBuilds?.[champ.id]
+        ? { ...previousBuilds[champ.id], lane: canonicalLane }
+        : defaultBuildForChampion(champ, 'https://wr-meta.com/');
     }
   }
 

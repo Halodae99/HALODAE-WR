@@ -90,6 +90,9 @@ const CN_LANE_MAP: Record<string, LaneId> = {
   打野: 'jungle',
   中路: 'mid',
   发育路: 'dragon',
+  射手: 'dragon',
+  双人路: 'dragon',
+  下路: 'dragon',
   辅助: 'support',
 };
 

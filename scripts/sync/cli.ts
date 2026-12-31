@@ -13,7 +13,11 @@ import { validateVietnameseDictionary } from '../../src/core/search/index.ts';
 import { buildQuickGuidesForAllChampions } from '../../src/core/guide-engine/index.ts';
 import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
 import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
-import { fetchWrMetaBuilds } from './adapters/wrmeta-adapter.ts';
+import {
+  fetchWrMetaBuilds,
+  fetchWrMetaLaneDirectory,
+  reconcileChampionLanesWithWrMeta,
+} from './adapters/wrmeta-adapter.ts';
 import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
 import {
   fetchRiotChampionDetailsVi,
@@ -106,6 +110,29 @@ async function main(): Promise<void> {
     },
     previous,
   });
+
+  // Spec 020: Đối chiếu chuẩn đường đi từ wr-meta.com/meta/ (duo -> dragon) để 0 tướng AD thuần rơi nhầm về baron
+  try {
+    const wrMetaLanes = await fetchWrMetaLaneDirectory();
+    if (wrMetaLanes.size > 0) {
+      result.dictionary = reconcileChampionLanesWithWrMeta(
+        result.dictionary,
+        wrMetaLanes,
+        result.metaCn,
+      );
+      const laneById = new Map(
+        result.dictionary.champions.map((c) => [c.id, c.primaryLanes[0]]),
+      );
+      const syncedBuilds: BuildsWrMetaData['builds'] = {};
+      for (const [cid, b] of Object.entries(result.builds.builds)) {
+        const l = laneById.get(cid);
+        syncedBuilds[cid] = l ? { ...b, lane: l } : b;
+      }
+      result.builds = { ...result.builds, builds: syncedBuilds };
+    }
+  } catch (err) {
+    console.warn('[HALODAE WR] Không tải được bảng làn đường từ wr-meta.com/meta/:', err);
+  }
 
   const riotDetails = await getRiotDetails(result.dictionary);
 
