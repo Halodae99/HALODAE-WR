@@ -1,0 +1,7 @@
+# CHECKLIST 021 — Rà Soát Trường Hợp Biên Trước Khi Khóa Test
+
+- [ ] **E21.1 — Đa vai trò & 174/174 tướng (144 + 30 `SẮP RA MẮT`):** `Ahri` có mặt ở cả Sát Thủ & Pháp Sư; 6 tab vai trò đạt đúng `36 / 55 / 70 / 33 / 43 / 38`; mở được `/tuong/leblanc`, `/tuong/shaco`... không lỗi; bấm vai trò từ Sidebar tự reset Đường về `Tất cả`.
+- [ ] **E21.2 — Bảng Ngọc chuẩn 100% `wr-meta.com`:** `Fiora` có `Chinh Phục` vàng `#ffbc00`, `Kiên Định` xanh lá `#2bff65` + icon khiên Kiên Định, `Áp Đảo` đỏ hồng `#ff1c5c` + icon móng vuốt Áp Đảo; 100% ngọc trong cả 5 tệp `champions/*.json` có đủ `shortTagVi` & `shortDescVi` 7.3i (không trống, `Tác Động Bất Chợt` sát thương chuẩn, `Battle Zeal` đã Việt hóa).
+- [ ] **E21.3 — Combo chuẩn 100% `wr-meta.com`:** Cả 5 tướng mẫu (`ahri`, `fiora`, `jinx`, `leesin`, `thresh`) đều có `videoUrl` + `posterUrl` thật, không bị lặp đôi bước (`E>E>R>R`), giao diện hiển thị 2 cột (`<video>` trái + ô ảnh kỹ năng lớn `56×56px` + ảnh kiếm `aa.png` + nhãn phím màu dưới đáy phải).
+- [ ] **E21.4 — Mẹo Chơi & Mạnh/Yếu chuẩn 100% `wr-meta.com`:** Cả 5 tướng mẫu đều có `tipsSections.length >= 2`, `strengthsVi.length >= 2`, `weaknessesVi.length >= 2` bằng tiếng Việt sạch; giao diện dùng thẻ editorial tối sắc nét `.wrm2-legacy-editorial` (không nền hồng/xanh chói, không 3 cột chật), vẫn giữ `<details>` WRChina cuối tab Mẹo Chơi để `tests/29` xanh.
+- [ ] **E21.5 — 30/30 tệp test khóa cũ (`tests/01..34`) giữ nguyên vẹn 100%:** `0` `game.gtimg.cn`, `0` chữ Trung Quốc, `0` `"0% AI"`, giữ nguyên 23 AD Đường Rồng & 5 bậc rank `#/meta`.

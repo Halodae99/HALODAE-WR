@@ -403,12 +403,271 @@ export const SHARED_RUNE_DETAIL_VI: Record<string, SharedRuneDetailVi> = {
       'Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.',
   },
   suddenimpact: {
-    shortTagVi: 'Xuyên Giáp / Xuyên Phép Sau Khi Lướt',
-    shortDescVi: 'Kích hoạt sau khi lướt, dịch chuyển hoặc thoát tàng hình để tăng sát thương.',
+    shortTagVi: 'Kích Hoạt Khi Tàng Hình Hoặc Lướt',
+    shortDescVi:
+      'Sau khi lướt hoặc thoát tàng hình, đòn đánh hoặc kỹ năng gây sát thương tiếp theo gây thêm sát thương chuẩn trúng đích. Nhận thêm hiệu ứng ở cấp cao hơn.',
     detailDescVi:
-      'Sau khi rời tàng hình hoặc sử dụng kỹ năng lướt/dịch chuyển (như Phi Hồ R hay Tốc Biến), gây sát thương lên tướng địch trong vòng 4 giây sẽ gây thêm sát thương chuẩn/xuyên kháng.',
+      'Sau khi lướt, dịch chuyển hoặc thoát tàng hình, đòn đánh thường hoặc kỹ năng kế tiếp trúng tướng địch sẽ gây thêm sát thương chuẩn tức thì (hiệu ứng được cường hóa thêm ở các mốc cấp cao).',
     tipsVi:
-      'Cực kỳ hợp với tướng có nhiều nhịp lướt như Ahri, tăng mạnh lượng sát thương dồn ngay khi lao vào bắt chủ lực địch.',
+      'Cực kỳ hợp với tướng có nhiều nhịp lướt hoặc áp sát như Fiora, Ahri, Lee Sin để bổ sung sát thương chuẩn tức thì ngay đầu pha trao đổi.',
+  },
+  conqueror: {
+    shortTagVi: 'Cộng Dồn Sát Thương, Hút Máu',
+    shortDescVi:
+      'Nhận cộng dồn SMCK hoặc SMPT mỗi khi trúng tướng bằng đòn đánh/kỹ năng riêng biệt (tối đa 6 tầng). Đủ tầng nhận thêm Hút Máu Toàn Phần.',
+    detailDescVi:
+      'Mỗi đòn đánh hoặc kỹ năng riêng biệt trúng tướng địch tích 1 cộng dồn SMCK/SMPT thích ứng (tối đa 6 tầng). Khi đủ 6 tầng, nhận thêm Hút Máu Toàn Phần (thích ứng) giúp thắng vượt trội trong giao tranh kéo dài.',
+  },
+  lethaltempo: {
+    shortTagVi: 'Tăng Tốc Độ Đánh & Tầm Đánh',
+    shortDescVi:
+      'Đánh thường lên tướng địch cộng dồn Tốc Độ Đánh cực lớn; khi đạt tối đa nhận thêm tầm đánh và tốc đánh vượt ngưỡng.',
+    detailDescVi:
+      'Mỗi đòn đánh thường trúng tướng địch tăng Tốc Độ Đánh cộng dồn tối đa 6 tầng. Khi đủ cộng dồn nhận thêm tầm đánh, tối ưu hóa sức bắn giao tranh kéo dài cho Xạ Thủ.',
+  },
+  fleetfootwork: {
+    shortTagVi: 'Hồi Máu & Tăng Tốc Độ Di Chuyển',
+    shortDescVi:
+      'Di chuyển và đánh thường tích năng lượng; đòn đánh tích đầy sẽ hồi máu và tăng mạnh Tốc Độ Di Chuyển thoáng chốc.',
+    detailDescVi:
+      'Tích đầy 100 điểm Tích Điện khi di chuyển và tấn công; đòn đánh kế tiếp hồi phục lượng máu lớn đồng thời tăng tốc chạy giúp trụ đường và thả diều an toàn.',
+  },
+  graspoftheundying: {
+    shortTagVi: 'Gây Sát Thương, Hồi Máu & Tăng Máu Vĩnh Viễn',
+    shortDescVi:
+      'Mỗi 4 giây trong giao tranh, đòn đánh kế tiếp lên tướng gây thêm sát thương phép, hồi máu và tăng vĩnh viễn Máu tối đa.',
+    detailDescVi:
+      'Giúp đấu sĩ/chống chịu thắng thế các pha trao đổi ngắn trên đường đồng thời tích trữ lượng Máu tối đa vĩnh viễn càng đánh càng trâu.',
+  },
+  aftershock: {
+    shortTagVi: 'Tăng Giáp, Kháng Phép & Phát Nổ Sau Khống Chế',
+    shortDescVi:
+      'Bất động tướng địch sẽ tăng lượng lớn Giáp và Kháng Phép tạm thời rồi phát nổ sát thương phép xung quanh.',
+    detailDescVi:
+      'Tối ưu cho tướng mở giao tranh có khống chế cứng lao thẳng vào giữa đội hình địch mà không bị sốc chết.',
+  },
+  iceoverlord: {
+    shortTagVi: 'Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch',
+    shortDescVi:
+      'Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.',
+    detailDescVi:
+      'Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn.',
+  },
+  glacialaugment: {
+    shortTagVi: 'Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch',
+    shortDescVi:
+      'Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.',
+    detailDescVi:
+      'Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn.',
+  },
+  firststrike: {
+    shortTagVi: 'Sát Thương Chuẩn Cộng Thêm & Nhận Vàng',
+    shortDescVi:
+      'Ra đòn trước tướng địch sẽ gây thêm sát thương chuẩn trong vài giây và nhận lượng vàng thưởng tương ứng.',
+    detailDescVi:
+      'Tối ưu cho pháp sư/sát thủ cấu rỉa hoặc dồn sát thương mở đầu giao tranh, vừa tăng sức sốc sát thương vừa đẩy nhanh ngưỡng trang bị.',
+  },
+  summonaery: {
+    shortTagVi: 'Gây Sát Thương Hoặc Tạo Lá Chắn Đồng Minh',
+    shortDescVi:
+      'Đòn đánh/kỹ năng gọi Aery bay tới gây thêm sát thương lên địch hoặc tạo lá chắn bảo vệ khi buff đồng minh.',
+    detailDescVi:
+      'Linh hoạt giữa cấu rỉa đầu trận và bảo kê đồng đội liên tục trong giao tranh.',
+  },
+  phaserush: {
+    shortTagVi: 'Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu',
+    shortDescVi:
+      'Đánh trúng 3 đòn/kỹ năng riêng biệt tăng mạnh Tốc Độ Di Chuyển, Kháng Làm Chậm và giảm hồi chiêu kỹ năng cơ bản.',
+    detailDescVi:
+      'Cực hợp cho tướng cần thả diều, đảo góc và né khống chế làm chậm sau khi tung chuỗi chiêu.',
+  },
+  arcanecomet: {
+    shortTagVi: 'Triệu Hồi Thiên Thạch Cấu Rỉa',
+    shortDescVi:
+      'Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.',
+    detailDescVi:
+      'Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát.',
+  },
+  empowerment: {
+    shortTagVi: 'Kích Nổ Đòn Thứ 3 & Khuếch Đại Sát Thương',
+    shortDescVi:
+      'Đánh trúng 3 đòn liên tiếp gây sát thương thích ứng và khiến mục tiêu rơi vào trạng thái Suy Nhược, chịu thêm sát thương.',
+    detailDescVi:
+      'Giúp đấu sĩ/xạ thủ dồn sát thương mạnh trong các pha trao đổi ngắn và hạ gục nhanh mục tiêu trọng yếu.',
+  },
+  demolish: {
+    shortTagVi: 'Phá Trụ Nhanh Hơn',
+    shortDescVi: 'Đòn đánh tích tụ lên trụ địch gây thêm sát thương công phá cực lớn theo Máu tối đa.',
+    detailDescVi:
+      'Đứng trong tầm trụ địch để tích tụ ấn ký; đòn đánh kế tiếp vào trụ giáng sát thương vật lý cực lớn tỉ lệ theo Máu tối đa giúp ăn nhanh lớp giáp trụ và đẩy lẻ.',
+  },
+  secondwind: {
+    shortTagVi: 'Tăng Khả Năng Hồi Phục',
+    shortDescVi: 'Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.',
+    detailDescVi:
+      'Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa.',
+  },
+  overgrowth: {
+    shortTagVi: 'Tăng Máu Tối Đa',
+    shortDescVi: 'Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.',
+    detailDescVi:
+      'Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.',
+  },
+  brutal: {
+    shortTagVi: 'Tăng Sát Thương Đòn Đánh Thường',
+    shortDescVi: 'Các đòn đánh thường lên tướng địch gây thêm sát thương vật lý hoặc phép thích ứng.',
+    detailDescVi:
+      'Gia tăng trực tiếp sức trao đổi đòn đánh thường từ cấp 1 cho Xạ Thủ và Đấu Sĩ đánh tay nhiều.',
+  },
+  battlezeal: {
+    shortTagVi: 'Tăng Sát Thương Giao Tranh Kéo Dài',
+    shortDescVi: 'Tích tụ nhiệt huyết khi giao tranh liên tục với tướng địch để khuếch đại sát thương gây ra.',
+    detailDescVi:
+      'Càng bám giao tranh lâu với tướng địch, sát thương gây ra càng tăng mạnh — phù hợp tướng đấu sĩ/sát thủ giao tranh sớm như Lee Sin.',
+  },
+  legendalacrity: {
+    shortTagVi: 'Tăng Tốc Độ Đánh Vĩnh Viễn',
+    shortDescVi: 'Hạ gục lính, quái và tướng giúp tích lũy vĩnh viễn Tốc Độ Đánh lên tới 20%.',
+    detailDescVi:
+      'Bắt đầu với Tốc Độ Đánh cơ bản và cộng dồn thêm qua việc farm và tham gia hạ gục, giúp mượt mà hóa nhịp đánh tay và kết hợp kỹ năng.',
+  },
+  legendbloodline: {
+    shortTagVi: 'Tăng Hút Máu Toàn Phần Vĩnh Viễn',
+    shortDescVi: 'Tích lũy điểm hạ gục để nhận thêm Hút Máu Toàn Phần vĩnh viễn giúp trụ giao tranh lâu hơn.',
+    detailDescVi:
+      'Tăng dần Hút Máu Toàn Phần qua lính/quái/tướng bị hạ gục, hỗ trợ hồi phục bền bỉ ở giai đoạn giữa và cuối trận.',
+  },
+  legendtenacity: {
+    shortTagVi: 'Tăng Kháng Hiệu Ứng & Kháng Làm Chậm',
+    shortDescVi: 'Tích lũy cộng dồn vĩnh viễn Kháng Hiệu Ứng và Kháng Làm Chậm giúp thoát khống chế nhanh hơn.',
+    detailDescVi:
+      'Lựa chọn thiết yếu khi đối đầu đội hình nhiều khống chế cứng (choáng, trói, làm chậm).',
+  },
+  triumph: {
+    shortTagVi: 'Hồi Máu Khi Hạ Gục & Kết Liễu Địch Thấp Máu',
+    shortDescVi: 'Tham gia hạ gục hồi lại phần trăm Máu đã mất và tăng sát thương lên kẻ địch dưới 35% Máu.',
+    detailDescVi:
+      'Giúp lật kèo sống sót qua các pha băng trụ hoặc giao tranh sát nút đồng thời tăng lực dứt điểm mục tiêu thấp máu.',
+  },
+  giantslayer: {
+    shortTagVi: 'Gây Thêm Sát Thương Lên Địch Nhiều Máu',
+    shortDescVi: 'Gây thêm sát thương tỉ lệ theo lượng Máu cộng thêm của tướng địch.',
+    detailDescVi:
+      'Khắc chế trực tiếp đội hình nhiều Đấu Sĩ và Đỡ Đòn lên trang bị máu lớn.',
+  },
+  laststand: {
+    shortTagVi: 'Gây Thêm Sát Thương Khi Thấp Máu',
+    shortDescVi: 'Khi bản thân tụt dưới 60% Máu, gây thêm sát thương thích ứng lên tướng địch (mạnh nhất ở dưới 30% Máu).',
+    detailDescVi:
+      'Cực kỳ hợp với Đấu Sĩ cận chiến thích khô máu lật kèo khi còn ít máu.',
+  },
+  fontoflife: {
+    shortTagVi: 'Hồi Máu Cho Bản Thân & Đồng Minh',
+    shortDescVi: 'Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.',
+    detailDescVi:
+      'Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế.',
+  },
+  courageofthecolossus: {
+    shortTagVi: 'Tạo Lá Chắn Khi Khống Chế Cứng',
+    shortDescVi: 'Mỗi khi làm bất động tướng địch, nhận ngay một lớp lá chắn hấp thụ sát thương.',
+    detailDescVi:
+      'Giảm thiểu sát thương nhận lại sau mỗi lần mở giao tranh bằng kỹ năng khống chế cứng.',
+  },
+  perseverance: {
+    shortTagVi: 'Tăng Giáp & Kháng Phép Khi Bị Khống Chế',
+    shortDescVi: 'Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.',
+    detailDescVi:
+      'Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch.',
+  },
+  revitalize: {
+    shortTagVi: 'Tăng Hiệu Quả Hồi Máu & Lá Chắn',
+    shortDescVi: 'Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.',
+    detailDescVi:
+      'Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn.',
+  },
+  loyalty: {
+    shortTagVi: 'Tăng Giáp & Kháng Phép Cho Cặp Đôi',
+    shortDescVi: 'Tăng Giáp và Kháng Phép cho bản thân đồng thời chia sẻ chỉ số phòng thủ cho đồng minh gần nhất.',
+    detailDescVi:
+      'Tăng độ cứng cáp rõ rệt cho cả Hỗ Trợ lẫn Xạ Thủ trong giai đoạn đi đường đôi.',
+  },
+  nullifyingorb: {
+    shortTagVi: 'Tạo Lá Chắn Cứu Mạng Khi Thấp Máu',
+    shortDescVi: 'Khi nhận sát thương khiến máu tụt dưới 35%, tự động bật lá chắn hấp thụ sát thương trong 4 giây.',
+    detailDescVi:
+      'Bảo hiểm chống sốc sát thương cực tốt cho các tướng máu giấy ở đầu và giữa trận.',
+  },
+  hextechflashtraption: {
+    shortTagVi: 'Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi',
+    shortDescVi: 'Khi Tốc Biến đang hồi chiêu, biến thành Tốc Biến Ma Thuật cho phép vận sức nhảy qua tường mở góc bất ngờ.',
+    detailDescVi:
+      'Cực kỳ lợi hại trên các Hỗ Trợ mở giao tranh như Thresh, Blitzcrank, Alistar để tạo đột biến từ bụi cỏ và vượt địa hình liên tục.',
+  },
+  sweettooth: {
+    shortTagVi: 'Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng',
+    shortDescVi: 'Ăn Quả Hồi Phục giúp hồi thêm nhiều máu hơn và nhận thêm vàng thưởng cho mỗi quả.',
+    detailDescVi:
+      'Gia tăng độ bền trụ đường và lượng vàng cộng dồn ổn định đầu trận.',
+  },
+  pathfinder: {
+    shortTagVi: 'Tăng Tốc Chạy & Hồi Phục Ở Sông',
+    shortDescVi: 'Nhận thêm Tốc Độ Di Chuyển lớn cùng hồi máu/năng lượng khi di chuyển trên khu vực sông.',
+    detailDescVi:
+      'Hỗ trợ đảo đường, kiểm soát cua kỳ cục và tranh chấp Rồng/Sứ Giả nhanh hơn đối thủ.',
+  },
+  nimbuscloak: {
+    shortTagVi: 'Tăng Tốc Chạy Sau Khi Dùng Phép Bổ Trợ',
+    shortDescVi: 'Sau khi dùng Phép Bổ Trợ, tăng mạnh Tốc Độ Di Chuyển và đi xuyên vật thể trong thoáng chốc.',
+    detailDescVi:
+      'Giúp truy đuổi kết liễu hoặc rút lui an toàn ngay sau khi dùng Tốc Biến, Thiêu Đốt hay Trừng Phạt.',
+  },
+  gatheringstorm: {
+    shortTagVi: 'Tăng Dần Sức Mạnh Theo Thời Gian',
+    shortDescVi: 'Cứ mỗi 3 phút nhận thêm SMCK hoặc SMPT thích ứng cộng dồn không giới hạn về cuối trận.',
+    detailDescVi:
+      'Tối ưu hóa ngưỡng sức mạnh cuối trận cho các chủ lực gánh đội.',
+  },
+  eyeballcollection: {
+    shortTagVi: 'Cộng Dồn Sát Thương Khi Hạ Gục Tướng',
+    shortDescVi: 'Tham gia hạ gục tướng địch cộng vĩnh viễn SMCK hoặc SMPT thích ứng (tối đa 10 tầng).',
+    detailDescVi:
+      'Lăn cầu tuyết sức mạnh nhanh khi liên tục tham gia giao tranh nhỏ lẻ.',
+  },
+  eyeballcollector: {
+    shortTagVi: 'Cộng Dồn Sát Thương Khi Hạ Gục Tướng',
+    shortDescVi: 'Tham gia hạ gục tướng địch cộng vĩnh viễn SMCK hoặc SMPT thích ứng (tối đa 10 tầng).',
+    detailDescVi:
+      'Lăn cầu tuyết sức mạnh nhanh khi liên tục tham gia giao tranh nhỏ lẻ.',
+  },
+  zombieward: {
+    shortTagVi: 'Phá Mắt Tạo Mắt Thây Ma & Tăng Sát Thương',
+    shortDescVi: 'Phá mắt địch để lại Mắt Thây Ma đồng minh và tích vĩnh viễn SMCK/SMPT thích ứng.',
+    detailDescVi:
+      'Vừa tăng tầm nhìn bản đồ vừa cộng thêm sát thương cho tướng đi rừng/hỗ trợ kiểm soát mắt.',
+  },
+  ingenioushunter: {
+    shortTagVi: 'Giảm Hồi Chiêu Trang Bị Kích Hoạt',
+    shortDescVi: 'Nhận thêm Điểm Hồi Trang Bị cộng dồn khi tham gia hạ gục, giúp dùng Ngưng Đọng / Đai Lưng thường xuyên hơn.',
+    detailDescVi:
+      'Tăng tần suất sử dụng các trang bị kích hoạt và nội tại có hồi chiêu trong giao tranh.',
+  },
+  markoftheweak: {
+    shortTagVi: 'Đánh Dấu Tăng Sát Thương Kỹ Năng Tiếp Theo',
+    shortDescVi: 'Kỹ năng gây sát thương đánh dấu địch khiến chúng chịu thêm sát thương từ các kỹ năng kế tiếp.',
+    detailDescVi:
+      'Phù hợp pháp sư/sát thủ xả nhiều kỹ năng nối tiếp trong cùng một chuỗi combo.',
+  },
+  cheapshot: {
+    shortTagVi: 'Sát Thương Chuẩn Lên Địch Bị Khống Chế',
+    shortDescVi: 'Gây thêm sát thương chuẩn lên tướng địch đang chịu hiệu ứng làm chậm hoặc khống chế cứng.',
+    detailDescVi:
+      'Tận dụng triệt để các chiêu làm chậm/choáng để bổ sung sát thương chuẩn đầu trận.',
+  },
+  chainassault: {
+    shortTagVi: 'Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng',
+    shortDescVi: 'Khuếch đại sát thương cộng thêm cho các kỹ năng và đòn đánh nối tiếp liên hoàn.',
+    detailDescVi:
+      'Tăng mạnh lượng sát thương dồn trong các chuỗi combo liên hoàn nhanh.',
   },
   cutdown: {
     shortTagVi: 'Tăng Sát Thương Lên Địch Đầy Máu',
@@ -509,6 +768,8 @@ export const CURATED_WRMETA_VI: Record<string, CuratedWrMetaChampionVi> = {
         tierVi: 'Combo 1 / Khó',
         titleVi: 'Ahri All-In Chuẩn (Giao Tranh Kéo Dài)',
         steps: ['Q', 'W', 'R1', 'E', 'AA', 'AA', 'R2', 'AA', 'R3', 'AA', 'Q'],
+        videoUrl: 'https://wr-meta.com/uploads/combo/AHRI/Ahri%20Standard%20All-In.mp4',
+        posterUrl: 'https://wr-meta.com/uploads/combo-cadr/Ahri%20Standard%20All-In.avif',
         introVi: 'Dùng chuỗi combo này để All-In hạ gục dứt điểm đối thủ trong một pha giao tranh kéo dài.',
         detailVi:
           'Ném trước (Q) Quả Cầu Ma Thuật để cấu máu và mở cơ hội All-In. Bật (W) Lửa Hồ Ly kết hợp lướt (R1) Phi Hồ áp sát để tung chuẩn xác (E) Hôn Gió. Đánh thường 2 nhịp (AA → AA) trong lúc địch bị mê hoặc. Tiếp tục lướt (R2) + đánh thường (AA), dùng (R3) chọn góc + đánh thường (AA), rồi kết liễu mục tiêu bằng cú (Q) tiếp theo ngay khi vừa hồi.',
@@ -654,5 +915,231 @@ export const CURATED_WRMETA_VI: Record<string, CuratedWrMetaChampionVi> = {
         },
       ],
     },
+  },
+};
+
+export interface CuratedWrMetaGameplayVi {
+  combos: ChampionDetailComboEntry[];
+  tipsSections: ChampionDetailTipsSection[];
+  strengthsVi: string[];
+  weaknessesVi: string[];
+}
+
+/**
+ * Bản dịch chuẩn 100% tiếng Việt bám sát từng mục Combo, Mẹo Chơi & Điểm Mạnh/Yếu của wr-meta.com
+ * cho các tướng mẫu (Fiora, Jinx, Lee Sin, Thresh) — 0 bịa đặt, 0 câu tiếng Anh sót.
+ */
+export const CURATED_WRMETA_GAMEPLAY_VI: Record<string, CuratedWrMetaGameplayVi> = {
+  fiora: {
+    combos: [
+      {
+        tierVi: 'Combo 1 / Khó',
+        titleVi: 'Fiora All-In Chuẩn (Kích 4 Điểm Yếu)',
+        steps: ['AA', 'E', 'eAA', 'R', 'W', 'AA', 'Q', 'AA'],
+        videoUrl: 'https://wr-meta.com/uploads/combo/FIORA/Fiora%20Standard%20All-In.mp4',
+        posterUrl: 'https://wr-meta.com/uploads/combo-cadr/Fiora%20Standard%20All-In.avif',
+        introVi: 'Chuỗi All-In tiêu chuẩn giúp Fiora ngắt hoạt ảnh đánh thường, chặn khống chế và kích nhanh 4 Điểm Yếu của Chiêu Cuối.',
+        detailVi:
+          'Mở bằng đòn đánh thường (AA) rồi lập tức bật (E) Nhất Kiếm Nhị Dụng để hủy động tác đánh và chém tiếp đòn cường hóa (eAA) làm chậm địch. Kích hoạt (R) Đại Thử Thách lên mục tiêu, căn chuẩn (W) Phản Đòn chặn sát thương/khống chế phản công của đối phương, sau đó đánh thường (AA) kết hợp lướt (Q) Lao Tới sang góc đối diện và đánh thường (AA) phá sạch 4 Điểm Yếu.',
+      },
+    ],
+    tipsSections: [
+      {
+        indexLabel: '01 / ĐI ĐƯỜNG',
+        titleVi: 'Đi Đường Khi Đối Đầu Fiora',
+        bulletsVi: [
+          'Nội tại (P) Vũ Điệu Kiếm Sư của Fiora tạo khác biệt rất lớn khi trao đổi chiêu. Nếu dấu Điểm Yếu xuất hiện ở hướng bất lợi cho bạn, hãy lùi ra một khoảng ngắn để đặt lại vị trí Điểm Yếu.',
+          'Xử lý xoay quanh (W) Phản Đòn của Fiora là chìa khóa của kèo đường Baron: hãy nhử cô xả W trước khi tung kỹ năng khống chế cứng hoặc All-In để tránh bị phản choáng ngược.',
+          'Giữ thế lính gần phía trụ nhà bạn khiến Fiora rất khó truy đuổi hạ gục. Ngược lại nếu bạn đẩy cao để Fiora đóng băng lính, bạn sẽ cực kỳ dễ dính gank và bị cô All-In dài đường.',
+        ],
+      },
+      {
+        indexLabel: '02 / CHIẾN THUẬT',
+        titleVi: 'Chiến Thuật Khắc Chế Fiora',
+        bulletsVi: [
+          'Fiora là bậc thầy đẩy lẻ và solo 1v1 nhờ Chiêu Cuối (R) Đại Thử Thách cùng (Q) Lao Tới. Nếu đội bạn không ai kìm nổi cô ở đường cánh, hãy chủ động ép giao tranh hơn người ở mục tiêu bên kia bản đồ.',
+          'Fiora phụ thuộc rất nhiều vào hút máu và hồi phục — hãy lên sớm trang bị Vết Thương Sâu để triệt tiêu phần lớn sức mạnh tay đôi của cô.',
+          'Luôn để mắt tới vị trí của Fiora trên bản đồ nhỏ khi tập trung cùng đồng đội: nếu cô biến mất hãy đề phòng cô bọc sườn vào giao tranh, còn nếu cô bám đường cánh thì đừng để cô phá thẳng vào nhà chính.',
+        ],
+      },
+      {
+        indexLabel: '03 / MỐC BÙNG NỔ SỨC MẠNH',
+        titleVi: 'Mốc Bùng Nổ Sức Mạnh Của Fiora',
+        bulletsVi: [
+          'Fiora cực kỳ mạnh ngay từ cấp 1: nếu có hướng Điểm Yếu thuận lợi, cô có thể ép đổi máu lời hoặc lấy Chiến Công Đầu rất sớm — đừng vội tay đôi thiếu tính toán đầu trận.',
+          'Đạt cấp 5 mở khóa (R) Đại Thử Thách là lúc sức mạnh đấu tay đôi của Fiora bùng nổ hoàn toàn, gần như có thể thắng 1v1 mọi đối thủ khi còn Chiêu Cuối.',
+          'Giai đoạn cuối đi đường và giữa trận là thời điểm Fiora rất đáng sợ trong các pha 1v1 — hãy tôn trọng ngưỡng sát thương của cô và hạn chế chết lẻ.',
+        ],
+      },
+    ],
+    strengthsVi: [
+      'Bậc thầy đấu tay đôi có thể thắng 1v1 hầu hết mọi tướng khi có lợi thế sớm: Nội tại (P) Vũ Điệu Kiếm Sư kết hợp (Q) Lao Tới gây lượng sát thương chuẩn lớn lên cả tướng máu giấy lẫn chống chịu dày.',
+      '(W) Phản Đòn là kỹ năng giá trị nhất trong bộ chiêu thức, có thể chặn hoàn toàn mọi sát thương lẫn khống chế cứng (kể cả sát thương Thiêu Đốt) và phản làm choáng ngược nếu căn chuẩn kỹ năng khống chế địch.',
+      'Bắt lẻ mục tiêu đi tách đội hình cực kỳ nguy hiểm kể cả khi đang thua đồ nhờ lượng sát thương chuẩn khổng lồ từ Nội tại (P) và (R) Đại Thử Thách, tạo áp lực đẩy lẻ kiểm soát cả một cánh bản đồ.',
+    ],
+    weaknessesVi: [
+      'Bị khắc chế mạnh bởi Vết Thương Sâu vì phần lớn sức bền tay đôi đến từ lượng hồi máu; lên đồ cắt hồi máu sớm ở đầu trận sẽ kìm hãm rất mạnh đà tăng tiến của Fiora.',
+      'Dùng sai nhịp (W) Phản Đòn có thể khiến cô thua thẳng pha trao đổi hoặc bị xích khống chế hạ gục rất nhanh nếu lao sâu vào giữa đội hình địch khi W đang hồi.',
+      '(R) Đại Thử Thách dễ bị hóa giải nếu đội địch chủ động lùi giao tranh ngay khi cô đánh dấu; trong giai đoạn đi đường, đối thủ còn có thể ép sát tường để che góc Điểm Yếu khiến Fiora không thể phá đủ 4 hướng.',
+    ],
+  },
+  jinx: {
+    combos: [
+      {
+        tierVi: 'Combo 1 / Khó',
+        titleVi: 'Jinx Tốc Biến All-In Kết Liễu',
+        steps: ['R', 'F', 'E', 'W', 'AA', 'AA'],
+        videoUrl: 'https://wr-meta.com/uploads/combo/JINX/Jinx%20Flash%20All-In.mp4',
+        posterUrl: 'https://wr-meta.com/uploads/combo-cadr/Jinx%20Flash%20All-In.avif',
+        introVi: 'Chuỗi combo tạo bất ngờ với Tên Lửa + Tốc Biến để ép mục tiêu giẫm bẫy trói chân và xả sát thương dứt điểm.',
+        detailVi:
+          'Bắn (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp rồi lập tức (F) Tốc Biến đổi góc bất ngờ (R-Flash), ném (E) Lựu Đạn Ma Hỏa chặn đường rút lui của đối phương, nối chuẩn (W) Giật Bắn! làm chậm mạnh rồi xả liên tục đòn đánh thường (AA → AA) kích Nội tại Hưng Phấn kết liễu.',
+      },
+    ],
+    tipsSections: [
+      {
+        indexLabel: '01 / ĐI ĐƯỜNG',
+        titleVi: 'Đi Đường Khi Đối Đầu Jinx',
+        bulletsVi: [
+          'Jinx tận dụng tầm bắn xa của dạng Súng Phóng Lựu (Q) Tráo Hàng! để cấu rỉa và đẩy lính. Hãy đứng tách ra khỏi đàn lính để cô không thể vừa đẩy lính vừa nổ lan trúng bạn.',
+          'Là một Xạ Thủ cần đồng đội hỗ trợ lăn cầu tuyết, hãy chủ động khai thác và ép Jinx mỗi khi cô đứng lẻ một mình trên đường.',
+          'Ngoài Tốc Biến, Jinx gần như không có chiêu tự vệ khi (E) Lựu Đạn Ma Hỏa đang hồi chiêu — hãy tận dụng thời gian hồi lâu của E để mở pha trao đổi mạnh ngay lập tức.',
+        ],
+      },
+      {
+        indexLabel: '02 / CHIẾN THUẬT',
+        titleVi: 'Chiến Thuật Khắc Chế Jinx',
+        bulletsVi: [
+          'Jinx thiếu hoàn toàn kỹ năng cơ động chủ động: chỉ cần bạn hoặc đồng đội tung trúng khống chế cứng, hãy dồn sát thương hạ gục cô ngay trước khi cô kịp kích hoạt Nội tại (P) Hưng Phấn!',
+          'Trong giao tranh tổng, tránh đứng chụm quá sát nhau vì Súng Phóng Lựu (Q) Tráo Hàng! và (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp sẽ gây lượng sát thương lan cực khủng.',
+          'Khi ăn Rồng hoặc Baron, đừng để bản thân tụt quá thấp máu và luôn giữ Trừng Phạt kết thúc mục tiêu vì Jinx có thể cướp mục tiêu từ xa bằng (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp.',
+        ],
+      },
+      {
+        indexLabel: '03 / MỐC BÙNG NỔ SỨC MẠNH',
+        titleVi: 'Mốc Bùng Nổ Sức Mạnh Của Jinx',
+        bulletsVi: [
+          'Khi đã hoàn thành các trang bị cốt lõi, sát thương diện rộng từ Súng Phóng Lựu của Jinx trong giao tranh tổng là cực kỳ khủng khiếp — đừng bao giờ để cô đứng tuyến sau bắn tự do.',
+          'Ở cấp 5, Chiêu Cuối (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp giúp Jinx dứt điểm mục tiêu ở đường hoặc bắn chi viện toàn bản đồ — hãy báo ngay cho đồng đội khi thấy tên lửa bay lên các đường trên.',
+          'Từ cấp 7 trở đi khi nâng tối đa (Q) Tráo Hàng!, lượng tốc đánh và tầm bắn của Jinx tăng vọt — hạn chế tay đôi kéo dài một mình với cô.',
+        ],
+      },
+    ],
+    strengthsVi: [
+      'Khả năng nối dài khống chế cực tốt nhờ (W) Giật Bắn! và (E) Lựu Đạn Ma Hỏa, kết hợp cực kỳ ăn ý khi đi cặp với các Hỗ Trợ có khống chế cứng mở giao tranh.',
+      'Tạo ảnh hưởng toàn bản đồ từ khoảng cách rất xa bằng Chiêu Cuối (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp để kết liễu kẻ địch chạy thoát với chút máu hoặc tranh cướp mục tiêu lớn.',
+      'Nội tại (P) Hưng Phấn! có thể lật ngược hoàn toàn thế trận giao tranh ngay khi tham gia hạ gục tướng hoặc phá trụ, cộng lượng lớn tốc đánh và tốc chạy giúp thả diều quét sạch đội hình địch.',
+    ],
+    weaknessesVi: [
+      'Không có kỹ năng lướt cơ động nên rất dễ bị All-In hạ gục một khi đã mất (E) Lựu Đạn Ma Hỏa; mỗi lần nằm xuống đầu trận sẽ kéo chậm mạnh ngưỡng tăng tiến của cô.',
+      'Giai đoạn đầu trận khá mỏng manh, sát thương chưa cao và dễ bị ép khỏi lính nếu gặp cặp đôi đường Rồng đánh áp đảo sớm.',
+      'Dễ hụt năng lượng khi lạm dụng bắn dạng Súng Phóng Lựu (Q) Tráo Hàng! liên tục trên đường, khiến cô mất công cụ ăn lính từ xa và dễ bị đối thủ đè đường.',
+    ],
+  },
+  leesin: {
+    combos: [
+      {
+        tierVi: 'Combo 1 / Khó',
+        titleVi: 'Lee Sin Đai Lưng Chinese Insec',
+        steps: ['HR', 'F', 'W', 'R'],
+        videoUrl: 'https://wr-meta.com/uploads/combo/LEE%20SIN/Lee%20Sin%20Protobelt%20Chinese%20Insec.mp4',
+        posterUrl: 'https://wr-meta.com/uploads/combo-cadr/Lee%20Sin%20Protobelt%20Chinese%20Insec.avif',
+        introVi: 'Chuỗi combo Insec tốc độ cao kết hợp Đai Lưng Hextech + Tốc Biến + Hộ Thể để đá ngược chủ lực địch về đội mình.',
+        detailVi:
+          'Kích hoạt (HR) Đai Lưng Hextech rút ngắn khoảng cách tức thì, nối (F) Tốc Biến kết hợp (W) Hộ Thể vòng ra ngay phía sau lưng mục tiêu rồi tung chuẩn (R) Nộ Long Cước đá thẳng chủ lực địch vào lòng đồng đội trước khi đối phương kịp phản ứng.',
+      },
+    ],
+    tipsSections: [
+      {
+        indexLabel: '01 / ĐI ĐƯỜNG',
+        titleVi: 'Ứng Phó Khi Đối Đầu Lee Sin',
+        bulletsVi: [
+          'Lee Sin sẽ liên tục tìm góc gank khắp bản đồ ngay từ giai đoạn đầu trận — hãy luôn cắm mắt sớm ở lối vào rừng và chủ động giữ vị trí an toàn.',
+          'Khi chạm mặt Lee Sin đầu trận, bằng mọi giá hãy né cú (Q) Sóng Âm của hắn: nếu trúng Q hắn sẽ áp đảo tay đôi, còn nếu hắn đá trượt Q hãy tận dụng mở phản công hoặc rút êm.',
+          'Lee Sin kiểm soát và ăn lẻ Rồng hoặc Sứ Giả rất nhanh — luôn giữ tầm nhìn quanh hang mục tiêu hoặc chủ động ăn trước khi hắn kịp tiếp cận.',
+        ],
+      },
+      {
+        indexLabel: '02 / CHIẾN THUẬT',
+        titleVi: 'Chiến Thuật Khắc Chế Lee Sin',
+        bulletsVi: [
+          'Lee Sin luôn rình cơ hội đá chủ lực (Xạ Thủ/Pháp Sư) của bạn về phía đồng đội hắn. Hãy giữ đội hình đứng gần bọc lót nhau để thu hẹp góc đá (R) Nộ Long Cước.',
+          'Vì Lee Sin bắt buộc phải lao sát người mới đá được, hãy tung ngay chuỗi khống chế cứng khóa chặt hắn khi hắn vừa nhảy vào — Lee Sin khá mỏng nếu bị giữ chân liên hoàn.',
+          'Lee Sin rất mạnh trong các pha bắt lẻ mục tiêu đi một mình: hạn chế di chuyển tách rời khỏi đồng đội ở giữa trận.',
+        ],
+      },
+      {
+        indexLabel: '03 / MỐC BÙNG NỔ SỨC MẠNH',
+        titleVi: 'Mốc Bùng Nổ Sức Mạnh Của Lee Sin',
+        bulletsVi: [
+          'Áp lực gank và tay đôi rừng của Lee Sin cực mạnh ngay từ cấp 3 ở giai đoạn đầu trận.',
+          'Khi đạt cấp 5 mở khóa Chiêu Cuối (R) Nộ Long Cước, khả năng tạo đột biến gank và dứt điểm mục tiêu của Lee Sin tăng vọt.',
+          'Ngay khi hoàn thành trang bị lớn đầu tiên, lượng sát thương dồn và thời gian hồi chiêu rút ngắn khiến Lee Sin đạt ngưỡng sức mạnh đáng sợ nhất.',
+        ],
+      },
+    ],
+    strengthsVi: [
+      'Một trong những vị tướng Đi Rừng cơ động và giàu tính đột biến nhất Tốc Chiến, luôn được ưa chuộng ở mọi bậc rank.',
+      'Có thể tự tay định đoạt cục diện giai đoạn đầu trận nhờ những pha gank sớm cực mạnh ngay từ cấp 3 và khả năng tay đôi rừng vượt trội.',
+      'Trần kỹ năng rất cao — càng thuần thục các chuỗi combo Insec với (W) Hộ Thể và (R) Nộ Long Cước, khả năng gánh đội tạo đột biến càng lớn.',
+    ],
+    weaknessesVi: [
+      'Nếu bị thọt từ đầu trận và không tạo được lợi thế gank, Lee Sin sẽ rất chật vật và suy yếu dần ở giai đoạn cuối trận.',
+      'Rất ngại đội hình nhiều khống chế cứng và mở giao tranh mạnh: nếu bị khóa chân giữa lúc lao vào, hắn rất khó thực hiện các pha đá (R) Nộ Long Cước đẹp mắt.',
+      'Phụ thuộc nhiều vào độ chính xác của (Q) Sóng Âm khi đi gank — nếu đá trượt Q, hắn mất phần lớn công cụ áp sát và buộc phải rút lui.',
+    ],
+  },
+  thresh: {
+    combos: [
+      {
+        tierVi: 'Combo 1 / Khó',
+        titleVi: 'Thresh Tốc Biến Mở Giao Tranh',
+        steps: ['F', 'E', 'R', 'Q1', 'W', 'Q2', 'AA'],
+        videoUrl: 'https://wr-meta.com/uploads/combo/THRESH/Thresh%20Flash%20Engage.mp4',
+        posterUrl: 'https://wr-meta.com/uploads/combo-cadr/Thresh%20Flash%20Engage.avif',
+        introVi: 'Chuỗi combo mở giao tranh chắc trúng bằng Tốc Biến + Lưỡi Hái Xoáy trước để ép mục tiêu không thể né Án Tử.',
+        detailVi:
+          'Dùng (F) Tốc Biến áp sát tức thì rồi kéo ngược đối phương bằng (E) Lưỡi Hái Xoáy và dựng ngay (R) Đóng Hộp làm chậm 99%. Khi mục tiêu gần như đứng yên, tung chắc trúng (Q1) Án Tử, quăng (W) Con Đường Tăm Tối kéo đồng đội lao vào cùng, tái kích hoạt (Q2) bay tới và đánh thường (AA) kết thúc chuỗi khống chế.',
+      },
+    ],
+    tipsSections: [
+      {
+        indexLabel: '01 / ĐI ĐƯỜNG',
+        titleVi: 'Đi Đường Khi Đối Đầu Thresh',
+        bulletsVi: [
+          'Giữ khoảng cách tối đa khi đi đường để Thresh khó áp sát hất (E) Lưỡi Hái Xoáy; đứng quá gần khiến bạn cực khó né cú kéo (Q) Án Tử phía sau.',
+          'Luôn đứng nấp sau hàng lính để chặn đường bay của (Q) Án Tử, tránh đi lẻ ra khoảng trống bên ngoài đợt lính.',
+          'Cảnh giác cao độ với khả năng gọi gank của (W) Con Đường Tăm Tối: nếu thấy Thresh chủ động lùi gần tường hoặc bụi sông, rất có thể rừng địch đang chờ bắt đèn lồng bay vào.',
+        ],
+      },
+      {
+        indexLabel: '02 / CHIẾN THUẬT',
+        titleVi: 'Chiến Thuật Khắc Chế Thresh',
+        bulletsVi: [
+          'Thresh luôn rình kéo bắt lẻ mở giao tranh bằng (Q) Án Tử — đảm bảo cả đội giữ vị trí gọn gàng và không ai bước quá cao lộ sơ hở.',
+          'Nếu Thresh tung trượt (Q) Án Tử trong giao tranh, hãy lập tức dồn sát thương trừng phạt vì Thresh khá kém cơ động khi hụt chiêu.',
+          'Thresh thường phải di chuyển đi cắm mắt kiểm soát — có thể phục kích bắt lẻ hắn trước thềm mục tiêu lớn để mở lợi thế ăn Rồng hoặc Baron.',
+        ],
+      },
+      {
+        indexLabel: '03 / MỐC BÙNG NỔ SỨC MẠNH',
+        titleVi: 'Mốc Bùng Nổ Sức Mạnh Của Thresh',
+        bulletsVi: [
+          'Thresh rất mạnh ở cấp 1 trong các kèo thuận lợi và dễ phục kích sớm: nếu chơi Hỗ Trợ máu giấy, hãy đi đường vòng an toàn khi ra đường.',
+          'Đạt cấp 2 khi có đủ cả (Q) Án Tử và (E) Lưỡi Hái Xoáy là mốc bùng nổ mạnh nhất đầu trận, chỉ cần 1 cú kéo trúng là có thể tạo lợi thế lớn cho Xạ Thủ.',
+          'Ngay khi Thresh lên Giày, tốc độ đảo đường đi gank của hắn tăng mạnh — hãy báo hiệu ngay cho đồng đội mỗi khi hắn biến mất khỏi đường Rồng.',
+        ],
+      },
+    ],
+    strengthsVi: [
+      'Vị tướng Hỗ Trợ đánh đè đường cực mạnh, có khả năng tự tạo đột biến ăn mạng để dẫn trước ngay từ giai đoạn đi đường.',
+      'Khả năng bắt lẻ xoay chuyển thế trận xuất sắc nhờ (Q) Án Tử — chỉ một cú kéo trúng chủ lực địch ở giữa trận có thể mang về cả mục tiêu lớn lẫn ván đấu.',
+      'Áp lực đảo đường hỗ trợ đồng đội rất cao kết hợp cứu nguy đồng minh thần tốc bằng lồng đèn (W) Con Đường Tăm Tối sau khi có Giày.',
+    ],
+    weaknessesVi: [
+      'Là một trong những Hỗ Trợ khó làm chủ nhất Tốc Chiến, đòi hỏi thời gian luyện tập dài để căn chuẩn tốc độ bay kỹ năng và góc hất E.',
+      'Độ chống chịu đầu trận không quá dày nếu lao lên hụt chiêu — nếu kéo trượt ở vị trí xấu rất dễ bị đối phương phản công hạ gục ngay.',
+      'Phụ thuộc rất lớn vào kỹ năng định hướng: hiệu quả giao tranh giảm mạnh nếu tung trượt (Q) Án Tử ở những thời điểm then chốt.',
+    ],
   },
 };

@@ -2,16 +2,29 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 import type { ChampionRole, DifficultyLevel, LaneId } from '../../core/types/index.ts';
-import { searchChampions } from '../../core/search/index.ts';
+import { normalizeVietnamese } from '../../core/search/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import {
   LANE_MAP_VI,
   LANES_VI,
+  ROLE_MAP_VI,
   ROLES_VI,
 } from '../../shared/constants-vi.ts';
 
+interface CatalogChampionEntry {
+  id: string;
+  enSlug: string;
+  nameVi: string;
+  titleVi: string;
+  avatarUrl: string;
+  primaryLanes: LaneId[];
+  roles: ChampionRole[];
+  difficulty?: DifficultyLevel;
+  isComingSoon: boolean;
+}
+
 export const ChampionCatalogPage: React.FC = () => {
-  const { dictionary } = useAppData();
+  const { dictionary, upcomingChampions } = useAppData();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const urlLane = searchParams.get('lane') as LaneId | null;
@@ -24,18 +37,85 @@ export const ChampionCatalogPage: React.FC = () => {
     const r = searchParams.get('role') as ChampionRole | null;
     const l = searchParams.get('lane') as LaneId | null;
     setRole(r ?? 'all');
-    if (l) setLane(l);
+    setLane(l ?? 'all');
   }, [searchParams]);
 
+  const allChampions = useMemo<CatalogChampionEntry[]>(() => {
+    const live: CatalogChampionEntry[] = (dictionary?.champions ?? []).map((c) => ({
+      id: c.id,
+      enSlug: c.enSlug,
+      nameVi: c.nameVi,
+      titleVi: c.titleVi,
+      avatarUrl: c.avatarUrl,
+      primaryLanes: c.primaryLanes,
+      roles: c.roles,
+      difficulty: c.difficulty,
+      isComingSoon: false,
+    }));
+    const upcoming: CatalogChampionEntry[] = upcomingChampions.map((u) => ({
+      id: u.id,
+      enSlug: u.enSlug,
+      nameVi: u.nameVi,
+      titleVi: u.titleVi,
+      avatarUrl: u.avatarUrl,
+      primaryLanes: u.primaryLanes,
+      roles: u.roles,
+      isComingSoon: true,
+    }));
+    return [...live, ...upcoming].sort((a, b) => a.nameVi.localeCompare(b.nameVi, 'vi'));
+  }, [dictionary, upcomingChampions]);
+
+  const roleCounts = useMemo(() => {
+    const counts: Record<ChampionRole, number> = {
+      assassin: 0,
+      fighter: 0,
+      mage: 0,
+      marksman: 0,
+      support: 0,
+      tank: 0,
+    };
+    for (const c of allChampions) {
+      for (const r of c.roles) counts[r] = (counts[r] ?? 0) + 1;
+    }
+    return counts;
+  }, [allChampions]);
+
+  const laneCounts = useMemo(() => {
+    const counts: Record<LaneId, number> = {
+      baron: 0,
+      jungle: 0,
+      mid: 0,
+      dragon: 0,
+      support: 0,
+    };
+    for (const c of allChampions) {
+      for (const l of c.primaryLanes) counts[l] = (counts[l] ?? 0) + 1;
+    }
+    return counts;
+  }, [allChampions]);
+
   const filtered = useMemo(() => {
-    if (!dictionary) return [];
-    return searchChampions(dictionary.champions, query).filter((c) => {
+    const normQ = normalizeVietnamese(query).trim();
+    return allChampions.filter((c) => {
+      if (normQ) {
+        const hay = `${normalizeVietnamese(c.nameVi)} ${normalizeVietnamese(c.titleVi)} ${c.id} ${c.enSlug}`;
+        if (!hay.includes(normQ)) return false;
+      }
       if (lane !== 'all' && !c.primaryLanes.includes(lane)) return false;
       if (role !== 'all' && !c.roles.includes(role)) return false;
       if (difficulty !== 'all' && c.difficulty !== difficulty) return false;
       return true;
     });
-  }, [dictionary, query, lane, role, difficulty]);
+  }, [allChampions, query, lane, role, difficulty]);
+
+  const updateFilters = (nextRole: ChampionRole | 'all', nextLane: LaneId | 'all') => {
+    setRole(nextRole);
+    setLane(nextLane);
+    const params: Record<string, string> = {};
+    if (nextRole !== 'all') params.role = nextRole;
+    if (nextLane !== 'all') params.lane = nextLane;
+    setSearchParams(params);
+  };
 
   if (!dictionary) {
     return (
@@ -54,14 +134,15 @@ export const ChampionCatalogPage: React.FC = () => {
               01 / DANH SÁCH TƯỚNG TỐC CHIẾN
             </div>
             <h1 className="mt-0.5 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
-              Hướng Dẫn Tướng <span className="text-[#1cfb8c]">({dictionary.champions.length})</span>
+              Hướng Dẫn Tướng <span className="text-[#1cfb8c]">({allChampions.length})</span>
             </h1>
             <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
-              Chọn tướng để mở đầy đủ trang bị, bảng ngọc, kỹ năng, kèo khắc chế, combo và bản vá.
+              Đầy đủ {dictionary.champions.length} tướng đang chơi + {upcomingChampions.length} tướng{' '}
+              <span className="text-[#ffbc00]">Sắp Ra Mắt</span> khớp 100% 6 danh mục vai trò WR-Meta.
             </p>
           </div>
           <span className="rounded border border-[#34f5a1]/45 bg-[#34f5a1]/10 px-3 py-1 font-mono text-xs font-bold uppercase text-[#34f5a1]">
-            {filtered.length} / {dictionary.champions.length} TƯỚNG
+            {filtered.length} / {allChampions.length} TƯỚNG
           </span>
         </div>
 
@@ -80,18 +161,13 @@ export const ChampionCatalogPage: React.FC = () => {
             </div>
             <select
               value={role}
-              onChange={(e) => {
-                const next = e.target.value as ChampionRole | 'all';
-                setRole(next);
-                if (next === 'all') setSearchParams({});
-                else setSearchParams({ role: next });
-              }}
+              onChange={(e) => updateFilters(e.target.value as ChampionRole | 'all', lane)}
               className="rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-semibold text-white outline-none focus:border-[#1cfb8c]"
             >
-              <option value="all">Tất cả vai trò</option>
+              <option value="all">Tất cả vai trò ({allChampions.length})</option>
               {ROLES_VI.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.label}
+                  {r.label} ({roleCounts[r.id]})
                 </option>
               ))}
             </select>
@@ -110,34 +186,34 @@ export const ChampionCatalogPage: React.FC = () => {
           <div className="flex flex-wrap gap-1.5 font-mono">
             <button
               type="button"
-              onClick={() => setLane('all')}
+              onClick={() => updateFilters(role, 'all')}
               className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                 lane === 'all'
                   ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
                   : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
               }`}
             >
-              Tất cả ({dictionary.champions.length})
+              Tất cả ({allChampions.length})
             </button>
             {LANES_VI.map((l) => (
               <button
                 key={l.id}
                 type="button"
-                onClick={() => setLane(l.id)}
+                onClick={() => updateFilters(role, l.id)}
                 className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                   lane === l.id
                     ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
                     : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
                 }`}
               >
-                {l.shortLabel}
+                {l.shortLabel} ({laneCounts[l.id]})
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Lưới thẻ chân dung tướng lớn kiểu WR-Meta */}
+      {/* Lưới thẻ chân dung tướng lớn kiểu WR-Meta (144 đang chơi + 30 Sắp ra mắt) */}
       {filtered.length === 0 ? (
         <div className="rounded border border-dashed border-[#263036] bg-[#0e1214] p-8 text-center font-mono text-xs text-[#7f8e95]">
           Không tìm thấy tướng khớp bộ lọc hiện tại.
@@ -148,7 +224,9 @@ export const ChampionCatalogPage: React.FC = () => {
             <Link
               key={c.id}
               to={`/tuong/${c.id}`}
-              className="group relative flex flex-col overflow-hidden rounded border border-[#263036] bg-[#0e1214] transition hover:border-[#1cfb8c]"
+              className={`group relative flex flex-col overflow-hidden rounded border bg-[#0e1214] transition hover:border-[#1cfb8c] ${
+                c.isComingSoon ? 'border-[#ffbc00]/40' : 'border-[#263036]'
+              }`}
             >
               <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#12181b]">
                 {c.avatarUrl ? (
@@ -156,12 +234,19 @@ export const ChampionCatalogPage: React.FC = () => {
                     src={c.avatarUrl}
                     alt={c.nameVi}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                    className={`h-full w-full object-cover object-top transition duration-300 group-hover:scale-105 ${
+                      c.isComingSoon ? 'opacity-85' : ''
+                    }`}
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-[#1cfb8c]">
                     {c.nameVi.slice(0, 2).toUpperCase()}
                   </div>
+                )}
+                {c.isComingSoon && (
+                  <span className="absolute left-1.5 top-1.5 rounded border border-[#ffbc00]/70 bg-[#0c0f10]/90 px-1.5 py-0.5 font-mono text-[8px] font-black uppercase tracking-wider text-[#ffbc00]">
+                    SẮP RA MẮT
+                  </span>
                 )}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0c0f10] to-transparent" />
               </div>
@@ -171,6 +256,9 @@ export const ChampionCatalogPage: React.FC = () => {
                     {c.nameVi}
                   </span>
                   <ArrowUpRight className="h-3 w-3 shrink-0 text-[#34f5a1]" />
+                </div>
+                <div className="truncate font-mono text-[9px] uppercase text-[#1cfb8c]/85">
+                  {c.roles.map((r) => ROLE_MAP_VI[r]).join(' · ')}
                 </div>
                 <div className="truncate font-mono text-[9px] uppercase text-[#7f8e95]">
                   {c.primaryLanes.map((l) => LANE_MAP_VI[l]).join(' · ')}

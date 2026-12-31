@@ -13,6 +13,8 @@ import type {
   Rune,
   SummonerSpell,
   SyncStatusData,
+  UpcomingChampion,
+  UpcomingChampionsData,
 } from '../core/types/index.ts';
 import type { GameEncyclopediaData } from '../core/types/encyclopedia.ts';
 import type { RuneSpellFingerprintsData } from '../core/types/tactics.ts';
@@ -66,6 +68,8 @@ export interface AppDataContextValue {
   encyclopedia: GameEncyclopediaData | null;
   matchups: MatchupsData | null;
   deepGuides: DeepGuidesData | null;
+  upcomingChampions: UpcomingChampion[];
+  upcomingChampionMap: Map<string, UpcomingChampion>;
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
   runeMap: Map<string, Rune>;
@@ -115,6 +119,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [encyclopedia, setEncyclopedia] = useState<GameEncyclopediaData | null>(null);
   const [matchups, setMatchups] = useState<MatchupsData | null>(null);
   const [deepGuides, setDeepGuides] = useState<DeepGuidesData | null>(null);
+  const [upcomingChampions, setUpcomingChampions] = useState<UpcomingChampion[]>([]);
   const [personalLab, setPersonalLab] = useState<PersonalLabState>(() =>
     loadPersonalLab(window.localStorage),
   );
@@ -137,7 +142,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const cacheBust = `?t=${Date.now()}`;
     const noCache: RequestInit = { cache: 'no-store' };
     try {
-      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps, mch, deepG] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps, mch, deepG, upcoming] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`, noCache).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`, noCache).then((r) => r.json() as Promise<BuildsWrMetaData>),
@@ -162,6 +167,9 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         fetch(`${base}data/deep-guides.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<DeepGuidesData>) : null))
           .catch(() => null),
+        fetch(`${base}data/upcoming-champions.json${cacheBust}`, noCache)
+          .then((r) => (r.ok ? (r.json() as Promise<UpcomingChampionsData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -175,6 +183,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setRuneSpellFingerprints(rsFps);
       setMatchups(mch);
       setDeepGuides(deepG);
+      setUpcomingChampions(upcoming?.champions ?? []);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -220,6 +229,10 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     () => new Map((dictionary?.champions ?? []).map((c) => [c.id, c])),
     [dictionary],
   );
+  const upcomingChampionMap = useMemo(
+    () => new Map(upcomingChampions.map((c) => [c.id, c])),
+    [upcomingChampions],
+  );
   const itemMap = useMemo(
     () => new Map((dictionary?.items ?? []).map((i) => [i.id, i])),
     [dictionary],
@@ -254,6 +267,8 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     encyclopedia,
     matchups,
     deepGuides,
+    upcomingChampions,
+    upcomingChampionMap,
     championMap,
     itemMap,
     runeMap,

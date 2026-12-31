@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
-  CheckCircle2,
   ChevronDown,
+  ChevronRight,
   ExternalLink,
-  ShieldAlert,
+  Play,
 } from 'lucide-react';
 import type { Champion } from '../../core/types/index.ts';
 import type {
@@ -12,6 +12,7 @@ import type {
   ChampionDetailWrChinaGuideBlock,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 interface ChampionGameplayGuideSectionProps {
   champion: Champion;
@@ -22,6 +23,10 @@ interface ChampionGameplayGuideSectionProps {
   view?: 'combo' | 'tips' | 'con';
 }
 
+const AA_SWORD_ICON_URL = 'https://wr-meta.com/uploads/aa.png';
+const FLASH_ICON_URL = 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerFlash.png';
+const PROTOBELT_ICON_URL = 'https://wiki.leagueoflegends.com/en-us/images/Protobelt_Enchant_WR_item.png';
+
 export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSectionProps> = ({
   champion,
   detail,
@@ -31,20 +36,115 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   view = 'combo',
 }) => {
   const wm = detail?.wrmeta;
+  const [playingComboIdx, setPlayingComboIdx] = useState<number | null>(null);
+
+  const laneIdForIcon = useMemo(() => {
+    const t = (wm?.laneTitleVi ?? '').toLowerCase();
+    if (t.includes('baron')) return 'baron' as const;
+    if (t.includes('rừng')) return 'jungle' as const;
+    if (t.includes('giữa') || t.includes('mid')) return 'mid' as const;
+    if (t.includes('rồng') || t.includes('duo')) return 'dragon' as const;
+    if (t.includes('hỗ trợ')) return 'support' as const;
+    return champion.primaryLanes[0] ?? 'mid';
+  }, [wm?.laneTitleVi, champion.primaryLanes]);
+
+  const abilityByKey = useMemo(() => {
+    const map = new Map<string, { nameVi: string; iconUrl: string }>();
+    for (const ab of wm?.abilities ?? []) {
+      map.set(ab.keyLabel.toUpperCase(), { nameVi: ab.nameVi, iconUrl: ab.iconUrl });
+    }
+    return map;
+  }, [wm?.abilities]);
 
   if (!wm) {
     return (
-      <div className="rounded-lg border border-white/10 bg-[#0a0e13] p-5 text-xs text-slate-300">
+      <div className="rounded border border-[#263036] bg-[#0e1214] p-5 font-mono text-xs text-[#c9c9c9]">
         Tướng <strong className="text-white">{champion.nameVi}</strong> đang chờ chạy lô trích xuất
-        chi tiết từ <strong className="text-[#34f5a1]">wr-meta.com</strong>.
+        chi tiết từ <strong className="text-[#1cfb8c]">wr-meta.com</strong>.
       </div>
     );
   }
 
   // =========================================================================
-  // TAB 6: COMBO KỸ NĂNG (Y HỆT #wrm2-guide-panel-combo)
+  // TAB 6: COMBO KỸ NĂNG — 2 CỘT VIDEO MP4 + Ô ẢNH KỸ NĂNG 56px & KIẾM AA (Y HỆT WR-META)
   // =========================================================================
   if (view === 'combo') {
+    const resolveStepVisual = (rawStep: string) => {
+      const up = rawStep.trim().toUpperCase();
+      if (up === 'AA' || up === 'EAA') {
+        return {
+          label: up === 'EAA' ? 'eAA' : 'AA',
+          title: up === 'EAA' ? 'Đòn đánh cường hóa (eAA)' : 'Đánh thường (AA)',
+          iconUrl: AA_SWORD_ICON_URL,
+          frameBorder: 'border-[#ffbc00]/65',
+          badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
+        };
+      }
+      if (up === 'HR' || up === 'PROTOBELT') {
+        return {
+          label: 'HR',
+          title: 'Đai Lưng Hextech (Protobelt)',
+          iconUrl: PROTOBELT_ICON_URL,
+          frameBorder: 'border-[#60f0ff]/70',
+          badgeBorder: 'border-[#60f0ff] text-[#60f0ff]',
+        };
+      }
+      if (up === 'FLASH' || up === 'F') {
+        return {
+          label: 'F',
+          title: 'Tốc Biến (Flash)',
+          iconUrl: FLASH_ICON_URL,
+          frameBorder: 'border-[#ffbc00]/75',
+          badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
+        };
+      }
+      const baseKey = up.startsWith('R') ? 'R' : up.charAt(0);
+      const ab = abilityByKey.get(baseKey);
+      if (baseKey === 'Q') {
+        return {
+          label: up,
+          title: ab ? `(Q) ${ab.nameVi}` : up,
+          iconUrl: ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/60',
+          badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
+        };
+      }
+      if (baseKey === 'W') {
+        return {
+          label: up,
+          title: ab ? `(W) ${ab.nameVi}` : up,
+          iconUrl: ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/60',
+          badgeBorder: 'border-[#2bff65] text-[#2bff65]',
+        };
+      }
+      if (baseKey === 'E') {
+        return {
+          label: up,
+          title: ab ? `(E) ${ab.nameVi}` : up,
+          iconUrl: ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/60',
+          badgeBorder: 'border-[#60f0ff] text-[#60f0ff]',
+        };
+      }
+      if (baseKey === 'R') {
+        return {
+          label: up,
+          title: ab ? `(${up}) ${ab.nameVi}` : up,
+          iconUrl: ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/60',
+          badgeBorder: 'border-[#ff1c5c] text-[#ff1c5c]',
+        };
+      }
+      return {
+        label: up,
+        title: ab ? `(P) ${ab.nameVi}` : up,
+        iconUrl: ab?.iconUrl ?? '',
+        frameBorder: 'border-[#a56cff]/65',
+        badgeBorder: 'border-[#a56cff] text-[#a56cff]',
+      };
+    };
+
     return (
       <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
         <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
@@ -52,16 +152,19 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
               HƯỚNG DẪN TƯỚNG / COMBO KỸ NĂNG
             </div>
-            <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-              Chuỗi Combo Kỹ Năng <span className="text-[#1cfb8c]">{champion.nameVi}</span>
+            <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+              <span className="text-[#1cfb8c]">{champion.nameVi}</span> — Chuỗi Combo Kỹ Năng
             </h2>
+            <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+              Xem video minh họa thực chiến kèm thứ tự tung chiêu &amp; xen kẽ đánh thường chuẩn WR-Meta.
+            </p>
           </div>
           {detail?.sources.wrmetaUrl && (
             <a
               href={detail.sources.wrmetaUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#34f5a1]"
+              className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
             >
               <span>WR-META.COM</span>
               <ExternalLink className="h-3 w-3" />
@@ -69,56 +172,128 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
           )}
         </div>
 
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="space-y-5 p-4 sm:p-5">
           {wm.combos && wm.combos.length > 0 ? (
-            wm.combos.map((cb, idx) => (
-              <div key={idx} className="rounded border border-white/10 bg-[#0e141b] p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded border border-amber-400/50 bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] font-black uppercase text-amber-300">
+            wm.combos.map((cb, idx) => {
+              const isPlaying = playingComboIdx === idx;
+              const hasVideo = Boolean(cb.videoUrl);
+              return (
+                <article
+                  key={idx}
+                  className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10] p-4 sm:p-5"
+                >
+                  {/* Dòng nhãn xanh neon COMBO 1 / KHÓ + tiêu đề lớn trắng chuẩn ảnh WR-Meta */}
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
                     {cb.tierVi}
-                  </span>
-                  <h3 className="text-sm font-black uppercase tracking-wide text-white">
+                  </div>
+                  <h3 className="mt-1 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
                     {cb.titleVi}
                   </h3>
-                </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  {cb.steps.map((step, sIdx) => {
-                    const up = step.toUpperCase();
-                    const badgeCls = up.startsWith('R')
-                      ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
-                      : up === 'E'
-                        ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
-                        : up === 'W'
-                          ? 'border-[#34f5a1]/60 bg-[#34f5a1]/15 text-[#34f5a1]'
-                          : up === 'Q'
-                            ? 'border-sky-400/60 bg-sky-500/20 text-sky-200'
-                            : 'border-white/20 bg-white/10 text-slate-200';
-                    return (
-                      <React.Fragment key={`${step}-${sIdx}`}>
-                        <span
-                          className={`inline-flex h-8 min-w-[34px] items-center justify-center rounded border px-2 font-mono text-xs font-black ${badgeCls}`}
-                        >
-                          {step}
-                        </span>
-                        {sIdx < cb.steps.length - 1 && (
-                          <span className="font-mono text-xs font-bold text-slate-500">→</span>
-                        )}
-                      </React.Fragment>
-                    );
-                  })}
-                </div>
+                  {/* Bố cục 2 cột: Trái Video MP4 | Phải Chuỗi ô ảnh kỹ năng 56×56px + kiếm AA */}
+                  <div className="mt-4 grid gap-5 lg:grid-cols-12 lg:items-center">
+                    <div className="lg:col-span-5">
+                      {hasVideo ? (
+                        <div className="relative overflow-hidden rounded border border-[#263036] bg-black shadow-xl">
+                          {isPlaying ? (
+                            <video
+                              key={cb.videoUrl}
+                              src={cb.videoUrl}
+                              poster={cb.posterUrl}
+                              controls
+                              autoPlay
+                              playsInline
+                              className="aspect-video w-full bg-black object-cover"
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setPlayingComboIdx(idx)}
+                              className="group relative block aspect-video w-full overflow-hidden bg-black text-left"
+                            >
+                              {cb.posterUrl ? (
+                                <img
+                                  src={cb.posterUrl}
+                                  alt={cb.titleVi}
+                                  className="h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
+                                />
+                              ) : (
+                                <div className="h-full w-full bg-[#12181b]" />
+                              )}
+                              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                                <span className="flex h-12 w-16 items-center justify-center rounded border-2 border-[#1cfb8c] bg-[#0c0f10]/85 text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.35)] transition group-hover:scale-105">
+                                  <Play className="h-5 w-5 fill-current" />
+                                </span>
+                                <span className="mt-2 font-mono text-xs font-bold text-[#1cfb8c] drop-shadow">
+                                  {cb.titleVi}
+                                </span>
+                              </div>
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="flex aspect-video items-center justify-center rounded border border-[#263036] bg-[#12181b] font-mono text-xs text-[#7f8e95]">
+                          Video minh họa combo đang được cập nhật
+                        </div>
+                      )}
+                    </div>
 
-                {cb.introVi && (
-                  <p className="mt-3 text-xs font-semibold text-[#34f5a1]">{cb.introVi}</p>
-                )}
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
-                  <InlineSkillText text={cb.detailVi} skills={inlineSkills} />
-                </p>
-              </div>
-            ))
+                    {/* Chuỗi ô ảnh kỹ năng 56x56px + kiếm AA + nhãn phím màu cạnh dưới */}
+                    <div className="lg:col-span-7">
+                      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-5 lg:justify-start">
+                        {cb.steps.map((step, sIdx) => {
+                          const vis = resolveStepVisual(step);
+                          return (
+                            <React.Fragment key={`${step}-${sIdx}`}>
+                              <div
+                                title={vis.title}
+                                className="relative flex flex-col items-center pb-2.5"
+                              >
+                                <div
+                                  className={`h-14 w-14 overflow-hidden rounded-sm border bg-[#12181b] shadow-md ${vis.frameBorder}`}
+                                >
+                                  {vis.iconUrl ? (
+                                    <img
+                                      src={vis.iconUrl}
+                                      alt={vis.title}
+                                      className="h-full w-full object-cover"
+                                    />
+                                  ) : (
+                                    <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-white">
+                                      {vis.label}
+                                    </div>
+                                  )}
+                                </div>
+                                <span
+                                  className={`absolute bottom-0 rounded-sm border bg-[#0c0f10] px-1.5 py-0.5 font-mono text-[10px] font-black leading-none ${vis.badgeBorder}`}
+                                >
+                                  {vis.label}
+                                </span>
+                              </div>
+                              {sIdx < cb.steps.length - 1 && (
+                                <ChevronRight className="mb-2.5 h-4 w-4 shrink-0 text-[#536168]" />
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng trong dòng */}
+                  <div className="mt-5 space-y-2.5 border-t border-[#263036]/80 pt-4 font-mono">
+                    {cb.introVi && (
+                      <p className="text-xs leading-relaxed text-[#9ca8af]">{cb.introVi}</p>
+                    )}
+                    <p className="text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
+                      <InlineSkillText text={cb.detailVi} skills={inlineSkills} />
+                    </p>
+                  </div>
+                </article>
+              );
+            })
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="font-mono text-xs text-[#7f8e95]">
               Trang gốc WR-Meta chưa bổ sung chuỗi combo riêng cho {champion.nameVi}.
             </p>
           )}
@@ -128,7 +303,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   }
 
   // =========================================================================
-  // TAB 8: ĐIỂM MẠNH & ĐIỂM YẾU (Y HỆT #wrm2-guide-panel-con)
+  // TAB 8: ĐIỂM MẠNH & ĐIỂM YẾU — THẺ EDITORIAL TỐI CHUẨN #wrm2-guide-panel-con
   // =========================================================================
   if (view === 'con') {
     return (
@@ -137,104 +312,128 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
             HƯỚNG DẪN TƯỚNG / ĐIỂM MẠNH &amp; ĐIỂM YẾU
           </div>
-          <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-            Điểm Mạnh Và Điểm Yếu Của <span className="text-[#1cfb8c]">{champion.nameVi}</span> (
-            {wm.laneTitleVi})
+          <h2 className="mt-0.5 flex flex-wrap items-center gap-2 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+            <LaneIconSvg lane={laneIdForIcon} className="h-5 w-5 text-[#1cfb8c]" />
+            <span className="text-[#1cfb8c]">{wm.laneTitleVi} {champion.nameVi}</span>
+            <span>— Điểm Mạnh Và Điểm Yếu</span>
           </h2>
+          <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+            Khám phá ưu thế nổi bật và các điểm yếu cần phòng tránh của {champion.nameVi} tại {wm.laneTitleVi}.
+          </p>
         </div>
 
-        <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-2">
-          <div className="rounded border border-[#34f5a1]/35 bg-[#34f5a1]/5 p-4">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#34f5a1]" />
-              <h3 className="font-mono text-xs font-black uppercase tracking-widest text-[#34f5a1]">
-                ĐIỂM MẠNH (LỢI THẾ)
-              </h3>
+        <div className="space-y-4 p-4 sm:p-5">
+          {/* Card 01: ĐIỂM MẠNH */}
+          <article className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#7f8e95]">
+                  01 / PHÂN TÍCH KÈO ĐẤU
+                </div>
+                <h3 className="mt-0.5 text-base font-black uppercase tracking-wide text-[#1cfb8c] sm:text-lg">
+                  ĐIỂM MẠNH
+                </h3>
+              </div>
+              <span className="rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-wider text-[#1cfb8c]">
+                LỢI THẾ
+              </span>
+            </header>
+            <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
+              {wm.strengthsVi && wm.strengthsVi.length > 0 ? (
+                wm.strengthsVi.map((s, i) => (
+                  <p key={i}>
+                    <InlineSkillText text={s} skills={inlineSkills} />
+                  </p>
+                ))
+              ) : (
+                <p className="text-[#7f8e95]">Chưa có dữ liệu điểm mạnh.</p>
+              )}
             </div>
-            {wm.strengthsVi && wm.strengthsVi.length > 0 ? (
-              <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-100">
-                {wm.strengthsVi.map((s, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34f5a1]" />
-                    <span>
-                      <InlineSkillText text={s} skills={inlineSkills} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-xs text-slate-400">Chưa có dữ liệu điểm mạnh.</p>
-            )}
-          </div>
+          </article>
 
-          <div className="rounded border border-[#ff3b6b]/35 bg-[#ff3b6b]/5 p-4">
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-[#ff3b6b]" />
-              <h3 className="font-mono text-xs font-black uppercase tracking-widest text-[#ff3b6b]">
-                ĐIỂM YẾU (RỦI RO)
-              </h3>
+          {/* Card 02: ĐIỂM YẾU */}
+          <article className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#7f8e95]">
+                  02 / PHÂN TÍCH KÈO ĐẤU
+                </div>
+                <h3 className="mt-0.5 text-base font-black uppercase tracking-wide text-[#ff1c5c] sm:text-lg">
+                  ĐIỂM YẾU
+                </h3>
+              </div>
+              <span className="rounded border border-[#ff1c5c]/45 bg-[#ff1c5c]/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-wider text-[#ff1c5c]">
+                RỦI RO
+              </span>
+            </header>
+            <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
+              {wm.weaknessesVi && wm.weaknessesVi.length > 0 ? (
+                wm.weaknessesVi.map((w, i) => (
+                  <p key={i}>
+                    <InlineSkillText text={w} skills={inlineSkills} />
+                  </p>
+                ))
+              ) : (
+                <p className="text-[#7f8e95]">Chưa có dữ liệu điểm yếu.</p>
+              )}
             </div>
-            {wm.weaknessesVi && wm.weaknessesVi.length > 0 ? (
-              <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-100">
-                {wm.weaknessesVi.map((w, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff3b6b]" />
-                    <span>
-                      <InlineSkillText text={w} skills={inlineSkills} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-xs text-slate-400">Chưa có dữ liệu điểm yếu.</p>
-            )}
-          </div>
+          </article>
         </div>
       </section>
     );
   }
 
   // =========================================================================
-  // TAB 7: MẸO CHƠI 3 PHẦN (Y HỆT #wrm2-guide-panel-tips) + NGĂN GẬP PHỤ WRCHINA
+  // TAB 7: MẸO CHƠI — THẺ EDITORIAL XẾP DỌC CHUẨN .wrm2-legacy-editorial + NGĂN GẬP WRCHINA
   // =========================================================================
   return (
     <div className="space-y-4">
       <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
         <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
-            HƯỚNG DẪN TƯỚNG / MẸO CHƠI ({wm.laneTitleVi})
+            HƯỚNG DẪN TƯỚNG / MẸO CHƠI
           </div>
-          <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-            Mẹo Chơi <span className="text-[#1cfb8c]">{champion.nameVi}</span>
+          <h2 className="mt-0.5 flex flex-wrap items-center gap-2 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+            <LaneIconSvg lane={laneIdForIcon} className="h-5 w-5 text-[#1cfb8c]" />
+            <span className="text-[#1cfb8c]">{wm.laneTitleVi} {champion.nameVi}</span>
+            <span>— Mẹo Chơi Thực Chiến</span>
           </h2>
+          <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
+            Mẹo đi đường, xử lý kèo đấu và quyết định chiến thuật khi chơi {champion.nameVi} tại {wm.laneTitleVi}.
+          </p>
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="space-y-4 p-4 sm:p-5">
           {wm.tipsSections && wm.tipsSections.length > 0 ? (
-            <div className="grid gap-4 lg:grid-cols-3">
-              {wm.tipsSections.map((sec, sIdx) => (
-                <div key={sIdx} className="rounded border border-white/10 bg-[#0e141b] p-4">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#34f5a1]">
-                    {sec.indexLabel}
+            wm.tipsSections.map((sec, sIdx) => (
+              <article
+                key={sIdx}
+                className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]"
+              >
+                <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
+                  <div>
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+                      {`0${sIdx + 1} / LỜI KHUYÊN CHIẾN THUẬT`}
+                    </div>
+                    <h3 className="mt-0.5 text-base font-black uppercase tracking-wide text-white sm:text-lg">
+                      {sec.titleVi}
+                    </h3>
                   </div>
-                  <h3 className="mt-1 text-sm font-black uppercase text-white">{sec.titleVi}</h3>
-                  <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-300">
-                    {sec.bulletsVi.map((b, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2">
-                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[#34f5a1]/15 font-mono text-[10px] font-black text-[#34f5a1]">
-                          {bIdx + 1}
-                        </span>
-                        <span>
-                          <InlineSkillText text={b} skills={inlineSkills} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="rounded border border-[#263036] bg-[#12181b] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9ca8af]">
+                    HƯỚNG DẪN
+                  </span>
+                </header>
+                <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
+                  {sec.bulletsVi.map((b, bIdx) => (
+                    <p key={bIdx}>
+                      <InlineSkillText text={b} skills={inlineSkills} />
+                    </p>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </article>
+            ))
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="font-mono text-xs text-[#7f8e95]">
               Trang gốc WR-Meta chưa bổ sung mục mẹo chi tiết cho {champion.nameVi}.
             </p>
           )}
@@ -243,11 +442,11 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
 
       {/* Tài liệu đọc thêm WRChina Guida thu gọn kín đáo (chỉ mở khi người dùng bấm) */}
       {wrchinaGuide?.available && (
-        <details className="group overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 bg-[#0e141b] px-4 py-3 text-xs text-slate-400 hover:text-slate-200">
+        <details className="group overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 bg-[#0e1214] px-4 py-3 text-xs text-[#7f8e95] hover:text-white">
             <div className="flex items-center gap-2 font-mono">
-              <BookOpen className="h-3.5 w-3.5 text-slate-400" />
-              <span>Đọc thêm bản hướng dẫn tham khảo từ WRChina Guida ({champion.nameVi})</span>
+              <BookOpen className="h-3.5 w-3.5 text-[#7f8e95]" />
+              <span>Đọc thêm bản hướng dẫn tham khảo bổ sung ({champion.nameVi})</span>
             </div>
             <div className="flex items-center gap-2">
               {wrchinaGuideUrl && (
@@ -256,7 +455,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400 hover:text-[#34f5a1]"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] text-[#7f8e95] hover:text-[#1cfb8c]"
                 >
                   <span>Nguồn</span>
                   <ExternalLink className="h-3 w-3" />
@@ -265,12 +464,12 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180" />
             </div>
           </summary>
-          <div className="space-y-4 border-t border-white/10 p-4 text-xs leading-relaxed text-slate-200 sm:p-5">
+          <div className="space-y-4 border-t border-[#263036] p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5">
             <p>
               <InlineSkillText text={wrchinaGuide.introVi} skills={inlineSkills} />
             </p>
             {wrchinaGuide.combosVi.length > 0 && (
-              <ul className="space-y-1.5 border-t border-white/10 pt-3">
+              <ul className="space-y-1.5 border-t border-[#263036] pt-3">
                 {wrchinaGuide.combosVi.map((c, i) => (
                   <li key={i}>
                     • <InlineSkillText text={c} skills={inlineSkills} />
@@ -279,7 +478,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               </ul>
             )}
             {wrchinaGuide.proTipsVi.length > 0 && (
-              <ul className="space-y-1.5 border-t border-white/10 pt-3">
+              <ul className="space-y-1.5 border-t border-[#263036] pt-3">
                 {wrchinaGuide.proTipsVi.map((t, i) => (
                   <li key={i}>
                     • <InlineSkillText text={t} skills={inlineSkills} />

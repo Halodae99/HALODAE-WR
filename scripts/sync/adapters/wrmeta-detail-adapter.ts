@@ -26,6 +26,7 @@ import { normalizeVietnamese } from '../../../src/core/search/index.ts';
 import { stripChineseCharsOnly } from './wrchina-guida-only-adapter.ts';
 import {
   COUNTER_GROUP_DESC_VI,
+  CURATED_WRMETA_GAMEPLAY_VI,
   CURATED_WRMETA_VI,
   SHARED_ITEM_DETAIL_VI,
   SHARED_RUNE_DETAIL_VI,
@@ -141,6 +142,7 @@ const EXTRA_RUNE_VI_MAP: Record<string, { nameVi: string; runeId?: string }> = {
   giantslayer: { nameVi: 'Diệt Khổng Lồ', runeId: 'giant-slayer' },
   triumph: { nameVi: 'Đắc Thắng', runeId: 'triumph' },
   brutal: { nameVi: 'Tàn Bạo', runeId: 'brutal' },
+  battlezeal: { nameVi: 'Nhiệt Huyết Chiến Đấu' },
   suddenimpact: { nameVi: 'Tác Động Bất Chợt', runeId: 'sudden-impact' },
   boneplating: { nameVi: 'Giáp Cốt', runeId: 'bone-plating' },
   secondwind: { nameVi: 'Ngọn Gió Thứ Hai', runeId: 'second-wind' },
@@ -956,29 +958,63 @@ function parseWrMetaCombos(
 ): ChampionDetailComboEntry[] | undefined {
   const curated = CURATED_WRMETA_VI[champ.id];
   if (curated?.combos && curated.combos.length > 0) return curated.combos;
+  const curatedGameplay = CURATED_WRMETA_GAMEPLAY_VI[champ.id];
+  if (curatedGameplay?.combos && curatedGameplay.combos.length > 0) return curatedGameplay.combos;
 
   const out: ChampionDetailComboEntry[] = [];
-  $('#wrm2-guide-panel-combo .wrm2-combo-card, #wrm2-guide-panel-combo article').each((_, el) => {
+  $('#wrm2-guide-panel-combo .wrm2-combo-card, #wrm2-guide-panel-combo article').each((idx, el) => {
     const txt = stripChineseCharsOnly($(el).text());
     if (!txt || /UNLOCK|GET PRO/i.test(txt)) return;
     const title = stripChineseCharsOnly($(el).find('h3, h4, strong').first().text());
+    // Đọc duy nhất .wrm2-combo-step để không lặp đôi phím kỹ năng (E>E>R>R)
     const steps = $(el)
-      .find('[class*="step"], kbd, b')
-      .map((__, s) => $(s).text().trim())
+      .find('.wrm2-combo-step')
+      .map((__, s) => {
+        const lbl =
+          $(s).find('.wrm2-combo-step-label').first().text().trim() ||
+          $(s).attr('aria-label')?.trim() ||
+          '';
+        return lbl;
+      })
       .get()
-      .filter((s) => /^(?:P|Q|W|E|R[123]?|AA|FLASH)$/i.test(s));
+      .filter((s) => /^(?:P|Q[12]?|W[12]?|E[12]?|R[123]?|AA|eAA|F|FLASH|HR)$/i.test(s));
+
+    const videoRaw =
+      $(el).find('source[type="video/mp4"]').first().attr('data-src') ||
+      $(el).find('source[type="video/mp4"]').first().attr('src') ||
+      '';
+    const posterRaw =
+      $(el).find('video').first().attr('poster') ||
+      getWrMetaImgSrc($(el).find('img[src*="combo-cadr"], img[data-src*="combo-cadr"]').first()) ||
+      '';
+    const videoUrl = toAbsWrMetaUrl(videoRaw) || undefined;
+    const posterUrl = toAbsWrMetaUrl(posterRaw) || undefined;
+
     const desc = stripChineseCharsOnly($(el).find('p').text());
-    if (title && steps.length >= 2 && desc.length >= 20) {
+    if (title && steps.length >= 2) {
       out.push({
-        tierVi: 'Combo WR-Meta',
+        tierVi: `Combo ${idx + 1} / WR-Meta`,
         titleVi: title,
         steps,
-        introVi: desc.split('.')[0] ? `${desc.split('.')[0]}.` : desc,
-        detailVi: desc,
+        ...(videoUrl ? { videoUrl } : {}),
+        ...(posterUrl ? { posterUrl } : {}),
+        introVi: desc.split('.')[0] ? `${desc.split('.')[0]}.` : `Chuỗi combo chuẩn cho ${champ.nameVi}.`,
+        detailVi: desc || `Thực hiện theo đúng thứ tự: ${steps.join(' → ')}.`,
       });
     }
   });
   return out.length > 0 ? out : undefined;
+}
+
+function splitStoryCopyParagraphs($: cheerio.CheerioAPI, rawHtml: string): string[] {
+  return rawHtml
+    .split(/<br\s*\/?>\s*<br\s*\/?>|<\/p>/i)
+    .map((chunk) =>
+      stripChineseCharsOnly(cheerio.load(chunk).text())
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+    .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE|UNLOCK|GET PRO/i.test(t));
 }
 
 function parseWrMetaTipsAndCon(
@@ -997,20 +1033,31 @@ function parseWrMetaTipsAndCon(
       weaknessesVi: curated.weaknessesVi,
     };
   }
+  const curatedGameplay = CURATED_WRMETA_GAMEPLAY_VI[champ.id];
+  if (curatedGameplay) {
+    return {
+      tipsSections: curatedGameplay.tipsSections,
+      strengthsVi: curatedGameplay.strengthsVi,
+      weaknessesVi: curatedGameplay.weaknessesVi,
+    };
+  }
 
   const tipsSections: ChampionDetailTipsSection[] = [];
-  $('#wrm2-guide-panel-tips article, #wrm2-guide-panel-tips .wrm2-tip-card').each((idx, card) => {
+  $('#wrm2-guide-panel-tips .wrm2-legacy-card, #wrm2-guide-panel-tips article, #wrm2-guide-panel-tips .wrm2-tip-card').each((idx, card) => {
     const txt = stripChineseCharsOnly($(card).text());
     if (!txt || /NOT AVAILABLE|GET PRO|UNLOCK/i.test(txt)) return;
     const title = stripChineseCharsOnly($(card).find('h3, h4').first().text());
-    const bullets = $(card)
-      .find('p, li')
-      .map((__, p) => stripChineseCharsOnly($(p).text()))
-      .get()
-      .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
+    const storyHtml = $(card).find('.wrm2-story-copy').first().html() ?? '';
+    const bullets = storyHtml
+      ? splitStoryCopyParagraphs($, storyHtml)
+      : $(card)
+          .find('p, li')
+          .map((__, p) => stripChineseCharsOnly($(p).text()))
+          .get()
+          .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
     if (title && bullets.length > 0) {
       tipsSections.push({
-        indexLabel: `0${idx + 1} / MẸO WR-META`,
+        indexLabel: `0${idx + 1} / LỜI KHUYÊN CHIẾN THUẬT`,
         titleVi: title,
         bulletsVi: bullets,
       });
@@ -1019,15 +1066,18 @@ function parseWrMetaTipsAndCon(
 
   const strengthsVi: string[] = [];
   const weaknessesVi: string[] = [];
-  $('#wrm2-guide-panel-con article, #wrm2-guide-panel-con section').each((_, sec) => {
+  $('#wrm2-guide-panel-con .wrm2-legacy-card, #wrm2-guide-panel-con article, #wrm2-guide-panel-con section').each((_, sec) => {
     const head = $(sec).find('h3, h4').first().text().toUpperCase();
-    const ps = $(sec)
-      .find('p, li')
-      .map((__, p) => stripChineseCharsOnly($(p).text()))
-      .get()
-      .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
-    if (head.includes('STRENGTH')) strengthsVi.push(...ps);
-    else if (head.includes('WEAKNESS')) weaknessesVi.push(...ps);
+    const storyHtml = $(sec).find('.wrm2-story-copy').first().html() ?? '';
+    const ps = storyHtml
+      ? splitStoryCopyParagraphs($, storyHtml)
+      : $(sec)
+          .find('p, li')
+          .map((__, p) => stripChineseCharsOnly($(p).text()))
+          .get()
+          .filter((t) => t.length >= 20 && !/GUIDE NOT AVAILABLE/i.test(t));
+    if (head.includes('STRENGTH') && strengthsVi.length === 0) strengthsVi.push(...ps);
+    else if (head.includes('WEAKNESS') && weaknessesVi.length === 0) weaknessesVi.push(...ps);
   });
 
   return {

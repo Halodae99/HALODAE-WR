@@ -82,6 +82,8 @@ export interface ChampionDetailComboEntry {
   steps: string[];
   introVi: string;
   detailVi: string;
+  videoUrl?: string;
+  posterUrl?: string;
 }
 
 export interface ChampionDetailTipsSection {

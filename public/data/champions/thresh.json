@@ -334,8 +334,9 @@
         "nameEn": "Ice Overlord",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774949508_frost-sovereign.avif",
         "slotKind": "keystone",
-        "shortDescVi": "Khống chế cứng tướng địch tạo 3 tia băng làm chậm mạnh và giảm sát thương địch gây ra cho đồng minh.",
-        "detailDescVi": "Khống chế cứng tướng địch tạo 3 tia băng làm chậm mạnh và giảm sát thương địch gây ra cho đồng minh."
+        "shortTagVi": "Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch",
+        "shortDescVi": "Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.",
+        "detailDescVi": "Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn."
       },
       {
         "runeId": "font-of-life",
@@ -344,8 +345,9 @@
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
         "slotKind": "primary",
         "treeVi": "Kiên Định",
-        "shortDescVi": "Làm chậm hoặc khống chế địch sẽ đánh dấu giúp bạn và đồng minh đánh vào được hồi máu.",
-        "detailDescVi": "Làm chậm hoặc khống chế địch sẽ đánh dấu giúp bạn và đồng minh đánh vào được hồi máu."
+        "shortTagVi": "Hồi Máu Cho Bản Thân & Đồng Minh",
+        "shortDescVi": "Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.",
+        "detailDescVi": "Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế."
       },
       {
         "runeId": "bone-plating",
@@ -365,8 +367,9 @@
             "nameEn": "Second Wind",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
             "slotKind": "secondary",
-            "shortDescVi": "Sau khi chịu sát thương từ tướng địch, tự động hồi lại một lượng máu trong vài giây.",
-            "detailDescVi": "Sau khi chịu sát thương từ tướng địch, tự động hồi lại một lượng máu trong vài giây."
+            "shortTagVi": "Tăng Khả Năng Hồi Phục",
+            "shortDescVi": "Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa."
           }
         ]
       },
@@ -377,8 +380,9 @@
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
         "slotKind": "primary",
         "treeVi": "Kiên Định",
-        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
-        "detailDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
+        "shortTagVi": "Tăng Máu Tối Đa",
+        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+        "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.",
         "alternatives": [
           {
             "runeId": "perseverance",
@@ -386,8 +390,9 @@
             "nameEn": "Perseverance",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
             "slotKind": "secondary",
-            "shortDescVi": "Tăng Kháng Hiệu Ứng và nhận thêm Giáp + Kháng Phép khi bị dính khống chế cứng.",
-            "detailDescVi": "Tăng Kháng Hiệu Ứng và nhận thêm Giáp + Kháng Phép khi bị dính khống chế cứng."
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+            "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+            "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
           }
         ]
       },
@@ -396,7 +401,10 @@
         "nameEn": "Hextech Flashtraption",
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
         "slotKind": "secondary",
-        "treeVi": "Pháp Thuật"
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi",
+        "shortDescVi": "Khi Tốc Biến đang hồi chiêu, biến thành Tốc Biến Ma Thuật cho phép vận sức nhảy qua tường mở góc bất ngờ.",
+        "detailDescVi": "Cực kỳ lợi hại trên các Hỗ Trợ mở giao tranh như Thresh, Blitzcrank, Alistar để tạo đột biến từ bụi cỏ và vượt địa hình liên tục."
       }
     ],
     "communityBuilds": [
@@ -495,8 +503,9 @@
             "nameEn": "Ice Overlord",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774949508_frost-sovereign.avif",
             "slotKind": "keystone",
-            "shortDescVi": "Khống chế cứng tướng địch tạo 3 tia băng làm chậm mạnh và giảm sát thương địch gây ra cho đồng minh.",
-            "detailDescVi": "Khống chế cứng tướng địch tạo 3 tia băng làm chậm mạnh và giảm sát thương địch gây ra cho đồng minh."
+            "shortTagVi": "Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch",
+            "shortDescVi": "Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.",
+            "detailDescVi": "Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn."
           },
           {
             "runeId": "colossus",
@@ -504,8 +513,9 @@
             "nameEn": "Courage of the Colossus",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392588_courage-of-the-colossus.avif",
             "slotKind": "primary",
-            "shortDescVi": "Khống chế cứng tướng địch giúp bản thân nhận ngay một lớp lá chắn hấp thụ sát thương.",
-            "detailDescVi": "Khống chế cứng tướng địch giúp bản thân nhận ngay một lớp lá chắn hấp thụ sát thương."
+            "shortTagVi": "Tạo Lá Chắn Khi Khống Chế Cứng",
+            "shortDescVi": "Mỗi khi làm bất động tướng địch, nhận ngay một lớp lá chắn hấp thụ sát thương.",
+            "detailDescVi": "Giảm thiểu sát thương nhận lại sau mỗi lần mở giao tranh bằng kỹ năng khống chế cứng."
           },
           {
             "runeId": "bone-plating",
@@ -524,14 +534,18 @@
             "nameEn": "Overgrowth",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
             "slotKind": "primary",
-            "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
-            "detailDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận."
+            "shortTagVi": "Tăng Máu Tối Đa",
+            "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+            "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận."
           },
           {
             "nameVi": "Tốc Biến Ma Thuật",
             "nameEn": "Hextech Flashtraption",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
-            "slotKind": "secondary"
+            "slotKind": "secondary",
+            "shortTagVi": "Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi",
+            "shortDescVi": "Khi Tốc Biến đang hồi chiêu, biến thành Tốc Biến Ma Thuật cho phép vận sức nhảy qua tường mở góc bất ngờ.",
+            "detailDescVi": "Cực kỳ lợi hại trên các Hỗ Trợ mở giao tranh như Thresh, Blitzcrank, Alistar để tạo đột biến từ bụi cỏ và vượt địa hình liên tục."
           }
         ],
         "summonerSpells": [
@@ -1102,29 +1116,61 @@
     },
     "combos": [
       {
-        "tierVi": "Combo WR-Meta",
-        "titleVi": "Thresh Flash Engage",
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Thresh Tốc Biến Mở Giao Tranh",
         "steps": [
-          "E",
+          "F",
           "E",
           "R",
-          "R",
+          "Q1",
           "W",
-          "W",
-          "AA",
-          "AA",
-          "FLASH",
+          "Q2",
           "AA"
         ],
-        "introVi": "COMBO 1 / HARDThresh Flash Engage.",
-        "detailVi": "COMBO 1 / HARDThresh Flash Engage"
+        "videoUrl": "https://wr-meta.com/uploads/combo/THRESH/Thresh%20Flash%20Engage.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Thresh%20Flash%20Engage.avif",
+        "introVi": "Chuỗi combo mở giao tranh chắc trúng bằng Tốc Biến + Lưỡi Hái Xoáy trước để ép mục tiêu không thể né Án Tử.",
+        "detailVi": "Dùng (F) Tốc Biến áp sát tức thì rồi kéo ngược đối phương bằng (E) Lưỡi Hái Xoáy và dựng ngay (R) Đóng Hộp làm chậm 99%. Khi mục tiêu gần như đứng yên, tung chắc trúng (Q1) Án Tử, quăng (W) Con Đường Tăm Tối kéo đồng đội lao vào cùng, tái kích hoạt (Q2) bay tới và đánh thường (AA) kết thúc chuỗi khống chế."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / ĐI ĐƯỜNG",
+        "titleVi": "Đi Đường Khi Đối Đầu Thresh",
+        "bulletsVi": [
+          "Giữ khoảng cách tối đa khi đi đường để Thresh khó áp sát hất (E) Lưỡi Hái Xoáy; đứng quá gần khiến bạn cực khó né cú kéo (Q) Án Tử phía sau.",
+          "Luôn đứng nấp sau hàng lính để chặn đường bay của (Q) Án Tử, tránh đi lẻ ra khoảng trống bên ngoài đợt lính.",
+          "Cảnh giác cao độ với khả năng gọi gank của (W) Con Đường Tăm Tối: nếu thấy Thresh chủ động lùi gần tường hoặc bụi sông, rất có thể rừng địch đang chờ bắt đèn lồng bay vào."
+        ]
+      },
+      {
+        "indexLabel": "02 / CHIẾN THUẬT",
+        "titleVi": "Chiến Thuật Khắc Chế Thresh",
+        "bulletsVi": [
+          "Thresh luôn rình kéo bắt lẻ mở giao tranh bằng (Q) Án Tử — đảm bảo cả đội giữ vị trí gọn gàng và không ai bước quá cao lộ sơ hở.",
+          "Nếu Thresh tung trượt (Q) Án Tử trong giao tranh, hãy lập tức dồn sát thương trừng phạt vì Thresh khá kém cơ động khi hụt chiêu.",
+          "Thresh thường phải di chuyển đi cắm mắt kiểm soát — có thể phục kích bắt lẻ hắn trước thềm mục tiêu lớn để mở lợi thế ăn Rồng hoặc Baron."
+        ]
+      },
+      {
+        "indexLabel": "03 / MỐC BÙNG NỔ SỨC MẠNH",
+        "titleVi": "Mốc Bùng Nổ Sức Mạnh Của Thresh",
+        "bulletsVi": [
+          "Thresh rất mạnh ở cấp 1 trong các kèo thuận lợi và dễ phục kích sớm: nếu chơi Hỗ Trợ máu giấy, hãy đi đường vòng an toàn khi ra đường.",
+          "Đạt cấp 2 khi có đủ cả (Q) Án Tử và (E) Lưỡi Hái Xoáy là mốc bùng nổ mạnh nhất đầu trận, chỉ cần 1 cú kéo trúng là có thể tạo lợi thế lớn cho Xạ Thủ.",
+          "Ngay khi Thresh lên Giày, tốc độ đảo đường đi gank của hắn tăng mạnh — hãy báo hiệu ngay cho đồng đội mỗi khi hắn biến mất khỏi đường Rồng."
+        ]
       }
     ],
     "strengthsVi": [
-      "01 / MATCHUP ANALYSIS"
+      "Vị tướng Hỗ Trợ đánh đè đường cực mạnh, có khả năng tự tạo đột biến ăn mạng để dẫn trước ngay từ giai đoạn đi đường.",
+      "Khả năng bắt lẻ xoay chuyển thế trận xuất sắc nhờ (Q) Án Tử — chỉ một cú kéo trúng chủ lực địch ở giữa trận có thể mang về cả mục tiêu lớn lẫn ván đấu.",
+      "Áp lực đảo đường hỗ trợ đồng đội rất cao kết hợp cứu nguy đồng minh thần tốc bằng lồng đèn (W) Con Đường Tăm Tối sau khi có Giày."
     ],
     "weaknessesVi": [
-      "02 / MATCHUP ANALYSIS"
+      "Là một trong những Hỗ Trợ khó làm chủ nhất Tốc Chiến, đòi hỏi thời gian luyện tập dài để căn chuẩn tốc độ bay kỹ năng và góc hất E.",
+      "Độ chống chịu đầu trận không quá dày nếu lao lên hụt chiêu — nếu kéo trượt ở vị trí xấu rất dễ bị đối phương phản công hạ gục ngay.",
+      "Phụ thuộc rất lớn vào kỹ năng định hướng: hiệu quả giao tranh giảm mạnh nếu tung trượt (Q) Án Tử ở những thời điểm then chốt."
     ],
     "patchChanges": [
       {
@@ -1309,5 +1355,6 @@
       "Tập thói quen kích hoạt lại Q ngay khi nó trúng đích; cú lao tiếp theo vào mục tiêu đang choáng rất dễ bị quên trong khoảnh khắc đó nhưng thường chính là sự khác biệt giữa một mạng hạ gục gọn gàng và một pha engage trượt.",
       "Thả trước chiếc đèn lồng của bạn trong bụi cỏ hoặc một điểm nghẽn ngay trước khi một pha đụng độ bắt đầu, để lớp khiên hoặc đường thoát đã sẵn sàng ở đó ngay khoảnh khắc đội của bạn thực sự cần đến nó."
     ]
-  }
+  },
+  "updatedAt": "2026-12-31T17:47:20.395Z"
 }

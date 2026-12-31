@@ -5,8 +5,6 @@ import {
   Info,
   Layers,
   Play,
-  Shield,
-  Sparkles,
   Users,
   X,
 } from 'lucide-react';
@@ -17,7 +15,12 @@ import type {
   ChampionDetailSpellRef,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineEntityText, type InlineEntityRef } from '../../shared/InlineEntityText.tsx';
-import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
+import {
+  LaneIconSvg,
+  RuneTreeIconSvg,
+  getRuneVisualTheme,
+  type RuneVisualTheme,
+} from '../../shared/WrMetaIcons.tsx';
 
 interface ChampionWrMetaBuildSectionProps {
   champion: Champion;
@@ -506,11 +509,18 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   const primaryRunes = wm.runes.slice(1, 4);
   const secondaryRune = wm.runes[4];
 
+  const keystoneTheme = keystoneRune ? getRuneVisualTheme(keystoneRune) : getRuneVisualTheme({ slotKind: 'keystone' });
+  const primaryTheme = primaryRunes[0]
+    ? getRuneVisualTheme({ treeVi: primaryRunes[0].treeVi, nameEn: primaryRunes[0].nameEn, nameVi: primaryRunes[0].nameVi })
+    : getRuneVisualTheme({ treeVi: 'Pháp Thuật' });
+  const secondaryTheme = secondaryRune
+    ? getRuneVisualTheme({ treeVi: secondaryRune.treeVi, nameEn: secondaryRune.nameEn, nameVi: secondaryRune.nameVi })
+    : getRuneVisualTheme({ treeVi: 'Chuẩn Xác' });
+
   const renderRuneRow = (
     rn: (typeof wm.runes)[number],
     globalIdx: number,
-    ringColor: string,
-    tagColor: string,
+    theme: RuneVisualTheme,
   ) => {
     const dictRn = rn.runeId ? runeMap.get(rn.runeId) : undefined;
     const icon = rn.iconUrl || dictRn?.iconUrl || '';
@@ -522,7 +532,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-3">
             <div
-              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0c0f10] p-1 shadow-lg ${ringColor}`}
+              className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0c0f10] p-1 shadow-lg ring-2 ring-offset-2 ring-offset-[#0c0f10] ${theme.borderCls} ${theme.outerRingCls}`}
             >
               {icon ? (
                 <img
@@ -550,7 +560,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               </div>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                 {rn.shortTagVi && (
-                  <span className={`text-xs font-bold ${tagColor}`}>{rn.shortTagVi}</span>
+                  <span className={`text-xs font-bold ${theme.textCls}`}>{rn.shortTagVi}</span>
                 )}
                 {rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
                   <button
@@ -1100,25 +1110,27 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
             <div className="space-y-3.5 p-4">
               {keystoneRune && (
                 <div className="border-b border-[#263036]/75 pb-3.5">
-                  {renderRuneRow(keystoneRune, 0, 'border-[#ff1c5c]', 'text-[#ff1c5c]')}
+                  {renderRuneRow(keystoneRune, 0, keystoneTheme)}
                 </div>
               )}
 
               {primaryRunes.length > 0 && (
                 <div className="relative space-y-3 border-b border-[#263036]/75 pb-3.5">
-                  {/* Trục dọc sáng xanh xuyên tâm nối icon nhánh chính qua 3 vòng tròn ngọc */}
+                  {/* Trục dọc màu đúng nhánh chính nối biểu tượng nhánh qua 3 vòng tròn ngọc */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] bg-[#6093ff]/55"
+                    className={`pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] ${primaryTheme.spineCls}`}
                   />
-                  <div className="relative flex items-center gap-3">
+                  <div className="relative z-10 flex items-center gap-3">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#6093ff] bg-[#0c0f10] text-[#6093ff]">
-                        <Shield className="h-3.5 w-3.5" />
+                      <div
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${primaryTheme.borderCls} ${primaryTheme.outerRingCls} ${primaryTheme.textCls}`}
+                      >
+                        <RuneTreeIconSvg tree={primaryTheme.treeKey} className="h-4 w-4" />
                       </div>
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6093ff]">
+                      <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${primaryTheme.textCls}`}>
                         NHÁNH CHÍNH
                       </div>
                       <div className="font-mono text-xs font-black uppercase text-white">
@@ -1127,27 +1139,27 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                     </div>
                   </div>
 
-                  {primaryRunes.map((rn, idx) =>
-                    renderRuneRow(rn, idx + 1, 'border-[#6093ff]', 'text-[#6093ff]'),
-                  )}
+                  {primaryRunes.map((rn, idx) => renderRuneRow(rn, idx + 1, primaryTheme))}
                 </div>
               )}
 
               {secondaryRune && (
                 <div className="relative space-y-3">
-                  {/* Trục dọc vàng nối icon nhánh phụ xuống vòng tròn ngọc phụ */}
+                  {/* Trục dọc màu đúng nhánh phụ nối biểu tượng nhánh xuống vòng tròn ngọc phụ */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] bg-[#ffbc00]/55"
+                    className={`pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] ${secondaryTheme.spineCls}`}
                   />
-                  <div className="relative flex items-center gap-3">
+                  <div className="relative z-10 flex items-center gap-3">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#ffbc00] bg-[#0c0f10] text-[#ffbc00]">
-                        <Sparkles className="h-3.5 w-3.5" />
+                      <div
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${secondaryTheme.borderCls} ${secondaryTheme.outerRingCls} ${secondaryTheme.textCls}`}
+                      >
+                        <RuneTreeIconSvg tree={secondaryTheme.treeKey} className="h-4 w-4" />
                       </div>
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffbc00]">
+                      <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${secondaryTheme.textCls}`}>
                         NHÁNH PHỤ
                       </div>
                       <div className="font-mono text-xs font-black uppercase text-white">
@@ -1155,7 +1167,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       </div>
                     </div>
                   </div>
-                  {renderRuneRow(secondaryRune, 4, 'border-[#ffbc00]', 'text-[#ffbc00]')}
+                  {renderRuneRow(secondaryRune, 4, secondaryTheme)}
                 </div>
               )}
             </div>
@@ -1380,17 +1392,12 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       {cb.runes.map((rn, rIdx) => {
                         const dictRn = rn.runeId ? runeMap.get(rn.runeId) : undefined;
                         const rIcon = rn.iconUrl || dictRn?.iconUrl || '';
-                        const ringCls =
-                          rn.slotKind === 'keystone'
-                            ? 'border-[#ff1c5c]'
-                            : rn.slotKind === 'secondary'
-                              ? 'border-[#2bff65]'
-                              : 'border-[#ff1c5c]/75';
+                        const rnTheme = getRuneVisualTheme(rn);
                         return (
                           <div
                             key={`${idx}-r-${rIdx}`}
                             title={`${rn.nameVi}${rn.shortDescVi ? `: ${rn.shortDescVi}` : ''}`}
-                            className={`flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0e1214] p-1 transition hover:scale-105 ${ringCls}`}
+                            className={`flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0e1214] p-1 transition hover:scale-105 ${rnTheme.borderCls}`}
                           >
                             {rIcon ? (
                               <img

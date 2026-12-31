@@ -14,9 +14,12 @@ import { buildQuickGuidesForAllChampions } from '../../src/core/guide-engine/ind
 import { executeResilientSync, type ExistingDataBundle } from './run-sync.ts';
 import { fetchCnWildRiftData } from './adapters/cn-adapter.ts';
 import {
+  buildUpcomingChampionsDataset,
   fetchWrMetaBuilds,
   fetchWrMetaLaneDirectory,
+  fetchWrMetaRoleDirectory,
   reconcileChampionLanesWithWrMeta,
+  reconcileChampionRolesWithWrMeta,
 } from './adapters/wrmeta-adapter.ts';
 import { fetchWikiLatestPatch, fetchWikiWildRiftMechanics } from './adapters/wiki-adapter.ts';
 import {
@@ -111,9 +114,15 @@ async function main(): Promise<void> {
     previous,
   });
 
-  // Spec 020: Đối chiếu chuẩn đường đi từ wr-meta.com/meta/ (duo -> dragon) để 0 tướng AD thuần rơi nhầm về baron
+  // Spec 020 & 021: Đối chiếu chuẩn đường đi + đa vai trò 6 danh mục + 30 tướng Sắp ra mắt từ wr-meta.com
+  let upcomingData = await readJsonSafe<import('../../src/core/types/index.ts').UpcomingChampionsData>(
+    'upcoming-champions.json',
+  );
   try {
-    const wrMetaLanes = await fetchWrMetaLaneDirectory();
+    const [wrMetaLanes, wrMetaRoles] = await Promise.all([
+      fetchWrMetaLaneDirectory(),
+      fetchWrMetaRoleDirectory(),
+    ]);
     if (wrMetaLanes.size > 0) {
       result.dictionary = reconcileChampionLanesWithWrMeta(
         result.dictionary,
@@ -130,8 +139,12 @@ async function main(): Promise<void> {
       }
       result.builds = { ...result.builds, builds: syncedBuilds };
     }
+    if (wrMetaRoles.size > 0) {
+      result.dictionary = reconcileChampionRolesWithWrMeta(result.dictionary, wrMetaRoles);
+      upcomingData = await buildUpcomingChampionsDataset(result.dictionary, wrMetaRoles);
+    }
   } catch (err) {
-    console.warn('[HALODAE WR] Không tải được bảng làn đường từ wr-meta.com/meta/:', err);
+    console.warn('[HALODAE WR] Không tải được bảng làn đường/vai trò từ wr-meta.com:', err);
   }
 
   const riotDetails = await getRiotDetails(result.dictionary);
@@ -306,6 +319,7 @@ async function main(): Promise<void> {
     writeJson('rune-spell-fingerprints.json', runeSpellFingerprints),
     writeJson('matchups.json', matchupsData, true),
     writeJson('deep-guides.json', deepFusion.deepGuides, true),
+    ...(upcomingData ? [writeJson('upcoming-champions.json', upcomingData)] : []),
   ]);
 
   const totalMatchupEdges = Object.values(matchupsData.champions).reduce(

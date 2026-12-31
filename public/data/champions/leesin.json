@@ -369,15 +369,19 @@
         "nameEn": "Conqueror",
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
         "slotKind": "keystone",
-        "shortDescVi": "Tích cộng dồn sát thương thích ứng khi đánh/dùng chiêu, tối đa nhận thêm hút máu toàn phần.",
-        "detailDescVi": "Tích cộng dồn sát thương thích ứng khi đánh/dùng chiêu, tối đa nhận thêm hút máu toàn phần."
+        "shortTagVi": "Cộng Dồn Sát Thương, Hút Máu",
+        "shortDescVi": "Nhận cộng dồn SMCK hoặc SMPT mỗi khi trúng tướng bằng đòn đánh/kỹ năng riêng biệt (tối đa 6 tầng). Đủ tầng nhận thêm Hút Máu Toàn Phần.",
+        "detailDescVi": "Mỗi đòn đánh hoặc kỹ năng riêng biệt trúng tướng địch tích 1 cộng dồn SMCK/SMPT thích ứng (tối đa 6 tầng). Khi đủ 6 tầng, nhận thêm Hút Máu Toàn Phần (thích ứng) giúp thắng vượt trội trong giao tranh kéo dài."
       },
       {
-        "nameVi": "Battle Zeal",
+        "nameVi": "Nhiệt Huyết Chiến Đấu",
         "nameEn": "Battle Zeal",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
         "slotKind": "primary",
         "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Sát Thương Giao Tranh Kéo Dài",
+        "shortDescVi": "Tích tụ nhiệt huyết khi giao tranh liên tục với tướng địch để khuếch đại sát thương gây ra.",
+        "detailDescVi": "Càng bám giao tranh lâu với tướng địch, sát thương gây ra càng tăng mạnh — phù hợp tướng đấu sĩ/sát thủ giao tranh sớm như Lee Sin.",
         "alternatives": [
           {
             "runeId": "brutal",
@@ -385,8 +389,9 @@
             "nameEn": "Brutal",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
             "slotKind": "secondary",
-            "shortDescVi": "Mỗi đòn đánh thường lên tướng gây thêm sát thương vật lý/phép thích ứng cố định.",
-            "detailDescVi": "Mỗi đòn đánh thường lên tướng gây thêm sát thương vật lý/phép thích ứng cố định."
+            "shortTagVi": "Tăng Sát Thương Đòn Đánh Thường",
+            "shortDescVi": "Các đòn đánh thường lên tướng địch gây thêm sát thương vật lý hoặc phép thích ứng.",
+            "detailDescVi": "Gia tăng trực tiếp sức trao đổi đòn đánh thường từ cấp 1 cho Xạ Thủ và Đấu Sĩ đánh tay nhiều."
           }
         ]
       },
@@ -420,8 +425,9 @@
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392174_legend-alacrity.avif",
         "slotKind": "primary",
         "treeVi": "Chuẩn Xác",
-        "shortDescVi": "Tích điểm hạ gục lính/quái/tướng để nhận thêm tới 20% tốc độ đánh vĩnh viễn.",
-        "detailDescVi": "Tích điểm hạ gục lính/quái/tướng để nhận thêm tới 20% tốc độ đánh vĩnh viễn."
+        "shortTagVi": "Tăng Tốc Độ Đánh Vĩnh Viễn",
+        "shortDescVi": "Hạ gục lính, quái và tướng giúp tích lũy vĩnh viễn Tốc Độ Đánh lên tới 20%.",
+        "detailDescVi": "Bắt đầu với Tốc Độ Đánh cơ bản và cộng dồn thêm qua việc farm và tham gia hạ gục, giúp mượt mà hóa nhịp đánh tay và kết hợp kỹ năng."
       },
       {
         "runeId": "overgrowth",
@@ -430,8 +436,9 @@
         "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
         "slotKind": "secondary",
         "treeVi": "Kiên Định",
-        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
-        "detailDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa về cuối trận.",
+        "shortTagVi": "Tăng Máu Tối Đa",
+        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+        "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.",
         "alternatives": [
           {
             "runeId": "sudden-impact",
@@ -439,10 +446,10 @@
             "nameEn": "Sudden Impact",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
             "slotKind": "secondary",
-            "shortTagVi": "Xuyên Giáp / Xuyên Phép Sau Khi Lướt",
-            "shortDescVi": "Kích hoạt sau khi lướt, dịch chuyển hoặc thoát tàng hình để tăng sát thương.",
-            "detailDescVi": "Sau khi rời tàng hình hoặc sử dụng kỹ năng lướt/dịch chuyển (như Phi Hồ R hay Tốc Biến), gây sát thương lên tướng địch trong vòng 4 giây sẽ gây thêm sát thương chuẩn/xuyên kháng.",
-            "tipsVi": "Cực kỳ hợp với tướng có nhiều nhịp lướt như Ahri, tăng mạnh lượng sát thương dồn ngay khi lao vào bắt chủ lực địch."
+            "shortTagVi": "Kích Hoạt Khi Tàng Hình Hoặc Lướt",
+            "shortDescVi": "Sau khi lướt hoặc thoát tàng hình, đòn đánh hoặc kỹ năng gây sát thương tiếp theo gây thêm sát thương chuẩn trúng đích. Nhận thêm hiệu ứng ở cấp cao hơn.",
+            "detailDescVi": "Sau khi lướt, dịch chuyển hoặc thoát tàng hình, đòn đánh thường hoặc kỹ năng kế tiếp trúng tướng địch sẽ gây thêm sát thương chuẩn tức thì (hiệu ứng được cường hóa thêm ở các mốc cấp cao).",
+            "tipsVi": "Cực kỳ hợp với tướng có nhiều nhịp lướt hoặc áp sát như Fiora, Ahri, Lee Sin để bổ sung sát thương chuẩn tức thì ngay đầu pha trao đổi."
           }
         ]
       }
@@ -1026,24 +1033,58 @@
     },
     "combos": [
       {
-        "tierVi": "Combo WR-Meta",
-        "titleVi": "Lee Sin Protobelt Chinese Insec",
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Lee Sin Đai Lưng Chinese Insec",
         "steps": [
+          "HR",
+          "F",
           "W",
-          "W",
-          "R",
-          "R",
-          "FLASH"
+          "R"
         ],
-        "introVi": "COMBO 1 / HARDLee Sin Protobelt Chinese Insec.",
-        "detailVi": "COMBO 1 / HARDLee Sin Protobelt Chinese Insec"
+        "videoUrl": "https://wr-meta.com/uploads/combo/LEE%20SIN/Lee%20Sin%20Protobelt%20Chinese%20Insec.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Lee%20Sin%20Protobelt%20Chinese%20Insec.avif",
+        "introVi": "Chuỗi combo Insec tốc độ cao kết hợp Đai Lưng Hextech + Tốc Biến + Hộ Thể để đá ngược chủ lực địch về đội mình.",
+        "detailVi": "Kích hoạt (HR) Đai Lưng Hextech rút ngắn khoảng cách tức thì, nối (F) Tốc Biến kết hợp (W) Hộ Thể vòng ra ngay phía sau lưng mục tiêu rồi tung chuẩn (R) Nộ Long Cước đá thẳng chủ lực địch vào lòng đồng đội trước khi đối phương kịp phản ứng."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / ĐI ĐƯỜNG",
+        "titleVi": "Ứng Phó Khi Đối Đầu Lee Sin",
+        "bulletsVi": [
+          "Lee Sin sẽ liên tục tìm góc gank khắp bản đồ ngay từ giai đoạn đầu trận — hãy luôn cắm mắt sớm ở lối vào rừng và chủ động giữ vị trí an toàn.",
+          "Khi chạm mặt Lee Sin đầu trận, bằng mọi giá hãy né cú (Q) Sóng Âm của hắn: nếu trúng Q hắn sẽ áp đảo tay đôi, còn nếu hắn đá trượt Q hãy tận dụng mở phản công hoặc rút êm.",
+          "Lee Sin kiểm soát và ăn lẻ Rồng hoặc Sứ Giả rất nhanh — luôn giữ tầm nhìn quanh hang mục tiêu hoặc chủ động ăn trước khi hắn kịp tiếp cận."
+        ]
+      },
+      {
+        "indexLabel": "02 / CHIẾN THUẬT",
+        "titleVi": "Chiến Thuật Khắc Chế Lee Sin",
+        "bulletsVi": [
+          "Lee Sin luôn rình cơ hội đá chủ lực (Xạ Thủ/Pháp Sư) của bạn về phía đồng đội hắn. Hãy giữ đội hình đứng gần bọc lót nhau để thu hẹp góc đá (R) Nộ Long Cước.",
+          "Vì Lee Sin bắt buộc phải lao sát người mới đá được, hãy tung ngay chuỗi khống chế cứng khóa chặt hắn khi hắn vừa nhảy vào — Lee Sin khá mỏng nếu bị giữ chân liên hoàn.",
+          "Lee Sin rất mạnh trong các pha bắt lẻ mục tiêu đi một mình: hạn chế di chuyển tách rời khỏi đồng đội ở giữa trận."
+        ]
+      },
+      {
+        "indexLabel": "03 / MỐC BÙNG NỔ SỨC MẠNH",
+        "titleVi": "Mốc Bùng Nổ Sức Mạnh Của Lee Sin",
+        "bulletsVi": [
+          "Áp lực gank và tay đôi rừng của Lee Sin cực mạnh ngay từ cấp 3 ở giai đoạn đầu trận.",
+          "Khi đạt cấp 5 mở khóa Chiêu Cuối (R) Nộ Long Cước, khả năng tạo đột biến gank và dứt điểm mục tiêu của Lee Sin tăng vọt.",
+          "Ngay khi hoàn thành trang bị lớn đầu tiên, lượng sát thương dồn và thời gian hồi chiêu rút ngắn khiến Lee Sin đạt ngưỡng sức mạnh đáng sợ nhất."
+        ]
       }
     ],
     "strengthsVi": [
-      "01 / MATCHUP ANALYSIS"
+      "Một trong những vị tướng Đi Rừng cơ động và giàu tính đột biến nhất Tốc Chiến, luôn được ưa chuộng ở mọi bậc rank.",
+      "Có thể tự tay định đoạt cục diện giai đoạn đầu trận nhờ những pha gank sớm cực mạnh ngay từ cấp 3 và khả năng tay đôi rừng vượt trội.",
+      "Trần kỹ năng rất cao — càng thuần thục các chuỗi combo Insec với (W) Hộ Thể và (R) Nộ Long Cước, khả năng gánh đội tạo đột biến càng lớn."
     ],
     "weaknessesVi": [
-      "02 / MATCHUP ANALYSIS"
+      "Nếu bị thọt từ đầu trận và không tạo được lợi thế gank, Lee Sin sẽ rất chật vật và suy yếu dần ở giai đoạn cuối trận.",
+      "Rất ngại đội hình nhiều khống chế cứng và mở giao tranh mạnh: nếu bị khóa chân giữa lúc lao vào, hắn rất khó thực hiện các pha đá (R) Nộ Long Cước đẹp mắt.",
+      "Phụ thuộc nhiều vào độ chính xác của (Q) Sóng Âm khi đi gank — nếu đá trượt Q, hắn mất phần lớn công cụ áp sát và buộc phải rút lui."
     ],
     "patchChanges": [
       {
@@ -1234,5 +1275,6 @@
       "Lee Sin dùng Năng lượng (Energy), không phải mana, và Flurry là nguồn nạp lại chính: bỏ qua đánh thường giữa các kỹ năng không chỉ lãng phí sát thương, mà còn khiến thanh tài nguyên mà combo tiếp theo của bạn cần bị cạn kiệt.",
       "Dấn thân dùng Dragon's Rage với một kế hoạch, không phải hy vọng suông — một cú đá trượt thường đồng nghĩa với việc bạn đã đi thẳng vào đội địch với mọi cooldown đã dùng hết và không còn gì để thoát thân."
     ]
-  }
+  },
+  "updatedAt": "2026-12-31T17:47:19.789Z"
 }

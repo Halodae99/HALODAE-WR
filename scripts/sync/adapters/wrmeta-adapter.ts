@@ -2,9 +2,13 @@ import * as cheerio from 'cheerio';
 import type {
   BuildsWrMetaData,
   Champion,
+  ChampionRole,
   DictionaryData,
   LaneId,
   MetaCnData,
+  UpcomingChampion,
+  UpcomingChampionsData,
+  UpcomingChampionSkill,
   WrMetaBuild,
 } from '../../../src/core/types/index.ts';
 import {
@@ -140,6 +144,344 @@ const WRMETA_LANE_MAP: Record<string, LaneId> = {
   duo: 'dragon',
   support: 'support',
 };
+
+const WRMETA_ROLE_PAGES: Array<{ role: ChampionRole; url: string }> = [
+  { role: 'assassin', url: 'https://wr-meta.com/assassins/' },
+  { role: 'fighter', url: 'https://wr-meta.com/fighters/' },
+  { role: 'mage', url: 'https://wr-meta.com/mages/' },
+  { role: 'marksman', url: 'https://wr-meta.com/marksmans/' },
+  { role: 'support', url: 'https://wr-meta.com/supports/' },
+  { role: 'tank', url: 'https://wr-meta.com/tanks/' },
+];
+
+export interface WrMetaRoleDirectoryEntry {
+  slug: string;
+  enSlug: string;
+  nameEn: string;
+  wrmetaUrl: string;
+  avatarUrl: string;
+  isComingSoon: boolean;
+  roles: ChampionRole[];
+}
+
+const ROLE_ORDER: ChampionRole[] = [
+  'assassin',
+  'fighter',
+  'mage',
+  'marksman',
+  'support',
+  'tank',
+];
+
+const UPCOMING_DEFAULT_LANES: Record<string, LaneId[]> = {
+  anivia: ['mid'],
+  aphelios: ['dragon'],
+  azir: ['mid'],
+  belveth: ['jungle'],
+  briar: ['jungle'],
+  cassiopeia: ['mid'],
+  elise: ['jungle'],
+  gangplank: ['baron'],
+  illaoi: ['baron'],
+  ivern: ['jungle', 'support'],
+  karthus: ['jungle', 'mid'],
+  kled: ['baron'],
+  leblanc: ['mid'],
+  locke: ['mid', 'jungle'],
+  malzahar: ['mid'],
+  naafiri: ['mid', 'jungle'],
+  neeko: ['mid', 'support'],
+  qiyana: ['mid', 'jungle'],
+  quinn: ['baron', 'dragon'],
+  renata: ['support'],
+  sejuani: ['jungle'],
+  shaco: ['jungle'],
+  tahmkench: ['support', 'baron'],
+  taric: ['support'],
+  trundle: ['jungle', 'baron'],
+  udyr: ['jungle', 'baron'],
+  xerath: ['mid', 'support'],
+  yorick: ['baron'],
+  zaahen: ['baron', 'jungle'],
+  zac: ['jungle'],
+};
+
+const UPCOMING_DD_KEY_ALIAS: Record<string, string> = {
+  belveth: 'Belveth',
+  leblanc: 'Leblanc',
+  renata: 'Renata',
+  tahmkench: 'TahmKench',
+};
+
+function stripHtmlTags(raw: string): string {
+  return (raw || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Đọc đủ 6 trang danh mục vai trò thật trên wr-meta.com
+ * (/assassins/, /fighters/, /mages/, /marksmans/, /supports/, /tanks/)
+ * để thu thập đủ 1–2 vai trò cho cả 144 tướng đang chơi + 30 tướng Sắp ra mắt (COMING SOON).
+ */
+export async function fetchWrMetaRoleDirectory(): Promise<Map<string, WrMetaRoleDirectoryEntry>> {
+  const bySlug = new Map<string, WrMetaRoleDirectoryEntry>();
+
+  for (const { role, url: baseUrl } of WRMETA_ROLE_PAGES) {
+    for (let page = 1; page <= 8; page++) {
+      const pageUrl = page === 1 ? baseUrl : `${baseUrl}page/${page}/`;
+      const html = await fetchHtmlWithRetry(pageUrl);
+      if (!html) break;
+      const $ = cheerio.load(html);
+      let foundOnPage = 0;
+
+      $('.wrm2-champion-card').each((_, card) => {
+        const a = $(card).find('a[href*=".html"]').first();
+        const href = a.attr('href') ?? '';
+        const m = href.match(/\/(\d+)-([a-z0-9-]+)\.html/i);
+        if (!m) return;
+        foundOnPage++;
+        const slug = normalizeSlugKey(m[2]);
+        const nameEn =
+          $(card).find('.wrm2-champion-name, strong, h2, h3').first().text().trim() ||
+          a.text().replace(/COMING SOON|↗/gi, '').trim() ||
+          m[2];
+        const imgEl = $(card).find('img').first();
+        const rawSrc = imgEl.attr('data-src') || imgEl.attr('src') || '';
+        const avatarUrl =
+          rawSrc && !rawSrc.startsWith('data:')
+            ? rawSrc.startsWith('http')
+              ? rawSrc
+              : `https://wr-meta.com${rawSrc.startsWith('/') ? '' : '/'}${rawSrc}`
+            : '';
+        const wrmetaUrl = href.startsWith('http')
+          ? href
+          : `https://wr-meta.com${href.startsWith('/') ? '' : '/'}${href}`;
+        const isComingSoon = /coming\s+soon/i.test($(card).text());
+
+        const existing = bySlug.get(slug);
+        if (existing) {
+          if (!existing.roles.includes(role)) {
+            existing.roles.push(role);
+            existing.roles.sort((aRole, bRole) => ROLE_ORDER.indexOf(aRole) - ROLE_ORDER.indexOf(bRole));
+          }
+          if (!existing.avatarUrl && avatarUrl) existing.avatarUrl = avatarUrl;
+          if (!isComingSoon) existing.isComingSoon = false;
+        } else {
+          bySlug.set(slug, {
+            slug,
+            enSlug: m[2],
+            nameEn,
+            wrmetaUrl,
+            avatarUrl,
+            isComingSoon,
+            roles: [role],
+          });
+        }
+      });
+
+      if (foundOnPage === 0) break;
+    }
+  }
+
+  return bySlug;
+}
+
+/**
+ * Cập nhật đủ đa vai trò (1–2 vai trò) cho toàn bộ 144 tướng đang có trong dictionary.json
+ * dựa theo 6 danh mục vai trò thật trên wr-meta.com.
+ */
+export function reconcileChampionRolesWithWrMeta(
+  dictionary: DictionaryData,
+  roleDir: Map<string, WrMetaRoleDirectoryEntry>,
+): DictionaryData {
+  const champions = dictionary.champions.map((champ) => {
+    const hit =
+      roleDir.get(normalizeSlugKey(champ.id)) ??
+      roleDir.get(normalizeSlugKey(champ.enSlug)) ??
+      roleDir.get(normalizeSlugKey(champ.nameVi));
+    if (!hit || hit.roles.length === 0) return champ;
+    // Bảo toàn vai trò phụ cho Norra (tướng độc quyền Tốc Chiến Pháp Sư/Hỗ Trợ)
+    if (champ.id === 'norra') {
+      const merged = Array.from(new Set<ChampionRole>([...hit.roles, ...champ.roles]));
+      return { ...champ, roles: merged };
+    }
+    return {
+      ...champ,
+      roles: [...hit.roles],
+    };
+  });
+
+  return {
+    ...dictionary,
+    champions,
+  };
+}
+
+/**
+ * Xây dựng bộ 30 tướng Sắp ra mắt (COMING SOON) từ wr-meta.com kèm tên/danh hiệu & 5 kỹ năng tiếng Việt
+ * lấy từ Riot Data Dragon vi_VN (0 ảnh gtimg, 0 chữ Trung Quốc).
+ */
+export async function buildUpcomingChampionsDataset(
+  dictionary: DictionaryData,
+  roleDir: Map<string, WrMetaRoleDirectoryEntry>,
+): Promise<UpcomingChampionsData> {
+  const nowIso = new Date().toISOString();
+  const liveKeys = new Set<string>();
+  for (const c of dictionary.champions) {
+    liveKeys.add(normalizeSlugKey(c.id));
+    liveKeys.add(normalizeSlugKey(c.enSlug));
+  }
+
+  const upcomingRaw = Array.from(roleDir.values())
+    .filter((entry) => !liveKeys.has(entry.slug))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+
+  let ddVer = '16.24.1';
+  let ddIndex: Record<string, { id: string; name: string; title: string }> = {};
+  try {
+    const versions = (await fetch('https://ddragon.leagueoflegends.com/api/versions.json').then((r) =>
+      r.json(),
+    )) as string[];
+    if (versions[0]) ddVer = versions[0];
+    const viJson = (await fetch(
+      `https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/vi_VN/champion.json`,
+    ).then((r) => r.json())) as { data: Record<string, { id: string; name: string; title: string }> };
+    ddIndex = viJson.data ?? {};
+  } catch {
+    // Fallback gracefully to wr-meta titles
+  }
+
+  const ddKeyByNorm = new Map<string, { id: string; name: string; title: string }>();
+  for (const info of Object.values(ddIndex)) {
+    ddKeyByNorm.set(normalizeSlugKey(info.id), info);
+    ddKeyByNorm.set(normalizeSlugKey(info.name), info);
+  }
+
+  const slotDefs: Array<{ slot: 'P' | '1' | '2' | '3' | 'R'; keyLabel: 'P' | 'Q' | 'W' | 'E' | 'R' }> = [
+    { slot: 'P', keyLabel: 'P' },
+    { slot: '1', keyLabel: 'Q' },
+    { slot: '2', keyLabel: 'W' },
+    { slot: '3', keyLabel: 'E' },
+    { slot: 'R', keyLabel: 'R' },
+  ];
+
+  const champions: UpcomingChampion[] = [];
+  const CONCURRENCY = 8;
+
+  for (let i = 0; i < upcomingRaw.length; i += CONCURRENCY) {
+    const slice = upcomingRaw.slice(i, i + CONCURRENCY);
+    const built = await Promise.all(
+      slice.map(async (entry): Promise<UpcomingChampion> => {
+        const ddInfo =
+          ddKeyByNorm.get(entry.slug) ??
+          (UPCOMING_DD_KEY_ALIAS[entry.slug] ? ddIndex[UPCOMING_DD_KEY_ALIAS[entry.slug]] : undefined);
+
+        const nameVi =
+          ddInfo?.name ||
+          entry.nameEn
+            .toLowerCase()
+            .replace(/(^|\s|')\w/g, (m) => m.toUpperCase());
+        const rawTitle = ddInfo?.title || 'Tướng Sắp Ra Mắt Tốc Chiến';
+        const titleVi = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
+        const posterUrl = ddInfo?.id
+          ? `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${ddInfo.id}_0.jpg`
+          : entry.avatarUrl;
+
+        let skills: UpcomingChampionSkill[] = [];
+        if (ddInfo?.id) {
+          try {
+            const detRes = await fetch(
+              `https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/vi_VN/champion/${ddInfo.id}.json`,
+            );
+            if (detRes.ok) {
+              const detJson = (await detRes.json()) as {
+                data?: Record<
+                  string,
+                  {
+                    passive?: { name?: string; description?: string; image?: { full?: string } };
+                    spells?: Array<{ name?: string; description?: string; image?: { full?: string } }>;
+                  }
+                >;
+              };
+              const cDet = detJson.data?.[ddInfo.id] ?? Object.values(detJson.data ?? {})[0];
+              if (cDet?.passive && Array.isArray(cDet.spells) && cDet.spells.length >= 4) {
+                skills = [
+                  {
+                    slot: 'P',
+                    keyLabel: 'P',
+                    nameVi: cDet.passive.name || 'Nội tại',
+                    descriptionVi: stripHtmlTags(cDet.passive.description || ''),
+                    iconUrl: cDet.passive.image?.full
+                      ? `https://ddragon.leagueoflegends.com/cdn/${ddVer}/img/passive/${cDet.passive.image.full}`
+                      : entry.avatarUrl,
+                  },
+                  ...cDet.spells.slice(0, 4).map((sp, idx) => ({
+                    slot: slotDefs[idx + 1].slot,
+                    keyLabel: slotDefs[idx + 1].keyLabel,
+                    nameVi: sp.name || `Chiêu ${slotDefs[idx + 1].keyLabel}`,
+                    descriptionVi: stripHtmlTags(sp.description || ''),
+                    iconUrl: sp.image?.full
+                      ? `https://ddragon.leagueoflegends.com/cdn/${ddVer}/img/spell/${sp.image.full}`
+                      : entry.avatarUrl,
+                  })),
+                ];
+              }
+            }
+          } catch {
+            // Fall through to wr-meta / default skills
+          }
+        }
+
+        if (skills.length < 5) {
+          skills = slotDefs.map((sd) => ({
+            slot: sd.slot,
+            keyLabel: sd.keyLabel,
+            nameVi:
+              sd.slot === 'P'
+                ? `Nội tại của ${nameVi}`
+                : `Kỹ năng ${sd.keyLabel} của ${nameVi}`,
+            descriptionVi: `Thông tin bộ kỹ năng chính thức cho ${nameVi} sẽ được cập nhật đầy đủ ngay khi tướng ra mắt tại máy chủ Tốc Chiến.`,
+            iconUrl: entry.avatarUrl,
+          }));
+        }
+
+        const primaryLanes: LaneId[] = UPCOMING_DEFAULT_LANES[entry.slug] ?? [
+          entry.roles.includes('marksman')
+            ? 'dragon'
+            : entry.roles.includes('support')
+              ? 'support'
+              : entry.roles.includes('mage')
+                ? 'mid'
+                : 'baron',
+        ];
+
+        return {
+          id: entry.slug,
+          enSlug: entry.enSlug,
+          nameVi,
+          titleVi,
+          avatarUrl: entry.avatarUrl,
+          posterUrl,
+          roles: entry.roles,
+          primaryLanes,
+          wrmetaUrl: entry.wrmetaUrl,
+          isComingSoon: true,
+          skills,
+        };
+      }),
+    );
+    champions.push(...built);
+  }
+
+  champions.sort((a, b) => a.nameVi.localeCompare(b.nameVi, 'vi'));
+  return {
+    updatedAt: nowIso,
+    champions,
+  };
+}
 
 function normalizeSlugKey(s: string): string {
   const k = s.toLowerCase().replace(/[^a-z0-9]/g, '');

@@ -131,3 +131,169 @@ export const TierHexOutlineSvg: React.FC<{
     </div>
   );
 };
+
+export type RuneTreeKey = 'resolve' | 'domination' | 'precision' | 'sorcery' | 'inspiration';
+
+export interface RuneVisualTheme {
+  treeKey: RuneTreeKey;
+  hex: string;
+  borderCls: string;
+  outerRingCls: string;
+  textCls: string;
+  spineCls: string;
+}
+
+const RUNE_TREE_THEMES: Record<RuneTreeKey, RuneVisualTheme> = {
+  resolve: {
+    treeKey: 'resolve',
+    hex: '#2bff65',
+    borderCls: 'border-[#2bff65]',
+    outerRingCls: 'ring-[#2bff65]/40',
+    textCls: 'text-[#2bff65]',
+    spineCls: 'bg-[#2bff65]/55',
+  },
+  domination: {
+    treeKey: 'domination',
+    hex: '#ff1c5c',
+    borderCls: 'border-[#ff1c5c]',
+    outerRingCls: 'ring-[#ff1c5c]/40',
+    textCls: 'text-[#ff1c5c]',
+    spineCls: 'bg-[#ff1c5c]/55',
+  },
+  precision: {
+    treeKey: 'precision',
+    hex: '#ffbc00',
+    borderCls: 'border-[#ffbc00]',
+    outerRingCls: 'ring-[#ffbc00]/40',
+    textCls: 'text-[#ffbc00]',
+    spineCls: 'bg-[#ffbc00]/55',
+  },
+  sorcery: {
+    treeKey: 'sorcery',
+    hex: '#6093ff',
+    borderCls: 'border-[#6093ff]',
+    outerRingCls: 'ring-[#6093ff]/40',
+    textCls: 'text-[#6093ff]',
+    spineCls: 'bg-[#6093ff]/55',
+  },
+  inspiration: {
+    treeKey: 'inspiration',
+    hex: '#47d7ff',
+    borderCls: 'border-[#47d7ff]',
+    outerRingCls: 'ring-[#47d7ff]/40',
+    textCls: 'text-[#47d7ff]',
+    spineCls: 'bg-[#47d7ff]/55',
+  },
+};
+
+/**
+ * Xác định đúng màu & biểu tượng nhánh ngọc chuẩn Tốc Chiến / WR-Meta
+ * (Kiên Định xanh lá #2bff65, Áp Đảo đỏ hồng #ff1c5c, Chuẩn Xác vàng #ffbc00,
+ * Pháp Thuật xanh lam #6093ff, Cảm Hứng xanh ngọc #47d7ff).
+ */
+export function getRuneVisualTheme(input: {
+  treeVi?: string;
+  nameEn?: string;
+  nameVi?: string;
+  slotKind?: string;
+}): RuneVisualTheme {
+  const tree = (input.treeVi ?? '').toLowerCase();
+  if (tree.includes('kiên định') || tree.includes('resolve')) return RUNE_TREE_THEMES.resolve;
+  if (tree.includes('áp đảo') || tree.includes('domination')) return RUNE_TREE_THEMES.domination;
+  if (tree.includes('chuẩn xác') || tree.includes('precision')) return RUNE_TREE_THEMES.precision;
+  if (tree.includes('pháp thuật') || tree.includes('sorcery')) return RUNE_TREE_THEMES.sorcery;
+  if (tree.includes('cảm hứng') || tree.includes('inspiration')) return RUNE_TREE_THEMES.inspiration;
+
+  const combined = `${input.nameEn ?? ''} ${input.nameVi ?? ''}`.toLowerCase();
+  // Nhóm Chuẩn Xác (Vàng #ffbc00)
+  if (
+    /conqueror|chinh phục|lethal tempo|nhịp độ|fleet footwork|bước chân|empowerment|sẵn sàng|kraken|brutal|tàn bạo|triumph|đắc thắng|coup de grace|nhát chém|giant slayer|diệt khổng lồ|last stand|chốt chặn|legend:|huyền thoại|cut down|đốn hạ|battle zeal|nhiệt huyết/.test(
+      combined,
+    )
+  ) {
+    return RUNE_TREE_THEMES.precision;
+  }
+  // Nhóm Kiên Định (Xanh lá #2bff65)
+  if (
+    /grasp|quyền năng|aftershock|dư chấn|demolish|tàn phá|second wind|ngọn gió|overgrowth|lan tràn|bone plating|giáp cốt|font of life|suối nguồn|courage|dũng khí|perseverance|kiên cường|revitalize|tiếp sức|loyalty|trung thành|nullifying|quả cầu hư không|steadfast/.test(
+      combined,
+    )
+  ) {
+    return RUNE_TREE_THEMES.resolve;
+  }
+  // Nhóm Áp Đảo (Đỏ hồng #ff1c5c)
+  if (
+    /electrocute|sốc điện|dark harvest|thu thập hắc ám|sudden impact|tác động bất chợt|cheap shot|phát bắn bẩn|mark of the weak|dấu ấn kẻ yếu|eyeball|nhãn cầu|zombie ward|mắt thây ma|ingenious|thợ săn|chain assault|liên hoàn|psychic|tyrant/.test(
+      combined,
+    )
+  ) {
+    return RUNE_TREE_THEMES.domination;
+  }
+  // Nhóm Cảm Hứng (Xanh ngọc #47d7ff)
+  if (
+    /glacial|ice overlord|băng giá|first strike|đòn phủ đầu|hextech flash|tốc biến ma thuật|sweet tooth|hảo ngọt|pathfinder|thủy thượng|future|thị trường|item crafting/.test(
+      combined,
+    )
+  ) {
+    return RUNE_TREE_THEMES.inspiration;
+  }
+  // Nhóm Pháp Thuật (Xanh lam #6093ff)
+  if (
+    /aery|phase rush|tăng tốc pha|comet|thiên thạch|manaflow|dải băng|transcendence|thăng tiến|scorch|thiêu rụi|nimbus|áo choàng mây|gathering storm|cuồng phong/.test(
+      combined,
+    )
+  ) {
+    return RUNE_TREE_THEMES.sorcery;
+  }
+
+  return input.slotKind === 'keystone' ? RUNE_TREE_THEMES.precision : RUNE_TREE_THEMES.sorcery;
+}
+
+/**
+ * 5 Biểu tượng nhánh ngọc vector chuẩn Tốc Chiến / WR-Meta.
+ */
+export const RuneTreeIconSvg: React.FC<{
+  tree: RuneTreeKey | string;
+  className?: string;
+}> = ({ tree, className = 'h-4 w-4' }) => {
+  const key = getRuneVisualTheme({ treeVi: tree }).treeKey;
+
+  if (key === 'resolve') {
+    // Kiên Định: Khiên 3 trụ sắc nét giống wr-meta.com
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M5 4H8.5V16.5L5 14V4ZM10.25 3H13.75V21L12 22L10.25 21V3ZM15.5 4H19V14L15.5 16.5V4Z" />
+      </svg>
+    );
+  }
+  if (key === 'domination') {
+    // Áp Đảo: 3 móng vuốt vương miện đỏ giống wr-meta.com
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12 2.5L14.3 9.2L12 12.2L9.7 9.2L12 2.5ZM4.5 7.5L9.4 12.8L8.4 16.5L4.5 13V7.5ZM19.5 7.5V13L15.6 16.5L14.6 12.8L19.5 7.5ZM9.2 17.5L12 21.5L14.8 17.5L12 14.8L9.2 17.5Z" />
+      </svg>
+    );
+  }
+  if (key === 'precision') {
+    // Chuẩn Xác: Kiếm & vòng sáng vàng
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 22L9.8 12.8L3.5 10.5L9.8 8.2L12 2ZM12 6.8L10.8 10.5L12 14.8L13.2 10.5L12 6.8Z" />
+      </svg>
+    );
+  }
+  if (key === 'inspiration') {
+    // Cảm Hứng: Tinh tú la bàn lục lam
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2ZM12 8.2L10.7 12L12 15.8L13.3 12L12 8.2Z" />
+      </svg>
+    );
+  }
+  // Pháp Thuật (sorcery): Vòng phép & lõi sao
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3ZM12 5.4C15.64 5.4 18.6 8.36 18.6 12C18.6 15.64 15.64 18.6 12 18.6C8.36 18.6 5.4 15.64 5.4 12C5.4 8.36 8.36 5.4 12 5.4ZM12 7.5L13.5 10.5L16.5 12L13.5 13.5L12 16.5L10.5 13.5L7.5 12L10.5 10.5L12 7.5Z" />
+    </svg>
+  );
+};

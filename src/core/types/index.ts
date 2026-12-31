@@ -64,6 +64,33 @@ export interface Champion {
   tags: ChampionTacticalTags;
 }
 
+export interface UpcomingChampionSkill {
+  slot: 'P' | '1' | '2' | '3' | 'R';
+  keyLabel: 'P' | 'Q' | 'W' | 'E' | 'R';
+  nameVi: string;
+  descriptionVi: string;
+  iconUrl: string;
+}
+
+export interface UpcomingChampion {
+  id: string;
+  enSlug: string;
+  nameVi: string;
+  titleVi: string;
+  avatarUrl: string;
+  posterUrl?: string;
+  roles: ChampionRole[];
+  primaryLanes: LaneId[];
+  wrmetaUrl: string;
+  isComingSoon: true;
+  skills: UpcomingChampionSkill[];
+}
+
+export interface UpcomingChampionsData {
+  updatedAt: string;
+  champions: UpcomingChampion[];
+}
+
 export interface Item {
   id: string;
   cnId?: string;

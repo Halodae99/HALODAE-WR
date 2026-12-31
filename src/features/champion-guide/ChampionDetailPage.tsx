@@ -81,11 +81,14 @@ export const ChampionDetailPage: React.FC = () => {
   const [selectedSkillIdx, setSelectedSkillIdx] = useState<number>(0);
   const [heroQuickSkillIdx, setHeroQuickSkillIdx] = useState<number | null>(null);
 
-  const { championMap, itemMap, runeMap, spellMap, encyclopedia } = useAppData();
+  const { championMap, upcomingChampionMap, itemMap, runeMap, spellMap, encyclopedia } = useAppData();
 
   const activeTab = resolveTabParam(searchParams.get('tab'));
   const champion = id ? championMap.get(id) : undefined;
-  const { detail: championDetail, loading: detailLoading } = useChampionDetailFile(id);
+  const upcomingChampion = !champion && id ? upcomingChampionMap.get(id) : undefined;
+  const { detail: championDetail, loading: detailLoading } = useChampionDetailFile(
+    champion ? id : undefined,
+  );
 
   const inlineSkills = useMemo<InlineSkillRef[]>(() => {
     if (!championDetail) return [];
@@ -96,6 +99,132 @@ export const ChampionDetailPage: React.FC = () => {
       iconUrl: ab.iconUrl,
     }));
   }, [championDetail]);
+
+  if (!champion && upcomingChampion) {
+    const activeUpcomingSkill = upcomingChampion.skills[selectedSkillIdx] ?? upcomingChampion.skills[0];
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link
+            to="/tuong"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[#7f8e95] hover:text-[#1cfb8c]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Danh Sách Tướng
+          </Link>
+          <a
+            href={upcomingChampion.wrmetaUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
+          >
+            <span>Nguồn WR-Meta.com</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+
+        <header className="relative overflow-hidden rounded border border-[#ffbc00]/45 bg-[#0e1214]">
+          {upcomingChampion.posterUrl && (
+            <div className="pointer-events-none absolute inset-0">
+              <img
+                src={upcomingChampion.posterUrl}
+                alt={upcomingChampion.nameVi}
+                className="h-full w-full object-cover object-top opacity-45"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0c0f10] via-[#0c0f10]/75 to-[#0c0f10]/30" />
+            </div>
+          )}
+          <div className="relative z-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:p-5">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded border-2 border-[#ffbc00]/75 bg-[#0c0f10] sm:h-28 sm:w-28">
+              <img
+                src={upcomingChampion.avatarUrl}
+                alt={upcomingChampion.nameVi}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+                <span className="rounded border border-[#ffbc00]/65 bg-[#ffbc00]/15 px-2 py-0.5 text-[10px] text-[#ffbc00]">
+                  SẮP RA MẮT · TỐC CHIẾN
+                </span>
+                <span className="text-[#1cfb8c]">
+                  {upcomingChampion.primaryLanes.map((l) => LANE_MAP_VI[l]).join(' · ')}
+                </span>
+              </div>
+              <h1 className="flex flex-wrap items-center gap-2 text-2xl font-black uppercase tracking-wide text-white sm:text-[28px]">
+                <span className="inline-flex items-center gap-1 text-[#1cfb8c]">
+                  {upcomingChampion.roles.map((r) => (
+                    <RoleIconSvg key={r} role={r} className="h-6 w-6 shrink-0" />
+                  ))}
+                </span>
+                <span className="text-[#1cfb8c]">{upcomingChampion.nameVi}</span>
+                <span className="text-white">— {upcomingChampion.titleVi}</span>
+              </h1>
+              <p className="max-w-2xl font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                Vai trò dự kiến:{' '}
+                <strong className="text-white">
+                  {upcomingChampion.roles.map((r) => ROLE_MAP_VI[r]).join(' / ')}
+                </strong>
+                . Tướng hiện đang ở trạng thái <strong className="text-[#ffbc00]">Sắp Ra Mắt</strong>{' '}
+                trên WR-Meta; bộ trang bị, bảng ngọc và chỉ số rank 5 bậc sẽ tự động mở khóa ngay khi
+                chính thức phát hành tại Tốc Chiến.
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+          <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+              THÔNG TIN TƯỚNG / BỘ KỸ NĂNG THAM KHẢO
+            </div>
+            <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
+              Kỹ Năng Của <span className="text-[#1cfb8c]">{upcomingChampion.nameVi}</span>
+            </h2>
+          </div>
+          <div className="space-y-4 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-3">
+              {upcomingChampion.skills.map((sk, idx) => {
+                const active = idx === selectedSkillIdx;
+                return (
+                  <button
+                    key={sk.slot}
+                    type="button"
+                    onClick={() => setSelectedSkillIdx(idx)}
+                    className={`relative h-14 w-14 overflow-hidden rounded border-2 transition ${
+                      active
+                        ? 'scale-105 border-[#1cfb8c] shadow-[0_0_18px_rgba(28,251,140,0.3)]'
+                        : 'border-[#263036] opacity-80 hover:border-[#43515a] hover:opacity-100'
+                    }`}
+                  >
+                    <img src={sk.iconUrl} alt={sk.nameVi} className="h-full w-full object-cover" />
+                    <span className="absolute right-0.5 top-0.5 rounded bg-black/90 px-1 font-mono text-[10px] font-black text-[#1cfb8c]">
+                      {sk.keyLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {activeUpcomingSkill && (
+              <div className="rounded border border-[#263036] bg-[#0c0f10] p-4">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1cfb8c]">
+                  {activeUpcomingSkill.slot === 'P'
+                    ? 'NỘI TẠI'
+                    : `KỸ NĂNG ${activeUpcomingSkill.keyLabel}`}
+                </div>
+                <h3 className="mt-1 text-base font-black uppercase text-white">
+                  {activeUpcomingSkill.nameVi}
+                </h3>
+                <p className="mt-2 font-mono text-xs leading-relaxed text-[#d7dfe3]">
+                  {activeUpcomingSkill.descriptionVi}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   if (!champion) {
     return (
