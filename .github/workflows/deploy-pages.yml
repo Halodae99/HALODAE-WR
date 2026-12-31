@@ -30,10 +30,12 @@ jobs:
       - name: Cài đặt phụ thuộc
         run: npm ci
 
-      - name: Kiểm tra kiểu TypeScript & Chạy 32 bài Test đã khóa
+      - name: Kiểm tra kiểu TypeScript & Chạy toàn bộ bộ Test đã khóa
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
           npx tsc --noEmit
-          npx vitest run --fileParallelism=false
+          npx vitest run --fileParallelism=false --pool=forks
 
       - name: Build ứng dụng Web + PWA
         run: npm run build

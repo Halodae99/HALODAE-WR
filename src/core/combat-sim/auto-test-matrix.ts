@@ -55,6 +55,12 @@ const THREAT_COUNTER_ITEM_IDS: Record<ThreatTag, string[]> = {
   heavy_crit_as: ['randuins-omen', 'frozen-heart', 'thornmail', 'guardian-angel'],
 };
 
+function formatIntViFast(n: number): string {
+  const rounded = Math.round(n);
+  const absStr = String(Math.abs(rounded)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return rounded < 0 ? `-${absStr}` : absStr;
+}
+
 function computeRankScore(
   sim: CombatSimulationResult,
   baseline: CombatSimulationResult,
@@ -379,7 +385,7 @@ export function runAutoTestMatrix(params: {
           ? `${deltaHpPct}% máu dư`
           : 'ngang máu';
 
-    const summaryVi = `${outcomeText} (${sim.durationSec.toFixed(1)}s · ${hpDiffText} · ST Ta ${deltaDamageDealt >= 0 ? '+' : ''}${deltaDamageDealt.toLocaleString('vi-VN')})`;
+    const summaryVi = `${outcomeText} (${sim.durationSec.toFixed(1)}s · ${hpDiffText} · ST Ta ${deltaDamageDealt >= 0 ? '+' : ''}${formatIntViFast(deltaDamageDealt)})`;
 
     return {
       id,
