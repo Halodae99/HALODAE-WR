@@ -450,7 +450,7 @@ function resolveItemRef(
     ...(fromDict?.itemId ? { itemId: fromDict.itemId } : extra?.itemId ? { itemId: extra.itemId } : {}),
     nameVi: extra?.nameVi ?? fromDict?.nameVi ?? cleanEn,
     nameEn: cleanEn,
-    iconUrl: fromDict?.iconUrl || wrIcon,
+    iconUrl: wrIcon || fromDict?.iconUrl || '',
     ...(tierTag ? { tierTag } : {}),
     ...(typeof cost === 'number' && cost > 0 ? { cost } : {}),
     ...(shortEffectVi ? { shortEffectVi } : {}),
@@ -485,7 +485,7 @@ function resolveRuneRef(
     ...(fromDict?.runeId ? { runeId: fromDict.runeId } : extra?.runeId ? { runeId: extra.runeId } : {}),
     nameVi: extra?.nameVi ?? fromDict?.nameVi ?? cleanEn,
     nameEn: cleanEn,
-    iconUrl: fromDict?.iconUrl || wrIcon,
+    iconUrl: wrIcon || fromDict?.iconUrl || '',
     slotKind,
     ...(treeVi ? { treeVi } : {}),
     ...(shortTagVi ? { shortTagVi } : {}),
@@ -509,7 +509,7 @@ function resolveSpellRef(
     ...(fromDict?.spellId ? { spellId: fromDict.spellId } : {}),
     nameVi: fromDict?.nameVi ?? cleanEn,
     nameEn: cleanEn,
-    iconUrl: fromDict?.iconUrl || wrIcon,
+    iconUrl: wrIcon || fromDict?.iconUrl || '',
     ...(sharedSp ? { cooldownText: sharedSp.cooldownText, descriptionVi: sharedSp.descriptionVi } : {}),
   };
 }
@@ -680,8 +680,10 @@ function parseWrMetaAbilities(
       `Ability ${keyLabel}`;
     const nameVi = stripChineseCharsOnly(qgSk?.nameVi || mechAb?.nameVi || nameEn);
 
+    const wrTabImgSrc = getWrMetaImgSrc($(`#wrm2-ability-tab-${keyLabel} img`).first());
     const wrImgSrc = getWrMetaImgSrc(panel.find('.wrm2-guide-ability-portrait img, img').first());
-    const iconUrl = qgSk?.iconUrl || mechAb?.iconUrl || toAbsWrMetaUrl(wrImgSrc);
+    const iconUrl =
+      toAbsWrMetaUrl(wrTabImgSrc || wrImgSrc) || qgSk?.iconUrl || mechAb?.iconUrl || '';
 
     const posterRaw = getWrMetaImgSrc(panel.find('img.wrm2-guide-ability-poster').first());
     const posterUrl = toAbsWrMetaUrl(posterRaw) || undefined;
@@ -1099,23 +1101,45 @@ export function parseWrMetaChampionPageHtml(params: {
     const alts: ChampionDetailItemRef[] = [];
     const seenAlt = new Set<string>();
 
+    // Đọc chính xác các khối tiêu đề .wrm2-legacy-item-tip-heading (có sẵn ảnh AVIF gốc wr-meta.com + tên món)
     $(choiceBox)
-      .find('.wrm2-game-icon, [data-wrm2-item-option], button')
-      .each((__, opt) => {
-        const lbl =
-          $(opt).find('.wrm2-game-icon__label').first().text().trim() ||
-          $(opt).attr('title')?.trim() ||
-          $(opt).find('img').first().attr('alt')?.trim() ||
-          '';
+      .find('.wrm2-legacy-item-tip-heading')
+      .each((__, heading) => {
+        const rawHead = stripChineseCharsOnly($(heading).text()).replace(/\s+/g, ' ').trim();
+        const lbl = rawHead.replace(/\s+TIPS$/i, '').trim();
         if (!lbl || seenAlt.has(normKey(lbl)) || normKey(lbl) === targetKey) return;
-        const img = getWrMetaImgSrc($(opt).find('img').first());
-        const tip = stripChineseCharsOnly($(opt).text());
+        const img = getWrMetaImgSrc($(heading).find('img').first());
         seenAlt.add(normKey(lbl));
-        alts.push(resolveItemRef(lbl, img, lookups, false, tip));
+        alts.push(resolveItemRef(lbl, img, lookups, false));
       });
+
+    if (alts.length === 0) {
+      $(choiceBox)
+        .find('.wrm2-game-icon, [data-wrm2-item-option], button')
+        .each((__, opt) => {
+          const lbl =
+            $(opt).find('.wrm2-game-icon__label').first().text().trim() ||
+            $(opt).attr('title')?.trim() ||
+            $(opt).find('img').first().attr('alt')?.trim() ||
+            '';
+          if (!lbl || seenAlt.has(normKey(lbl)) || normKey(lbl) === targetKey) return;
+          const img = getWrMetaImgSrc($(opt).find('img').first());
+          const tip = stripChineseCharsOnly($(opt).text());
+          seenAlt.add(normKey(lbl));
+          alts.push(resolveItemRef(lbl, img, lookups, false, tip));
+        });
+    }
 
     // Fallback đọc các khối có tiêu đề "<ItemName> TIPS" ngay bên trong .wrm2-legacy-item-choices
     if (alts.length === 0) {
+      const imgsByKey = new Map<string, string>();
+      $(choiceBox)
+        .find('img')
+        .each((__, im) => {
+          const src = getWrMetaImgSrc($(im));
+          const alt = ($(im).attr('alt') ?? '').trim();
+          if (src && alt) imgsByKey.set(normKey(alt), src);
+        });
       const tipMatches = Array.from(
         headerTxt.matchAll(/([A-Z][A-Za-z'’ -]{2,35})\s+TIPS/g),
       );
@@ -1123,7 +1147,7 @@ export function parseWrMetaChampionPageHtml(params: {
         const lbl = tm[1].trim();
         if (!lbl || seenAlt.has(normKey(lbl)) || normKey(lbl) === targetKey) continue;
         seenAlt.add(normKey(lbl));
-        alts.push(resolveItemRef(lbl, undefined, lookups, false));
+        alts.push(resolveItemRef(lbl, imgsByKey.get(normKey(lbl)), lookups, false));
       }
     }
 
@@ -1454,7 +1478,8 @@ export function parseWrMetaChampionPageHtml(params: {
     }
   });
 
-  // Kèo đấu & Đồng minh công khai + bộ đếm đủ 8 tab
+  // Kèo đấu & Đồng minh công khai + bộ đếm đủ 8 tab + ảnh chân dung gốc WR-Meta (không dùng game.gtimg.cn)
+  const matchupAvatarMap: Record<string, string> = {};
   const extractMatchupPanelIds = (panelSelector: string): string[] => {
     const ids: string[] = [];
     const panel = $(panelSelector).first();
@@ -1462,7 +1487,11 @@ export function parseWrMetaChampionPageHtml(params: {
     panel.find('a').each((_, a) => {
       const txt = $(a).text().replace(/↗/g, '').trim();
       const cid = lookups.champByEnKey.get(normKey(txt));
-      if (cid && cid !== champ.id && !ids.includes(cid)) ids.push(cid);
+      if (cid && cid !== champ.id && !ids.includes(cid)) {
+        ids.push(cid);
+        const mImg = toAbsWrMetaUrl(getWrMetaImgSrc($(a).find('img').first()));
+        if (mImg) matchupAvatarMap[cid] = mImg;
+      }
     });
     return ids;
   };
@@ -1490,11 +1519,69 @@ export function parseWrMetaChampionPageHtml(params: {
   const updatedMatch = heroText.match(/last updated\s+([0-9]{1,2}\s+[A-Z]{3,9}\s+[0-9]{4})/i);
   const updatedDateVi = updatedMatch ? updatedMatch[1].trim() : undefined;
 
+  const ROLE_EN_TO_VI: Record<string, string> = {
+    assassin: 'Sát Thủ',
+    mage: 'Pháp Sư',
+    fighter: 'Đấu Sĩ',
+    tank: 'Đỡ Đòn',
+    marksman: 'Xạ Thủ',
+    support: 'Hỗ Trợ',
+  };
+  const heroRolesVi: string[] = [];
+  heroEl.find('img[src*="/roles/role-"]').each((_, im) => {
+    const src = ($(im).attr('src') ?? '').toLowerCase();
+    const m = src.match(/role-([a-z]+)\.svg/);
+    if (m && ROLE_EN_TO_VI[m[1]] && !heroRolesVi.includes(ROLE_EN_TO_VI[m[1]])) {
+      heroRolesVi.push(ROLE_EN_TO_VI[m[1]]);
+    }
+  });
+  if (heroRolesVi.length === 0) {
+    const roleSentence = heroText.match(/role\s*[—–-]\s*([A-Za-z /]+?)(?:\.|$)/i);
+    if (roleSentence) {
+      for (const part of roleSentence[1].split('/')) {
+        const mapped = ROLE_EN_TO_VI[part.trim().toLowerCase()];
+        if (mapped && !heroRolesVi.includes(mapped)) heroRolesVi.push(mapped);
+      }
+    }
+  }
+
+  // Bóc khối 6 chỉ số Meta thật (.champ-profile-stats) trên Hero WR-Meta
+  const statsBox = heroEl.find('.champ-profile-stats').first();
+  let heroMetaStats: ChampionDetailWrMetaBlock['heroMetaStats'];
+  if (statsBox.length > 0) {
+    const tierAlt = (statsBox.find('img[alt*="tier" i]').first().attr('alt') ?? '').trim();
+    const tierMatch = tierAlt.match(/([A-Z]\+?)\s*tier/i);
+    const tierTextRaw = statsBox.find('.champ-metric.tier').first().text().replace(/TIER/i, '').trim();
+    const tier = (tierMatch?.[1] || tierTextRaw || 'A').toUpperCase();
+
+    const rawStatsText = statsBox.text().replace(/\s+/g, ' ').trim();
+    const wrM = rawStatsText.match(/([0-9]+(?:\.[0-9]+)?%)\s*WIN RATE/i);
+    const prM = rawStatsText.match(/([0-9]+(?:\.[0-9]+)?%)\s*PICK RATE/i);
+    const brM = rawStatsText.match(/([0-9]+(?:\.[0-9]+)?%)\s*BAN RATE/i);
+    const trM = rawStatsText.match(/([+-]?[0-9]+(?:\.[0-9]+)?%)\s*TREND/i);
+    const scM = rawStatsText.match(/([0-9]+)\s*CHAMPION SCORE/i);
+
+    if (wrM && prM && brM && scM) {
+      heroMetaStats = {
+        tier,
+        winRateText: wrM[1],
+        pickRateText: prM[1],
+        banRateText: brM[1],
+        trendText: trM ? trM[1] : '0.00%',
+        championScoreText: scM[1],
+        rankLabelVi: 'Kim Cương+',
+      };
+    }
+  }
+
   return {
     laneTitleVi,
     ...(heroSplashUrl ? { heroSplashUrl } : {}),
+    ...(heroRolesVi.length > 0 ? { heroRolesVi } : {}),
+    ...(heroMetaStats ? { heroMetaStats } : {}),
     ...(wrmetaPatchLabel ? { wrmetaPatchLabel } : {}),
     ...(updatedDateVi ? { updatedDateVi } : {}),
+    ...(Object.keys(matchupAvatarMap).length > 0 ? { matchupAvatarMap } : {}),
     ...(itemStartTipVi ? { itemStartTipVi } : {}),
     ...(itemCoreTipVi ? { itemCoreTipVi } : {}),
     ...(runeIntroVi ? { runeIntroVi } : {}),

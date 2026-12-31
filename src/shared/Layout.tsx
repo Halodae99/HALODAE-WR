@@ -63,11 +63,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <span className="font-mono text-base font-black tracking-wider text-white sm:text-lg">
                   HALODAE <span className="text-[#34f5a1]">WR</span>
                 </span>
-                {syncStatus?.patch && (
-                  <span className="hidden rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#34f5a1] sm:inline-block">
-                    Bản {syncStatus.patch}
-                  </span>
-                )}
+                <span className="hidden rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#34f5a1] sm:inline-block">
+                  TỐC CHIẾN
+                </span>
               </div>
               <p className="hidden font-mono text-[10px] uppercase tracking-wider text-slate-400 lg:block">
                 Wild Rift Build &amp; Match Guide

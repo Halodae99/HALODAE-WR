@@ -5,6 +5,8 @@ import {
   ArrowLeft,
   ExternalLink,
   Flame,
+  Play,
+  X,
 } from 'lucide-react';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
@@ -73,14 +75,9 @@ export const ChampionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedSkillIdx, setSelectedSkillIdx] = useState<number>(0);
+  const [heroQuickSkillIdx, setHeroQuickSkillIdx] = useState<number | null>(null);
 
-  const {
-    championMap,
-    itemMap,
-    runeMap,
-    spellMap,
-    encyclopedia,
-  } = useAppData();
+  const { championMap, itemMap, runeMap, spellMap, encyclopedia } = useAppData();
 
   const activeTab = resolveTabParam(searchParams.get('tab'));
   const champion = id ? championMap.get(id) : undefined;
@@ -98,11 +95,11 @@ export const ChampionDetailPage: React.FC = () => {
 
   if (!champion) {
     return (
-      <div className="space-y-3 rounded-lg border border-white/10 bg-[#0a0e13] p-6 text-center">
+      <div className="space-y-3 rounded border border-[#263036] bg-[#0e1214] p-6 text-center">
         <p className="text-sm text-slate-300">Không tìm thấy thông tin tướng này.</p>
         <Link
           to="/tuong"
-          className="inline-flex items-center gap-1.5 rounded bg-[#34f5a1] px-4 py-2 font-mono text-xs font-black uppercase text-slate-950"
+          className="inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-4 py-2 font-mono text-xs font-black uppercase text-slate-950"
         >
           <ArrowLeft className="h-4 w-4" />
           Quay lại Danh Sách Tướng
@@ -116,11 +113,6 @@ export const ChampionDetailPage: React.FC = () => {
     else setSearchParams({ tab });
   };
 
-  const handleHeroSkillClick = (idx: number) => {
-    setSelectedSkillIdx(idx);
-    handleTabChange('dna');
-  };
-
   const wm = championDetail?.wrmeta;
   const encItems = encyclopedia?.items ?? [];
   const heroSplashUrl = wm?.heroSplashUrl;
@@ -128,14 +120,32 @@ export const ChampionDetailPage: React.FC = () => {
   const patchLabel = wm?.wrmetaPatchLabel || championDetail?.patch || '';
   const primaryLaneLabel =
     wm?.laneTitleVi ?? (champion.primaryLanes[0] ? LANE_MAP_VI[champion.primaryLanes[0]] : '');
+  const rolesDisplay =
+    wm?.heroRolesVi && wm.heroRolesVi.length > 0
+      ? wm.heroRolesVi
+      : champion.roles.map((r) => ROLE_MAP_VI[r]);
+  const metaStats = wm?.heroMetaStats;
+  const quickHeroSkill =
+    heroQuickSkillIdx !== null && wm?.abilities[heroQuickSkillIdx]
+      ? wm.abilities[heroQuickSkillIdx]
+      : null;
+
+  const tierTone =
+    metaStats?.tier.startsWith('S')
+      ? 'border-[#ff1c5c]/70 bg-[#ff1c5c]/15 text-[#ff1c5c]'
+      : metaStats?.tier === 'A'
+        ? 'border-[#ffbc00]/70 bg-[#ffbc00]/15 text-[#ffbc00]'
+        : 'border-[#60f0ff]/60 bg-[#60f0ff]/15 text-[#60f0ff]';
+
+  const trendPositive = metaStats ? !metaStats.trendText.trim().startsWith('-') : true;
 
   return (
     <div className="space-y-4">
-      {/* Thanh điều hướng nhỏ trên cùng */}
+      {/* Thanh breadcrumb nhỏ trên cùng */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/tuong"
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-slate-400 hover:text-[#34f5a1]"
+          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[#7f8e95] hover:text-[#1cfb8c]"
         >
           <ArrowLeft className="h-4 w-4" />
           Danh Sách Tướng
@@ -146,7 +156,7 @@ export const ChampionDetailPage: React.FC = () => {
             href={wrmetaLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#34f5a1] hover:bg-[#34f5a1]/20"
+            className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c] hover:bg-[#1cfb8c]/20"
           >
             <span>Nguồn WR-Meta.com</span>
             <ExternalLink className="h-3 w-3" />
@@ -157,24 +167,25 @@ export const ChampionDetailPage: React.FC = () => {
       {/* ================================================================= */}
       {/* HERO HEADER Y HỆT .champ-profile-hero CỦA WR-META.COM             */}
       {/* ================================================================= */}
-      <header className="relative overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-        {/* Ảnh bìa splash nền */}
+      <header className="relative overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        {/* Ảnh splash nền rõ nét ở góc phải */}
         {heroSplashUrl && (
           <div className="pointer-events-none absolute inset-0">
             <img
               src={heroSplashUrl}
               alt={champion.nameVi}
-              className="h-full w-full object-cover object-top opacity-25"
+              className="h-full w-full object-cover object-top opacity-30"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e13] via-[#0a0e13]/85 to-[#0a0e13]/60" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e13] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0f10] via-[#0c0f10]/85 to-[#0c0f10]/55" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f10] via-transparent to-transparent" />
           </div>
         )}
 
         <div className="relative z-10 p-4 sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 border-[#34f5a1]/60 bg-[#0e141b] shadow-[0_0_24px_rgba(52,245,161,0.18)] sm:h-24 sm:w-24">
+          <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
+            {/* Cột trái: Avatar + Tiêu đề + Vai trò + 5 kỹ năng nhanh P/Q/W/E/R */}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start lg:col-span-8">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded border-2 border-[#1cfb8c]/65 bg-[#0c0f10] shadow-[0_0_24px_rgba(28,251,140,0.2)] sm:h-28 sm:w-28">
                 {heroSplashUrl ? (
                   <img
                     src={heroSplashUrl}
@@ -186,81 +197,239 @@ export const ChampionDetailPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
                   {primaryLaneLabel && (
-                    <span className="rounded border border-[#34f5a1]/50 bg-[#34f5a1]/15 px-2 py-0.5 text-[#34f5a1]">
+                    <span className="rounded border border-[#1cfb8c]/55 bg-[#1cfb8c]/15 px-2 py-0.5 text-[#1cfb8c]">
                       {primaryLaneLabel}
                     </span>
                   )}
                   {patchLabel && (
-                    <span className="rounded border border-white/20 bg-white/5 px-2 py-0.5 text-slate-200">
+                    <span className="rounded border border-[#43515a] bg-[#12181b] px-2 py-0.5 text-[#c9c9c9]">
                       BẢN {patchLabel}
                     </span>
                   )}
                   {wm?.updatedDateVi && (
-                    <span className="text-[10px] font-normal text-slate-400">
+                    <span className="text-[10px] font-normal text-[#7f8e95]">
                       Cập nhật: {wm.updatedDateVi}
                     </span>
                   )}
                 </div>
 
                 <h1 className="text-2xl font-black uppercase tracking-wide text-white sm:text-3xl">
-                  {champion.nameVi}{' '}
-                  <span className="text-[#34f5a1]">— Hướng Dẫn Lên Đồ &amp; Cách Chơi</span>
+                  <span className="text-[#1cfb8c]">{champion.nameVi}</span> — Hướng Dẫn Lên Đồ &amp;
+                  Cách Chơi
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase">
-                  <span className="text-slate-400">Vai trò:</span>
-                  {champion.roles.map((r) => (
+                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                  <span className="uppercase text-[#7f8e95]">Vai trò:</span>
+                  {rolesDisplay.map((roleLabel) => (
                     <span
-                      key={r}
-                      className="rounded border border-white/15 bg-[#0e141b]/90 px-2 py-0.5 font-bold text-slate-200"
+                      key={roleLabel}
+                      className="rounded border border-[#263036] bg-[#12181b]/90 px-2 py-0.5 font-bold uppercase text-white"
                     >
-                      {ROLE_MAP_VI[r]}
+                      {roleLabel}
                     </span>
                   ))}
                 </div>
+
+                {/* Dải 5 icon kỹ năng nhanh P · Q · W · E · R (bấm mở xem nhanh ngay tại Hero) */}
+                {wm && wm.abilities.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {wm.abilities.map((ab, idx) => {
+                      const active = heroQuickSkillIdx === idx;
+                      const keyBadgeCls =
+                        ab.keyLabel === 'Q'
+                          ? 'text-[#ffbc00]'
+                          : ab.keyLabel === 'W'
+                            ? 'text-[#60f0ff]'
+                            : ab.keyLabel === 'E'
+                              ? 'text-[#2bff65]'
+                              : ab.keyLabel === 'R'
+                                ? 'text-[#ff1c5c]'
+                                : 'text-[#1cfb8c]';
+                      return (
+                        <button
+                          key={ab.slot}
+                          type="button"
+                          onClick={() =>
+                            setHeroQuickSkillIdx(heroQuickSkillIdx === idx ? null : idx)
+                          }
+                          title={`${ab.keyLabel}: ${ab.nameVi} — Bấm xem nhanh`}
+                          className={`group relative h-11 w-11 overflow-hidden rounded border-2 bg-[#0c0f10] transition ${
+                            active
+                              ? 'border-[#1cfb8c] shadow-[0_0_16px_rgba(28,251,140,0.45)]'
+                              : 'border-[#43515a] hover:border-[#1cfb8c]'
+                          }`}
+                        >
+                          {ab.iconUrl ? (
+                            <img
+                              src={ab.iconUrl}
+                              alt={ab.nameVi}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center font-mono text-xs font-black text-white">
+                              {ab.keyLabel}
+                            </span>
+                          )}
+                          <span
+                            className={`absolute bottom-0 right-0 rounded-tl bg-black/90 px-1 font-mono text-[9px] font-black ${keyBadgeCls}`}
+                          >
+                            {ab.keyLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    <span className="font-mono text-[10px] text-[#7f8e95]">
+                      Bấm kỹ năng để xem nhanh
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Dải 5 icon kỹ năng nhanh P · Q · W · E · R giống hệt Hero WR-Meta */}
-            {wm && wm.abilities.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                {wm.abilities.map((ab, idx) => (
-                  <button
-                    key={ab.slot}
-                    type="button"
-                    onClick={() => handleHeroSkillClick(idx)}
-                    title={`${ab.keyLabel}: ${ab.nameVi}`}
-                    className="group relative h-11 w-11 overflow-hidden rounded border border-white/25 bg-[#0e141b] transition hover:border-[#34f5a1]"
-                  >
-                    {ab.iconUrl ? (
-                      <img
-                        src={ab.iconUrl}
-                        alt={ab.nameVi}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center font-mono text-xs font-black text-white">
-                        {ab.keyLabel}
+            {/* Cột phải: Bảng 6 ô chỉ số Meta thật từ WR-Meta (Hạng · Thắng · Chọn · Cấm · Xu hướng · Điểm) */}
+            {metaStats && (
+              <div className="lg:col-span-4">
+                <div className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]/90">
+                  <div className="flex items-center justify-between border-b border-[#263036] bg-[#12181b] px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
+                    <span>HIỆU SUẤT XẾP HẠNG</span>
+                    <span className="text-[#1cfb8c]">{metaStats.rankLabelVi ?? 'Kim Cương+'}</span>
+                  </div>
+                  <div className="grid grid-cols-2 divide-x divide-y divide-[#263036] text-center font-mono">
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded border text-base font-black ${tierTone}`}
+                      >
+                        {metaStats.tier}
                       </span>
-                    )}
-                    <span className="absolute bottom-0 right-0 rounded-tl bg-black/85 px-1 font-mono text-[9px] font-black text-[#34f5a1]">
-                      {ab.keyLabel}
-                    </span>
-                  </button>
-                ))}
+                      <span className="mt-1 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        HẠNG (TIER)
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span className="text-lg font-black text-[#ffbc00]">
+                        {metaStats.winRateText}
+                      </span>
+                      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        TỈ LỆ THẮNG
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span className="text-base font-black text-white">
+                        {metaStats.pickRateText}
+                      </span>
+                      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        TỈ LỆ CHỌN
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span className="text-base font-black text-white">
+                        {metaStats.banRateText}
+                      </span>
+                      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        TỈ LỆ CẤM
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span
+                        className={`text-base font-black ${
+                          trendPositive ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'
+                        }`}
+                      >
+                        {metaStats.trendText}
+                      </span>
+                      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        XU HƯỚNG
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center p-2.5">
+                      <span className="text-base font-black text-white">
+                        {metaStats.championScoreText}
+                      </span>
+                      <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
+                        ĐIỂM TƯỚNG
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
+
+          {/* HỘP XEM NHANH KỸ NĂNG NGAY TẠI HERO KHI BẤM P/Q/W/E/R */}
+          {quickHeroSkill && (
+            <div className="mt-4 rounded border border-[#1cfb8c]/50 bg-[#0c0f10]/95 p-3.5 shadow-2xl">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-start gap-3">
+                  {quickHeroSkill.iconUrl && (
+                    <img
+                      src={quickHeroSkill.iconUrl}
+                      alt={quickHeroSkill.nameVi}
+                      className="h-12 w-12 shrink-0 rounded border border-[#1cfb8c]/60 object-cover"
+                    />
+                  )}
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-[#1cfb8c] px-1.5 py-0.5 font-mono text-[10px] font-black text-slate-950">
+                        {quickHeroSkill.keyLabel}
+                      </span>
+                      <span className="text-sm font-black uppercase text-white">
+                        {quickHeroSkill.nameVi}
+                      </span>
+                      <span className="font-mono text-[11px] font-bold text-[#60f0ff]">
+                        Hồi chiêu: {quickHeroSkill.cooldownText}
+                      </span>
+                      {quickHeroSkill.costText && (
+                        <span className="font-mono text-[11px] text-[#a56cff]">
+                          · {quickHeroSkill.costText}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
+                      {quickHeroSkill.descriptionVi}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (heroQuickSkillIdx !== null) setSelectedSkillIdx(heroQuickSkillIdx);
+                      setHeroQuickSkillIdx(null);
+                      handleTabChange('dna');
+                    }}
+                    className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/50 bg-[#1cfb8c]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#1cfb8c] hover:bg-[#1cfb8c]/25"
+                  >
+                    <Play className="h-3 w-3" />
+                    Xem video &amp; mẹo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroQuickSkillIdx(null)}
+                    aria-label="Đóng xem nhanh kỹ năng"
+                    className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* =============================================================== */}
           {/* THANH 8 TAB NGANG ĐÚNG 100% THỨ TỰ WR-META.COM/1-AHRI.HTML      */}
           {/* =============================================================== */}
           <nav
             aria-label="Mục hướng dẫn tướng WR-Meta"
-            className="mt-5 flex overflow-x-auto border border-white/15 bg-[#0e141b]"
+            className="mt-5 flex overflow-x-auto border border-[#263036] bg-[#0c0f10]"
           >
             {WRMETA_TABS.map((tab) => {
               const active = activeTab === tab.id;
@@ -269,10 +438,10 @@ export const ChampionDetailPage: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`flex-1 whitespace-nowrap border-b-2 border-r border-r-white/10 px-3 py-2.5 text-center font-mono text-[11px] font-extrabold uppercase tracking-wider transition last:border-r-0 ${
+                  className={`flex-1 whitespace-nowrap border-r border-r-[#263036] px-3 py-2.5 text-center font-mono text-[11px] font-extrabold uppercase tracking-wider transition last:border-r-0 ${
                     active
-                      ? 'border-b-[#34f5a1] bg-[#34f5a1]/15 text-[#34f5a1]'
-                      : 'border-b-transparent text-slate-400 hover:bg-white/5 hover:text-white'
+                      ? 'wrm2-neon-tab-active bg-[#1cfb8c]/12 text-[#1cfb8c]'
+                      : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
                   }`}
                 >
                   {tab.labelVi}
@@ -297,15 +466,15 @@ export const ChampionDetailPage: React.FC = () => {
       {/* NỘI DUNG TỪNG TAB — 100% NGUYÊN BẢN WR-META                       */}
       {/* ================================================================= */}
       {detailLoading ? (
-        <div className="rounded-lg border border-white/10 bg-[#0a0e13] p-6 text-center font-mono text-xs text-slate-400">
+        <div className="rounded border border-[#263036] bg-[#0e1214] p-6 text-center font-mono text-xs text-[#7f8e95]">
           Đang tải hướng dẫn {champion.nameVi} từ WR-Meta...
         </div>
       ) : !championDetail ? (
-        <div className="space-y-3 rounded-lg border border-white/10 bg-[#0a0e13] p-5 text-xs text-slate-300">
-          <div className="font-mono font-bold uppercase text-[#34f5a1]">
+        <div className="space-y-3 rounded border border-[#263036] bg-[#0e1214] p-5 text-xs text-slate-300">
+          <div className="font-mono font-bold uppercase text-[#1cfb8c]">
             {champion.nameVi} chưa được chạy lô trích xuất từ WR-Meta
           </div>
-          <p className="text-slate-400">
+          <p className="text-[#7f8e95]">
             Hệ thống chỉ hiển thị dữ liệu thật từ wr-meta.com và không tự bịa nội dung. Tướng này sẽ
             có đầy đủ 8 mục khi chạy lô đồng bộ tiếp theo.
           </p>
@@ -337,16 +506,16 @@ export const ChampionDetailPage: React.FC = () => {
           )}
 
           {activeTab === 'patch' && (
-            <section className="overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0e141b] px-4 py-3.5 sm:px-5">
+            <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+              <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <Flame className="h-4 w-4 text-[#34f5a1]" />
+                  <Flame className="h-4 w-4 text-[#1cfb8c]" />
                   <div>
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#34f5a1]">
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
                       HỒ SƠ TƯỚNG / LỊCH SỬ CÂN BẰNG
                     </div>
                     <h2 className="text-lg font-black uppercase tracking-wide text-white">
-                      Lịch Sử Bản Vá <span className="text-[#34f5a1]">{champion.nameVi}</span>
+                      Lịch Sử Bản Vá <span className="text-[#1cfb8c]">{champion.nameVi}</span>
                     </h2>
                   </div>
                 </div>
@@ -355,7 +524,7 @@ export const ChampionDetailPage: React.FC = () => {
                     href={wrmetaLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded border border-[#34f5a1]/40 bg-[#34f5a1]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#34f5a1]"
+                    className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1cfb8c]"
                   >
                     <span>WR-META.COM</span>
                     <ExternalLink className="h-3 w-3" />
@@ -368,22 +537,22 @@ export const ChampionDetailPage: React.FC = () => {
                   championDetail.wrmeta.patchChanges.map((p, idx) => (
                     <div
                       key={`${p.patch}-${idx}`}
-                      className="rounded border border-white/10 bg-[#0e141b] p-3.5 text-xs"
+                      className="rounded border border-[#263036] bg-[#0c0f10] p-3.5 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 font-mono">
                           <span className="font-black text-white">BẢN {p.patch}</span>
-                          <span className="text-[11px] text-slate-400">{p.dateText}</span>
+                          <span className="text-[11px] text-[#7f8e95]">{p.dateText}</span>
                         </div>
                         <span
                           className={`rounded border px-2 py-0.5 font-mono text-[10px] font-black uppercase ${
                             p.changeType === 'buff'
-                              ? 'border-[#34f5a1]/40 bg-[#34f5a1]/15 text-[#34f5a1]'
+                              ? 'border-[#1cfb8c]/45 bg-[#1cfb8c]/15 text-[#1cfb8c]'
                               : p.changeType === 'nerf'
-                                ? 'border-[#ff3b6b]/40 bg-[#ff3b6b]/15 text-[#ff3b6b]'
+                                ? 'border-[#ff1c5c]/45 bg-[#ff1c5c]/15 text-[#ff1c5c]'
                                 : p.changeType === 'rework'
-                                  ? 'border-purple-400/40 bg-purple-500/15 text-purple-200'
-                                  : 'border-sky-400/40 bg-sky-500/15 text-sky-300'
+                                  ? 'border-[#a56cff]/45 bg-[#a56cff]/15 text-[#a56cff]'
+                                  : 'border-[#60f0ff]/45 bg-[#60f0ff]/15 text-[#60f0ff]'
                           }`}
                         >
                           {p.changeType === 'buff'
@@ -398,11 +567,11 @@ export const ChampionDetailPage: React.FC = () => {
 
                       <div className="mt-2.5 space-y-2">
                         {p.sections.map((sec, sIdx) => (
-                          <div key={sIdx} className="border-t border-white/10 pt-2">
-                            <div className="font-mono text-[11px] font-bold uppercase text-amber-300">
+                          <div key={sIdx} className="border-t border-[#263036] pt-2">
+                            <div className="font-mono text-[11px] font-bold uppercase text-[#ffbc00]">
                               {sec.headingVi}
                             </div>
-                            <ul className="mt-1 space-y-1 text-slate-200">
+                            <ul className="mt-1 space-y-1 text-[#c9c9c9]">
                               {sec.linesVi.map((line, lIdx) => (
                                 <li key={lIdx}>• {line}</li>
                               ))}
@@ -413,7 +582,7 @@ export const ChampionDetailPage: React.FC = () => {
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#7f8e95]">
                     Trang gốc chưa ghi nhận lịch sử bản vá cho {champion.nameVi}.
                   </p>
                 )}

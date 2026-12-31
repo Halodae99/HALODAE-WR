@@ -46,14 +46,14 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   // =========================================================================
   if (view === 'combo') {
     return (
-      <section className="overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0e141b] px-4 py-3.5 sm:px-5">
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
           <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#34f5a1]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
               HƯỚNG DẪN TƯỚNG / COMBO KỸ NĂNG
             </div>
             <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-              Chuỗi Combo Kỹ Năng <span className="text-[#34f5a1]">{champion.nameVi}</span>
+              Chuỗi Combo Kỹ Năng <span className="text-[#1cfb8c]">{champion.nameVi}</span>
             </h2>
           </div>
           {detail?.sources.wrmetaUrl && (
@@ -132,13 +132,13 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   // =========================================================================
   if (view === 'con') {
     return (
-      <section className="overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-        <div className="border-b border-white/10 bg-[#0e141b] px-4 py-3.5 sm:px-5">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#34f5a1]">
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
             HƯỚNG DẪN TƯỚNG / ĐIỂM MẠNH &amp; ĐIỂM YẾU
           </div>
           <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-            Điểm Mạnh Và Điểm Yếu Của <span className="text-[#34f5a1]">{champion.nameVi}</span> (
+            Điểm Mạnh Và Điểm Yếu Của <span className="text-[#1cfb8c]">{champion.nameVi}</span> (
             {wm.laneTitleVi})
           </h2>
         </div>
@@ -199,13 +199,13 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   // =========================================================================
   return (
     <div className="space-y-4">
-      <section className="overflow-hidden rounded-lg border border-white/10 bg-[#0a0e13]">
-        <div className="border-b border-white/10 bg-[#0e141b] px-4 py-3.5 sm:px-5">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#34f5a1]">
+      <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
+        <div className="wrm2-grid-header border-b border-[#263036] px-4 py-3.5 sm:px-5">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
             HƯỚNG DẪN TƯỚNG / MẸO CHƠI ({wm.laneTitleVi})
           </div>
           <h2 className="mt-0.5 text-lg font-black uppercase tracking-wide text-white">
-            Mẹo Chơi <span className="text-[#34f5a1]">{champion.nameVi}</span>
+            Mẹo Chơi <span className="text-[#1cfb8c]">{champion.nameVi}</span>
           </h2>
         </div>
 

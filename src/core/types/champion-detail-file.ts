@@ -110,11 +110,24 @@ export interface ChampionDetailPatchEntry {
   sections: ChampionDetailPatchSection[];
 }
 
+export interface ChampionDetailHeroMetaStats {
+  tier: string;
+  winRateText: string;
+  pickRateText: string;
+  banRateText: string;
+  trendText: string;
+  championScoreText: string;
+  rankLabelVi?: string;
+}
+
 export interface ChampionDetailWrMetaBlock {
   laneTitleVi: string;
   heroSplashUrl?: string;
+  heroRolesVi?: string[];
+  heroMetaStats?: ChampionDetailHeroMetaStats;
   wrmetaPatchLabel?: string;
   updatedDateVi?: string;
+  matchupAvatarMap?: Record<string, string>;
   itemStartTipVi?: string;
   itemCoreTipVi?: string;
   runeIntroVi?: string;
