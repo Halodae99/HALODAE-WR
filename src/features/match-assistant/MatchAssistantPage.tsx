@@ -1284,18 +1284,6 @@ export const MatchAssistantPage: React.FC = () => {
         </div>
       )}
 
-      {/* Nút nổi 1 chạm mở Tab Góp Ý giữa màn hình từ bất cứ vị trí cuộn nào (A1) */}
-      <button
-        type="button"
-        onClick={() =>
-          openFeedbackModal({ matchId: currentMatchId, presetId: activePresetId })
-        }
-        className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded border border-[#1cfb8c]/65 bg-[#0e1214]/95 px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.22)] backdrop-blur-md transition hover:bg-[#1cfb8c] hover:text-[#0c0f10] active:scale-95 lg:bottom-5 lg:right-5"
-      >
-        <MessageSquarePlus className="h-4 w-4" />
-        <span>Góp ý sau trận</span>
-      </button>
-
       {/* Modal chọn tướng siêu tốc (chống chọn trùng C1) */}
       {pickerTarget && (
         <div

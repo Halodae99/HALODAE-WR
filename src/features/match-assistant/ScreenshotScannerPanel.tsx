@@ -412,7 +412,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
         {screenMode === 'scoreboard' && (
           <div
             title="Mặc định chỉ nhận diện trang bị Xếp Hạng để tránh nhầm đồ ARAM; bật ARAM / AAA ARAM khi chơi chế độ ARAM"
-            className="flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]"
+            className="flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 font-mono text-[11px]"
           >
             <button
               type="button"
@@ -420,10 +420,10 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                 setScanItemMode('ranked');
                 if (imageFile) void runScan(imageFile, 'scoreboard', undefined, 'ranked');
               }}
-              className={`rounded-lg px-2 py-1 font-bold ${
+              className={`rounded px-2.5 py-1 font-bold uppercase ${
                 scanItemMode === 'ranked'
-                  ? 'bg-indigo-400 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#1cfb8c] text-[#0c0f10]'
+                  : 'text-[#c9c9c9] hover:text-white'
               }`}
             >
               Đồ Xếp Hạng
@@ -434,10 +434,10 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
                 setScanItemMode('aram');
                 if (imageFile) void runScan(imageFile, 'scoreboard', undefined, 'aram');
               }}
-              className={`rounded-lg px-2 py-1 font-bold ${
+              className={`rounded px-2.5 py-1 font-bold uppercase ${
                 scanItemMode === 'aram'
-                  ? 'bg-fuchsia-400 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#a56cff] text-white'
+                  : 'text-[#c9c9c9] hover:text-white'
               }`}
             >
               ARAM / AAA
@@ -449,7 +449,7 @@ export const ScreenshotScannerPanel: React.FC<ScreenshotScannerPanelProps> = ({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={scanning}
-          className="inline-flex items-center gap-1.5 rounded bg-gradient-to-r from-teal-400 to-emerald-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-110 active:scale-[0.99]"
+          className="inline-flex items-center gap-1.5 rounded bg-[#1cfb8c] px-4 py-2 font-mono text-xs font-black uppercase text-[#0c0f10] shadow-[0_0_16px_rgba(28,251,140,0.25)] transition hover:brightness-110 active:scale-[0.99]"
         >
           <Camera className="h-4 w-4" />
           <span>{scanning ? 'Đang đọc ảnh...' : 'Chọn Ảnh Chụp Màn Hình'}</span>
