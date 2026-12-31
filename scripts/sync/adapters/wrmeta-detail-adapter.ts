@@ -26,6 +26,7 @@ import { normalizeVietnamese } from '../../../src/core/search/index.ts';
 import { stripChineseCharsOnly } from './wrchina-guida-only-adapter.ts';
 import {
   COUNTER_GROUP_DESC_VI,
+  CURATED_WRMETA_ABILITIES_VI,
   CURATED_WRMETA_GAMEPLAY_VI,
   CURATED_WRMETA_VI,
   SHARED_ITEM_DETAIL_VI,
@@ -745,6 +746,7 @@ function parseWrMetaAbilities(
       .map((f) =>
         f
           .replace(/\(\s*|\s*\)/g, '')
+          .replace(/\bPer\s+Level\b/gi, '/cấp')
           .replace(/\bat\s+(\d+)\s*level\b/gi, 'ở cấp $1')
           .replace(/\bbonus\s*Attack\s*Damage\b/gi, 'SMCK cộng thêm')
           .replace(/\bbonus\s*AD\b/gi, 'SMCK cộng thêm')
@@ -761,8 +763,8 @@ function parseWrMetaAbilities(
       );
     const wrStatsLineVi = Array.from(new Set(numericFormulas)).slice(0, 3).join(' · ');
 
-    // Ưu tiên mô tả cơ chế Tốc Chiến chuẩn Việt hóa từ WR-Meta (sửa hoàn toàn lỗi mô tả PC cũ!)
-    const curatedAb = curated?.abilities[slot];
+    // Ưu tiên mô tả cơ chế Tốc Chiến chuẩn Việt hóa 100% thông số từ WR-Meta
+    const curatedAb = curated?.abilities[slot] ?? CURATED_WRMETA_ABILITIES_VI[champ.id]?.[slot];
     const riotFullVi = stripChineseCharsOnly(
       cleanRiotSkillTextVi(
         (mechAb?.summaryVi && mechAb.summaryVi.length >= (qgSk?.plainSummaryVi?.length ?? 0)
@@ -779,13 +781,19 @@ function parseWrMetaAbilities(
         ? riotFullVi
         : `Kỹ năng ${nameVi} (${keyLabel}) của ${champ.nameVi} theo thông số Tốc Chiến từ WR-Meta.`);
 
-    const rawTipsText = stripChineseCharsOnly(
-      panel.find('.wrm2-guide-ability-tips').first().text().replace(/^ABILITY TIPS\s*/i, ''),
+    const tipsHtml = (panel.find('.wrm2-guide-ability-tips').first().html() ?? '').replace(
+      /^[\s\S]*?<\/h\d>/i,
+      '',
     );
-    const parsedTips = rawTipsText
-      ? rawTipsText
-          .split(/\n+/)
-          .map((s) => s.trim())
+    const parsedTips = tipsHtml
+      ? tipsHtml
+          .split(/<\/p>|<br\s*\/?>\s*<br\s*\/?>/i)
+          .map((chunk) =>
+            stripChineseCharsOnly(cheerio.load(chunk).text())
+              .replace(/^ABILITY TIPS\s*/i, '')
+              .replace(/\s+/g, ' ')
+              .trim(),
+          )
           .filter((s) => s.length >= 15)
       : [];
     const tipsVi = curatedAb?.tipsVi ?? (parsedTips.length > 0 ? parsedTips : undefined);
@@ -1129,10 +1137,6 @@ export function parseWrMetaChampionPageHtml(params: {
   const rawRuneIntro = stripChineseCharsOnly(
     buildPanel.find('[id^="wrm2-rune-intro-"]').first().text(),
   );
-
-  const itemStartTipVi = curated?.itemStartTipVi ?? (rawStartIntro || undefined);
-  const itemCoreTipVi = curated?.itemCoreTipVi ?? (rawCoreIntro || undefined);
-  const runeIntroVi = curated?.runeIntroVi ?? (rawRuneIntro || undefined);
 
   const summonerSpells: ChampionDetailSpellRef[] = [];
   const startItems: ChampionDetailItemRef[] = [];
@@ -1623,6 +1627,47 @@ export function parseWrMetaChampionPageHtml(params: {
       };
     }
   }
+
+  // Sinh tự động 100% tiếng Việt chuẩn cho 3 đoạn Mẹo Khởi Đầu / Mẹo Lên Đồ / Giới Thiệu Bảng Ngọc
+  // dựa đúng trên tên đồ & ngọc thật đã phân giải của từng tướng (kèm Giày Thường để hiện đủ 100% icon trong dòng!)
+  const firstStartItem = startItems[0];
+  const autoStartTipVi = firstStartItem
+    ? `Khởi đầu trận đấu với ${firstStartItem.nameVi}. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.`
+    : rawStartIntro || undefined;
+
+  const core1 = coreItems[0];
+  const coreBoot = coreItems[1];
+  const core3 = coreItems[2];
+  const t3Boots = boots.filter((b) => b.tierTag === 'T3');
+  const altBoots = boots.filter((b) => !b.tierTag);
+  const autoCoreTipVi =
+    core1 && coreBoot
+      ? `Về bộ trang bị cốt lõi, bạn nên hoàn thành ${core1.nameVi}${core1.shortEffectVi ? ` (${core1.shortEffectVi})` : ''} làm món lớn đầu tiên, kế đến là ${
+          altBoots.length >= 2
+            ? `${altBoots[0].nameVi} hoặc ${altBoots[1].nameVi} tùy tình huống`
+            : coreBoot.nameVi
+        } (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động)${
+          core3 ? `, và mảnh ghép cốt lõi thứ ba là ${core3.nameVi}${core3.shortEffectVi ? ` (${core3.shortEffectVi})` : ''}` : ''
+        }.${
+          t3Boots.length > 0
+            ? ` Sau đó hãy cân nhắc nâng cấp giày lên ${t3Boots.map((b) => b.nameVi).join(' hoặc ')}.`
+            : ''
+        } Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.`
+      : rawCoreIntro || undefined;
+
+  const ks = runes[0];
+  const pr = runes.slice(1, 4);
+  const sec = runes[4];
+  const autoRuneIntroVi =
+    ks && pr.length === 3 && sec
+      ? `Về bảng ngọc, chọn ${ks.nameVi}${ks.shortTagVi ? ` (${ks.shortTagVi})` : ''} làm Ngọc Siêu Cấp; nhánh chính ${pr[0].treeVi ?? ''} gồm ${pr
+          .map((r) => `${r.nameVi}${r.shortTagVi ? ` (${r.shortTagVi})` : ''}`)
+          .join(', ')}; nhánh phụ ${sec.treeVi ?? ''} lấy ${sec.nameVi}${sec.shortTagVi ? ` (${sec.shortTagVi})` : ''}. Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.`
+      : rawRuneIntro || undefined;
+
+  const itemStartTipVi = curated?.itemStartTipVi ?? autoStartTipVi;
+  const itemCoreTipVi = curated?.itemCoreTipVi ?? autoCoreTipVi;
+  const runeIntroVi = curated?.runeIntroVi ?? autoRuneIntroVi;
 
   return {
     laneTitleVi,

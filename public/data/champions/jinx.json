@@ -63,9 +63,9 @@
       "poppy": "https://wr-meta.com/uploads/posts/2022-10/1665249656_poppy_10_1_11zon.webp",
       "shen": "https://wr-meta.com/uploads/posts/2023-01/1675035992_1646576785_shen_01-min_77_11zon.webp"
     },
-    "itemStartTipVi": "Start your build with Long Sword. Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
-    "itemCoreTipVi": "Finally, for your items, you should build Hexoptics C44 (Increases attack range and damage) as your first item, followed by Berserker's Greaves (Grants Attack Speed) (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Runaan's Hurricane (Ranged Attacks hit 3 targets).Maybe now it's time to think about upgrading your boot, invest in Gunmetal Greaves (Increases Attack Speed and Movement Speed).The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
-    "runeIntroVi": "For runes, you should pick Lethal Tempo (Stack Attack Speed with each consecutive attack. At max stacks, gain additional Attack Speed and deal bonus damage with your attacks) as your keystone, followed by Brutal (Attacks deal bonus damage to enemy champions.), Coup de Grace (Increases damage dealt to enemy champions with low Health.) and Legend: Alacrity (Gains Attack Speed.) in the primary tree, as well as Bone Plating (Reduces incoming damage.) in the secondary tree. Below you can see possible options for replacing runes.",
+    "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Quang Kính Hextech C44 (+55 SMCK, +25% Chí mạng) làm món lớn đầu tiên, kế đến là Giày Cuồng Nộ (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Cuồng Cung Runaan (+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy). Sau đó hãy cân nhắc nâng cấp giày lên Giày Cuồng Nộ T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Nhịp Độ Chết Người (Tăng Tốc Độ Đánh & Tầm Đánh) làm Ngọc Siêu Cấp; nhánh chính Chuẩn Xác gồm Tàn Bạo (Tăng Sát Thương Đòn Đánh Thường), Nhát Chém Ân Huệ (Tăng Sát Thương Lên Địch Thấp Máu), Huyền Thoại: Tốc Độ Đánh (Tăng Tốc Độ Đánh Vĩnh Viễn); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
     "summonerSpells": [
       {
         "spellId": "flash",
@@ -545,9 +545,9 @@
         ],
         "cooldownText": "Nội tại",
         "wrStatsLineVi": "",
-        "descriptionVi": "Jinx nhận lượng lớn Tốc độ Di chuyển và Tốc độ Đánh khi tham gia hạ gục tướng, công trình, hoặc quái khủng.",
+        "descriptionVi": "Tham gia hạ gục tướng địch, quái khủng hoặc phá hủy công trình mà Jinx đã gây sát thương trong vòng 3 giây gần nhất sẽ kích hoạt Hưng Phấn trong 6 giây: tăng 140% Tốc Độ Di Chuyển giảm dần, +25% Tốc Độ Đánh cộng thêm và hồi lại 10% Năng Lượng đã mất.\nTrong trạng thái Hưng Phấn, Jinx được phép vượt giới hạn Tốc Độ Đánh tối đa.",
         "tipsVi": [
-          "When Jinx gets a takedown on a champion, epic monster or structure that she has damaged within the last few seconds, she gets bonus movement and attack speed for a few seconds. While Excited, Jinx can exceed the Attack Speed Cap. This makes Jinx extremely strong and unstoppable in the late game; however, it's essential to know when to use the extra movement speed to chase down enemies or try and run away."
+          "Mỗi khi tham gia hạ gục tướng, ăn mục tiêu khủng hoặc phá trụ vừa gây sát thương trong 3 giây, Jinx lập tức bùng nổ tốc chạy và tốc đánh vượt trần trong 6 giây — biến cô thành cỗ máy quét sạch giao tranh cuối trận; hãy quyết đoán dùng tốc chạy này để rượt đuổi hạ gục tiếp hoặc rút về vị trí an toàn."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JINX-p.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/JINX-p.mp4"
@@ -564,9 +564,10 @@
         "cooldownText": "1 giây",
         "costText": "20 Năng lượng",
         "wrStatsLineVi": "",
-        "descriptionVi": "Jinx chuyển hóa các đòn đánh thường bằng cách hoán đổi giữa Bằng Chíu, khẩu súng nhỏ với Xương Cá, khẩu súng phóng lựu. Các phát bắn bằng Bằng Chíu sẽ tăng Tốc độ Đánh, còn các phát bắn bằng Xương Cá sẽ gây sát thương trên diện rộng, và gia tăng tầm bắn, nhưng bù lại sẽ tiêu hao Năng Lượng cũng như tốc độ bắn giảm.",
+        "descriptionVi": "Chuyển đổi giữa hai loại vũ khí.\nXương Cá (Súng Phóng Lựu): Đòn đánh tiêu hao Năng Lượng nhưng tăng thêm 80/95/110/125 tầm đánh và phát nổ gây 112% sát thương lên mục tiêu chính cùng kẻ địch xung quanh.\nSúng Máy (Pow-Pow): Đòn đánh tích cộng dồn Tốc Độ Đánh trong 2.5 giây, tối đa 3 tầng với tổng cộng +35/60/85/110% Tốc Độ Đánh. Cộng dồn Súng Máy rơi dần từng tầng và áp dụng cho phát bắn đầu tiên khi đổi sang Súng Phóng Lựu.",
         "tipsVi": [
-          "This allows Jinx to swap her weapons, Fishbones the Rocket Launcher and Pow-Pow the Minigun. Fishbone's attacks cost mana but gain increased attack range and explode to damage the target and enemies around it. When using Fishbones, your mana goes down fast, so make sure you only use it when necessary, mainly in teamfights.Pow-Pow's attacks grant bonus attack speed for a few seconds. This effect stacks up to 3 times, gaining more attack speed each time. Pow-Pow has a shorter range than Fishbones but is excellent for single-target damage."
+          "(Q) Tráo Hàng! cho phép đổi linh hoạt giữa Súng Phóng Lựu tầm xa nổ lan và Súng Máy tốc đánh cao. Bắn Súng Phóng Lựu rất tốn năng lượng nên hãy ưu tiên dùng khi cấu rỉa tầm xa hoặc xả sát thương diện rộng trong giao tranh tổng.",
+          "Súng Máy tích tới 3 tầng tốc độ đánh cực nhanh: dù tầm bắn ngắn hơn nhưng là công cụ tối ưu để bắn đơn mục tiêu, ăn lính tiết kiệm năng lượng và phá trụ thần tốc."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JINX-1.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/JINX-1.mp4"
@@ -583,9 +584,9 @@
         "cooldownText": "8/7/6/5 giây",
         "costText": "50/60/70/80 Năng lượng",
         "wrStatsLineVi": "10/80/150/220 + 160% SMCK",
-        "descriptionVi": "Jinx sử dụng Giật Bắn, khẩu súng phóng điện, bắn một luồng sáng làm chậm, gây sát thương và làm lộ diện kẻ địch đầu tiên trúng phải.",
+        "descriptionVi": "Bắn ra một tia xung điện gây 103 sát thương vật lý (10/80/150/220 + 160% SMCK) lên kẻ địch đầu tiên trúng phải, làm lộ diện mục tiêu và làm chậm chúng 30/40/50/60% trong 2 giây.",
         "tipsVi": [
-          "Jinx fires a shock blast that damages the first enemy hit, granting vision and slowing the target for a few seconds. This ability is a long-range poke and is excellent during laning phases and to finish off an enemy at range. (W) ZAP! is also great for checking bushes, dragons or barons to see where the enemy team is if you have no vision."
+          "(W) Giật Bắn! bắn tia sét tầm xa gây sát thương vật lý mạnh, làm chậm và soi sáng mục tiêu đầu tiên trúng phải — cực kỳ lợi hại để cấu rỉa đi đường, kết liễu địch chạy trốn hoặc soi bụi cỏ, hang Rồng/Baron từ xa khi thiếu tầm nhìn."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JINX-2.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/JINX-2.mp4"
@@ -603,9 +604,10 @@
         "cooldownText": "15/13/11/9 giây",
         "costText": "70 Năng lượng",
         "wrStatsLineVi": "70/140/210/280 + 100% SMPT",
-        "descriptionVi": "Jinx ném ra một hàng lựu đạn, thứ sẽ phát nổ sau 5 giây, đốt cháy những kẻ địch. Lựu Đạn Ma Hỏa sẽ táp vào các tướng địch bước lên chúng, trói chân các nạn nhân đó.",
+        "descriptionVi": "Ném ra 3 chiếc bẫy Lựu Đạn Ma Hỏa tự kích hoạt sau một khoảng trễ ngắn. Bẫy phát nổ khi tướng địch chạm vào, ngắt ngay kỹ năng lướt và trói chân chúng trong 1.45/1.55/1.65/1.75 giây, gây 70 sát thương phép (70/140/210/280 + 100% SMPT).\nBẫy tồn tại 5 giây và tự phát nổ nếu không có tướng địch giẫm phải.",
         "tipsVi": [
-          "Jinx tosses out three chompers that arm after a brief delay. (E) FLAME CHOMPERS! explode on contact with enemy champions, interrupting their dashes and rooting them. (E) FLAME CHOMPERS! last a few seconds and will explode automatically if no champion triggers them. This is Jinx's only crowd control and self-peel ability to help keep herself alive.It has a long cooldown, so it's best to know when to use them. Use this ability to block off the enemy's escape routes or in a choke point so the enemy can't go through. You can also use this ability as protection from melee champions. It's essential to manually aim the (E) FLAME CHOMPERS! since just tapping the ability will miss enemy champions."
+          "Jinx ném 3 quả mìn tự kích hoạt sau thoáng chốc, chạm tướng địch sẽ chặn đứng kỹ năng lướt và trói chân tại chỗ — đây là kỹ năng khống chế và tự bảo vệ duy nhất giúp Jinx sống sót trước tướng áp sát.",
+          "Vì hồi chiêu khá lâu, hãy chủ động ngắm tay (E) Lựu Đạn Ma Hỏa để bịt lối rút lui ở các góc hẹp hoặc đặt ngay dưới chân chống đấu sĩ/sát thủ cận chiến lao vào (đừng bấm nhanh tự động dễ bị địch né)."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JINX-3.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/JINX-3.mp4"
@@ -622,9 +624,9 @@
         "cooldownText": "50/45/40 giây",
         "costText": "100 Năng lượng",
         "wrStatsLineVi": "",
-        "descriptionVi": "Jinx bắn ra một quả siêu tên lửa bay toàn bản đồ, thứ vũ khí sẽ được gia tăng sát thương gây ra dựa trên khoảng cách nó đã bay. Quả tên lửa sẽ phát nổ khi va chạm với một tướng địch, gây sát thương lên nạn nhân chính cũng như các kẻ địch xung quanh đấy dựa trên số Máu chúng đã tổn thất.",
+        "descriptionVi": "Bắn ra một quả siêu tên lửa bay xuyên toàn bản đồ, liên tục gia tăng sát thương và tốc độ trong giây bay đầu tiên.\nTên lửa phát nổ khi chạm tướng địch đầu tiên, gây từ 25 đến 250 sát thương vật lý (25/35/45 + 12% SMCK cộng thêm lên tới 250/350/450 + 120% SMCK cộng thêm) cộng thêm 25/30/35% Máu đã mất của mục tiêu. Kẻ địch xung quanh chịu 80% sát thương. Gây tối đa 500/650/800 sát thương lên quái khủng.",
         "tipsVi": [
-          "Jinx fires a mega-rocket that gains damage and speed over the first second it travels. The rocket explodes on the first enemy champion hit, dealing damage. This ultimate is global, meaning the ability can travel across the whole map. This ultimate is an outstanding execution tool as it does more damage the more missing health an enemy has."
+          "(R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp bay xuyên toàn bản đồ và nổ theo phần trăm Máu đã mất — là công cụ kết liễu xuất sắc các mục tiêu thấp máu ở đường khác hoặc cướp Rồng/Baron từ xa."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JINX-u.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/JINX-u.mp4"
@@ -1238,5 +1240,5 @@
       "Dành Super Mega Death Rocket! để kết liễu, không phải để mở màn - nó phát huy hiệu quả hơn nhiều khi kết liễu một mục tiêu đã dính sát thương so với việc mở màn lên ai đó đầy máu, vì thành phần sát thương vật lý scale theo lượng máu đã mất."
     ]
   },
-  "updatedAt": "2026-12-31T17:47:19.116Z"
+  "updatedAt": "2026-12-31T18:35:58.667Z"
 }

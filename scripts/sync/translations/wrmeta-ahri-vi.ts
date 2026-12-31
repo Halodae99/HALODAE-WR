@@ -1143,3 +1143,181 @@ export const CURATED_WRMETA_GAMEPLAY_VI: Record<string, CuratedWrMetaGameplayVi>
     ],
   },
 };
+
+/**
+ * Bản dịch đầy đủ 100% thông số Tốc Chiến gốc + từng đoạn Mẹo Về Kỹ Năng (5 chiêu P/Q/W/E/R)
+ * bám sát từng con số từ trang wr-meta.com cho Fiora, Jinx, Lee Sin, Thresh (Ahri nằm trong CURATED_WRMETA_VI).
+ */
+export const CURATED_WRMETA_ABILITIES_VI: Record<
+  string,
+  Record<'P' | '1' | '2' | '3' | 'R', { descriptionVi: string; tipsVi: string[] }>
+> = {
+  fiora: {
+    P: {
+      descriptionVi:
+        'Sau 2 giây (giảm dần theo cấp của (R) Đại Thử Thách), Fiora vạch ra các Điểm Yếu lên tướng địch ở gần.\nTấn công trúng Điểm Yếu gây 4% (4% + 0.055% SMCK cộng thêm) Máu tối đa của mục tiêu thành sát thương chuẩn, hồi cho Fiora 45 Máu (+5/cấp), đồng thời tăng cho cô 30% Tốc Độ Di Chuyển (tăng theo cấp của (R) Đại Thử Thách), giảm dần trong 1.75 giây.\nVạch ra Điểm Yếu mới ngay sau khi phá trúng một điểm, hoặc sau 16.75 giây.',
+      tipsVi: [
+        'Fiora vạch ra các Điểm Yếu trên tướng địch xung quanh — đây là các vị trí chí mạng có thể kích nổ bằng đòn đánh thường hoặc dùng (Q) Lao Tới hay (W) Phản Đòn đánh trúng.',
+        'Đánh trúng Điểm Yếu gây sát thương chuẩn theo phần trăm Máu tối đa của mục tiêu, hồi máu cho Fiora và tăng mạnh tốc độ di chuyển giảm dần trong thoáng chốc. Điểm Yếu mới sẽ xuất hiện ngay sau khi phá trúng hoặc sau khoảng 17 giây.',
+        'Phá Điểm Yếu là cốt lõi trong lối chơi của Fiora và là thứ bạn luôn phải để mắt tới — hãy tận dụng mọi cơ hội chọc trúng Điểm Yếu để giành lợi thế áp đảo khi đi đường.',
+      ],
+    },
+    '1': {
+      descriptionVi:
+        'Lướt về hướng chỉ định và đâm kẻ địch ở gần, gây 75 sát thương vật lý (75/85/95/100 + 110/115/120/125% SMCK cộng thêm). Đâm trúng mục tiêu sẽ hoàn lại 50% thời gian hồi chiêu của (Q) Lao Tới.\n(Q) Lao Tới ưu tiên đánh vào Điểm Yếu và kẻ địch có thể kết liễu trước, đồng thời áp dụng hiệu ứng đòn đánh lên mục tiêu chính. Gây 50% sát thương lên quái rừng và có thể gây sát thương lên trụ.',
+      tipsVi: [
+        'Fiora lướt tới đâm kẻ địch gần nhất gây sát thương vật lý; đâm trúng mục tiêu sẽ hoàn lại tới một nửa thời gian hồi chiêu nên hãy chắc chắn chạm trúng mục tiêu, tránh lướt hụt khiến chiêu rơi vào hồi chiêu dài và bị đối phương trừng phạt.',
+        '(Q) Lao Tới ưu tiên Điểm Yếu và mục tiêu sắp bị kết liễu trước tiên, rồi đến tướng, lính và quái rừng; đồng thời kích hoạt hiệu ứng đòn đánh (như nội tại Kiếm Phép của Tam Hợp Kiếm hoặc Búa Rìu Sát Thần) giúp cú chọc gây lượng sát thương đột biến.',
+      ],
+    },
+    '2': {
+      descriptionVi:
+        'Chặn đứng toàn bộ sát thương và hiệu ứng bất lợi hướng tới bản thân trong 0.75 giây kế tiếp. Sau đó Fiora đâm thẳng về hướng chỉ định, gây 120 sát thương phép (120/170/220/270 + 100% SMPT) lên tướng địch đầu tiên trúng phải, đồng thời làm chậm 50% Tốc Độ Di Chuyển và Tốc Độ Đánh của chúng trong 1.5 giây.\n(W) Phản Đòn sẽ làm choáng thay vì làm chậm nếu Fiora chặn được một hiệu ứng khống chế bất động.',
+      tipsVi: [
+        'Fiora đỡ toàn bộ sát thương và hiệu ứng bất lợi trong chưa tới 1 giây rồi đâm thẳng về hướng chọn, gây sát thương phép đồng thời làm chậm mạnh cả tốc chạy lẫn tốc đánh của tướng địch đầu tiên trúng chiêu.',
+        'Nếu Fiora dùng (W) Phản Đòn chặn đúng một kỹ năng khống chế bất động, cú đâm trả sẽ làm choáng thay vì làm chậm — hãy căn chuẩn thời điểm đối thủ tung khống chế để phản đòn lật kèo.',
+        '(W) Phản Đòn là vũ khí đấu trí cực mạnh trong các pha 1v1 khiến đối phương dè chừng khi muốn giao tranh; nhưng khi W đang hồi chiêu Fiora rất dễ bị bắt, tuyệt đối đừng xả bừa.',
+      ],
+    },
+    '3': {
+      descriptionVi:
+        'Cường hóa 2 đòn đánh kế tiếp với +60% Tốc Độ Đánh. Đòn đánh đầu tiên làm chậm mục tiêu 30% trong 1 giây nhưng không thể chí mạng; đòn đánh thứ hai chắc chắn gây chí mạng với 170/180/190/200% sát thương vật lý.',
+      tipsVi: [
+        'Cường hóa 2 đòn đánh kế tiếp kèm tốc đánh cao: đòn đầu làm chậm còn đòn thứ hai luôn nổ chí mạng lớn. Bạn có thể chém đòn đầu vào lính trước rồi lướt lên chém ngay đòn chí mạng thứ hai của (E) Nhất Kiếm Nhị Dụng vào tướng địch để cấu máu bất ngờ.',
+        '(E) Nhất Kiếm Nhị Dụng còn có tác dụng tái tạo đòn đánh thường — hãy kích hoạt ngay sau một cú đánh tay để dồn sát thương nhanh vượt trội trong thời gian ngắn.',
+      ],
+    },
+    R: {
+      descriptionVi:
+        'Nội tại: Giảm thời gian chờ vạch Điểm Yếu của (P) Vũ Điệu Kiếm Sư đi 0.25/0.5/0.75 giây.\nKích hoạt: Vạch ra cả 4 Điểm Yếu xung quanh một tướng địch trong 8 giây và cho Fiora hưởng lượng Tốc Độ Di Chuyển cộng thêm của (P) Vũ Điệu Kiếm Sư khi đứng gần mục tiêu.\nNếu Fiora phá trúng cả 4 Điểm Yếu trong 8 giây hoặc mục tiêu bị hạ gục sau khi cô đã phá ít nhất 1 điểm, cô triệu hồi vùng hồi phục chữa lành 80 Máu mỗi giây (80/110/140 + 60% SMCK cộng thêm) cho bản thân và đồng minh gần đó trong 2 đến 5 giây (tăng theo số Điểm Yếu đã phá). Phá đủ 4 Điểm Yếu gây lượng sát thương chuẩn lên tới 14% Máu tối đa trở lên.',
+      tipsVi: [
+        'Khi kích hoạt, Fiora làm lộ đồng thời cả 4 Điểm Yếu quanh tướng địch trong 8 giây và liên tục nhận tốc chạy cộng thêm từ Nội tại (P) Vũ Điệu Kiếm Sư khi bám sát mục tiêu.',
+        'Phá sạch 4 Điểm Yếu trong thời gian hiệu lực hoặc hạ gục mục tiêu sau khi phá ít nhất 1 điểm sẽ tạo vòng sáng hồi máu liên tục mỗi giây cho Fiora cùng đồng đội đứng trong vùng (phá càng nhiều Điểm Yếu vùng hồi máu tồn tại càng lâu).',
+        '(R) Đại Thử Thách còn có thể kích hoạt lên mục tiêu truy đuổi để tận dụng lượng tốc độ di chuyển cộng thêm giúp rút thoát an toàn trong tình huống nguy cấp.',
+      ],
+    },
+  },
+  jinx: {
+    P: {
+      descriptionVi:
+        'Tham gia hạ gục tướng địch, quái khủng hoặc phá hủy công trình mà Jinx đã gây sát thương trong vòng 3 giây gần nhất sẽ kích hoạt Hưng Phấn trong 6 giây: tăng 140% Tốc Độ Di Chuyển giảm dần, +25% Tốc Độ Đánh cộng thêm và hồi lại 10% Năng Lượng đã mất.\nTrong trạng thái Hưng Phấn, Jinx được phép vượt giới hạn Tốc Độ Đánh tối đa.',
+      tipsVi: [
+        'Mỗi khi tham gia hạ gục tướng, ăn mục tiêu khủng hoặc phá trụ vừa gây sát thương trong 3 giây, Jinx lập tức bùng nổ tốc chạy và tốc đánh vượt trần trong 6 giây — biến cô thành cỗ máy quét sạch giao tranh cuối trận; hãy quyết đoán dùng tốc chạy này để rượt đuổi hạ gục tiếp hoặc rút về vị trí an toàn.',
+      ],
+    },
+    '1': {
+      descriptionVi:
+        'Chuyển đổi giữa hai loại vũ khí.\nXương Cá (Súng Phóng Lựu): Đòn đánh tiêu hao Năng Lượng nhưng tăng thêm 80/95/110/125 tầm đánh và phát nổ gây 112% sát thương lên mục tiêu chính cùng kẻ địch xung quanh.\nSúng Máy (Pow-Pow): Đòn đánh tích cộng dồn Tốc Độ Đánh trong 2.5 giây, tối đa 3 tầng với tổng cộng +35/60/85/110% Tốc Độ Đánh. Cộng dồn Súng Máy rơi dần từng tầng và áp dụng cho phát bắn đầu tiên khi đổi sang Súng Phóng Lựu.',
+      tipsVi: [
+        '(Q) Tráo Hàng! cho phép đổi linh hoạt giữa Súng Phóng Lựu tầm xa nổ lan và Súng Máy tốc đánh cao. Bắn Súng Phóng Lựu rất tốn năng lượng nên hãy ưu tiên dùng khi cấu rỉa tầm xa hoặc xả sát thương diện rộng trong giao tranh tổng.',
+        'Súng Máy tích tới 3 tầng tốc độ đánh cực nhanh: dù tầm bắn ngắn hơn nhưng là công cụ tối ưu để bắn đơn mục tiêu, ăn lính tiết kiệm năng lượng và phá trụ thần tốc.',
+      ],
+    },
+    '2': {
+      descriptionVi:
+        'Bắn ra một tia xung điện gây 103 sát thương vật lý (10/80/150/220 + 160% SMCK) lên kẻ địch đầu tiên trúng phải, làm lộ diện mục tiêu và làm chậm chúng 30/40/50/60% trong 2 giây.',
+      tipsVi: [
+        '(W) Giật Bắn! bắn tia sét tầm xa gây sát thương vật lý mạnh, làm chậm và soi sáng mục tiêu đầu tiên trúng phải — cực kỳ lợi hại để cấu rỉa đi đường, kết liễu địch chạy trốn hoặc soi bụi cỏ, hang Rồng/Baron từ xa khi thiếu tầm nhìn.',
+      ],
+    },
+    '3': {
+      descriptionVi:
+        'Ném ra 3 chiếc bẫy Lựu Đạn Ma Hỏa tự kích hoạt sau một khoảng trễ ngắn. Bẫy phát nổ khi tướng địch chạm vào, ngắt ngay kỹ năng lướt và trói chân chúng trong 1.45/1.55/1.65/1.75 giây, gây 70 sát thương phép (70/140/210/280 + 100% SMPT).\nBẫy tồn tại 5 giây và tự phát nổ nếu không có tướng địch giẫm phải.',
+      tipsVi: [
+        'Jinx ném 3 quả mìn tự kích hoạt sau thoáng chốc, chạm tướng địch sẽ chặn đứng kỹ năng lướt và trói chân tại chỗ — đây là kỹ năng khống chế và tự bảo vệ duy nhất giúp Jinx sống sót trước tướng áp sát.',
+        'Vì hồi chiêu khá lâu, hãy chủ động ngắm tay (E) Lựu Đạn Ma Hỏa để bịt lối rút lui ở các góc hẹp hoặc đặt ngay dưới chân chống đấu sĩ/sát thủ cận chiến lao vào (đừng bấm nhanh tự động dễ bị địch né).',
+      ],
+    },
+    R: {
+      descriptionVi:
+        'Bắn ra một quả siêu tên lửa bay xuyên toàn bản đồ, liên tục gia tăng sát thương và tốc độ trong giây bay đầu tiên.\nTên lửa phát nổ khi chạm tướng địch đầu tiên, gây từ 25 đến 250 sát thương vật lý (25/35/45 + 12% SMCK cộng thêm lên tới 250/350/450 + 120% SMCK cộng thêm) cộng thêm 25/30/35% Máu đã mất của mục tiêu. Kẻ địch xung quanh chịu 80% sát thương. Gây tối đa 500/650/800 sát thương lên quái khủng.',
+      tipsVi: [
+        '(R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp bay xuyên toàn bản đồ và nổ theo phần trăm Máu đã mất — là công cụ kết liễu xuất sắc các mục tiêu thấp máu ở đường khác hoặc cướp Rồng/Baron từ xa.',
+      ],
+    },
+  },
+  leesin: {
+    P: {
+      descriptionVi:
+        'Sau khi sử dụng kỹ năng, Lee Sin nhận +40% Tốc Độ Đánh cho 2 đòn đánh kế tiếp trong vòng 3 giây. Đòn đánh đầu tiên hồi lại 20 Nội Năng (+10 mỗi 5 cấp) và đòn thứ hai hồi một nửa lượng đó.',
+      tipsVi: [
+        'Luôn xen kẽ 2 đòn đánh thường sau mỗi lần tung chiêu để tận dụng trọn vẹn Nội tại (P) Loạn Đả — vừa tăng 40% tốc đánh giúp dọn rừng nhanh vượt trội vừa hồi Nội Năng dồi dào không bao giờ bị cạn chiêu.',
+      ],
+    },
+    '1': {
+      descriptionVi:
+        'Sóng Âm (Q1): Bắn ra luồng sóng năng lượng gây 60 sát thương vật lý (60/100/140/180 + 90% SMCK cộng thêm) và làm lộ diện kẻ địch trúng phải, cho phép tái kích hoạt Vô Ảnh Cước trong vòng 3 giây.\nVô Ảnh Cước (Q2): Lao thẳng tới mục tiêu bị đánh dấu bởi Sóng Âm, gây từ 70 đến 120 sát thương vật lý (70/130/190/250 + 100% SMCK cộng thêm lên tới 120 + 200% SMCK cộng thêm) tăng theo lượng Máu đã mất của mục tiêu.',
+      tipsVi: [
+        '(Q1) Sóng Âm vừa soi sáng vừa là công cụ mở giao tranh chính của Lee Sin; tuy nhiên hãy cân nhắc kỹ trước khi bấm tiếp (Q2) Vô Ảnh Cước lao vào để tránh tự đưa mình vào thế bị bao vây không đường lui.',
+        'Bạn còn có thể dùng (Q1) → (Q2) vượt tường qua bãi quái để di chuyển và dọn rừng nhanh vượt trội so với rừng đối phương.',
+      ],
+    },
+    '2': {
+      descriptionVi:
+        'Hộ Thể (W1): Lướt nhanh tới vị trí chỉ định. Nếu có kẻ địch ở gần nơi đáp xuống, Lee Sin tự tạo lá chắn hấp thụ 100 sát thương (100/160/220/280 + 100% SMPT) trong 2 giây và mở khóa Kiên Định trong 3 giây. Mỗi đòn đánh thường giảm hồi chiêu Hộ Thể đi 0.5 giây.\nKiên Định (W2): Cường hóa 2 đòn đánh kế tiếp gây thêm 26 sát thương phép (26/39/52/65 + 40% SMPT) và nhận 20/30/40/50% Hút Máu Toàn Phần.',
+      tipsVi: [
+        '(W1) Hộ Thể là công cụ cơ động và phòng thủ chủ lực của Lee Sin (lướt tự do không cần cắm mắt như bản PC) và mỗi đòn đánh thường lại giảm 0.5 giây hồi chiêu.',
+        'Khi dọn rừng đầu trận, hãy dùng sớm (W1) Hộ Thể rồi kích (W2) Kiên Định để vừa có lá chắn, tốc đánh vừa hồi đầy máu nhờ Hút Máu Toàn Phần giữ lượng máu hoàn hảo đi gank.',
+      ],
+    },
+    '3': {
+      descriptionVi:
+        'Địa Chấn (E1): Dậm mạnh xuống đất gây 35 sát thương phép (35/70/105/140 + 90% SMCK cộng thêm) lên kẻ địch xung quanh và làm lộ diện chúng, mở khóa Dư Chấn trong 3 giây.\nDư Chấn (E2): Làm chậm tất cả kẻ địch vừa trúng Địa Chấn 30/40/50/60%, giảm dần trong 4 giây.',
+      tipsVi: [
+        '(E1) Địa Chấn gây sát thương diện rộng kèm lộ diện kẻ địch (kể cả trong bụi gần), sau đó kích tiếp (E2) Dư Chấn làm chậm cực mạnh trong 4 giây để bám dính mục tiêu và căn góc đá chuẩn xác.',
+      ],
+    },
+    R: {
+      descriptionVi:
+        'Tung cú đá vòng cầu cực mạnh vào một tướng địch, gây 125 sát thương vật lý (125/350/575 + 180% SMCK cộng thêm + 12/15/18% Máu tối đa của mục tiêu) và đẩy lùi chúng về phía sau.\nNhững kẻ địch bị mục tiêu va trúng trên đường bay bị hất tung trong 1 giây và chịu 150 sát thương vật lý (150/375/600 + 180% SMCK cộng thêm + 12/15/18% Máu tối đa của mục tiêu bị đá). Gây tối đa 800 sát thương lên quái rừng.',
+      tipsVi: [
+        '(R) Nộ Long Cước vừa dồn sát thương kết liễu cực lớn vừa hất tung mọi kẻ địch đứng phía sau mục tiêu bị đá — có thể dùng đầu giao tranh để đá chủ lực địch về lòng đồng đội hoặc cuối pha để dứt điểm.',
+        'Combo kinh điển dễ thực hiện: đá trúng (Q1) Sóng Âm → bay vào bằng (Q2) Vô Ảnh Cước → lướt (W1) Hộ Thể ra sau lưng đối phương → đá (R) Nộ Long Cước đưa chúng thẳng vào đội hình mình.',
+      ],
+    },
+  },
+  thresh: {
+    P: {
+      descriptionVi:
+        'Thresh thu thập Linh Hồn rơi ra từ những kẻ địch bị hạ gục xung quanh. Mỗi Linh Hồn cộng vĩnh viễn cho Thresh +2 Giáp và +2 Sức Mạnh Phép Thuật.',
+      tipsVi: [
+        'Linh Hồn có thể rơi từ lính, tướng địch và quái khủng; vì Thresh cần bước lại gần để nhặt (hoặc quăng đèn lồng nhặt từ xa), hãy quan sát vị trí địch để không mất máu oan khi ra gom Linh Hồn.',
+        'Mỗi Linh Hồn cộng vĩnh viễn Giáp và SMPT giúp Thresh càng về giữa–cuối trận càng cứng cáp và gây sát thương phép lẫn tạo lá chắn dày hơn.',
+      ],
+    },
+    '1': {
+      descriptionVi:
+        'Quăng lưỡi hái xích làm choáng và giật kéo đơn vị đầu tiên trúng phải trong 1.5 giây, gây 100 sát thương phép (100/160/220/280 + 80% SMPT) và cho Tầm Nhìn Chuẩn lên mục tiêu suốt thời gian hiệu lực.\nTái kích hoạt: Thresh bay thẳng tới kẻ địch đang bị trói xích. Thời gian hồi chiêu giảm đi 2 giây nếu kéo trúng kẻ địch.',
+      tipsVi: [
+        '(Q) Án Tử làm choáng, kéo giật trong 1.5 giây và cấp Tầm Nhìn Chuẩn (soi rõ cả mục tiêu tàng hình hoặc ẩn trong bụi) suốt thời gian xích giữ.',
+        'Bạn có thể quăng (Q) Án Tử thăm dò bụi cỏ nghi có địch nấp; khi kéo trúng, tái kích hoạt Q để bay thẳng áp sát mục tiêu.',
+        'Kết hợp cực mượt giữa (Q) Án Tử và (E) Lưỡi Hái Xoáy: bay vào bằng Q2 rồi hất E ngay giữa không trung để giữ chân đối phương không kịp thoát.',
+      ],
+    },
+    '2': {
+      descriptionVi:
+        'Quăng chiếc Đèn Lồng tới vị trí chỉ định cho phép đồng minh bấm nút Tương Tác (nút Lính) để bay thẳng về phía Thresh.\nĐèn Lồng đồng thời tạo lớp lá chắn bảo vệ cho Thresh và đồng minh đầu tiên bước lại gần, hấp thụ tối đa 50 sát thương (50/90/130/170 + 2 mỗi Linh Hồn đã thu thập) trong 4 giây.',
+      tipsVi: [
+        'Để tự lấy lá chắn nhanh khi trao đổi máu, chỉ cần bấm thả (W) Con Đường Tăm Tối ngay dưới chân bản thân để Đèn Lồng rơi trúng bạn.',
+        'Khi cần cứu đồng đội nguy kịch hoặc kéo Rừng từ phía sau vào gank bất ngờ, hãy chủ động ngắm tay quăng Đèn Lồng đúng vị trí đồng minh để họ bay tới ngay lập tức.',
+      ],
+    },
+    '3': {
+      descriptionVi:
+        'Nội tại: Đòn đánh thường của Thresh gây thêm 0 đến 58 sát thương phép (2 Linh Hồn đến 2 Linh Hồn + 80/120/160/200% SMCK) tăng dần theo khoảng thời gian kể từ đòn đánh gần nhất.\nKích hoạt: Quật xích hất kẻ địch đẩy ra xa hoặc kéo lại gần theo hướng quét, làm chậm 20/25/30/35% trong 1 giây và gây 75 sát thương phép (75/115/155/195 + 60% SMPT).',
+      tipsVi: [
+        '(E) Lưỡi Hái Xoáy gồm 2 phần tách biệt là Nội tại tích đòn đánh tay và Kích hoạt hất xích.',
+        'Nhờ Nội tại cộng lượng lớn sát thương phép vào đòn đánh đầu khi tích đầy, Thresh thường nâng (E) Lưỡi Hái Xoáy ở cấp 1 để cấu rỉa đòn đánh tay cực đau.',
+        'Kích hoạt E cho phép linh hoạt kéo địch về phía bạn khi mở giao tranh hoặc đẩy lùi ngắt chiêu lướt của sát thủ/đấu sĩ đang lao vào Xạ Thủ nhà mình.',
+      ],
+    },
+    R: {
+      descriptionVi:
+        'Dựng lên 5 bức tường ngục tù linh hồn xung quanh bản thân, làm chậm tướng địch đâm phải tới 99% trong 2 giây và gây 250 sát thương phép (250/400/550 + 100% SMPT).\nMỗi bức tường vỡ sau 1 lần va chạm; khi một bức tường đã vỡ, các bức tường còn lại chỉ gây một nửa sát thương và một nửa thời gian làm chậm. Một mục tiêu không thể chịu hiệu ứng nhiều tường cùng lúc.',
+      tipsVi: [
+        '(R) Đóng Hộp dựng bức tường làm chậm tới 99% trong 2 giây và gây sát thương phép lớn cho tướng địch chạm tường đầu tiên, khóa cứng không gian giao tranh của đối phương.',
+        'Khi đứng áp sát địch, hãy dựng (R) Đóng Hộp rồi dùng (E) Lưỡi Hái Xoáy hất thẳng đối thủ đập vào tường để kích nổ sát thương và làm chậm 99%, sau đó nối (Q) Án Tử gần như chắc trúng 100%.',
+      ],
+    },
+  },
+};

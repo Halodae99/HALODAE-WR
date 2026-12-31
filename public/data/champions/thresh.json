@@ -62,9 +62,9 @@
       "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
       "corki": "https://wr-meta.com/uploads/posts/2023-01/1675025603_1644098217_corki_51_11zon.webp"
     },
-    "itemStartTipVi": "Start your build with Relic Shield (Kill minions to earn bonus gold). Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
-    "itemCoreTipVi": "Finally, for your items, you should build Bulwark of the Mountain (Kill minions to earn bonus gold) as your first item, followed by Plated Steelcaps (Reduces damage from champion attacks) or Mercury's Treads (Reduces Magic Damage) depending on the situation. (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Locket of the Iron Solari (Team shield).Maybe now it's time to think about upgrading your boot, invest in Armored Advance (Grants Armor and a shield). You may want to replace it with Chainlaced Crushers (Gain a magic shield upon taking magic damage), it all depends on your playstyle and the situation on the battlefield.The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
-    "runeIntroVi": "For runes, you should pick Ice Overlord (Immobilizing an enemy champion causes beams to form around them, slowing them. After that, you gain defenses and later deal a burst of magic damage around you.) as your keystone, followed by Font of Life (Marks an enemy champion and grants healing upon attack.), Bone Plating (Reduces incoming damage.) and Overgrowth (Gains bonus scalable max Health.) in the primary tree, as well as Hextech Flashtraption (Able to dash multiple times even after using Flash.) in the secondary tree. Below you can see possible options for replacing runes.",
+    "itemStartTipVi": "Khởi đầu trận đấu với Khiên Cổ Vật. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Pháo Đài Sơn Thạch (+175 Máu) làm món lớn đầu tiên, kế đến là Giày Thép Gai hoặc Giày Thủy Ngân tùy tình huống (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Dây Chuyền Iron Solari (Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc). Sau đó hãy cân nhắc nâng cấp giày lên Giày Thép Gai T3 hoặc Giày Thủy Ngân T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Nâng Cấp Băng Giá (Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Suối Nguồn Sinh Mệnh (Hồi Máu Cho Bản Thân & Đồng Minh), Giáp Cốt (Chống Dồn Sát Thương), Lan Tràn (Tăng Máu Tối Đa); nhánh phụ Pháp Thuật lấy Tốc Biến Ma Thuật (Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
     "summonerSpells": [
       {
         "spellId": "flash",
@@ -679,9 +679,10 @@
         ],
         "cooldownText": "Nội tại",
         "wrStatsLineVi": "",
-        "descriptionVi": "Thresh có thể thu thập linh hồn của những kẻ địch bị hạ gục ở gần, vĩnh viễn tăng Giáp và Sức mạnh Phép Thuật.",
+        "descriptionVi": "Thresh thu thập Linh Hồn rơi ra từ những kẻ địch bị hạ gục xung quanh. Mỗi Linh Hồn cộng vĩnh viễn cho Thresh +2 Giáp và +2 Sức Mạnh Phép Thuật.",
         "tipsVi": [
-          "Thresh can collect the souls of enemies that die near him, the souls can drop from minions, champions, epic monsters and more! Thresh has to stand pretty close to the soul to collect them, so be careful when walking up and make sure you won't be in any danger before collecting the soul.Each soul permanently grants Thresh Armor and Ability power."
+          "Linh Hồn có thể rơi từ lính, tướng địch và quái khủng; vì Thresh cần bước lại gần để nhặt (hoặc quăng đèn lồng nhặt từ xa), hãy quan sát vị trí địch để không mất máu oan khi ra gom Linh Hồn.",
+          "Mỗi Linh Hồn cộng vĩnh viễn Giáp và SMPT giúp Thresh càng về giữa–cuối trận càng cứng cáp và gây sát thương phép lẫn tạo lá chắn dày hơn."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/THRESH-p.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/THRESH-p.mp4"
@@ -699,9 +700,11 @@
         "cooldownText": "18/15/12/9 giây",
         "costText": "70 Năng lượng",
         "wrStatsLineVi": "100/160/220/280 + 80% SMPT",
-        "descriptionVi": "Thresh trói một kẻ địch bằng xích rồi kéo nạn nhân về phía hắn. Kích hoạt kĩ năng này lần thứ hai để kéo Thresh về phía kẻ địch.",
+        "descriptionVi": "Quăng lưỡi hái xích làm choáng và giật kéo đơn vị đầu tiên trúng phải trong 1.5 giây, gây 100 sát thương phép (100/160/220/280 + 80% SMPT) và cho Tầm Nhìn Chuẩn lên mục tiêu suốt thời gian hiệu lực.\nTái kích hoạt: Thresh bay thẳng tới kẻ địch đang bị trói xích. Thời gian hồi chiêu giảm đi 2 giây nếu kéo trúng kẻ địch.",
         "tipsVi": [
-          "Thresh throws a Scythe, stunning the first unit hit and pulling them in for just over a second. The Scythe does magic damage and grants True Sight for the duration. True Sight means that this ability grants vision of someone if it hits an enemy.This means that it can sometimes be useful to use your (Q) DEATH SENTENCE towards a bush if you feel like someone might be hiding. When you hit your (Q) DEATH SENTENCE you can recast the ability which allows Thresh to dash to the bound enemy.This is really good when you want to combo (Q) DEATH SENTENCE with (E) FLAY as you can use your (E) FLAY in mid-air to slow down the enemy."
+          "(Q) Án Tử làm choáng, kéo giật trong 1.5 giây và cấp Tầm Nhìn Chuẩn (soi rõ cả mục tiêu tàng hình hoặc ẩn trong bụi) suốt thời gian xích giữ.",
+          "Bạn có thể quăng (Q) Án Tử thăm dò bụi cỏ nghi có địch nấp; khi kéo trúng, tái kích hoạt Q để bay thẳng áp sát mục tiêu.",
+          "Kết hợp cực mượt giữa (Q) Án Tử và (E) Lưỡi Hái Xoáy: bay vào bằng Q2 rồi hất E ngay giữa không trung để giữ chân đối phương không kịp thoát."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/THRESH-1.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/THRESH-1.mp4"
@@ -718,9 +721,10 @@
         "cooldownText": "21/19/17/15 giây",
         "costText": "50 Năng lượng",
         "wrStatsLineVi": "50/90/130/170 + 2 Soul collected",
-        "descriptionVi": "Thresh quẳng ra một cái lồng đèn giúp bảo vệ Tướng đồng minh cạnh bên khỏi sát thương. Đồng minh có thể nhấp vào lồng đèn để lướt đến Thresh.",
+        "descriptionVi": "Quăng chiếc Đèn Lồng tới vị trí chỉ định cho phép đồng minh bấm nút Tương Tác (nút Lính) để bay thẳng về phía Thresh.\nĐèn Lồng đồng thời tạo lớp lá chắn bảo vệ cho Thresh và đồng minh đầu tiên bước lại gần, hấp thụ tối đa 50 sát thương (50/90/130/170 + 2 mỗi Linh Hồn đã thu thập) trong 4 giây.",
         "tipsVi": [
-          "Thresh throws a Lantern to a target location, allowing an ally to tap the Minion Button to dash to Thresh. The Lantern also grants a shield to Thresh and the first ally that comes near it. With Dark Passage, it's important to note that if you want the shield you need to make sure you tap the ability so the Lantern falls on top of you.However, you can manually aim the ability to throw it and potentially save someone's life or throw it behind you so your ally can travel to you and set up an engagement on the enemy."
+          "Để tự lấy lá chắn nhanh khi trao đổi máu, chỉ cần bấm thả (W) Con Đường Tăm Tối ngay dưới chân bản thân để Đèn Lồng rơi trúng bạn.",
+          "Khi cần cứu đồng đội nguy kịch hoặc kéo Rừng từ phía sau vào gank bất ngờ, hãy chủ động ngắm tay quăng Đèn Lồng đúng vị trí đồng minh để họ bay tới ngay lập tức."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/THRESH-2.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/THRESH-2.mp4"
@@ -738,9 +742,11 @@
         "cooldownText": "12/11/10/9 giây",
         "costText": "60 Năng lượng",
         "wrStatsLineVi": "2 Souls to 2 Souls + 80/120/160/200% SMCK · 75/115/155/195 + 60% SMPT",
-        "descriptionVi": "Các đòn đánh của Thresh sẽ gây thêm sát thương dựa trên thời gian chờ giữa hai đòn đánh kéo dài bao lâu. Khi được kích hoạt, Thresh xoáy xiềng xích, hất văng tất cả kẻ địch trúng phải theo hướng của chiêu.",
+        "descriptionVi": "Nội tại: Đòn đánh thường của Thresh gây thêm 0 đến 58 sát thương phép (2 Linh Hồn đến 2 Linh Hồn + 80/120/160/200% SMCK) tăng dần theo khoảng thời gian kể từ đòn đánh gần nhất.\nKích hoạt: Quật xích hất kẻ địch đẩy ra xa hoặc kéo lại gần theo hướng quét, làm chậm 20/25/30/35% trong 1 giây và gây 75 sát thương phép (75/115/155/195 + 60% SMPT).",
         "tipsVi": [
-          "(E) FLAY has 2 parts, a passive and an active.The passive is that Thresh's basic attacks deal additional magic damage based on how long it's been since he last attacked. This is really strong early on and why most of the time you want to get your Flay at level 1 because you can do a lot of damage.The active is Thresh whips his chains, pulling or pushing enemies in the direction of the swing. This allows you to push enemies away on pull enemies towards you. Enemies hit are also slowed for a second and take magic damage."
+          "(E) Lưỡi Hái Xoáy gồm 2 phần tách biệt là Nội tại tích đòn đánh tay và Kích hoạt hất xích.",
+          "Nhờ Nội tại cộng lượng lớn sát thương phép vào đòn đánh đầu khi tích đầy, Thresh thường nâng (E) Lưỡi Hái Xoáy ở cấp 1 để cấu rỉa đòn đánh tay cực đau.",
+          "Kích hoạt E cho phép linh hoạt kéo địch về phía bạn khi mở giao tranh hoặc đẩy lùi ngắt chiêu lướt của sát thủ/đấu sĩ đang lao vào Xạ Thủ nhà mình."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/THRESH-3.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/THRESH-3.mp4"
@@ -757,9 +763,10 @@
         "cooldownText": "85/80/75 giây",
         "costText": "100 Năng lượng",
         "wrStatsLineVi": "250/400/550 + 100% SMPT",
-        "descriptionVi": "Một bức tường ngục tù làm chậm và sát thương nếu bị phá vỡ.",
+        "descriptionVi": "Dựng lên 5 bức tường ngục tù linh hồn xung quanh bản thân, làm chậm tướng địch đâm phải tới 99% trong 2 giây và gây 250 sát thương phép (250/400/550 + 100% SMPT).\nMỗi bức tường vỡ sau 1 lần va chạm; khi một bức tường đã vỡ, các bức tường còn lại chỉ gây một nửa sát thương và một nửa thời gian làm chậm. Một mục tiêu không thể chịu hiệu ứng nhiều tường cùng lúc.",
         "tipsVi": [
-          "Thresh creates a prison of spectral walls slowing champions for just over a second and dealing magic damage. Walls break after one collision, and after one is broken, the rest deal half damage and slow for half the duration. An enemy cannot be affected by multiple walls simultaneously.If you are close to an enemy you can combo your Box with (E) FLAY to knock an enemy straight into a wall so they will take a lot of damage and be slowed a lot. Then you can easily land your (Q) DEATH SENTENCE and chain your crowd control."
+          "(R) Đóng Hộp dựng bức tường làm chậm tới 99% trong 2 giây và gây sát thương phép lớn cho tướng địch chạm tường đầu tiên, khóa cứng không gian giao tranh của đối phương.",
+          "Khi đứng áp sát địch, hãy dựng (R) Đóng Hộp rồi dùng (E) Lưỡi Hái Xoáy hất thẳng đối thủ đập vào tường để kích nổ sát thương và làm chậm 99%, sau đó nối (Q) Án Tử gần như chắc trúng 100%."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/THRESH-u.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/THRESH-u.mp4"
@@ -1356,5 +1363,5 @@
       "Thả trước chiếc đèn lồng của bạn trong bụi cỏ hoặc một điểm nghẽn ngay trước khi một pha đụng độ bắt đầu, để lớp khiên hoặc đường thoát đã sẵn sàng ở đó ngay khoảnh khắc đội của bạn thực sự cần đến nó."
     ]
   },
-  "updatedAt": "2026-12-31T17:47:20.395Z"
+  "updatedAt": "2026-12-31T18:35:59.855Z"
 }

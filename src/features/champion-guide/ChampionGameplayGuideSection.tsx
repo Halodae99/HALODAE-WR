@@ -203,7 +203,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                               controls
                               autoPlay
                               playsInline
-                              className="aspect-video w-full bg-black object-cover"
+                              className="aspect-video w-full bg-black object-contain"
                             />
                           ) : (
                             <button

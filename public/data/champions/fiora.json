@@ -62,9 +62,9 @@
       "poppy": "https://wr-meta.com/uploads/posts/2022-10/1665249656_poppy_10_1_11zon.webp",
       "twitch": "https://wr-meta.com/uploads/posts/2022-10/1665258439_twitch_10_11_11zon.webp"
     },
-    "itemStartTipVi": "Start your build with Long Sword. Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
-    "itemCoreTipVi": "Finally, for your items, you should build Trinity Force (Well-Rounded) as your first item, followed by Plated Steelcaps (Reduces damage from champion attacks) or Mercury's Treads (Reduces Magic Damage) depending on the situation. (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Hullbreaker (Split-pushing power).Maybe now it's time to think about upgrading your boot, invest in Armored Advance (Grants Armor and a shield). You may want to replace it with Chainlaced Crushers (Gain a magic shield upon taking magic damage), it all depends on your playstyle and the situation on the battlefield.The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
-    "runeIntroVi": "For runes, you should pick Conqueror (Gain stacks of AD or AP when hitting a champion with separate attacks or abilities. Stacks up to 6 times. When fully stacked, gain bonus Omnivamp (Adaptive).) as your keystone, followed by Demolish (Your third attack against a turret deals bonus damage), Second Wind (Heals you after taking damage.) and Overgrowth (Gains bonus scalable max Health.) in the primary tree, as well as Sudden Impact (After dashing or exiting invisibility/stealth, your next damaging attack or ability deals true damage on hit. The attack/ability gains bonus effects at higher levels.) in the secondary tree. Below you can see possible options for replacing runes.",
+    "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Tam Hợp Kiếm (+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép) làm món lớn đầu tiên, kế đến là Giày Thép Gai hoặc Giày Thủy Ngân tùy tình huống (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Búa Tiến Công (+50 SMCK, +400 Máu, +5% Tốc chạy). Sau đó hãy cân nhắc nâng cấp giày lên Giày Thép Gai T3 hoặc Giày Thủy Ngân T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Chinh Phục (Cộng Dồn Sát Thương, Hút Máu) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Tàn Phá Hủy Diệt (Phá Trụ Nhanh Hơn), Ngọn Gió Thứ Hai (Tăng Khả Năng Hồi Phục), Lan Tràn (Tăng Máu Tối Đa); nhánh phụ Áp Đảo lấy Tác Động Bất Chợt (Kích Hoạt Khi Tàng Hình Hoặc Lướt). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
     "summonerSpells": [
       {
         "spellId": "flash",
@@ -578,10 +578,12 @@
           "Sát thương chuẩn"
         ],
         "cooldownText": "Nội tại",
-        "wrStatsLineVi": "4% + 0.055% SMCK cộng thêm · +5 Per Level",
-        "descriptionVi": "Fiora vạch ra một Điểm Yếu trên Tướng này. Nếu tấn công trúng Điểm Yếu, cô được Hồi Máu và nhận thêm Tốc Độ Di Chuyển.",
+        "wrStatsLineVi": "4% + 0.055% SMCK cộng thêm · +5 /cấp",
+        "descriptionVi": "Sau 2 giây (giảm dần theo cấp của (R) Đại Thử Thách), Fiora vạch ra các Điểm Yếu lên tướng địch ở gần.\nTấn công trúng Điểm Yếu gây 4% (4% + 0.055% SMCK cộng thêm) Máu tối đa của mục tiêu thành sát thương chuẩn, hồi cho Fiora 45 Máu (+5/cấp), đồng thời tăng cho cô 30% Tốc Độ Di Chuyển (tăng theo cấp của (R) Đại Thử Thách), giảm dần trong 1.75 giây.\nVạch ra Điểm Yếu mới ngay sau khi phá trúng một điểm, hoặc sau 16.75 giây.",
         "tipsVi": [
-          "Fiora reveals Vitals on nearby enemy champions. These Vitals are weak points and can be struck by Fiora auto-attacking or hitting (Q) LUNGE or (W) RIPOSTE.Striking a Vital deals a percentage of the target's max health as true damage, healing Fiora and granting her bonus movement speed decaying over a few seconds. New Vitals are revealed after striking one or after around 17 seconds.Striking Vitals are a Vital part of Fiora's playstyle and something you always want to keep your eye on. Try to hit them as much as possible to get an advantage."
+          "Fiora vạch ra các Điểm Yếu trên tướng địch xung quanh — đây là các vị trí chí mạng có thể kích nổ bằng đòn đánh thường hoặc dùng (Q) Lao Tới hay (W) Phản Đòn đánh trúng.",
+          "Đánh trúng Điểm Yếu gây sát thương chuẩn theo phần trăm Máu tối đa của mục tiêu, hồi máu cho Fiora và tăng mạnh tốc độ di chuyển giảm dần trong thoáng chốc. Điểm Yếu mới sẽ xuất hiện ngay sau khi phá trúng hoặc sau khoảng 17 giây.",
+          "Phá Điểm Yếu là cốt lõi trong lối chơi của Fiora và là thứ bạn luôn phải để mắt tới — hãy tận dụng mọi cơ hội chọc trúng Điểm Yếu để giành lợi thế áp đảo khi đi đường."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/FIORA-p.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/FIORA-p.mp4"
@@ -599,9 +601,10 @@
         "cooldownText": "12/10/8/6 giây",
         "costText": "20/25/30/35 Năng lượng",
         "wrStatsLineVi": "75/85/95/100 + 110/115/120/125% SMCK cộng thêm",
-        "descriptionVi": "Fiora lao tới trước và chém một kẻ địch gần kề, gây sát thương vật lí và các hiệu ứng trên đòn đánh.",
+        "descriptionVi": "Lướt về hướng chỉ định và đâm kẻ địch ở gần, gây 75 sát thương vật lý (75/85/95/100 + 110/115/120/125% SMCK cộng thêm). Đâm trúng mục tiêu sẽ hoàn lại 50% thời gian hồi chiêu của (Q) Lao Tới.\n(Q) Lao Tới ưu tiên đánh vào Điểm Yếu và kẻ địch có thể kết liễu trước, đồng thời áp dụng hiệu ứng đòn đánh lên mục tiêu chính. Gây 50% sát thương lên quái rừng và có thể gây sát thương lên trụ.",
         "tipsVi": [
-          "Fiora lunges and stabs a nearby enemy, dealing physical damage in an area. Hitting an enemy refunds a big percentage of the cooldown, so when using (Q) LUNGE, you want to hit something, or you could be punished as it has a long cooldown if missed.(Q) LUNGE prioritizes Vitals and enemies it will kill first, then champions, minions and monsters. (Q) LUNGE also applies on-hit effects to the primary target hit. This works with the Spellblade passive of DIVINE SUNDERER, meaning (Q) LUNGE will do extra damage."
+          "Fiora lướt tới đâm kẻ địch gần nhất gây sát thương vật lý; đâm trúng mục tiêu sẽ hoàn lại tới một nửa thời gian hồi chiêu nên hãy chắc chắn chạm trúng mục tiêu, tránh lướt hụt khiến chiêu rơi vào hồi chiêu dài và bị đối phương trừng phạt.",
+          "(Q) Lao Tới ưu tiên Điểm Yếu và mục tiêu sắp bị kết liễu trước tiên, rồi đến tướng, lính và quái rừng; đồng thời kích hoạt hiệu ứng đòn đánh (như nội tại Kiếm Phép của Tam Hợp Kiếm hoặc Búa Rìu Sát Thần) giúp cú chọc gây lượng sát thương đột biến."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/FIORA-1.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/FIORA-1.mp4"
@@ -618,9 +621,11 @@
         "cooldownText": "18/16/14/12 giây",
         "costText": "50 Năng lượng",
         "wrStatsLineVi": "120/170/220/270 + 100% SMPT",
-        "descriptionVi": "Fiora chặn lại toàn bộ sát thương và các hiệu ứng khống chế nhận vào trong một khoảng thời gian ngắn, rồi đâm về một hướng. Cú đâm này sẽ làm chậm tướng địch đầu tiên trúng chiêu, hoặc làm choáng chúng nếu như Fiora đã chặn được một hiệu ứng khống chế cứng bằng kĩ năng này.",
+        "descriptionVi": "Chặn đứng toàn bộ sát thương và hiệu ứng bất lợi hướng tới bản thân trong 0.75 giây kế tiếp. Sau đó Fiora đâm thẳng về hướng chỉ định, gây 120 sát thương phép (120/170/220/270 + 100% SMPT) lên tướng địch đầu tiên trúng phải, đồng thời làm chậm 50% Tốc Độ Di Chuyển và Tốc Độ Đánh của chúng trong 1.5 giây.\n(W) Phản Đòn sẽ làm choáng thay vì làm chậm nếu Fiora chặn được một hiệu ứng khống chế bất động.",
         "tipsVi": [
-          "Fiora parries all incoming damage and debuffs for under a second, then stabs in the target direction, dealing magic damage to the first enemy champion, slowing their movement speed and attack speed for just over a second.If Fiora parries an immobilizing effect, (W) RIPOSTE will stun instead of slow. Hence, it's crucial to time this ability right so you can use the (W) RIPOSTE to stun targets in front of you.(W) RIPOSTE is an excellent ability for Fiora in 1v1 situations. You will play mind games with the enemies and make them think twice about trying to fight you. Without (W) RIPOSTE, Fiora can feel quite vulnerable, so make sure you don't waste this ability."
+          "Fiora đỡ toàn bộ sát thương và hiệu ứng bất lợi trong chưa tới 1 giây rồi đâm thẳng về hướng chọn, gây sát thương phép đồng thời làm chậm mạnh cả tốc chạy lẫn tốc đánh của tướng địch đầu tiên trúng chiêu.",
+          "Nếu Fiora dùng (W) Phản Đòn chặn đúng một kỹ năng khống chế bất động, cú đâm trả sẽ làm choáng thay vì làm chậm — hãy căn chuẩn thời điểm đối thủ tung khống chế để phản đòn lật kèo.",
+          "(W) Phản Đòn là vũ khí đấu trí cực mạnh trong các pha 1v1 khiến đối phương dè chừng khi muốn giao tranh; nhưng khi W đang hồi chiêu Fiora rất dễ bị bắt, tuyệt đối đừng xả bừa."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/FIORA-2.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/FIORA-2.mp4"
@@ -637,9 +642,10 @@
         "cooldownText": "11/9/7/5 giây",
         "costText": "30/35/40/45 Năng lượng",
         "wrStatsLineVi": "",
-        "descriptionVi": "Fiora được tăng tốc độ đánh cho hai đòn tiếp theo. Đòn đánh đầu tiên sẽ làm chậm mục tiêu, còn đòn đánh thứ hai sẽ gây chí mạng.",
+        "descriptionVi": "Cường hóa 2 đòn đánh kế tiếp với +60% Tốc Độ Đánh. Đòn đánh đầu tiên làm chậm mục tiêu 30% trong 1 giây nhưng không thể chí mạng; đòn đánh thứ hai chắc chắn gây chí mạng với 170/180/190/200% sát thương vật lý.",
         "tipsVi": [
-          "Empowers the next two attacks with increased attack speed. The first attack applies a slow for a second but cannot critically strike. The second attack will always critically strike for more physical damage. When playing Fiora, you want to use the first attack on a minion and then look to play aggressively when you want to use the 2nd attack of (E) BLADEWORK to try and hit a champion, as it's going to deal a lot of damage.(E) BLADEWORK is also an auto-attack reset, meaning that you can use this ability straight after an auto-attack so you can deal more damage in a shorter amount of time."
+          "Cường hóa 2 đòn đánh kế tiếp kèm tốc đánh cao: đòn đầu làm chậm còn đòn thứ hai luôn nổ chí mạng lớn. Bạn có thể chém đòn đầu vào lính trước rồi lướt lên chém ngay đòn chí mạng thứ hai của (E) Nhất Kiếm Nhị Dụng vào tướng địch để cấu máu bất ngờ.",
+          "(E) Nhất Kiếm Nhị Dụng còn có tác dụng tái tạo đòn đánh thường — hãy kích hoạt ngay sau một cú đánh tay để dồn sát thương nhanh vượt trội trong thời gian ngắn."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/FIORA-3.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/FIORA-3.mp4"
@@ -657,9 +663,11 @@
         "cooldownText": "70/60/50 giây",
         "costText": "100 Năng lượng",
         "wrStatsLineVi": "80/110/140 + 60% SMCK cộng thêm",
-        "descriptionVi": "Fiora vạch ra cả bốn Điểm Yếu trên một tướng địch và nhận thêm Tốc Độ Di Chuyển khi ở gần chúng. Nếu Fiora phá vỡ cả bốn điểm yếu hoặc nếu kẻ địch bị hạ gục sau khi Fiora tấn công ít nhất một điểm yếu, Fiora và đồng minh trong khu vực sẽ được hồi máu trong vòng vài giây.",
+        "descriptionVi": "Nội tại: Giảm thời gian chờ vạch Điểm Yếu của (P) Vũ Điệu Kiếm Sư đi 0.25/0.5/0.75 giây.\nKích hoạt: Vạch ra cả 4 Điểm Yếu xung quanh một tướng địch trong 8 giây và cho Fiora hưởng lượng Tốc Độ Di Chuyển cộng thêm của (P) Vũ Điệu Kiếm Sư khi đứng gần mục tiêu.\nNếu Fiora phá trúng cả 4 Điểm Yếu trong 8 giây hoặc mục tiêu bị hạ gục sau khi cô đã phá ít nhất 1 điểm, cô triệu hồi vùng hồi phục chữa lành 80 Máu mỗi giây (80/110/140 + 60% SMCK cộng thêm) cho bản thân và đồng minh gần đó trong 2 đến 5 giây (tăng theo số Điểm Yếu đã phá). Phá đủ 4 Điểm Yếu gây lượng sát thương chuẩn lên tới 14% Máu tối đa trở lên.",
         "tipsVi": [
-          "Upon activation, Fiora Reveals all 4 Vitals on an enemy champion for a few seconds and grants (PASSIVE) DUELIST'S DANCE bonus movement speed while near them.Striking all four Vitals in a few seconds or if the target dies after at least one hit will summon a field area on the floor, and if Fiora or an ally is in that field, they will be healed each second. The field will last longer depending on how many vitals you hit.(R) GRAND CHALLENGE can also be used when trying to escape because of the bonus movement speed you get."
+          "Khi kích hoạt, Fiora làm lộ đồng thời cả 4 Điểm Yếu quanh tướng địch trong 8 giây và liên tục nhận tốc chạy cộng thêm từ Nội tại (P) Vũ Điệu Kiếm Sư khi bám sát mục tiêu.",
+          "Phá sạch 4 Điểm Yếu trong thời gian hiệu lực hoặc hạ gục mục tiêu sau khi phá ít nhất 1 điểm sẽ tạo vòng sáng hồi máu liên tục mỗi giây cho Fiora cùng đồng đội đứng trong vùng (phá càng nhiều Điểm Yếu vùng hồi máu tồn tại càng lâu).",
+          "(R) Đại Thử Thách còn có thể kích hoạt lên mục tiêu truy đuổi để tận dụng lượng tốc độ di chuyển cộng thêm giúp rút thoát an toàn trong tình huống nguy cấp."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/FIORA-u.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/FIORA-u.mp4"
@@ -1354,5 +1362,5 @@
       "Chọn mục tiêu chiêu cuối mà bạn thực sự có thể bám sát trong trọn vẹn 8 giây và phá được cả bốn Vital - dùng Grand Challenge vội vàng lên sai mục tiêu sẽ lãng phí cả đòn sát thương thực lẫn khả năng hồi máu cho đội."
     ]
   },
-  "updatedAt": "2026-12-31T17:47:18.464Z"
+  "updatedAt": "2026-12-31T18:35:57.984Z"
 }

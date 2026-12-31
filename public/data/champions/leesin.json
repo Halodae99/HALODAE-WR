@@ -67,9 +67,9 @@
       "jayce": "https://wr-meta.com/uploads/posts/2023-01/1675026412_1644099095_jayce_73_11zon.webp",
       "akshan": "https://wr-meta.com/uploads/posts/2023-01/1675025001_1644098902_akshan_66_11zon.webp"
     },
-    "itemStartTipVi": "Start your build with Long Sword. Next, you should pay attention to whether your mobility champion is enough, our further actions will depend on this. If it is hard for you to dodge the enemy's skills or you want to roam on neighboring lines, then it is better to buy Boots of Speed at an early stage.",
-    "itemCoreTipVi": "Finally, for your items, you should build Youmuu's Ghostblade (Increases Movement Speed) as your first item, followed by Gluttonous Greaves (Grants Attack Damage and Omnivamp) (sometimes it will still be better to build a boot as the first item, which significantly increases the mobility of your champion) the third key element in our build is Trinity Force (Well-Rounded).Maybe now it's time to think about upgrading your boot, invest in Immortal Treds (Deal bonus damage or gain increased healing and shielding).The remaining last three items are situational, of course you can use the example builds above. But for a more effective game you will need to pay attention to the situation on the battlefield.",
-    "runeIntroVi": "For runes, you should pick Conqueror (Gain stacks of AD or AP when hitting a champion with separate attacks or abilities. Stacks up to 6 times. When fully stacked, gain bonus Omnivamp (Adaptive).) as your keystone, followed by Battle Zeal (While in combat with an enemy champion, gain basic ability damage amplification against them.), Coup de Grace (Increases damage dealt to enemy champions with low Health.) and Legend: Alacrity (Gains Attack Speed.) in the primary tree, as well as Overgrowth (Gains bonus scalable max Health.) in the secondary tree. Below you can see possible options for replacing runes.",
+    "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Kiếm Ma Youmuu (+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường) làm món lớn đầu tiên, kế đến là Giày Phàm Ăn (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Tam Hợp Kiếm (+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép). Sau đó hãy cân nhắc nâng cấp giày lên Immortal Treds. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Chinh Phục (Cộng Dồn Sát Thương, Hút Máu) làm Ngọc Siêu Cấp; nhánh chính Chuẩn Xác gồm Nhiệt Huyết Chiến Đấu (Tăng Sát Thương Giao Tranh Kéo Dài), Nhát Chém Ân Huệ (Tăng Sát Thương Lên Địch Thấp Máu), Huyền Thoại: Tốc Độ Đánh (Tăng Tốc Độ Đánh Vĩnh Viễn); nhánh phụ Kiên Định lấy Lan Tràn (Tăng Máu Tối Đa). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
     "summonerSpells": [
       {
         "spellId": "flash",
@@ -572,9 +572,9 @@
         ],
         "cooldownText": "Nội tại",
         "wrStatsLineVi": "+10 every 5 levels",
-        "descriptionVi": "Sau khi Lee Sin sử dụng một kỹ năng, 2 đòn đánh kế tiếp tăng Tốc độ Đánh và hồi Nội Năng.",
+        "descriptionVi": "Sau khi sử dụng kỹ năng, Lee Sin nhận +40% Tốc Độ Đánh cho 2 đòn đánh kế tiếp trong vòng 3 giây. Đòn đánh đầu tiên hồi lại 20 Nội Năng (+10 mỗi 5 cấp) và đòn thứ hai hồi một nửa lượng đó.",
         "tipsVi": [
-          "Lee Sin's abilities grant him bonus Attack Speed for 2 attacks within a few seconds. It's really important to make sure you use the Flurry passive to full effect when clearing the jungle. You will be able to stay healthy and clear the jungle a lot quicker. The first attack after using an ability restores energy and the second restores half of that amount."
+          "Luôn xen kẽ 2 đòn đánh thường sau mỗi lần tung chiêu để tận dụng trọn vẹn Nội tại (P) Loạn Đả — vừa tăng 40% tốc đánh giúp dọn rừng nhanh vượt trội vừa hồi Nội Năng dồi dào không bao giờ bị cạn chiêu."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-p.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-p.mp4"
@@ -592,9 +592,10 @@
         "cooldownText": "8/7/6/5 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "60/100/140/180 + 90% SMCK cộng thêm",
-        "descriptionVi": "Sóng Âm: Lee Sin chưởng ra một luồng sóng nghịch âm nhằm định vị mục tiêu, gây sát thương vật lí lên kẻ địch đầu tiên trúng phải. Nếu Sóng Âm trúng mục tiêu, Lee Sin có thể sử dụng Vô Ảnh Cước trong 3 giây kế tiếp. Vô Ảnh Cước: Lee Sin phóng tới kẻ địch trúng phải Sóng Âm, gây sát thương vật lý dựa trên máu đã mất của mục tiêu.",
+        "descriptionVi": "Sóng Âm (Q1): Bắn ra luồng sóng năng lượng gây 60 sát thương vật lý (60/100/140/180 + 90% SMCK cộng thêm) và làm lộ diện kẻ địch trúng phải, cho phép tái kích hoạt Vô Ảnh Cước trong vòng 3 giây.\nVô Ảnh Cước (Q2): Lao thẳng tới mục tiêu bị đánh dấu bởi Sóng Âm, gây từ 70 đến 120 sát thương vật lý (70/130/190/250 + 100% SMCK cộng thêm lên tới 120 + 200% SMCK cộng thêm) tăng theo lượng Máu đã mất của mục tiêu.",
         "tipsVi": [
-          "Lee Sin fires an energy wave that deals physical damage to enemies and reveals them. Hitting an enemy allows (Q2) RESONATING STRIKE to be cast within a few seconds. You can use (Q1) SONIC WAVE as your primary engage tool if you hit an enemy champion, but be careful before recasting (Q1) SONIC WAVE because you might put yourself in a difficult position that you can't get out of.You can also use (Q1) SONIC WAVE to move around the jungle a lot quicker meaning you can clear the jungle faster than the enemy. (Q2) RESONATING STRIKE dashes Lee Sin to the marked enemy target dealing physical damage."
+          "(Q1) Sóng Âm vừa soi sáng vừa là công cụ mở giao tranh chính của Lee Sin; tuy nhiên hãy cân nhắc kỹ trước khi bấm tiếp (Q2) Vô Ảnh Cước lao vào để tránh tự đưa mình vào thế bị bao vây không đường lui.",
+          "Bạn còn có thể dùng (Q1) → (Q2) vượt tường qua bãi quái để di chuyển và dọn rừng nhanh vượt trội so với rừng đối phương."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-1.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-1.mp4"
@@ -612,9 +613,10 @@
         "cooldownText": "15/14.5/14/13.5 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "100/160/220/280 + 100% SMPT · 26/39/52/65 + 40% SMPT",
-        "descriptionVi": "Hộ Thể: Lee Sin lướt đến một đơn vị đồng minh, bảo vệ bản thân khỏi sát thương. Nếu mục tiêu là tướng đồng minh, cả hai đều được bảo vệ. Sau khi sử dụng Hộ Thể, Lee Sin có thể niệm Kiên Định. Kiên Định: Sự dày công khổ luyện giúp cho Lee Sin tung hoành trên chiến trường. Lee Sin nhận Hút Máu Toàn Phần.",
+        "descriptionVi": "Hộ Thể (W1): Lướt nhanh tới vị trí chỉ định. Nếu có kẻ địch ở gần nơi đáp xuống, Lee Sin tự tạo lá chắn hấp thụ 100 sát thương (100/160/220/280 + 100% SMPT) trong 2 giây và mở khóa Kiên Định trong 3 giây. Mỗi đòn đánh thường giảm hồi chiêu Hộ Thể đi 0.5 giây.\nKiên Định (W2): Cường hóa 2 đòn đánh kế tiếp gây thêm 26 sát thương phép (26/39/52/65 + 40% SMPT) và nhận 20/30/40/50% Hút Máu Toàn Phần.",
         "tipsVi": [
-          "Lee Sin dashes to a target location. If an enemy is nearby on arrival, Lee Sin shields himself for a few seconds and allows (W2) IRON WILL to be cast within a few seconds. This is Lee Sin's main mobility and defensive tool. (W1) SAFEGUARD cooldown is reduced by just under a second with each attack.This means you want to mainly use (W1) SAFEGUARD at the start when clearing the jungle so you can use it multiple times to stay healthy and get the extra attack speed. (W2) IRON WILL empowers the next two attacks to deal additional damage and gain physical and magic vamp."
+          "(W1) Hộ Thể là công cụ cơ động và phòng thủ chủ lực của Lee Sin (lướt tự do không cần cắm mắt như bản PC) và mỗi đòn đánh thường lại giảm 0.5 giây hồi chiêu.",
+          "Khi dọn rừng đầu trận, hãy dùng sớm (W1) Hộ Thể rồi kích (W2) Kiên Định để vừa có lá chắn, tốc đánh vừa hồi đầy máu nhờ Hút Máu Toàn Phần giữ lượng máu hoàn hảo đi gank."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-2.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-2.mp4"
@@ -631,9 +633,9 @@
         "cooldownText": "8 giây",
         "costText": "50 Nội năng",
         "wrStatsLineVi": "35/70/105/140 + 90% SMCK cộng thêm",
-        "descriptionVi": "Địa Chấn: Lee Sin dậm xuống đất tạo sóng âm gây sát thương phép và làm lộ diện kẻ địch trúng phải. Nếu Địa Chấn đánh trúng một kẻ địch, Lee Sin có thể thi triển Dư Chấn. Dư Chấn: Lee Sin làm tê liệt kẻ địch chịu sát thương từ Địa Chấn, làm giảm Tốc Độ Di Chuyển của chúng. Tốc Độ Di Chuyển sẽ hồi phục dần theo thời gian.",
+        "descriptionVi": "Địa Chấn (E1): Dậm mạnh xuống đất gây 35 sát thương phép (35/70/105/140 + 90% SMCK cộng thêm) lên kẻ địch xung quanh và làm lộ diện chúng, mở khóa Dư Chấn trong 3 giây.\nDư Chấn (E2): Làm chậm tất cả kẻ địch vừa trúng Địa Chấn 30/40/50/60%, giảm dần trong 4 giây.",
         "tipsVi": [
-          "(E1) TEMPEST is an AoE ability that deals magic damage to nearby enemies and reveals them for a few seconds. Hitting an enemy allows (E2) CRIPPLE to be cast within a few seconds. (E2) CRIPPLE slows enemies hit by (E1) TEMPEST decaying over 4 seconds."
+          "(E1) Địa Chấn gây sát thương diện rộng kèm lộ diện kẻ địch (kể cả trong bụi gần), sau đó kích tiếp (E2) Dư Chấn làm chậm cực mạnh trong 4 giây để bám dính mục tiêu và căn góc đá chuẩn xác."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-3.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-3.mp4"
@@ -650,9 +652,10 @@
         ],
         "cooldownText": "70/60/50 giây",
         "wrStatsLineVi": "",
-        "descriptionVi": "Lee Sin tung cước đá văng mục tiêu về phía sau, gây sát thương vật lí lên nạn nhân và bất cứ kẻ địch nào bị va phải. Những kẻ địch mà bị mục tiêu va phải trên đường bay sẽ bị hất văng lên không trung trong một thời gian ngắn. Chiêu thức này được truyền dạy bởi Jesse Perring, mặc dù Lee Sin không đá văng người chơi ra khỏi bản đồ.",
+        "descriptionVi": "Tung cú đá vòng cầu cực mạnh vào một tướng địch, gây 125 sát thương vật lý (125/350/575 + 180% SMCK cộng thêm + 12/15/18% Máu tối đa của mục tiêu) và đẩy lùi chúng về phía sau.\nNhững kẻ địch bị mục tiêu va trúng trên đường bay bị hất tung trong 1 giây và chịu 150 sát thương vật lý (150/375/600 + 180% SMCK cộng thêm + 12/15/18% Máu tối đa của mục tiêu bị đá). Gây tối đa 800 sát thương lên quái rừng.",
         "tipsVi": [
-          "Lee Sin kicks an enemy champion dealing physical damage and knocking it away. Lee Sin can also deal damage to enemies that are affected by the kicked champion and knock them up as well for a second. (R) DRAGON'S RAGE is a great way to burst down an enemy target. You can use this at the start of a teamfight to knock an enemy into your team or at the end to finish off for the kill.A basic but effective combo is using (Q1) SONIC WAVE and (Q2) RESONATING STRIKE to travel to the enemy, then use (W1) SAFEGUARD to go behind the enemy so you can use (R) DRAGON'S RAGE to kick them right into your team."
+          "(R) Nộ Long Cước vừa dồn sát thương kết liễu cực lớn vừa hất tung mọi kẻ địch đứng phía sau mục tiêu bị đá — có thể dùng đầu giao tranh để đá chủ lực địch về lòng đồng đội hoặc cuối pha để dứt điểm.",
+          "Combo kinh điển dễ thực hiện: đá trúng (Q1) Sóng Âm → bay vào bằng (Q2) Vô Ảnh Cước → lướt (W1) Hộ Thể ra sau lưng đối phương → đá (R) Nộ Long Cước đưa chúng thẳng vào đội hình mình."
         ],
         "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LEE%20SIN-u.avif",
         "videoUrl": "https://wr-meta.com/uploads/skills-video/LEE%20SIN-u.mp4"
@@ -1276,5 +1279,5 @@
       "Dấn thân dùng Dragon's Rage với một kế hoạch, không phải hy vọng suông — một cú đá trượt thường đồng nghĩa với việc bạn đã đi thẳng vào đội địch với mọi cooldown đã dùng hết và không còn gì để thoát thân."
     ]
   },
-  "updatedAt": "2026-12-31T17:47:19.789Z"
+  "updatedAt": "2026-12-31T18:35:59.263Z"
 }

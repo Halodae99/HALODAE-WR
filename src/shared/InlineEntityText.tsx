@@ -5,6 +5,7 @@ export interface InlineEntityRef {
   iconUrl?: string;
   tone?: 'item' | 'rune' | 'spell';
   isCircle?: boolean;
+  colorCls?: string;
 }
 
 interface InlineEntityTextProps {
@@ -43,11 +44,12 @@ export const InlineEntityText: React.FC<InlineEntityTextProps> = ({ text, entiti
         const hit = unique.get(part.toLowerCase());
         if (!hit) return <React.Fragment key={idx}>{part}</React.Fragment>;
         const textCls =
-          hit.tone === 'rune'
+          hit.colorCls ??
+          (hit.tone === 'rune'
             ? 'text-[#ffbc00]'
             : hit.tone === 'spell'
               ? 'text-[#60f0ff]'
-              : 'text-[#6093ff]';
+              : 'text-[#6093ff]');
         return (
           <span
             key={idx}

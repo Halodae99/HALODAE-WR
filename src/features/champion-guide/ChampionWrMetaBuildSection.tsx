@@ -15,12 +15,208 @@ import type {
   ChampionDetailSpellRef,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineEntityText, type InlineEntityRef } from '../../shared/InlineEntityText.tsx';
+import { InlineSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import {
   LaneIconSvg,
   RuneTreeIconSvg,
   getRuneVisualTheme,
   type RuneVisualTheme,
 } from '../../shared/WrMetaIcons.tsx';
+
+const BOOTS_OF_SPEED_ICON_URL =
+  'https://wr-meta.com/uploads/posts/2025-07/1753390529_boots-of-speed.avif';
+
+const DNA_STAT_ORDER: Array<{
+  keys: string[];
+  shortLabel: string;
+  maxScale: number;
+}> = [
+  { keys: ['attackdamage'], shortLabel: 'AD', maxScale: 150 },
+  { keys: ['heal', 'health'], shortLabel: 'HP', maxScale: 2600 },
+  { keys: ['healthregeneration'], shortLabel: 'HP REG', maxScale: 26 },
+  { keys: ['attackspeed'], shortLabel: 'AS', maxScale: 1.2 },
+  { keys: ['mana'], shortLabel: 'MANA', maxScale: 1300 },
+  { keys: ['manaregeneration'], shortLabel: 'MP REG', maxScale: 26 },
+  { keys: ['movementspeed'], shortLabel: 'MS', maxScale: 375 },
+  { keys: ['armor'], shortLabel: 'ARMOR', maxScale: 120 },
+  { keys: ['magicresistance'], shortLabel: 'MR', maxScale: 80 },
+  { keys: ['criticalstrikechance', 'criticalstrikedamage'], shortLabel: 'CRIT', maxScale: 200 },
+];
+
+function polarPoint(cx: number, cy: number, r: number, angleRad: number): [number, number] {
+  return [cx + r * Math.cos(angleRad), cy + r * Math.sin(angleRad)];
+}
+
+const DnaBaseStatsRadarSvg: React.FC<{
+  dnaStats: NonNullable<ChampionDetailFile['wrmeta']['dnaStats']>;
+  level: number;
+}> = ({ dnaStats, level }) => {
+  const cx = 160;
+  const cy = 148;
+  const maxR = 96;
+  const byKey = new Map(
+    dnaStats.map((st) => [st.keyEn.toLowerCase().replace(/[^a-z0-9]/g, ''), st]),
+  );
+
+  const axes = DNA_STAT_ORDER.map((def, i) => {
+    const found = def.keys.map((k) => byKey.get(k)).find(Boolean);
+    const val = found ? found.baseVal + found.perLvl * (level - 1) : 0;
+    const ratio = found ? Math.min(1, Math.max(0.12, val / def.maxScale)) : 0.1;
+    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / DNA_STAT_ORDER.length;
+    return { ...def, val, ratio, angle };
+  });
+
+  const ringLevels = [0.25, 0.5, 0.75, 1];
+  const dataPoints = axes
+    .map((ax) => {
+      const [x, y] = polarPoint(cx, cy, maxR * ax.ratio, ax.angle);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <svg viewBox="0 0 320 296" className="mx-auto w-full max-w-[330px]" role="img" aria-label="Biểu đồ Radar 10 chỉ số cơ bản">
+      {/* 4 vòng mạng nhện đa giác */}
+      {ringLevels.map((lvl) => (
+        <polygon
+          key={lvl}
+          points={axes
+            .map((ax) => {
+              const [x, y] = polarPoint(cx, cy, maxR * lvl, ax.angle);
+              return `${x.toFixed(1)},${y.toFixed(1)}`;
+            })
+            .join(' ')}
+          fill="none"
+          stroke="#263036"
+          strokeWidth="1"
+        />
+      ))}
+
+      {/* 10 tia trục */}
+      {axes.map((ax) => {
+        const [x, y] = polarPoint(cx, cy, maxR, ax.angle);
+        return (
+          <line
+            key={ax.shortLabel}
+            x1={cx}
+            y1={cy}
+            x2={x}
+            y2={y}
+            stroke="#1e272c"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Vùng dữ liệu xanh neon */}
+      <polygon
+        points={dataPoints}
+        fill="rgba(28, 251, 140, 0.16)"
+        stroke="#1cfb8c"
+        strokeWidth="1.8"
+      />
+
+      {/* Chấm sáng các đỉnh & nhãn trục */}
+      {axes.map((ax) => {
+        const [px, py] = polarPoint(cx, cy, maxR * ax.ratio, ax.angle);
+        const [lx, ly] = polarPoint(cx, cy, maxR + 22, ax.angle);
+        return (
+          <g key={`pt-${ax.shortLabel}`}>
+            <circle cx={px} cy={py} r="3.4" fill="#1cfb8c" stroke="#0c0f10" strokeWidth="1" />
+            <text
+              x={lx}
+              y={ly}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#7f8e95"
+              fontSize="8.5"
+              fontFamily="monospace"
+              fontWeight="700"
+            >
+              {ax.shortLabel}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const DnaPlaystyleRadarSvg: React.FC<{
+  axes: Array<{ label: string; score100: number; isDifficulty?: boolean }>;
+}> = ({ axes }) => {
+  const cx = 160;
+  const cy = 148;
+  const maxR = 96;
+  const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+  const ringLevels = [0.25, 0.5, 0.75, 1];
+
+  const dataPoints = axes
+    .map((ax, i) => {
+      const r = maxR * Math.min(1, Math.max(0.15, ax.score100 / 100));
+      const [x, y] = polarPoint(cx, cy, r, angles[i]);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <svg viewBox="0 0 320 296" className="mx-auto w-full max-w-[330px]" role="img" aria-label="Biểu đồ Radar 4 trục hồ sơ lối chơi">
+      {ringLevels.map((lvl) => (
+        <polygon
+          key={lvl}
+          points={angles
+            .map((ang) => {
+              const [x, y] = polarPoint(cx, cy, maxR * lvl, ang);
+              return `${x.toFixed(1)},${y.toFixed(1)}`;
+            })
+            .join(' ')}
+          fill="none"
+          stroke="#263036"
+          strokeWidth="1"
+        />
+      ))}
+      {angles.map((ang, i) => {
+        const [x, y] = polarPoint(cx, cy, maxR, ang);
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#1e272c" strokeWidth="1" />;
+      })}
+      <polygon
+        points={dataPoints}
+        fill="rgba(28, 251, 140, 0.18)"
+        stroke="#1cfb8c"
+        strokeWidth="1.8"
+      />
+      {axes.map((ax, i) => {
+        const r = maxR * Math.min(1, Math.max(0.15, ax.score100 / 100));
+        const [px, py] = polarPoint(cx, cy, r, angles[i]);
+        const [lx, ly] = polarPoint(cx, cy, maxR + (i === 1 || i === 3 ? 34 : 18), angles[i]);
+        return (
+          <g key={ax.label}>
+            <circle
+              cx={px}
+              cy={py}
+              r="4"
+              fill={ax.isDifficulty ? '#ff1c5c' : '#1cfb8c'}
+              stroke="#0c0f10"
+              strokeWidth="1.2"
+            />
+            <text
+              x={lx}
+              y={ly}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#7f8e95"
+              fontSize="8.5"
+              fontFamily="monospace"
+              fontWeight="700"
+            >
+              {ax.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
 
 interface ChampionWrMetaBuildSectionProps {
   champion: Champion;
@@ -54,12 +250,12 @@ const ItemTileSquare: React.FC<{
       onClick={onSelect}
       title={`${item.nameVi}${item.shortEffectVi ? ` — ${item.shortEffectVi}` : ''}`}
       className={`group flex flex-col items-center text-center transition ${
-        compact ? 'w-11' : row6 ? 'w-[58px]' : 'w-[72px]'
+        compact ? 'w-[52px]' : row6 ? 'w-[64px]' : 'w-[78px]'
       }`}
     >
       <div
         className={`wrm2-bevel relative overflow-hidden border transition ${
-          compact ? 'h-11 w-11' : row6 ? 'h-[48px] w-[48px]' : 'h-[54px] w-[54px]'
+          compact ? 'h-[52px] w-[52px]' : row6 ? 'h-14 w-14' : 'h-16 w-16'
         } ${
           selected
             ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
@@ -121,10 +317,12 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   const [expandedRuneIdx, setExpandedRuneIdx] = useState<number | null>(null);
   const [localSkillIdx, setLocalSkillIdx] = useState<number>(0);
   const [dnaLevel, setDnaLevel] = useState<number>(1);
+  const [playingSkillVideoKey, setPlayingSkillVideoKey] = useState<string | null>(null);
 
   const skillIdx = controlledSkillIdx ?? localSkillIdx;
   const setSkillIdx = (idx: number) => {
     setLocalSkillIdx(idx);
+    setPlayingSkillVideoKey(null);
     onSelectSkillIdx?.(idx);
   };
 
@@ -132,8 +330,30 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   const dnaStats = wm.dnaStats ?? [];
   const ratings = wm.dnaRatings;
 
+  const inlineSkills = useMemo<InlineSkillRef[]>(
+    () =>
+      wm.abilities.map((ab) => ({
+        keyLabel: ab.keyLabel,
+        nameVi: ab.nameVi,
+        nameEn: ab.nameEn,
+        iconUrl: ab.iconUrl,
+      })),
+    [wm.abilities],
+  );
+
   const itemTipEntities = useMemo<InlineEntityRef[]>(() => {
-    const list: InlineEntityRef[] = [];
+    const list: InlineEntityRef[] = [
+      {
+        nameVi: 'Giày Thường',
+        iconUrl: BOOTS_OF_SPEED_ICON_URL,
+        tone: 'item',
+      },
+      {
+        nameVi: 'Boots of Speed',
+        iconUrl: BOOTS_OF_SPEED_ICON_URL,
+        tone: 'item',
+      },
+    ];
     for (const it of [
       ...wm.startItems,
       ...wm.coreItems,
@@ -141,18 +361,40 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
       ...wm.exampleFullBuild,
       ...wm.exampleFullBuild.flatMap((x) => x.alternatives ?? []),
     ]) {
-      list.push({ nameVi: it.nameVi, iconUrl: it.iconUrl, tone: 'item' });
+      const iconUrl = it.iconUrl || (it.itemId ? itemMap.get(it.itemId)?.iconUrl : '') || '';
+      list.push({ nameVi: it.nameVi, iconUrl, tone: 'item' });
+      if (it.nameEn && it.nameEn !== it.nameVi) {
+        list.push({ nameVi: it.nameEn, iconUrl, tone: 'item' });
+      }
+    }
+    for (const dictIt of itemMap.values()) {
+      list.push({ nameVi: dictIt.nameVi, iconUrl: dictIt.iconUrl, tone: 'item' });
     }
     return list;
-  }, [wm.startItems, wm.coreItems, wm.boots, wm.exampleFullBuild]);
+  }, [wm.startItems, wm.coreItems, wm.boots, wm.exampleFullBuild, itemMap]);
 
   const runeTipEntities = useMemo<InlineEntityRef[]>(() => {
     const list: InlineEntityRef[] = [];
     for (const rn of [...wm.runes, ...wm.runes.flatMap((r) => r.alternatives ?? [])]) {
-      list.push({ nameVi: rn.nameVi, iconUrl: rn.iconUrl, tone: 'rune', isCircle: true });
+      const iconUrl = rn.iconUrl || (rn.runeId ? runeMap.get(rn.runeId)?.iconUrl : '') || '';
+      const colorCls = getRuneVisualTheme(rn).textCls;
+      list.push({ nameVi: rn.nameVi, iconUrl, tone: 'rune', isCircle: true, colorCls });
+      if (rn.nameEn && rn.nameEn !== rn.nameVi) {
+        list.push({ nameVi: rn.nameEn, iconUrl, tone: 'rune', isCircle: true, colorCls });
+      }
+    }
+    for (const dictRn of runeMap.values()) {
+      const colorCls = getRuneVisualTheme({ nameVi: dictRn.nameVi }).textCls;
+      list.push({
+        nameVi: dictRn.nameVi,
+        iconUrl: dictRn.iconUrl,
+        tone: 'rune',
+        isCircle: true,
+        colorCls,
+      });
     }
     return list;
-  }, [wm.runes]);
+  }, [wm.runes, runeMap]);
 
   const handleSelectItem = (item: ChampionDetailItemRef) => {
     setSelectedSpell(null);
@@ -243,9 +485,9 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               <span className="font-mono text-xs font-bold text-[#1cfb8c]">CẤP {dnaLevel}/15</span>
             </div>
 
-            {/* 2 CỘT SONG SONG GIỐNG WR-META */}
+            {/* 2 CỘT SONG SONG GIỐNG WR-META (ẢNH 3): RADAR 10 TRỤC + THANH CHỈ SỐ | RADAR 4 TRỤC + HỒ SƠ */}
             <div className="grid gap-5 lg:grid-cols-12">
-              {/* CỘT TRÁI (7/12): 01 / CHỈ SỐ CƠ BẢN (10 CHỈ SỐ) */}
+              {/* CỘT TRÁI (7/12): 01 / CHỈ SỐ CƠ BẢN (RADAR 10 TRỤC + 10 CHỈ SỐ) */}
               <div className="rounded border border-[#263036] bg-[#0c0f10] p-4 lg:col-span-7">
                 <div className="mb-3 flex items-center justify-between border-b border-[#263036] pb-2 font-mono">
                   <div>
@@ -260,38 +502,52 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                 </div>
 
                 {dnaStats.length > 0 && (
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {dnaStats.map((st, idx) => {
-                      const computed = st.baseVal + st.perLvl * (dnaLevel - 1);
-                      const formatted =
-                        Math.abs(computed - Math.round(computed)) < 0.001
-                          ? String(Math.round(computed))
-                          : computed.toFixed(st.perLvl < 0.1 ? 3 : 1);
-                      return (
-                        <div
-                          key={`${st.keyEn}-${idx}`}
-                          className="flex items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono"
-                        >
-                          <div className="min-w-0">
-                            <div className="truncate text-[10px] font-bold uppercase text-[#7f8e95]">
-                              {st.labelVi}
+                  <>
+                    <div className="mb-3">
+                      <DnaBaseStatsRadarSvg dnaStats={dnaStats} level={dnaLevel} />
+                    </div>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {dnaStats.map((st, idx) => {
+                        const computed = st.baseVal + st.perLvl * (dnaLevel - 1);
+                        const formatted =
+                          Math.abs(computed - Math.round(computed)) < 0.001
+                            ? String(Math.round(computed))
+                            : computed.toFixed(st.perLvl < 0.1 ? 3 : 1);
+                        const normK = st.keyEn.toLowerCase().replace(/[^a-z0-9]/g, '');
+                        const maxScale =
+                          DNA_STAT_ORDER.find((d) => d.keys.includes(normK))?.maxScale ?? 200;
+                        const pct = Math.min(100, Math.max(8, Math.round((computed / maxScale) * 100)));
+                        return (
+                          <div
+                            key={`${st.keyEn}-${idx}`}
+                            className="space-y-1.5 rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono"
+                          >
+                            <div className="flex items-baseline justify-between gap-2">
+                              <div className="min-w-0">
+                                <div className="truncate text-[10px] font-bold uppercase text-[#7f8e95]">
+                                  {st.labelVi}
+                                </div>
+                                <div className="text-sm font-black text-white">
+                                  {formatted}
+                                  {st.suffix ?? ''}
+                                </div>
+                              </div>
+                              <div className="shrink-0 text-[10px] font-bold text-[#1cfb8c]">
+                                {st.perLvl > 0 ? `+${st.perLvl}/LV` : '+0/LV'}
+                              </div>
                             </div>
-                            <div className="text-[10px] text-[#1cfb8c]">
-                              {st.perLvl > 0 ? `+${st.perLvl}/cấp` : '+0/cấp'}
+                            <div className="h-1 w-full overflow-hidden rounded-sm bg-[#12181b]">
+                              <div className="h-full bg-[#1cfb8c]" style={{ width: `${pct}%` }} />
                             </div>
                           </div>
-                          <div className="text-base font-black text-white">
-                            {formatted}
-                            {st.suffix ?? ''}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  </>
                 )}
               </div>
 
-              {/* CỘT PHẢI (5/12): 02 / HỒ SƠ LỐI CHƠI (4 TRỤC · ĐIỂM /100) */}
+              {/* CỘT PHẢI (5/12): 02 / HỒ SƠ LỐI CHƠI (RADAR HÌNH THOI 4 TRỤC + 4 THANH /100) */}
               <div className="rounded border border-[#263036] bg-[#0c0f10] p-4 lg:col-span-5">
                 <div className="mb-3 flex items-center justify-between border-b border-[#263036] pb-2 font-mono">
                   <div>
@@ -305,7 +561,17 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   </span>
                 </div>
 
-                <div className="space-y-3.5">
+                <div className="mb-3">
+                  <DnaPlaystyleRadarSvg
+                    axes={ratingAxes.map((ax) => ({
+                      label: ax.label,
+                      score100: ax.score100,
+                      isDifficulty: ax.label === 'ĐỘ KHÓ',
+                    }))}
+                  />
+                </div>
+
+                <div className="space-y-3">
                   {ratingAxes.map((ax) => (
                     <div key={ax.label} className="space-y-1.5 rounded border border-[#263036] bg-[#0e1214] p-3">
                       <div className="flex items-baseline justify-between font-mono">
@@ -313,9 +579,12 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                           <div className="text-xs font-black uppercase text-white">{ax.label}</div>
                           <div className="text-[10px] text-[#7f8e95]">{ax.subVi}</div>
                         </div>
-                        <span className="text-xs font-black text-white">{ax.score100}/100</span>
+                        <span className="text-sm font-black text-[#1cfb8c]">
+                          {ax.score100}
+                          <span className="text-[10px] text-[#7f8e95]">/100</span>
+                        </span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-sm bg-[#12181b]">
+                      <div className="h-1.5 w-full overflow-hidden rounded-sm bg-[#12181b]">
                         <div
                           className={`h-full transition-all ${ax.barCls}`}
                           style={{ width: `${ax.score100}%` }}
@@ -433,18 +702,28 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                     </div>
                   )}
 
-                  <p className="text-sm leading-relaxed text-[#e5e7eb]">
-                    {activeSkill.descriptionVi}
-                  </p>
+                  <div className="space-y-2.5 text-sm leading-relaxed text-[#e5e7eb]">
+                    {activeSkill.descriptionVi
+                      .split(/\n+/)
+                      .map((p) => p.trim())
+                      .filter(Boolean)
+                      .map((para, pIdx) => (
+                        <p key={pIdx}>
+                          <InlineSkillText text={para} skills={inlineSkills} />
+                        </p>
+                      ))}
+                  </div>
 
                   {activeSkill.tipsVi && activeSkill.tipsVi.length > 0 && (
                     <div className="border-t border-[#263036] pt-3.5">
                       <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
                         MẸO VỀ KỸ NĂNG
                       </div>
-                      <div className="space-y-2.5 text-xs leading-relaxed text-[#c9c9c9]">
+                      <div className="space-y-2.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
                         {activeSkill.tipsVi.map((tip, tIdx) => (
-                          <p key={tIdx}>{tip}</p>
+                          <p key={tIdx}>
+                            <InlineSkillText text={tip} skills={inlineSkills} />
+                          </p>
                         ))}
                       </div>
                     </div>
@@ -470,22 +749,48 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
 
                   {activeSkill.videoUrl ? (
                     <div className="overflow-hidden rounded border border-[#263036] bg-black shadow-xl">
-                      <video
-                        key={activeSkill.videoUrl}
-                        src={activeSkill.videoUrl}
-                        poster={activeSkill.posterUrl}
-                        controls
-                        preload="none"
-                        playsInline
-                        className="aspect-video w-full bg-black object-cover"
-                      />
+                      {playingSkillVideoKey === activeSkill.videoUrl ? (
+                        <video
+                          key={activeSkill.videoUrl}
+                          src={activeSkill.videoUrl}
+                          poster={activeSkill.posterUrl}
+                          controls
+                          autoPlay
+                          playsInline
+                          className="aspect-video w-full bg-black object-contain"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPlayingSkillVideoKey(activeSkill.videoUrl!)}
+                          className="group relative block aspect-video w-full overflow-hidden bg-black text-left"
+                        >
+                          {activeSkill.posterUrl ? (
+                            <img
+                              src={activeSkill.posterUrl}
+                              alt={activeSkill.nameVi}
+                              className="h-full w-full object-contain opacity-85 transition group-hover:opacity-100"
+                            />
+                          ) : (
+                            <div className="h-full w-full bg-[#12181b]" />
+                          )}
+                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                            <span className="flex h-12 w-16 items-center justify-center rounded border-2 border-[#1cfb8c] bg-[#0c0f10]/85 text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.35)] transition group-hover:scale-105">
+                              <Play className="h-5 w-5 fill-current" />
+                            </span>
+                            <span className="mt-2 font-mono text-xs font-bold uppercase text-[#1cfb8c] drop-shadow">
+                              {activeSkill.nameVi}
+                            </span>
+                          </div>
+                        </button>
+                      )}
                     </div>
                   ) : activeSkill.posterUrl ? (
                     <div className="overflow-hidden rounded border border-[#263036] bg-black">
                       <img
                         src={activeSkill.posterUrl}
                         alt={activeSkill.nameVi}
-                        className="aspect-video w-full object-cover"
+                        className="aspect-video w-full object-contain"
                       />
                     </div>
                   ) : (
@@ -521,6 +826,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
     rn: (typeof wm.runes)[number],
     globalIdx: number,
     theme: RuneVisualTheme,
+    isKeystone = false,
   ) => {
     const dictRn = rn.runeId ? runeMap.get(rn.runeId) : undefined;
     const icon = rn.iconUrl || dictRn?.iconUrl || '';
@@ -530,15 +836,17 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
     return (
       <div key={`${rn.nameEn}-${globalIdx}`} className="space-y-2">
         <div className="flex items-start justify-between gap-2.5">
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-3.5">
             <div
-              className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0c0f10] p-1 shadow-lg ring-2 ring-offset-2 ring-offset-[#0c0f10] ${theme.borderCls} ${theme.outerRingCls}`}
+              className={`relative z-10 flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-[#0c0f10] p-0.5 shadow-lg ring-2 ring-offset-2 ring-offset-[#0c0f10] ${
+                isKeystone ? 'h-16 w-16' : 'h-14 w-14'
+              } ${theme.borderCls} ${theme.outerRingCls}`}
             >
               {icon ? (
                 <img
                   src={icon}
                   alt={rn.nameVi}
-                  className="h-full w-full rounded-full object-contain"
+                  className="h-full w-full rounded-full object-cover"
                 />
               ) : (
                 <span className="font-mono text-xs font-bold text-slate-300">
@@ -722,73 +1030,74 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
           </div>
 
           <div className="space-y-5 p-4 sm:p-5">
-            {/* 4 NHÓM BUILD THOÁNG SẠCH KHÔNG ĐÓNG 4 KHUNG CON DÀY CỘM (ẢNH 4) */}
-            <div className="flex flex-wrap items-start justify-around gap-x-5 gap-y-5 border-b border-[#263036]/75 pb-5">
-              {/* Phép bổ trợ */}
-              <div className="flex flex-col items-center">
-                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
-                  Phép Bổ Trợ
-                </div>
-                <div className="flex items-start justify-center gap-2">
-                  {wm.summonerSpells.map((sp, i) => {
-                    const dictSp = sp.spellId ? spellMap.get(sp.spellId) : undefined;
-                    const icon = sp.iconUrl || dictSp?.iconUrl || '';
-                    const isSel = selectedSpell?.nameEn === sp.nameEn;
-                    return (
-                      <button
-                        key={`${sp.nameEn}-${i}`}
-                        type="button"
-                        onClick={() => handleSelectSpell(sp)}
-                        className="group flex w-16 flex-col items-center text-center"
-                      >
-                        <div
-                          className={`wrm2-bevel h-[54px] w-[54px] overflow-hidden border transition ${
-                            isSel
-                              ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
-                              : 'border-[#ffbc00]/55 group-hover:border-[#1cfb8c]'
-                          }`}
+            {/* 3 HÀNG THOÁNG RÕ NÉT VỚI Ô ẢNH TO 64x64px GIỐNG ẢNH 6 WR-META */}
+            <div className="space-y-5 border-b border-[#263036]/75 pb-5">
+              {/* Hàng 1: Phép bổ trợ + Khởi đầu */}
+              <div className="flex flex-wrap items-start justify-around gap-x-6 gap-y-4">
+                <div className="flex flex-col items-center">
+                  <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
+                    Phép Bổ Trợ
+                  </div>
+                  <div className="flex items-start justify-center gap-2.5">
+                    {wm.summonerSpells.map((sp, i) => {
+                      const dictSp = sp.spellId ? spellMap.get(sp.spellId) : undefined;
+                      const icon = sp.iconUrl || dictSp?.iconUrl || '';
+                      const isSel = selectedSpell?.nameEn === sp.nameEn;
+                      return (
+                        <button
+                          key={`${sp.nameEn}-${i}`}
+                          type="button"
+                          onClick={() => handleSelectSpell(sp)}
+                          className="group flex w-[78px] flex-col items-center text-center"
                         >
-                          {icon && (
-                            <img src={icon} alt={sp.nameVi} className="h-full w-full object-cover" />
-                          )}
-                        </div>
-                        <span className="mt-1.5 min-h-[28px] text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
-                          {sp.nameVi}
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <div
+                            className={`wrm2-bevel h-16 w-16 overflow-hidden border transition ${
+                              isSel
+                                ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
+                                : 'border-[#ffbc00]/55 group-hover:border-[#1cfb8c]'
+                            }`}
+                          >
+                            {icon && (
+                              <img src={icon} alt={sp.nameVi} className="h-full w-full object-cover" />
+                            )}
+                          </div>
+                          <span className="mt-1.5 min-h-[28px] text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
+                            {sp.nameVi}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
+                    Khởi Đầu
+                  </div>
+                  <div className="flex flex-nowrap items-start justify-center gap-2">
+                    {wm.startItems.map((it, i) => (
+                      <React.Fragment key={`st-${it.nameEn}-${i}`}>
+                        <ItemTileSquare
+                          item={it}
+                          selected={selectedItem?.nameEn === it.nameEn}
+                          onSelect={() => handleSelectItem(it)}
+                          itemMap={itemMap}
+                        />
+                        {i < wm.startItems.length - 1 && (
+                          <span className="mt-5 font-mono text-sm font-black text-[#1cfb8c]">+</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Khởi đầu */}
-              <div className="flex flex-col items-center">
-                <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c9c9c9]">
-                  Khởi Đầu
-                </div>
-                <div className="flex flex-nowrap items-start justify-center gap-1.5">
-                  {wm.startItems.map((it, i) => (
-                    <React.Fragment key={`st-${it.nameEn}-${i}`}>
-                      <ItemTileSquare
-                        item={it}
-                        selected={selectedItem?.nameEn === it.nameEn}
-                        onSelect={() => handleSelectItem(it)}
-                        itemMap={itemMap}
-                      />
-                      {i < wm.startItems.length - 1 && (
-                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-
-              {/* Cốt lõi (Core — luôn thẳng tắp 1 hàng ngang) */}
+              {/* Hàng 2: Cốt lõi (Core) */}
               <div className="flex flex-col items-center">
                 <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffbc00]">
                   Cốt Lõi (Core)
                 </div>
-                <div className="flex flex-nowrap items-start justify-center gap-1.5">
+                <div className="flex flex-nowrap items-start justify-center gap-2">
                   {wm.coreItems.map((it, i) => (
                     <React.Fragment key={`core-${it.nameEn}-${i}`}>
                       <ItemTileSquare
@@ -798,32 +1107,39 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                         itemMap={itemMap}
                       />
                       {i < wm.coreItems.length - 1 && (
-                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">+</span>
+                        <span className="mt-5 font-mono text-sm font-black text-[#1cfb8c]">+</span>
                       )}
                     </React.Fragment>
                   ))}
                 </div>
               </div>
 
-              {/* Giày & Nâng cấp T3 */}
+              {/* Hàng 3: Giày & Nâng cấp T3 (hiện ↔ giữa 2 lựa chọn giày và → lên T3) */}
               <div className="flex flex-col items-center">
                 <div className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#60f0ff]">
                   Giày &amp; Nâng Cấp T3
                 </div>
-                <div className="flex flex-nowrap items-start justify-center gap-1.5">
-                  {wm.boots.map((it, i) => (
-                    <React.Fragment key={`bt-${it.nameEn}-${i}`}>
-                      <ItemTileSquare
-                        item={it}
-                        selected={selectedItem?.nameEn === it.nameEn}
-                        onSelect={() => handleSelectItem(it)}
-                        itemMap={itemMap}
-                      />
-                      {i < wm.boots.length - 1 && (
-                        <span className="mt-4 font-mono text-sm font-black text-[#1cfb8c]">→</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                <div className="flex flex-wrap items-start justify-center gap-1.5 sm:gap-2">
+                  {wm.boots.map((it, i) => {
+                    const nextIt = wm.boots[i + 1];
+                    const isUpgradeArrow = Boolean(nextIt?.tierTag && !it.tierTag);
+                    const arrowChar = isUpgradeArrow || wm.boots.length === 2 ? '→' : '↔';
+                    return (
+                      <React.Fragment key={`bt-${it.nameEn}-${i}`}>
+                        <ItemTileSquare
+                          item={it}
+                          selected={selectedItem?.nameEn === it.nameEn}
+                          onSelect={() => handleSelectItem(it)}
+                          itemMap={itemMap}
+                        />
+                        {i < wm.boots.length - 1 && (
+                          <span className="mt-5 font-mono text-sm font-black text-[#1cfb8c]">
+                            {arrowChar}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -1107,33 +1423,33 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               )}
             </div>
 
-            <div className="space-y-3.5 p-4">
+            <div className="space-y-4 p-4 sm:p-5">
               {keystoneRune && (
-                <div className="border-b border-[#263036]/75 pb-3.5">
-                  {renderRuneRow(keystoneRune, 0, keystoneTheme)}
+                <div className="border-b border-[#263036]/75 pb-4">
+                  {renderRuneRow(keystoneRune, 0, keystoneTheme, true)}
                 </div>
               )}
 
               {primaryRunes.length > 0 && (
-                <div className="relative space-y-3 border-b border-[#263036]/75 pb-3.5">
+                <div className="relative space-y-3.5 border-b border-[#263036]/75 pb-4">
                   {/* Trục dọc màu đúng nhánh chính nối biểu tượng nhánh qua 3 vòng tròn ngọc */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] ${primaryTheme.spineCls}`}
+                    className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-[2px] ${primaryTheme.spineCls}`}
                   />
-                  <div className="relative z-10 flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center">
+                  <div className="relative z-10 flex items-center gap-3.5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
                       <div
-                        className={`flex h-9 w-9 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${primaryTheme.borderCls} ${primaryTheme.outerRingCls} ${primaryTheme.textCls}`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${primaryTheme.borderCls} ${primaryTheme.outerRingCls} ${primaryTheme.textCls}`}
                       >
-                        <RuneTreeIconSvg tree={primaryTheme.treeKey} className="h-4 w-4" />
+                        <RuneTreeIconSvg tree={primaryTheme.treeKey} className="h-5 w-5" />
                       </div>
                     </div>
                     <div>
                       <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${primaryTheme.textCls}`}>
                         NHÁNH CHÍNH
                       </div>
-                      <div className="font-mono text-xs font-black uppercase text-white">
+                      <div className="font-mono text-sm font-black uppercase text-white">
                         {primaryRunes[0]?.treeVi || 'PHÁP THUẬT'}
                       </div>
                     </div>
@@ -1144,25 +1460,25 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               )}
 
               {secondaryRune && (
-                <div className="relative space-y-3">
+                <div className="relative space-y-3.5">
                   {/* Trục dọc màu đúng nhánh phụ nối biểu tượng nhánh xuống vòng tròn ngọc phụ */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] ${secondaryTheme.spineCls}`}
+                    className={`pointer-events-none absolute bottom-8 left-[27px] top-8 w-[2px] ${secondaryTheme.spineCls}`}
                   />
-                  <div className="relative z-10 flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center">
+                  <div className="relative z-10 flex items-center gap-3.5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
                       <div
-                        className={`flex h-9 w-9 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${secondaryTheme.borderCls} ${secondaryTheme.outerRingCls} ${secondaryTheme.textCls}`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${secondaryTheme.borderCls} ${secondaryTheme.outerRingCls} ${secondaryTheme.textCls}`}
                       >
-                        <RuneTreeIconSvg tree={secondaryTheme.treeKey} className="h-4 w-4" />
+                        <RuneTreeIconSvg tree={secondaryTheme.treeKey} className="h-5 w-5" />
                       </div>
                     </div>
                     <div>
                       <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] ${secondaryTheme.textCls}`}>
                         NHÁNH PHỤ
                       </div>
-                      <div className="font-mono text-xs font-black uppercase text-white">
+                      <div className="font-mono text-sm font-black uppercase text-white">
                         {secondaryRune.treeVi || 'CHUẨN XÁC'}
                       </div>
                     </div>
@@ -1397,13 +1713,13 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                           <div
                             key={`${idx}-r-${rIdx}`}
                             title={`${rn.nameVi}${rn.shortDescVi ? `: ${rn.shortDescVi}` : ''}`}
-                            className={`flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0e1214] p-1 transition hover:scale-105 ${rnTheme.borderCls}`}
+                            className={`flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border-2 bg-[#0e1214] p-0.5 transition hover:scale-105 ${rnTheme.borderCls}`}
                           >
                             {rIcon ? (
                               <img
                                 src={rIcon}
                                 alt={rn.nameVi}
-                                className="h-full w-full rounded-full object-contain"
+                                className="h-full w-full rounded-full object-cover"
                               />
                             ) : (
                               <span className="font-mono text-[9px] font-bold text-white">
