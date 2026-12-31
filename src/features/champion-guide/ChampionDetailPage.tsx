@@ -204,9 +204,9 @@ export const ChampionDetailPage: React.FC = () => {
             {/* Cột trái: Avatar + Icon Vai Trò + Tiêu đề 1 dòng + Mô tả WR-Meta + 5 kỹ năng viền màu */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start xl:col-span-8">
               <div className="h-24 w-24 shrink-0 overflow-hidden rounded border-2 border-[#1cfb8c]/65 bg-[#0c0f10] shadow-[0_0_24px_rgba(28,251,140,0.18)] sm:h-28 sm:w-28">
-                {heroSplashUrl ? (
+                {heroSplashUrl || champion.avatarUrl ? (
                   <img
-                    src={heroSplashUrl}
+                    src={heroSplashUrl || champion.avatarUrl}
                     alt={champion.nameVi}
                     className="h-full w-full object-cover object-top"
                   />

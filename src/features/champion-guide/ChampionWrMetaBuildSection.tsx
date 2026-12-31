@@ -39,7 +39,8 @@ const ItemTileSquare: React.FC<{
   onSelect: () => void;
   itemMap: Map<string, Item>;
   compact?: boolean;
-}> = ({ item, badgeText, selected = false, onSelect, itemMap, compact = false }) => {
+  row6?: boolean;
+}> = ({ item, badgeText, selected = false, onSelect, itemMap, compact = false, row6 = false }) => {
   const dictIt = item.itemId ? itemMap.get(item.itemId) : undefined;
   // Ưu tiên ảnh gốc wr-meta.com trước để không dính lỗi chặn ORB từ game.gtimg.cn
   const iconUrl = item.iconUrl || dictIt?.iconUrl || '';
@@ -50,12 +51,12 @@ const ItemTileSquare: React.FC<{
       onClick={onSelect}
       title={`${item.nameVi}${item.shortEffectVi ? ` — ${item.shortEffectVi}` : ''}`}
       className={`group flex flex-col items-center text-center transition ${
-        compact ? 'w-11' : 'w-[72px]'
+        compact ? 'w-11' : row6 ? 'w-[58px]' : 'w-[72px]'
       }`}
     >
       <div
         className={`wrm2-bevel relative overflow-hidden border transition ${
-          compact ? 'h-11 w-11' : 'h-[54px] w-[54px]'
+          compact ? 'h-11 w-11' : row6 ? 'h-[48px] w-[48px]' : 'h-[54px] w-[54px]'
         } ${
           selected
             ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/60'
@@ -87,7 +88,11 @@ const ItemTileSquare: React.FC<{
         )}
       </div>
       {!compact && (
-        <span className="mt-1.5 line-clamp-2 min-h-[28px] w-full text-[11px] font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c]">
+        <span
+          className={`mt-1.5 line-clamp-2 w-full font-medium leading-tight text-[#c9c9c9] group-hover:text-[#1cfb8c] ${
+            row6 ? 'min-h-[24px] text-[10px]' : 'min-h-[28px] text-[11px]'
+          }`}
+        >
           {item.nameVi}
         </span>
       )}
@@ -513,11 +518,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
     const isAltOpen = openRuneSwapIdx === globalIdx;
 
     return (
-      <div key={`${rn.nameEn}-${globalIdx}`} className="space-y-2.5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3.5">
+      <div key={`${rn.nameEn}-${globalIdx}`} className="space-y-2">
+        <div className="flex items-start justify-between gap-2.5">
+          <div className="flex items-start gap-3">
             <div
-              className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 bg-[#0c0f10] p-1.5 shadow-lg ${ringColor}`}
+              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0c0f10] p-1 shadow-lg ${ringColor}`}
             >
               {icon ? (
                 <img
@@ -532,9 +537,9 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               )}
             </div>
 
-            <div className="min-w-0 space-y-1">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span className="text-sm font-black uppercase tracking-wide text-white">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-baseline gap-1.5">
+                <span className="text-[13px] font-black uppercase tracking-wide text-white">
                   {rn.nameVi}
                 </span>
                 {rn.nameEn && rn.nameEn !== rn.nameVi && (
@@ -543,27 +548,29 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   </span>
                 )}
               </div>
-              {rn.shortTagVi && (
-                <div className={`text-xs font-bold ${tagColor}`}>{rn.shortTagVi}</div>
-              )}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                {rn.shortTagVi && (
+                  <span className={`text-xs font-bold ${tagColor}`}>{rn.shortTagVi}</span>
+                )}
+                {rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedRuneIdx(expandedRuneIdx === globalIdx ? null : globalIdx)
+                    }
+                    className="font-mono text-[10px] font-bold uppercase text-[#7f8e95] hover:text-[#1cfb8c]"
+                  >
+                    {expandedRuneIdx === globalIdx ? 'Thu gọn ▲' : 'Chi tiết ▼'}
+                  </button>
+                )}
+              </div>
               {rn.shortDescVi && (
-                <p className="font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                <p className="font-mono text-[11px] leading-relaxed text-[#c9c9c9]">
                   {rn.shortDescVi}
                 </p>
               )}
-              {rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExpandedRuneIdx(expandedRuneIdx === globalIdx ? null : globalIdx)
-                  }
-                  className="font-mono text-[10px] font-bold uppercase text-[#7f8e95] hover:text-[#1cfb8c]"
-                >
-                  {expandedRuneIdx === globalIdx ? 'Thu gọn chi tiết ▲' : 'Xem thông số chi tiết ▼'}
-                </button>
-              )}
               {expandedRuneIdx === globalIdx && rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
-                <p className="rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs leading-relaxed text-slate-200">
+                <p className="mt-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs leading-relaxed text-slate-200">
                   {rn.detailDescVi}
                 </p>
               )}
@@ -575,13 +582,13 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               type="button"
               onClick={() => setOpenRuneSwapIdx(isAltOpen ? null : globalIdx)}
               title="Xem ngọc thay thế"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
                 isAltOpen
                   ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
                   : 'border-[#43515a] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c] hover:text-[#1cfb8c]'
               }`}
             >
-              <ArrowLeftRight className="h-4 w-4" />
+              <ArrowLeftRight className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
@@ -688,9 +695,9 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
       {/* BỐ CỤC DESKTOP 2 CỘT SONG SONG Y HỆT WR-META.COM (ẢNH 4–8):       */}
       {/* CỘT TRÁI (6/12): TRANG BỊ & PHÉP | CỘT PHẢI (6/12): NGỌC + SKILL  */}
       {/* ================================================================= */}
-      <div className="grid items-start gap-4 xl:grid-cols-12">
+      <div className="grid items-stretch gap-4 xl:grid-cols-12">
         {/* CỘT TRÁI: TRANG BỊ & PHÉP BỔ TRỢ */}
-        <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214] xl:col-span-6">
+        <section className="flex flex-col overflow-hidden rounded border border-[#263036] bg-[#0e1214] xl:col-span-6">
           <div className="border-b border-[#263036] px-4 py-3.5 sm:px-5">
             <h3 className="text-base font-black uppercase tracking-wide text-white sm:text-lg">
               {wm.laneTitleVi} — Trang Bị &amp; Phép Bổ Trợ{' '}
@@ -818,13 +825,13 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               </p>
             )}
 
-            {/* LỘ TRÌNH 6 MÓN (EXAMPLE BUILD) — BỎ BADGE #1..#6 CHE GÓC ẢNH (ẢNH 5) */}
+            {/* LỘ TRÌNH 6 MÓN (EXAMPLE BUILD) — 6 MÓN THẲNG 1 HÀNG, BỎ BADGE #1..#6 (ẢNH 5 & 8) */}
             {wm.exampleFullBuild.length > 0 && (
               <div className="border-t border-[#263036]/75 pt-4">
                 <div className="mb-3 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#c9c9c9]">
                   Lộ Trình 6 Món Hoàn Chỉnh (Example Build)
                 </div>
-                <div className="flex flex-wrap items-start justify-center gap-1.5 sm:gap-2">
+                <div className="flex flex-wrap items-start justify-center gap-1 sm:gap-1.5">
                   {wm.exampleFullBuild.map((it, i) => {
                     const hasAlts = Boolean(it.alternatives && it.alternatives.length > 0);
                     const swapOpen = openSwapSlotIdx === i;
@@ -836,26 +843,27 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                             selected={selectedItem?.nameEn === it.nameEn}
                             onSelect={() => handleSelectItem(it)}
                             itemMap={itemMap}
+                            row6
                           />
                           {hasAlts && (
                             <button
                               type="button"
                               onClick={() => setOpenSwapSlotIdx(swapOpen ? null : i)}
                               title={`Xem ${it.alternatives!.length} đồ thay thế cho ${it.nameVi}`}
-                              className={`mt-1.5 flex h-7 w-7 items-center justify-center rounded-full border transition ${
+                              className={`mt-1 flex h-6 w-6 items-center justify-center rounded-full border transition ${
                                 swapOpen
                                   ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
                                   : 'border-[#43515a] bg-[#0c0f10] text-[#7f8e95] hover:border-[#1cfb8c] hover:text-[#1cfb8c]'
                               }`}
                             >
-                              <ArrowLeftRight className="h-3.5 w-3.5" />
+                              <ArrowLeftRight className="h-3 w-3" />
                             </button>
                           )}
                         </div>
                         {i < wm.exampleFullBuild.length - 1 && (
                           <span
-                            className={`mt-4 font-mono text-sm font-black ${
-                              i === 2 ? 'mx-1 text-[#263036]' : 'text-[#1cfb8c]'
+                            className={`mt-3.5 font-mono text-xs font-black ${
+                              i === 2 ? 'mx-0.5 text-[#263036]' : 'text-[#1cfb8c]'
                             }`}
                           >
                             {i === 2 ? '|' : i >= 3 ? '↔' : '+'}
@@ -1075,45 +1083,45 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
         </section>
 
         {/* CỘT PHẢI: XẾP CHỒNG BẢNG NGỌC + THỨ TỰ NÂNG KỸ NĂNG (ẢNH 6 & 8) */}
-        <div className="space-y-4 xl:col-span-6">
+        <div className="flex flex-col gap-4 xl:col-span-6">
           {/* 2. BẢNG NGỌC 5 Ô TRỤC DỌC XUYÊN TÂM */}
           <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-            <div className="border-b border-[#263036] px-4 py-3.5 sm:px-5">
+            <div className="border-b border-[#263036] px-4 py-3 sm:px-5">
               <h3 className="text-base font-black uppercase tracking-wide text-white sm:text-lg">
                 Bảng Ngọc {wm.laneTitleVi}
               </h3>
               {wm.runeIntroVi && (
-                <p className="mt-2 font-mono text-xs leading-relaxed text-[#c9c9c9]">
+                <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
                   <InlineEntityText text={wm.runeIntroVi} entities={runeTipEntities} />
                 </p>
               )}
             </div>
 
-            <div className="space-y-5 p-4 sm:p-5">
+            <div className="space-y-3.5 p-4">
               {keystoneRune && (
-                <div className="border-b border-[#263036] pb-5">
+                <div className="border-b border-[#263036]/75 pb-3.5">
                   {renderRuneRow(keystoneRune, 0, 'border-[#ff1c5c]', 'text-[#ff1c5c]')}
                 </div>
               )}
 
               {primaryRunes.length > 0 && (
-                <div className="relative space-y-4 border-b border-[#263036] pb-5">
+                <div className="relative space-y-3 border-b border-[#263036]/75 pb-3.5">
                   {/* Trục dọc sáng xanh xuyên tâm nối icon nhánh chính qua 3 vòng tròn ngọc */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-10 left-[27px] top-10 w-[2px] bg-[#6093ff]/55"
+                    className="pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] bg-[#6093ff]/55"
                   />
-                  <div className="relative flex items-center gap-3.5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#6093ff] bg-[#0c0f10] text-[#6093ff]">
-                        <Shield className="h-4 w-4" />
+                  <div className="relative flex items-center gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#6093ff] bg-[#0c0f10] text-[#6093ff]">
+                        <Shield className="h-3.5 w-3.5" />
                       </div>
                     </div>
                     <div>
                       <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6093ff]">
                         NHÁNH CHÍNH
                       </div>
-                      <div className="font-mono text-sm font-black uppercase text-white">
+                      <div className="font-mono text-xs font-black uppercase text-white">
                         {primaryRunes[0]?.treeVi || 'PHÁP THUẬT'}
                       </div>
                     </div>
@@ -1126,23 +1134,23 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               )}
 
               {secondaryRune && (
-                <div className="relative space-y-4">
+                <div className="relative space-y-3">
                   {/* Trục dọc vàng nối icon nhánh phụ xuống vòng tròn ngọc phụ */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-10 left-[27px] top-10 w-[2px] bg-[#ffbc00]/55"
+                    className="pointer-events-none absolute bottom-8 left-[23px] top-8 w-[2px] bg-[#ffbc00]/55"
                   />
-                  <div className="relative flex items-center gap-3.5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#ffbc00] bg-[#0c0f10] text-[#ffbc00]">
-                        <Sparkles className="h-4 w-4" />
+                  <div className="relative flex items-center gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#ffbc00] bg-[#0c0f10] text-[#ffbc00]">
+                        <Sparkles className="h-3.5 w-3.5" />
                       </div>
                     </div>
                     <div>
                       <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffbc00]">
                         NHÁNH PHỤ
                       </div>
-                      <div className="font-mono text-sm font-black uppercase text-white">
+                      <div className="font-mono text-xs font-black uppercase text-white">
                         {secondaryRune.treeVi || 'CHUẨN XÁC'}
                       </div>
                     </div>
@@ -1153,12 +1161,12 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
             </div>
           </section>
 
-          {/* 3. BẢNG THỨ TỰ NÂNG KỸ NĂNG DÀI KÍN 100% Ô (0 KHOẢNG TRỐNG ĐEN — ẢNH 8 & ẢNH CỘNG SKILL) */}
+          {/* 3. BẢNG THỨ TỰ NÂNG KỸ NĂNG DÀI KÍN 100% Ô — HIỂN THỊ ĐỦ LV 1..15 KHÔNG CẮT NGANG (ẢNH 8 & ẢNH CỘNG SKILL) */}
           <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-[#1cfb8c]" />
-                <h3 className="text-base font-black uppercase tracking-wide text-white">
+                <h3 className="text-sm font-black uppercase tracking-wide text-white sm:text-base">
                   Thứ Tự Nâng Kỹ Năng ({wm.laneTitleVi})
                 </h3>
               </div>
@@ -1182,10 +1190,10 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               </div>
             </div>
 
-            <div className="overflow-x-auto p-4 sm:p-5">
-              <div className="min-w-[500px] w-full">
+            <div className="overflow-x-auto px-3 py-3 sm:px-4">
+              <div className="min-w-[360px] w-full">
                 {/* Hàng tiêu đề cấp 1 -> 15 trải đều kín 100% bề ngang */}
-                <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036] pb-2 text-center font-mono text-[10px]">
+                <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036] pb-1.5 text-center font-mono text-[10px]">
                   <span className="text-left text-[#536168]">LV</span>
                   {LEVELS_1_TO_15.map((lv) => (
                     <span
@@ -1203,7 +1211,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
 
                 {/* Hàng Nội tại (P) */}
                 {passiveAbility && (
-                  <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1.5">
+                  <div className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1">
                     <div
                       title={`Nội tại (P): ${passiveAbility.nameVi}`}
                       className="flex items-center"
@@ -1212,14 +1220,14 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                         <img
                           src={passiveAbility.iconUrl}
                           alt={passiveAbility.nameVi}
-                          className="h-8 w-8 rounded border border-[#a56cff]/65 object-cover"
+                          className="h-7 w-7 rounded border border-[#a56cff]/65 object-cover"
                         />
                       )}
                     </div>
                     {LEVELS_1_TO_15.map((lv) => (
                       <div
                         key={`p-${lv}`}
-                        className="flex h-8 items-center justify-center border-l border-[#263036]/30"
+                        className="flex h-7 items-center justify-center border-l border-[#263036]/30"
                       >
                         <span className="font-mono text-[10px] text-[#536168]">
                           {lv === 1 ? 'P' : ''}
@@ -1253,7 +1261,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   return (
                     <div
                       key={slot}
-                      className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1.5 last:border-b-0"
+                      className="grid grid-cols-[48px_repeat(15,minmax(0,1fr))] items-center border-b border-[#263036]/60 py-1 last:border-b-0"
                     >
                       <div
                         title={`${letter}: ${ab?.nameVi ?? ''}`}
@@ -1263,7 +1271,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                           <img
                             src={ab.iconUrl}
                             alt={ab.nameVi}
-                            className={`h-8 w-8 rounded border object-cover ${iconBorderCls}`}
+                            className={`h-7 w-7 rounded border object-cover ${iconBorderCls}`}
                           />
                         )}
                       </div>
@@ -1272,11 +1280,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                         return (
                           <div
                             key={lv}
-                            className="flex h-8 items-center justify-center border-l border-[#263036]/30"
+                            className="flex h-7 items-center justify-center border-l border-[#263036]/30"
                           >
                             {active ? (
                               <div
-                                className={`flex h-6 w-6 items-center justify-center rounded border font-mono text-[10px] font-black ${activeCellCls}`}
+                                className={`flex h-5 w-5 items-center justify-center rounded border font-mono text-[9px] font-black 2xl:h-6 2xl:w-6 2xl:text-[10px] ${activeCellCls}`}
                               >
                                 {letter}
                               </div>
