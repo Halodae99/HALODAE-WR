@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
     "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Vọng Âm Luden (+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Ngọc Vô Cực (Kỹ năng chí mạng lên mục tiêu thấp máu). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Tăng Tốc Pha (Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Dải Băng Năng Lượng (Tăng Năng Lượng Tối Đa), Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng), Thiêu Rụi (Kỹ Năng Gây Thêm Sát Thương Đốt); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
@@ -697,10 +697,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -972,7 +982,7 @@
           {
             "headingVi": "(Q) Phi Thạch",
             "linesVi": [
-              "Cooldown reduction on Worked Ground: 50% → 30%."
+              "Hồi chiêu reduction on Worked Ground: 50% → 30%."
             ]
           }
         ]
@@ -985,7 +995,7 @@
           {
             "headingVi": "(Q) Phi Thạch",
             "linesVi": [
-              "Base damage from the first hit of 5 rocks 50/70/90/110 → 40/60/80/100."
+              "Sát thương cơ bản from the first hit of 5 rocks 50/70/90/110 → 40/60/80/100."
             ]
           },
           {

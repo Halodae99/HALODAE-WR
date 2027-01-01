@@ -83,10 +83,14 @@ function getWrMetaImgSrc($el: cheerio.Cheerio<any>): string | undefined {
 }
 
 /** Từ điển Việt hóa chuẩn tên Giày T3, Phụ kiện & Trang bị mới xuất hiện trên wr-meta.com */
-const EXTRA_ITEM_VI_MAP: Record<string, { nameVi: string; itemId?: string; tierTag?: 'T3' }> = {
+export const EXTRA_ITEM_VI_MAP: Record<string, { nameVi: string; itemId?: string; tierTag?: 'T3' }> = {
   trinketwardingtotem: { nameVi: 'Mắt Vật Tổ (Phụ kiện)' },
   trinketcontrolward: { nameVi: 'Mắt Kiểm Soát (Phụ kiện)' },
   trinketoraclelens: { nameVi: 'Máy Quét Oracle (Phụ kiện)' },
+  trinketsweepienglens: { nameVi: 'Máy Quét Oracle (Phụ kiện)' },
+  trinketsweepinglens: { nameVi: 'Máy Quét Oracle (Phụ kiện)' },
+  abyssalmask: { nameVi: 'Mặt Nạ Vực Thẳm', itemId: 'abyssal-mask' },
+  ignite: { nameVi: 'Thiêu Đốt (Phép bổ trợ)' },
   blackfiretorch: { nameVi: 'Đuốc Lửa Đen' },
   spellslingersshoes: { nameVi: 'Giày Pháp Sư T3', tierTag: 'T3' },
   armoredadvance: { nameVi: 'Giày Thép Gai T3', tierTag: 'T3' },
@@ -226,7 +230,7 @@ const RUNE_TREE_VI: Record<string, string> = {
   inspiration: 'Cảm Hứng',
 };
 
-const COUNTER_GROUP_VI: Record<string, string> = {
+export const COUNTER_GROUP_VI: Record<string, string> = {
   'MAGIC RESIST': 'Kháng Phép',
   ARMOR: 'Giáp & Giảm Sát Thương Vật Lý',
   'CLEANSE OR BLOCK SPELLS': 'Giải Khống Chế & Chặn Kỹ Năng',
@@ -241,6 +245,8 @@ const COUNTER_GROUP_VI: Record<string, string> = {
   'ANTI-BURST': 'Chống Sốc Sát Thương',
   'ANTI-CRIT': 'Giảm Sát Thương Chí Mạng',
   VISION: 'Kiểm Soát Tầm Nhìn',
+  'HYBRID RESISTANCES': 'Kháng Hỗn Hợp (Giáp & Kháng Phép)',
+  'REVEAL ENEMIES': 'Soi Tầm Nhìn & Phát Hiện Tàng Hình',
 };
 
 const ABILITY_TAG_VI: Record<string, string> = {
@@ -260,75 +266,185 @@ const ABILITY_TAG_VI: Record<string, string> = {
 
 const MONTH_MAP: Record<string, string> = {
   JAN: '01',
+  JANUARY: '01',
   FEB: '02',
+  FEBRUARY: '02',
   MAR: '03',
+  MARCH: '03',
   APR: '04',
+  APRIL: '04',
   MAY: '05',
   JUN: '06',
+  JUNE: '06',
   JUL: '07',
+  JULY: '07',
   AUG: '08',
+  AUGUST: '08',
   SEP: '09',
+  SEPT: '09',
+  SEPTEMBER: '09',
   OCT: '10',
+  OCTOBER: '10',
   NOV: '11',
+  NOVEMBER: '11',
   DEC: '12',
+  DECEMBER: '12',
 };
 
-function formatWrMetaDateVi(rawDate: string): string {
-  const m = rawDate.trim().match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{4})$/i);
+export function formatWrMetaDateVi(rawDate: string): string {
+  const m = rawDate.trim().match(/^(\d{1,2})\s+([A-Z]{3,9})\s+(\d{4})$/i);
   if (!m) return rawDate.trim();
   const dd = m[1].padStart(2, '0');
   const mm = MONTH_MAP[m[2].toUpperCase()] ?? m[2];
   return `${dd}/${mm}/${m[3]}`;
 }
 
-function translatePatchLineStatTermsVi(raw: string): string {
+export function normalizeCommunityBuildTitleVi(
+  rawTitle: string,
+  laneTitleVi: string,
+  idx: number,
+): string {
+  const low = stripChineseCharsOnly(rawTitle).toLowerCase();
+  if (/\b(?:burst|one[- ]?shot|explosive|assassin|lethality)\b/.test(low)) {
+    return `Lối Lên Đồ Sốc Sát Thương #${idx + 1}`;
+  }
+  if (/\b(?:tank|defens|resist|armor|hp|guardian)\b/.test(low)) {
+    return `Lối Lên Đồ Chống Chịu #${idx + 1}`;
+  }
+  if (/\b(?:bruiser|fighter|susten|drain|vamp|lifesteal)\b/.test(low)) {
+    return `Lối Lên Đồ Đấu Sĩ Hồi Phục #${idx + 1}`;
+  }
+  if (/\b(?:crit|adc|attack speed|on[- ]?hit|dps)\b/.test(low)) {
+    return `Lối Lên Đồ Chủ Lực Đánh Tay #${idx + 1}`;
+  }
+  if (/\b(?:ap|mage|magic|poke|burn)\b/.test(low)) {
+    return `Lối Lên Đồ Thuần Phép Thuật #${idx + 1}`;
+  }
+  if (/\b(?:support|enchanter|heal|shield|utility)\b/.test(low)) {
+    return `Lối Lên Đồ Hỗ Trợ Bảo Kê #${idx + 1}`;
+  }
+  if (/\b(?:roam|snowball|speed|mobility)\b/.test(low)) {
+    return `Lối Lên Đồ Đảo Đường Lăn Cầu Tuyết #${idx + 1}`;
+  }
+  if (/\b(?:scaling|late|hyper)\b/.test(low)) {
+    return `Lối Lên Đồ Tăng Tiến Cuối Trận #${idx + 1}`;
+  }
+  return `Bộ Trang Bị Cộng Đồng #${idx + 1} (${laneTitleVi})`;
+}
+
+export function translatePatchLineStatTermsVi(raw: string): string {
   let out = stripChineseCharsOnly(raw)
     .replace(/\s+/g, ' ')
     .replace(/->/g, '→')
     .trim();
 
   const replacements: Array<[RegExp, string]> = [
-    [/^Critical Strike Damage:/i, 'Sát thương chí mạng:'],
-    [/^Attack Speed cap:/i, 'Giới hạn tốc độ đánh:'],
-    [/^Attack Speed Ratio:/i, 'Hệ số tốc độ đánh (AS Ratio):'],
-    [/^Base Attack Speed:/i, 'Tốc độ đánh cơ bản:'],
-    [/^Base Bonus Attack Speed:/i, 'Tốc độ đánh cộng thêm cơ bản:'],
-    [/^Attack Speed per Level:/i, 'Tốc độ đánh mỗi cấp:'],
-    [/^Attack Speed growth:/i, 'Tốc độ đánh mỗi cấp:'],
-    [/^Base health:/i, 'Máu cơ bản:'],
-    [/^Health per level:/i, 'Máu mỗi cấp:'],
-    [/^Base armor:/i, 'Giáp cơ bản:'],
-    [/^Armor per level:/i, 'Giáp mỗi cấp:'],
-    [/^Base magic resist(?:ance)?:/i, 'Kháng phép cơ bản:'],
-    [/^Base attack damage:/i, 'SMCK cơ bản:'],
-    [/^Attack damage per level:/i, 'SMCK mỗi cấp:'],
-    [/^Base mana:/i, 'Năng lượng cơ bản:'],
-    [/^Mana regen(?:eration)?:/i, 'Hồi năng lượng:'],
-    [/^Movement speed:/i, 'Tốc độ di chuyển:'],
-    [/^Move speed:/i, 'Tốc độ di chuyển:'],
+    [/\[Newly\s+Added\]/gi, '[Mới]'],
+    [/\[New\]/gi, '[Mới]'],
+    [/\[Adjustment\]/gi, '[Điều chỉnh]'],
+    [/\[Adjusted\]/gi, '[Điều chỉnh]'],
+    [/\[Removed\]/gi, '[Xóa bỏ]'],
+    [/\[Bug\s*Fix\]/gi, '[Sửa lỗi]'],
+    [/\[Buff\]/gi, '[Tăng sức mạnh]'],
+    [/\[Nerf\]/gi, '[Giảm sức mạnh]'],
+    [/^Critical\s+Strike\s+Damage(?:\s+with\s+Infinity\s+Edge)?:/i, 'Sát thương chí mạng:'],
+    [/^Critical\s+Damage(?:\s+rate)?[:\s]/i, 'Sát thương chí mạng: '],
+    [/^Crit(?:ical)?\s+damage\s+rate/i, 'Tỉ lệ sát thương chí mạng'],
+    [/^Critical\s+strike(?:\s+with\s+Infinity\s+Edge)?:/i, 'Đòn chí mạng:'],
+    [/^Damage\s+of\s+Critical\s+Strike:/i, 'Sát thương đòn chí mạng:'],
+    [/^Damage\s+increase\s+from\s+critical-strike\s+stats:/i, 'Sát thương tăng thêm từ chỉ số chí mạng:'],
+    [/^Attack\s+Speed\s+cap:/i, 'Giới hạn tốc độ đánh:'],
+    [/^Attack\s+Speed\s+Ratio:/i, 'Hệ số tốc độ đánh (AS Ratio):'],
+    [/^Base\s+Attack\s+Speed:/i, 'Tốc độ đánh cơ bản:'],
+    [/^Base\s+Bonus\s+Attack\s+Speed:/i, 'Tốc độ đánh cộng thêm cơ bản:'],
+    [/^Attack\s+Speed\s+per\s+Level:/i, 'Tốc độ đánh mỗi cấp:'],
+    [/^Attack\s+Speed\s+growth:/i, 'Tốc độ đánh mỗi cấp:'],
+    [/^Base\s+health:/i, 'Máu cơ bản:'],
+    [/^Health\s+per\s+level:/i, 'Máu mỗi cấp:'],
+    [/^Base\s+armor:/i, 'Giáp cơ bản:'],
+    [/^Armor\s+per\s+level:/i, 'Giáp mỗi cấp:'],
+    [/^Base\s+magic\s+resist(?:ance)?:/i, 'Kháng phép cơ bản:'],
+    [/^Base\s+attack\s+damage:/i, 'SMCK cơ bản:'],
+    [/^Attack\s+damage\s+per\s+level:/i, 'SMCK mỗi cấp:'],
+    [/^Base\s+mana:/i, 'Năng lượng cơ bản:'],
+    [/^Mana\s+regen(?:eration)?:/i, 'Hồi năng lượng:'],
+    [/^Movement\s+speed:/i, 'Tốc độ di chuyển:'],
+    [/^Move\s+speed:/i, 'Tốc độ di chuyển:'],
+    [/^Damage\s+Reduction:/i, 'Giảm sát thương nhận vào:'],
+    [/^Turret\s+damage\s+ratio:/i, 'Tỉ lệ sát thương lên trụ:'],
+    [/^Minion\s+damage\s+ratio:/i, 'Tỉ lệ sát thương lên lính:'],
+    [/^Monster\s+damage\s+ratio:/i, 'Tỉ lệ sát thương lên quái rừng:'],
+    [/^Damage\s+ratio\s+to\s+minions:/i, 'Tỉ lệ sát thương lên lính:'],
+    [/^Damage\s+ratio\s+to\s+monsters:/i, 'Tỉ lệ sát thương lên quái rừng:'],
+    [/^Damage\s+to\s+monsters:/i, 'Sát thương lên quái rừng:'],
+    [/^Damage\s+to\s+minions:/i, 'Sát thương lên lính:'],
+    [/^Damage\s+to\s+turrets:/i, 'Sát thương lên trụ:'],
+    [/^Healing\s+effect(?:\s+from\s+hitting\s+minions)?:/i, 'Hiệu quả hồi máu:'],
+    [/^Heal\s+for\s+allied\s+champions:/i, 'Hồi máu cho tướng đồng minh:'],
+    [/^Minimum\s+damage\s+to\s+minions:/i, 'Sát thương tối thiểu lên lính:'],
+    [/^Minimum\s+damage\s+to\s+monsters:/i, 'Sát thương tối thiểu lên quái rừng:'],
+    [/^Maximum\s+damage\s+to\s+minions:/i, 'Sát thương tối đa lên lính:'],
+    [/^Maximum\s+damage\s+to\s+monsters:/i, 'Sát thương tối đa lên quái rừng:'],
+    [/^Minimum\s+damage:/i, 'Sát thương tối thiểu:'],
+    [/^Maximum\s+damage:/i, 'Sát thương tối đa:'],
+    [/\bMinimum\s+damage\b/gi, 'Sát thương tối thiểu'],
+    [/\bMaximum\s+damage\b/gi, 'Sát thương tối đa'],
+    [/^Base\s+Damage(?:\s+based\s+on\s+Health\s+lost)?:/i, 'Sát thương cơ bản:'],
+    [/^Base\s+Damage\s+based\s+on\s+Health\s+lost:/i, 'Sát thương cơ bản theo Máu đã mất:'],
+    [/^Bonus\s+damage\s+dealt\s+in\s+Basic\s+Attacks:/i, 'Sát thương cộng thêm trên đòn đánh thường:'],
+    [/^Bonus\s+damage\s+dealt\s+by\s+sweetspot:/i, 'Sát thương cộng thêm khi trúng rìa/tâm chiêu:'],
+    [/^Bonus\s+damage:/i, 'Sát thương cộng thêm:'],
+    [/^Bonus\s+Damage:/i, 'Sát thương cộng thêm:'],
+    [/^Damage\s+per\s+bullet:/i, 'Sát thương mỗi viên đạn:'],
+    [/^Cooldown\s+reduce\s+per\s+control:/i, 'Giảm hồi chiêu mỗi lần khống chế:'],
     [/^Cooldown:/i, 'Hồi chiêu:'],
-    [/^Mana cost:/i, 'Tiêu hao năng lượng:'],
-    [/^Energy cost:/i, 'Tiêu hao nội năng:'],
-    [/^Base damage:/i, 'Sát thương cơ bản:'],
-    [/^Bonus damage:/i, 'Sát thương cộng thêm:'],
+    [/^Mana\s+cost:/i, 'Tiêu hao năng lượng:'],
+    [/^Energy\s+cost:/i, 'Tiêu hao nội năng:'],
+    [/^Cast\s+Range:/i, 'Tầm thi triển:'],
+    [/^Attack\s+Range:/i, 'Tầm đánh:'],
     [/^Damage:/i, 'Sát thương:'],
     [/^Shield:/i, 'Lá chắn:'],
     [/^Healing:/i, 'Hồi máu:'],
     [/^Heal:/i, 'Hồi máu:'],
     [/^Slow:/i, 'Làm chậm:'],
-    [/^Stun duration:/i, 'Thời gian choáng:'],
+    [/^Stun\s+duration:/i, 'Thời gian choáng:'],
     [/^Duration:/i, 'Thời lượng:'],
     [/^Range:/i, 'Tầm thi triển:'],
-    [/\battacks per second\b/gi, 'đòn/giây'],
+    [/\bBase\s+Damage\b/gi, 'Sát thương cơ bản'],
+    [/\bBonus\s+Damage\b/gi, 'Sát thương cộng thêm'],
+    [/\bDamage\s+Reduction\b/gi, 'Giảm sát thương'],
+    [/\bCritical\s+Strike\s+Damage\b/gi, 'Sát thương chí mạng'],
+    [/\bCritical\s+Damage\b/gi, 'Sát thương chí mạng'],
+    [/\bCritical\s+Rate\b/gi, 'Tỉ lệ chí mạng'],
+    [/\bCrowd\s+Control\b/gi, 'Khống chế cứng'],
+    [/\bCast\s+Range\b/gi, 'Tầm thi triển'],
+    [/\bCooldown\b/gi, 'Hồi chiêu'],
+    [/\bPassive:/gi, 'Nội tại:'],
+    [/\bActive:/gi, 'Kích hoạt:'],
+    [/\bFirst\s+cast:/gi, 'Lần tung 1:'],
+    [/\bSecond\s+cast:/gi, 'Lần tung 2:'],
+    [/\bMagic\s+Damage\b/gi, 'Sát thương phép'],
+    [/\bPhysical\s+Damage\b/gi, 'Sát thương vật lý'],
+    [/\bTrue\s+Damage\b/gi, 'Sát thương chuẩn'],
+    [/\bMagic\s+Penetration\b/gi, 'Xuyên Kháng Phép'],
+    [/\bArmor\s+Penetration\b/gi, 'Xuyên Giáp'],
+    [/\bAdaptive\s+Force\b/gi, 'Sức mạnh thích ứng'],
+    [/\bbased\s+on\s+level\b/gi, 'theo cấp'],
+    [/\bper\s+level\b/gi, 'mỗi cấp'],
+    [/\battacks\s+per\s+second\b/gi, 'đòn/giây'],
     [/\bseconds?\b/gi, 'giây'],
-    [/\bAbility Power\b/gi, 'SMPT'],
-    [/\bAttack Damage\b/gi, 'SMCK'],
-    [/\bBonus Attack Damage\b/gi, 'SMCK cộng thêm'],
-    [/\bMaximum Health\b/gi, 'Máu tối đa'],
-    [/\bMax Health\b/gi, 'Máu tối đa'],
+    [/\bAbility\s+Power\b/gi, 'SMPT'],
+    [/\bAttack\s+Damage\b/gi, 'SMCK'],
+    [/\bBonus\s+Attack\s+Damage\b/gi, 'SMCK cộng thêm'],
+    [/\bbonus\s+SMCK\b/gi, 'SMCK cộng thêm'],
+    [/\bMaximum\s+Health\b/gi, 'Máu tối đa'],
+    [/\bMax\s+Health\b/gi, 'Máu tối đa'],
     [/\bArmor\b/g, 'Giáp'],
-    [/\bMagic Resistance\b/gi, 'Kháng phép'],
-    [/\bMovement Speed\b/gi, 'Tốc độ di chuyển'],
+    [/\bMagic\s+Resistance\b/gi, 'Kháng phép'],
+    [/\bMovement\s+Speed\b/gi, 'Tốc độ di chuyển'],
+    [/\bAP\b/g, 'SMPT'],
+    [/\bAD\b/g, 'SMCK'],
+    [/\bHP\b/g, 'Máu'],
   ];
 
   for (const [re, rep] of replacements) {
@@ -1568,15 +1684,7 @@ export function parseWrMetaChampionPageHtml(params: {
 
       if (fullBuild.length >= 4) {
         const rawTitle = stripChineseCharsOnly($(card).find('h3, h4, .wrm2-cb-title').first().text()).trim();
-        const translatedTitle = rawTitle
-          ? rawTitle
-              .replace(/Explosive Damage/i, 'Sát Thương Bùng Nổ')
-              .replace(/Burst Damage/i, 'Sốc Sát Thương')
-              .replace(/Full AP/i, 'Thuần Phép Thuật')
-              .replace(/Tank/i, 'Chống Chịu')
-              .replace(/Bruiser/i, 'Đấu Sĩ')
-              .replace(/Assassin/i, 'Sát Thủ')
-          : `Lối Lên Đồ Cộng Đồng #${idx + 1}`;
+        const translatedTitle = normalizeCommunityBuildTitleVi(rawTitle, laneTitleVi, idx);
         communityBuilds.push({
           titleVi: translatedTitle,
           fullBuild: fullBuild.slice(0, 6),
@@ -1725,7 +1833,7 @@ export function parseWrMetaChampionPageHtml(params: {
   const patchBadgeMatch = heroText.match(/PATCH\s+([0-9]+\.[0-9]+[A-Z]?)/i);
   const wrmetaPatchLabel = patchBadgeMatch ? normalizePatchCode(patchBadgeMatch[1]) : undefined;
   const updatedMatch = heroText.match(/last updated\s+([0-9]{1,2}\s+[A-Z]{3,9}\s+[0-9]{4})/i);
-  const updatedDateVi = updatedMatch ? updatedMatch[1].trim() : undefined;
+  const updatedDateVi = updatedMatch ? formatWrMetaDateVi(updatedMatch[1]) : undefined;
 
   const ROLE_EN_TO_VI: Record<string, string> = {
     assassin: 'Sát Thủ',

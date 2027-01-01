@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "matchupAvatarMap": {
       "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
       "janna": "https://wr-meta.com/uploads/posts/2023-01/1675026310_1644096907_janna_27_11zon.webp",
@@ -98,7 +98,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -163,7 +166,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       }
     ],
     "exampleFullBuild": [
@@ -605,7 +615,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -849,7 +859,7 @@
               "Máu cơ bản: 570 → 630.",
               "Máu mỗi cấp: 104 → 112.",
               "Giáp cơ bản: 31 → 37.",
-              "Magic Resist per level: 0.8 → 1.2."
+              "Magic Resist mỗi cấp: 0.8 → 1.2."
             ]
           }
         ]
@@ -882,7 +892,7 @@
           {
             "headingVi": "(W) Tinh Tú Hộ Mệnh",
             "linesVi": [
-              "Healing effect: 70/110/150/190 + 70% SMPT → 50/85/120/155 + 55% SMPT."
+              "Hiệu quả hồi máu: 70/110/150/190 + 70% SMPT → 50/85/120/155 + 55% SMPT."
             ]
           }
         ]
@@ -895,16 +905,16 @@
           {
             "headingVi": "(Q) Vẫn Tinh",
             "linesVi": [
-              "[NEW]: Cooldown will be reduced when it hits enemy champions."
+              "[Mới]: Hồi chiêu will be reduced when it hits enemy champions."
             ]
           },
           {
             "headingVi": "(W) Tinh Tú Hộ Mệnh",
             "linesVi": [
               "Hồi chiêu: 5/4/3/2s → 6/5/4/3s.",
-              "[NEW]: When healing allies, any over healing will be transferred as a shield.",
-              "[REMOVED]: When casting Astral Infusion you’ll sacrifice a portion of your own health.",
-              "[REMOVED]: Ally gains Rejuvenation from Soraka."
+              "[Mới]: When healing allies, any over healing will be transferred as a shield.",
+              "[Xóa bỏ]: When casting Astral Infusion you’ll sacrifice a portion of your own health.",
+              "[Xóa bỏ]: Ally gains Rejuvenation from Soraka."
             ]
           }
         ]
@@ -918,7 +928,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

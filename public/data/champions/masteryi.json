@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "shyvana": "https://wr-meta.com/uploads/posts/2023-01/1675036071_1644096582_shyvana_22_11zon.webp",
       "hecarim": "https://wr-meta.com/uploads/posts/2023-06/1687897020_hecarim_0-1_11zon.avif",
@@ -109,9 +109,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -205,7 +208,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -802,7 +812,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1189,7 +1199,7 @@
             "linesVi": [
               "Hồi chiêu: 16/15/14/13s → 17/16/15/14s.",
               "Sát thương: 30/70/110/150 → 20/60/100/140.",
-              "Bonus damage to monsters and minions: 95/125/155/185 → 105/135/165/195."
+              "Sát thương cộng thêm to monsters and minions: 95/125/155/185 → 105/135/165/195."
             ]
           }
         ]
@@ -1202,7 +1212,7 @@
           {
             "headingVi": "(E) Võ Thuật Wuju",
             "linesVi": [
-              "Attacks deal bonus true damage: 40/45/50/55 + 25% Bonus SMCK → 30/35/40/45 + 25% Bonus SMCK."
+              "Attacks deal bonus Sát thương chuẩn: 40/45/50/55 + 25% SMCK cộng thêm → 30/35/40/45 + 25% SMCK cộng thêm."
             ]
           }
         ]
@@ -1231,7 +1241,7 @@
               "Máu cơ bản: 610 → 630.",
               "Máu mỗi cấp: 105 → 120.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1244,13 +1254,13 @@
           {
             "headingVi": "(W) Thiền",
             "linesVi": [
-              "[New] Damage reduction effect during the first 0.5s of channeling will continue after the channeling is interrupted."
+              "[Mới] Giảm sát thương effect during the first 0.5s of channeling will continue after the channeling is interrupted."
             ]
           },
           {
             "headingVi": "(E) Võ Thuật Wuju",
             "linesVi": [
-              "True damage from attacks: 35/45/55/65 + 30% bonus AD → 40/45/50/55 + 25% bonus AD."
+              "Sát thương chuẩn from attacks: 35/45/55/65 + 30% SMCK cộng thêm → 40/45/50/55 + 25% SMCK cộng thêm."
             ]
           }
         ]
@@ -1264,20 +1274,20 @@
             "headingVi": "(W) Thiền",
             "linesVi": [
               "Master Yi can now cast Meditate immediately between attacks to reduce severe damage.",
-              "[New] Damage reduction increases to 90% during the first 0.5s."
+              "[Mới] Giảm sát thương increases to 90% during the first 0.5s."
             ]
           },
           {
             "headingVi": "(E) Võ Thuật Wuju",
             "linesVi": [
-              "[New] The ability now resets attacks."
+              "[Mới] The ability now resets attacks."
             ]
           },
           {
             "headingVi": "(R) Chiến Binh Sơn Cước",
             "linesVi": [
-              "[Removed] Reduces basic abilities' Cooldown by 70% on takedown.",
-              "[New] Reduces Meditate's Cooldown by 90% and other basic abilities' Cooldown by 70% on takedown."
+              "[Xóa bỏ] Reduces basic abilities' Hồi chiêu by 70% on takedown.",
+              "[Mới] Reduces Meditate's Hồi chiêu by 90% and other basic abilities' Hồi chiêu by 70% on takedown."
             ]
           }
         ]
@@ -1290,7 +1300,7 @@
           {
             "headingVi": "(E) Võ Thuật Wuju",
             "linesVi": [
-              "True Damage: 30/40/50/60 + 25% bonus SMCK → 35/45/55/65 + 30% bonus SMCK."
+              "Sát thương chuẩn: 30/40/50/60 + 25% SMCK cộng thêm → 35/45/55/65 + 30% SMCK cộng thêm."
             ]
           }
         ]

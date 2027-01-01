@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "sion": "https://wr-meta.com/uploads/posts/2023-01/1675036128_1656270877_banner_ask_riot-1_z1o8n3xc52f3vpllwn6x-min_83_11zon.webp",
       "drmundo": "https://wr-meta.com/uploads/posts/2023-01/1675025769_1644099229_dr-mundo.avif",
@@ -724,10 +724,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -737,7 +747,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1165,8 +1175,8 @@
           {
             "headingVi": "(Q) Xoẹt Xoẹt!",
             "linesVi": [
-              "Bonus Damage for every Snip: 6% SMPT → 7% SMPT.",
-              "Bonus Damage for the last Snip: 30% SMPT → 35% SMPT.",
+              "Sát thương cộng thêm for every Snip: 6% SMPT → 7% SMPT.",
+              "Sát thương cộng thêm for the last Snip: 30% SMPT → 35% SMPT.",
               "Damage to Jungle Camps: 80% → 105%."
             ]
           },
@@ -1214,7 +1224,7 @@
               "Máu cơ bản: 660 → 690.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 45 → 52.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1241,7 +1251,7 @@
           {
             "headingVi": "(Q) Xoẹt Xoẹt!",
             "linesVi": [
-              "[NEW] Damage ratio to monsters: 80%."
+              "[Mới] Damage ratio to monsters: 80%."
             ]
           },
           {

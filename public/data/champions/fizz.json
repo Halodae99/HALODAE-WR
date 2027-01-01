@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "23 DEC 2026",
+    "updatedDateVi": "23/12/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "aurelionsol": "https://wr-meta.com/uploads/posts/2023-01/1675025268_1644096739_aurelion-sol_25_11zon.webp",
@@ -464,7 +464,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Standard mid build for snowball",
+        "titleVi": "Lối Lên Đồ Đảo Đường Lăn Cầu Tuyết #1",
         "fullBuild": [
           {
             "itemId": "lich-bane",
@@ -876,10 +876,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1152,7 +1162,7 @@
           {
             "headingVi": "(W) Đinh Ba Hải Thạch",
             "linesVi": [
-              "Damage to Monsters: 100% → 85%."
+              "Sát thương lên quái rừng: 100% → 85%."
             ]
           }
         ]
@@ -1177,7 +1187,7 @@
           {
             "headingVi": "(R) Triệu Hồi Thủy Quái",
             "linesVi": [
-              "Base Damage (based on distance): 150/250/350 ~ 300/400/500 → 175/275/375 ~ 350/450/550."
+              "Sát thương cơ bản (based on distance): 150/250/350 ~ 300/400/500 → 175/275/375 ~ 350/450/550."
             ]
           }
         ]
@@ -1256,7 +1266,7 @@
               "Máu cơ bản: 610 → 630.",
               "Máu mỗi cấp: 125 → 140.",
               "Giáp mỗi cấp: 4.3 → 5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1269,7 +1279,7 @@
           {
             "headingVi": "(P) Chiến Binh Lanh Lợi",
             "linesVi": [
-              "Damage to monsters: 105% → 90%."
+              "Sát thương lên quái rừng: 105% → 90%."
             ]
           }
         ]

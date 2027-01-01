@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "kassadin": "https://wr-meta.com/uploads/posts/2022-07/1659040689_posterkasadin.avif",
       "swain": "https://wr-meta.com/uploads/posts/2022-10/1665253648_swain_10_6_11zon.webp",
@@ -454,7 +454,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Sustento y daño",
+        "titleVi": "Bộ Trang Bị Cộng Đồng #1 (Đường Giữa)",
         "fullBuild": [
           {
             "itemId": "boots-of-mana",
@@ -1033,10 +1033,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1046,7 +1056,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1192,8 +1202,8 @@
       },
       {
         "groupKeyEn": "HYBRID RESISTANCES",
-        "groupTitleVi": "HYBRID RESISTANCES",
-        "groupDescVi": "Items that reduce physical and magic damage.",
+        "groupTitleVi": "Kháng Hỗn Hợp (Giáp & Kháng Phép)",
+        "groupDescVi": "Các trang bị tăng đồng thời Giáp và Kháng Phép giúp đứng vững trước đội hình hỗn hợp sát thương vật lý lẫn phép thuật.",
         "items": [
           {
             "itemId": "amaranths-twinguard",
@@ -1229,18 +1239,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1410,7 +1426,7 @@
           {
             "headingVi": "(E) Phóng Phi Tiêu",
             "linesVi": [
-              "[Newly Added] First cast: You can now mark Twilight Shroud’s smoke cloud."
+              "[Mới] Lần tung 1: You can now mark Twilight Shroud’s smoke cloud."
             ]
           }
         ]
@@ -1436,7 +1452,7 @@
           {
             "headingVi": "(P) Dấu Ấn Sát Thủ",
             "linesVi": [
-              "Sát thương: 25 + champion level*10 + 60% bonus SMCK + 55% SMPT → 25 + champion level*12 + 60%bonus SMCK + 65% SMPT."
+              "Sát thương: 25 + champion level*10 + 60% SMCK cộng thêm + 55% SMPT → 25 + champion level*12 + 60%SMCK cộng thêm + 65% SMPT."
             ]
           },
           {
@@ -1459,7 +1475,7 @@
               "Máu cơ bản: 600 → 630.",
               "Máu mỗi cấp: 125 → 140.",
               "Giáp mỗi cấp: 5 → 5.5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1478,7 +1494,7 @@
           {
             "headingVi": "(P) Dấu Ấn Sát Thủ",
             "linesVi": [
-              "Empowered base SMCK: 20 + 8 per level + 60% bonus SMCK + 50% SMPT → 25 + 10 per level + 60% bonus SMCK + 55% SMPT."
+              "Empowered base SMCK: 20 + 8 mỗi cấp + 60% SMCK cộng thêm + 50% SMPT → 25 + 10 mỗi cấp + 60% SMCK cộng thêm + 55% SMPT."
             ]
           }
         ]

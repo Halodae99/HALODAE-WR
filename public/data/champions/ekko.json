@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "orianna": "https://wr-meta.com/uploads/posts/2023-01/1675035633_1644097217_orianna_31_11zon.webp",
@@ -703,10 +703,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1083,7 +1093,7 @@
           {
             "headingVi": "(P) Động Cơ Z Cộng Hưởng",
             "linesVi": [
-              "Damage to monsters: 155% → 120%."
+              "Sát thương lên quái rừng: 155% → 120%."
             ]
           },
           {
@@ -1111,7 +1121,7 @@
               "Máu cơ bản: 610 → 630.",
               "Máu mỗi cấp: 105 → 120.",
               "Giáp mỗi cấp: 3.5 → 4.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1127,7 +1137,7 @@
               "Hồi chiêu: 9/8.5/8/7.5s → 8/7.5/7/6.5s.",
               "Damage of outgoing temporal device: 85/105/125/145 + 30% SMPT → 90/110/130/150 + 30% SMPT.",
               "Damage of returning temporal device: 65/100/135/170 + 60% SMPT → 70/105/140/175 + 60% SMPT.",
-              "Damage to monsters: 100% → 115%."
+              "Sát thương lên quái rừng: 100% → 115%."
             ]
           }
         ]
@@ -1140,7 +1150,7 @@
           {
             "headingVi": "(P) Động Cơ Z Cộng Hưởng",
             "linesVi": [
-              "Damage to monsters: 140% → 155%."
+              "Sát thương lên quái rừng: 140% → 155%."
             ]
           },
           {
@@ -1173,7 +1183,7 @@
           {
             "headingVi": "(R) Đột Phá Thời Gian",
             "linesVi": [
-              "Cooldown 80/60/40s → 70/55/40s."
+              "Hồi chiêu 80/60/40s → 70/55/40s."
             ]
           }
         ]

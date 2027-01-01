@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "09 DEC 2026",
+    "updatedDateVi": "09/12/2026",
     "matchupAvatarMap": {
       "monkeyking": "https://wr-meta.com/uploads/posts/2023-01/1675036534_1644097973_wukong_46_11zon.webp",
       "drmundo": "https://wr-meta.com/uploads/posts/2023-01/1675025769_1644099229_dr-mundo.avif",
@@ -115,9 +115,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -211,7 +214,14 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       }
     ],
     "exampleFullBuild": [
@@ -786,7 +796,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1119,9 +1129,9 @@
           {
             "headingVi": "(Q) Lưỡi Gươm Suy Vong",
             "linesVi": [
-              "Critical Damage ratio on current Health damage: current Critical Damage → current Critical Damage × 80%.",
-              "Critical Damage ratio on giây strike: current Critical Damage → current Critical Damage × 80%.",
-              "Thrust damage: 20/40/60/80 + 80% SMCK, scaled by Critical Rate → 25/45/65/85 + 70% SMCK, scaled by Critical Rate and Critical Damage."
+              "Sát thương chí mạng: ratio on current Health damage: current Sát thương chí mạng → current Sát thương chí mạng × 80%.",
+              "Sát thương chí mạng: ratio on giây strike: current Sát thương chí mạng → current Sát thương chí mạng × 80%.",
+              "Thrust damage: 20/40/60/80 + 80% SMCK, scaled by Tỉ lệ chí mạng → 25/45/65/85 + 70% SMCK, scaled by Tỉ lệ chí mạng and Sát thương chí mạng."
             ]
           },
           {
@@ -1133,8 +1143,8 @@
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "SMCK portion: 110%-165% SMCK (based on Critical Rate) → 120% SMCK × (1 + 50% × Critical Rate + (Critical Damage - 2) × Critical Rate × 50%).",
-              "Missing Health scaling from bonus SMCK: 6% → 5%."
+              "SMCK portion: 110%-165% SMCK (based on Tỉ lệ chí mạng) → 120% SMCK × (1 + 50% × Tỉ lệ chí mạng + (Sát thương chí mạng - 2) × Tỉ lệ chí mạng × 50%).",
+              "Missing Health scaling from SMCK cộng thêm: 6% → 5%."
             ]
           }
         ]
@@ -1166,13 +1176,13 @@
           {
             "headingVi": "(Q) Lưỡi Gươm Suy Vong",
             "linesVi": [
-              "Stab Base Damage: 25/45/65/85 → 20/40/60/80."
+              "Stab Sát thương cơ bản: 25/45/65/85 → 20/40/60/80."
             ]
           },
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "Area Damage: (1 + 50% Crit Rate) × 120% AD → (1 + 50% Crit Rate) × 110% AD."
+              "Area Damage: (1 + 50% Crit Rate) × 120% SMCK → (1 + 50% Crit Rate) × 110% SMCK."
             ]
           }
         ]

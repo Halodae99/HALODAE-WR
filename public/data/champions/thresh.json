@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
       "ashe": "https://wr-meta.com/uploads/posts/2023-01/1675025262_1644097676_ashe_38_11zon.webp",
@@ -99,7 +99,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -176,13 +179,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -253,9 +270,20 @@
         "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%.",
         "alternatives": [
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "cost": 2800,
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           },
           {
             "nameVi": "Lời Thề Hiệp Sĩ",
@@ -806,7 +834,14 @@
             "nameVi": "Giày Phá Giáp T3",
             "nameEn": "Armorcrusher Boots",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+35 SMCK",
+              "+14 Xuyên Giáp"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
           },
           {
             "itemId": "mortal-reminder",
@@ -1224,7 +1259,7 @@
           {
             "headingVi": "(Q) Án Tử",
             "linesVi": [
-              "Cooldown reduction on-hit: 3s → 2s."
+              "Hồi chiêu reduction on-hit: 3s → 2s."
             ]
           }
         ]
@@ -1257,7 +1292,7 @@
           {
             "headingVi": "(E) Lưỡi Hái Xoáy",
             "linesVi": [
-              "Bonus damage for enhanced attack: 80/100/120/140% → 80/120/160/200%.",
+              "Sát thương cộng thêm for enhanced attack: 80/100/120/140% → 80/120/160/200%.",
               "Active Damage: 65/105/145/185 + 40% SMPT → 75/115/155/195 + 60% SMPT."
             ]
           }
@@ -1293,7 +1328,7 @@
               "Máu cơ bản: 610 → 660.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 30 → 34.",
-              "Magic Resist per level: 0.8 → 1.2."
+              "Magic Resist mỗi cấp: 0.8 → 1.2."
             ]
           }
         ]
@@ -1325,7 +1360,7 @@
           {
             "headingVi": "(Q) Án Tử",
             "linesVi": [
-              "[New] During the windup of Death Sentence, Thresh won’t immediately turn towards the casting direction of Death Sentence."
+              "[Mới] During the windup of Death Sentence, Thresh won’t immediately turn towards the casting direction of Death Sentence."
             ]
           }
         ]
@@ -1339,7 +1374,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "matchupAvatarMap": {
       "warwick": "https://wr-meta.com/uploads/posts/2022-09/1662398658_warwick_10.avif",
       "sion": "https://wr-meta.com/uploads/posts/2023-01/1675036128_1656270877_banner_ask_riot-1_z1o8n3xc52f3vpllwn6x-min_83_11zon.webp",
@@ -201,13 +201,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -737,10 +751,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -750,7 +774,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1147,7 +1171,7 @@
           {
             "headingVi": "(P) Hắc Ám Lan Tràn",
             "linesVi": [
-              "Magic Penetration: 1/3/5/7% → 3/6/9/12%."
+              "Xuyên Kháng Phép: 1/3/5/7% → 3/6/9/12%."
             ]
           },
           {
@@ -1166,7 +1190,7 @@
           {
             "headingVi": "(Q) Chùy Hủy Diệt",
             "linesVi": [
-              "Sát thương: 80/110/140/170(+4-70(Base on Level))(+70% SMPT)) → 80/110/140/170(+4-70(Base on Level))(+70%SMPT)(+120% bonus SMCK."
+              "Sát thương: 80/110/140/170(+4-70(Base on Level))(+70% SMPT)) → 80/110/140/170(+4-70(Base on Level))(+70%SMPT)(+120% SMCK cộng thêm."
             ]
           }
         ]
@@ -1201,7 +1225,7 @@
               "Máu cơ bản: 630 → 660.",
               "Máu mỗi cấp: 112 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.5 → 2."
+              "Magic Resist mỗi cấp: 1.5 → 2."
             ]
           }
         ]
@@ -1220,7 +1244,7 @@
           {
             "headingVi": "(P) Hắc Ám Lan Tràn",
             "linesVi": [
-              "Bonus damage dealt by basic attack: 40% SMPT → 30% SMPT."
+              "Sát thương cộng thêm dealt by basic attack: 40% SMPT → 30% SMPT."
             ]
           },
           {
@@ -1245,13 +1269,13 @@
           {
             "headingVi": "(P) Hắc Ám Lan Tràn",
             "linesVi": [
-              "Damage per giây: 4.5 + 0.5 per Level + 30% SMPT → 4.75 + 0.25 per Level + 25% SMPT."
+              "Damage per giây: 4.5 + 0.5 mỗi cấp + 30% SMPT → 4.75 + 0.25 mỗi cấp + 25% SMPT."
             ]
           },
           {
             "headingVi": "(W) Giáp Bất Diệt",
             "linesVi": [
-              "Cooldown 11/10/9/8s → 12/11/10/9s."
+              "Hồi chiêu 11/10/9/8s → 12/11/10/9s."
             ]
           },
           {

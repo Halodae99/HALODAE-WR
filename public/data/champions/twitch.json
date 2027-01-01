@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "ziggs": "https://wr-meta.com/uploads/posts/2023-01/1675036780_1644096955_ziggs_11zon.webp",
@@ -168,7 +168,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -910,18 +917,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1085,14 +1098,14 @@
             "headingVi": "(P) Độc Chết Người",
             "linesVi": [
               "Damage per stack: 1/2/3/4/5 + 2.5% SMPT → 1/2/3/4/5 + 3% SMPT.",
-              "[Removed] Reaching maximum poison stacks on an enemy champion no longer grants 30/35/40/45/50% Attack Speed for 5s."
+              "[Xóa bỏ] Reaching maximum poison stacks on an enemy champion no longer grants 30/35/40/45/50% Attack Speed for 5s."
             ]
           },
           {
             "headingVi": "(Q) Đột Kích",
             "linesVi": [
-              "[New] After leaving camouflage, Twitch gains 35/40/45/50% bonus Attack Speed for 6s.",
-              "[Removed] Basic attacks no longer apply 2 Deadly Venom stacks for 3s after leaving camouflage."
+              "[Mới] After leaving camouflage, Twitch gains 35/40/45/50% bonus Attack Speed for 6s.",
+              "[Xóa bỏ] Basic attacks no longer apply 2 Deadly Venom stacks for 3s after leaving camouflage."
             ]
           },
           {
@@ -1104,10 +1117,10 @@
           {
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
-              "Direct detonation physical damage: 25/35/45/55 → 30/40/50/60.",
-              "Physical damage per stack: 20/25/30/35 + 42% bonus SMCK + 18% SMPT → 20/25/30/35 + 35% bonus SMCK.",
-              "[New] Magic damage per stack: 35% SMPT.",
-              "[New] Can only be cast while a poisoned target is within 1200 units of Twitch."
+              "Direct detonation Sát thương vật lý: 25/35/45/55 → 30/40/50/60.",
+              "Sát thương vật lý per stack: 20/25/30/35 + 42% SMCK cộng thêm + 18% SMPT → 20/25/30/35 + 35% SMCK cộng thêm.",
+              "[Mới] Sát thương phép per stack: 35% SMPT.",
+              "[Mới] Can only be cast while a poisoned target is within 1200 units of Twitch."
             ]
           },
           {
@@ -1147,14 +1160,14 @@
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
               "Tiêu hao năng lượng: 50/60/70/80 → 35/45/55/65.",
-              "Bonus Damage per stack: 30% Bonus SMCK + 18% SMPT → 42% Bonus SMCK + 18% SMPT."
+              "Sát thương cộng thêm per stack: 30% SMCK cộng thêm + 18% SMPT → 42% SMCK cộng thêm + 18% SMPT."
             ]
           },
           {
             "headingVi": "(R) Nhắm Mắt Bắn Bừa",
             "linesVi": [
               "Hồi chiêu: 80/70/60s → 70/65/60s.",
-              "Bonus SMCK: 20/35/50 → 30/45/60."
+              "SMCK cộng thêm: 20/35/50 → 30/45/60."
             ]
           }
         ]
@@ -1167,7 +1180,7 @@
           {
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
-              "Bonus base damage of per stack of poison: 15/20/25/30 → 20/25/30/35."
+              "Bonus Sát thương cơ bản of per stack of poison: 15/20/25/30 → 20/25/30/35."
             ]
           }
         ]
@@ -1183,7 +1196,7 @@
               "Máu cơ bản: 600 → 630.",
               "Máu mỗi cấp: 112 → 128.",
               "Giáp mỗi cấp: 3.5 → 4.",
-              "Magic Resist per level: 0.5 → 1."
+              "Magic Resist mỗi cấp: 0.5 → 1."
             ]
           }
         ]
@@ -1204,14 +1217,14 @@
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
               "Sát thương cơ bản: 30/40/50/60 → 25/35/45/55.",
-              "Damage per stack of Deadly Venom: 20/25/30/35 + 33% Bonus SMCK + 20% SMPT → 15/20/25/30 + 30% Bonus SMCK + 18% SMPT."
+              "Damage per stack of Deadly Venom: 20/25/30/35 + 33% SMCK cộng thêm + 20% SMPT → 15/20/25/30 + 30% SMCK cộng thêm + 18% SMPT."
             ]
           },
           {
             "headingVi": "(R) Nhắm Mắt Bắn Bừa",
             "linesVi": [
-              "Subsequent Targets Damage reduction: 10% → 15%.",
-              "Damage reduction Limit: 60% → 40%."
+              "Subsequent Targets Giảm sát thương: 10% → 15%.",
+              "Giảm sát thương Limit: 60% → 40%."
             ]
           }
         ]
@@ -1230,8 +1243,8 @@
           {
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
-              "Damage of each Deadly Venom stack: 20/25/30/35 + 37% bonus SMCK + 30% SMPT → 20/25/30/35 + 33% bonus SMCK + 20% SMPT.",
-              "Damage ratio to monsters: 130% → 80%."
+              "Damage of each Deadly Venom stack: 20/25/30/35 + 37% SMCK cộng thêm + 30% SMPT → 20/25/30/35 + 33% SMCK cộng thêm + 20% SMPT.",
+              "Tỉ lệ sát thương lên quái rừng: 130% → 80%."
             ]
           },
           {

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "ziggs": "https://wr-meta.com/uploads/posts/2023-01/1675036780_1644096955_ziggs_11zon.webp",
@@ -163,7 +163,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -985,7 +992,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "Standard Critical Strike Damage: 80% → 85%.",
+              "Standard Sát thương chí mạng: 80% → 85%.",
               "Damage based on Missing Health: 11%-25% (reaches the cap at level 15) → 11.5%-25% (reaches the cap at level 10)."
             ]
           }
@@ -1012,16 +1019,16 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "[New] Critical strikes now deal only 80% of normal Critical Strike Damage.",
-              "Fourth-shot bonus damage to turrets: 135%/162% (with Infinity Edge) → 150%/172.5% (with Infinity Edge).",
-              "SMCK conversion ratio: bonus Attack Speed × 30% + Critical Rate × 45% + level × 4.5% → bonus Attack Speed × 30% + Critical Rate × 40% + level × 3%.",
+              "[Mới] Critical strikes now deal only 80% of normal Sát thương chí mạng.",
+              "Fourth-shot Sát thương cộng thêm to turrets: 135%/162% (with Infinity Edge) → 150%/172.5% (with Infinity Edge).",
+              "SMCK conversion ratio: bonus Attack Speed × 30% + Tỉ lệ chí mạng × 45% + level × 4.5% → bonus Attack Speed × 30% + Tỉ lệ chí mạng × 40% + level × 3%.",
               "Critical-strike Tốc độ di chuyển: 15% + 0.55% × bonus Attack Speed → 14% + 0.44% × bonus Attack Speed."
             ]
           },
           {
             "headingVi": "(R) Sân Khấu Tử Thần",
             "linesVi": [
-              "Fourth super shot damage ratio: 200% → current Critical Damage."
+              "Fourth super shot damage ratio: 200% → current Sát thương chí mạng."
             ]
           }
         ]
@@ -1037,7 +1044,7 @@
               "Máu cơ bản: 570 → 600.",
               "Máu mỗi cấp: 115 → 128.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
-              "Magic Resist per level: 0.8 → 1.4."
+              "Magic Resist mỗi cấp: 0.8 → 1.4."
             ]
           }
         ]
@@ -1050,7 +1057,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "Bonus SMCK: (25% of bonus Attack Speed + 40% of Crit Rate+ 4.5% of Champion Level)*SMCK → (30% of bonus Attack Speed + 45% of Crit Rate+ 4.5% of Champion Level)*SMCK.",
+              "SMCK cộng thêm: (25% of bonus Attack Speed + 40% of Crit Rate+ 4.5% of Champion Level)*SMCK → (30% of bonus Attack Speed + 45% of Crit Rate+ 4.5% of Champion Level)*SMCK.",
               "Attack speed boosted by Crit rate: 15% + 0.4% for every 1% bonus attack speed → 15% + 0.55% for every 1% bonus attack speed."
             ]
           },
@@ -1070,7 +1077,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "SMCK increase per level: 4% per level → 4.5% per level."
+              "SMCK increase mỗi cấp: 4% mỗi cấp → 4.5% mỗi cấp."
             ]
           }
         ]
@@ -1083,7 +1090,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "Bonus damage of the last bullet: 14% + level × 1% (reach the upper limit of 25% on level 11) Health loss → 10% + level × 1% (reach the upper limit of 25% on level 15) Health loss."
+              "Sát thương cộng thêm of the last bullet: 14% + level × 1% (reach the upper limit of 25% on level 11) Health loss → 10% + level × 1% (reach the upper limit of 25% on level 15) Health loss."
             ]
           },
           {
@@ -1102,7 +1109,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "SMCK bonus: 5% per level → 4% per level.",
+              "SMCK bonus: 5% mỗi cấp → 4% mỗi cấp.",
               "Movement bonus crit ratio: 10% → 15%."
             ]
           },
@@ -1123,8 +1130,8 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%.",
-              "Attack range: 550 → 575."
+              "Tỉ lệ sát thương chí mạng 200% → 175%.",
+              "Tầm đánh: 550 → 575."
             ]
           },
           {
@@ -1136,7 +1143,7 @@
           {
             "headingVi": "(Q) Lựu Đạn Nhảy Múa",
             "linesVi": [
-              "Cast range: 550 → 575."
+              "Tầm thi triển: 550 → 575."
             ]
           },
           {

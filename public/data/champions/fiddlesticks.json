@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "nunu": "https://wr-meta.com/uploads/posts/2024-07/1721150812_screenshot-2024-07-16-192103_11zon-1.avif",
       "diana": "https://wr-meta.com/uploads/posts/2023-01/1675025650_1644098540_diana_56_11zon.webp",
@@ -93,9 +93,12 @@
         "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -689,10 +692,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -702,7 +715,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1037,25 +1050,25 @@
           {
             "headingVi": "(P) Bù Nhìn Vô Hại",
             "linesVi": [
-              "[Removed] Original Effect.",
-              "[New] After a takedown, Summon a Scarecrow Effigy that walks toward the nearest enemy. After 3s, or upon reaching the target, it explodes, fearing nearby enemy champions.."
+              "[Xóa bỏ] Original Effect.",
+              "[Mới] After a takedown, Summon a Scarecrow Effigy that walks toward the nearest enemy. After 3s, or upon reaching the target, it explodes, fearing nearby enemy champions.."
             ]
           },
           {
             "headingVi": "(Q) Khiếp Hãi",
             "linesVi": [
-              "[Removed] No longer fears targets along the path.",
-              "[New] Fears a selected target.",
+              "[Xóa bỏ] No longer fears targets along the path.",
+              "[Mới] Fears a selected target.",
               "Fear duration: 1/1.1/1.2/1.3s → 1/1.2/1.4/1.6s."
             ]
           },
           {
             "headingVi": "(W) Bội Thu",
             "linesVi": [
-              "[New] When casting Bountiful Harvest, Fiddlestick is slowed by 30%.",
-              "[New] If the ability completes its full channel, or if all targets within its range are killed before it ends, 50% of its cooldown is refunded.",
-              "[New] After 1s, the ability can be recast to end it early.",
-              "[New] During the channel, Fiddlesticks cannot use other abilities or basic attacks.",
+              "[Mới] When casting Bountiful Harvest, Fiddlestick is slowed by 30%.",
+              "[Mới] If the ability completes its full channel, or if all targets within its range are killed before it ends, 50% of its Hồi chiêu is refunded.",
+              "[Mới] After 1s, the ability can be recast to end it early.",
+              "[Mới] During the channel, Fiddlesticks cannot use other abilities or basic attacks.",
               "Hồi chiêu: 8/7.5/7/6.5s → 11/10/9/8s.",
               "Damage per giây: 60/90/120/150 + 25% SMPT → 60/100/140/180 + 35% SMPT.",
               "Damage equal to the target’s missing Health: 10/11.5/13/14.5% → 12/14/16/18%."
@@ -1077,7 +1090,7 @@
           {
             "headingVi": "(W) Bội Thu",
             "linesVi": [
-              "Base damage per giây: 50/80/110/140 → 60/90/120/150.",
+              "Sát thương cơ bản per giây: 50/80/110/140 → 60/90/120/150.",
               "Health regeneration of damaging enemy champions: 35%/40%/45%/50% → 40%/45%/50%/55%."
             ]
           },
@@ -1102,7 +1115,7 @@
               "Giáp cơ bản: 31 → 34.",
               "Giáp mỗi cấp: 4 → 4.5.",
               "Kháng phép cơ bản: 32 → 36.",
-              "Magic Resist per level: 1 → 1.2."
+              "Magic Resist mỗi cấp: 1 → 1.2."
             ]
           }
         ]
@@ -1121,7 +1134,7 @@
           {
             "headingVi": "(W) Bội Thu",
             "linesVi": [
-              "Damage to monsters: 185% → 160%."
+              "Sát thương lên quái rừng: 185% → 160%."
             ]
           }
         ]
@@ -1135,7 +1148,7 @@
             "headingVi": "(Q) Khiếp Hãi",
             "linesVi": [
               "Sát thương: 7%/8%/9%/10% of enemies’ current health (every 100 SMPT +2%) → 4%/5%/6%/7% of enemies’ current health (every 100 SMPT + 1.5%).",
-              "Crowd control duration: 1.2/1.4/1.6/1.8s → 1/1.2/1.4/1.6s."
+              "Khống chế cứng duration: 1.2/1.4/1.6/1.8s → 1/1.2/1.4/1.6s."
             ]
           },
           {
@@ -1143,7 +1156,7 @@
             "linesVi": [
               "Sát thương: Per giây 60/100/140/180+30% SMPT → 50/80/110/140 (+25% SMPT).",
               "Damage of the last strike of Bountiful Harvest: Target’s 12/14/16/18% missing health → target’s 10/11.5/13/14.5% missing health.",
-              "Damage to monsters: 150% → 185%."
+              "Sát thương lên quái rừng: 150% → 185%."
             ]
           },
           {

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "tristana": "https://wr-meta.com/uploads/posts/2023-01/1675036242_1644098102_tristana_47_11zon.webp",
       "pantheon": "https://wr-meta.com/uploads/posts/2023-01/1675035635_1644098630_pantheon_59_11zon.webp",
@@ -720,10 +720,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1026,16 +1036,16 @@
           {
             "headingVi": "(Q) Ụ Súng Tân Tiến H-28G",
             "linesVi": [
-              "Turret Giáp: 10 ~ 80 (Based on Level) → 20 ~ 90 (Based on Level).",
-              "Turret Health SMPT Ratio: 3% ~ 45% (Based on Level) → 8% ~ 50% (Based on Level).",
+              "Turret Giáp: 10 ~ 80 (theo cấp) → 20 ~ 90 (theo cấp).",
+              "Turret Health SMPT Ratio: 3% ~ 45% (theo cấp) → 8% ~ 50% (theo cấp).",
               "Turret laser beam SMPT Ratio: 45%→ 55%.",
-              "Bonus damage taken by turrets from melee champions: 50% → 40%."
+              "Sát thương cộng thêm taken by turrets from melee champions: 50% → 40%."
             ]
           },
           {
             "headingVi": "(R) NÂNG CẤP!!!",
             "linesVi": [
-              "Bonus damage taken by H-28Q Apex Turret from melee champions: 50% → 40%."
+              "Sát thương cộng thêm taken by H-28Q Apex Turret from melee champions: 50% → 40%."
             ]
           }
         ]
@@ -1065,7 +1075,7 @@
               "Máu mỗi cấp: 104 → 120.",
               "Giáp cơ bản: 28 → 34.",
               "Giáp mỗi cấp: 4.5 → 5.",
-              "Magic Resist per level: 1 → 1.2."
+              "Magic Resist mỗi cấp: 1 → 1.2."
             ]
           }
         ]

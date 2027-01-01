@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "akali": "https://wr-meta.com/uploads/posts/2023-01/1675024912_1644094456_akali_2_11zon.webp",
       "teemo": "https://wr-meta.com/uploads/posts/2023-01/1675036202_1644098317_teemo_52_11zon.webp",
@@ -194,13 +194,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -433,7 +447,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Critality",
+        "titleVi": "Bộ Trang Bị Cộng Đồng #1 (Đường Baron)",
         "fullBuild": [
           {
             "itemId": "duskblade-of-draktharr",
@@ -775,7 +789,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1239,7 +1253,7 @@
           {
             "headingVi": "(P) Vinh Quang Tử Sĩ",
             "linesVi": [
-              "Damage of base damage during Sion’s Passive: 8% target’s Máu tối đa → 10% target’s Máu tối đa."
+              "Damage of Sát thương cơ bản during Sion’s Nội tại: 8% target’s Máu tối đa → 10% target’s Máu tối đa."
             ]
           },
           {
@@ -1262,7 +1276,7 @@
               "Máu cơ bản: 570 → 630.",
               "Máu mỗi cấp: 95 → 104.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1310,7 +1324,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]
@@ -1337,7 +1351,7 @@
           {
             "headingVi": "(Q) Cú Nện Tàn Khốc",
             "linesVi": [
-              "Maximum charge base damage: 65/155/245/335 → 80/165/250/335.",
+              "Maximum charge Sát thương cơ bản: 65/155/245/335 → 80/165/250/335.",
               "Thời gian choáng: 1.25~2.25s → 1~2s."
             ]
           },

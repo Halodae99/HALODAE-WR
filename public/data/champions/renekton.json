@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "04 DEC 2026",
+    "updatedDateVi": "04/12/2026",
     "matchupAvatarMap": {
       "maokai": "https://wr-meta.com/uploads/posts/2024-06/1717608915_1_11zon.avif",
       "drmundo": "https://wr-meta.com/uploads/posts/2023-01/1675025769_1644099229_dr-mundo.avif",
@@ -195,13 +195,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -773,7 +787,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1255,14 +1269,14 @@
           {
             "headingVi": "(Q) Vũ Điệu Cá Sấu",
             "linesVi": [
-              "Bonus SMCK ratio for normal damage: 90% → 100%."
+              "SMCK cộng thêm ratio for normal damage: 90% → 100%."
             ]
           },
           {
             "headingVi": "(W) Kẻ Săn Mồi Tàn Nhẫn",
             "linesVi": [
               "Sát thương cơ bản: 24/48/72/96 → 20/60/100/140.",
-              "Reign of Anger Base Damage: 36/72/108/144 → 30/90/150/210."
+              "Reign of Anger Sát thương cơ bản: 36/72/108/144 → 30/90/150/210."
             ]
           }
         ]
@@ -1283,7 +1297,7 @@
             "linesVi": [
               "Hồi chiêu: 12.5/11/9.5/8s → 14/12/10/8s.",
               "Sát thương cơ bản: 30/60/90/120 → 24/48/72/96.",
-              "Empowered Base Damage: 45/90/135/180 → 36/72/108/144."
+              "Empowered Sát thương cơ bản: 45/90/135/180 → 36/72/108/144."
             ]
           }
         ]
@@ -1312,24 +1326,24 @@
           {
             "headingVi": "(P) Đế Chế Cuồng Nộ",
             "linesVi": [
-              "[New] Players can now check Renekton’s Fury in the status bar."
+              "[Mới] Players can now check Renekton’s Fury in the status bar."
             ]
           },
           {
             "headingVi": "(Q) Vũ Điệu Cá Sấu",
             "linesVi": [
               "Gain 5 Fury per enemy hit. → Gain 5 Fury per enemy hit, gain 10 Fury instead if the enemy hit is a champion.",
-              "Restore (10/14/18/22 + 20% Bonus SMCK) Health per enemy hit. → Restore (5/7/9/11 + 5% Bonus SMCK) Health per enemy hit, if the enemy hit is a champion, restore (20/28/36/44 + 20% Bonus SMCK) Health.",
-              "[New] A single ability cast can grant up to 30 Fury.",
-              "[New] A single ability cast can restore up to (75/100/125/150 + 25% Bonus SMCK) Health.",
-              "[New] Reign of Anger: A single ability cast can restore up to (300/400/500/600 + 100% Bonus SMCK) Health.."
+              "Restore (10/14/18/22 + 20% SMCK cộng thêm) Health per enemy hit. → Restore (5/7/9/11 + 5% SMCK cộng thêm) Health per enemy hit, if the enemy hit is a champion, restore (20/28/36/44 + 20% SMCK cộng thêm) Health.",
+              "[Mới] A single ability cast can grant up to 30 Fury.",
+              "[Mới] A single ability cast can restore up to (75/100/125/150 + 25% SMCK cộng thêm) Health.",
+              "[Mới] Reign of Anger: A single ability cast can restore up to (300/400/500/600 + 100% SMCK cộng thêm) Health.."
             ]
           },
           {
             "headingVi": "(W) Kẻ Săn Mồi Tàn Nhẫn",
             "linesVi": [
               "Hồi chiêu: 13/12/11/10s → 12.5/11/9.5/8s.",
-              "[New] Gain an additional 10 Fury when an enemy champion is hit."
+              "[Mới] Gain an additional 10 Fury when an enemy champion is hit."
             ]
           },
           {
@@ -1337,8 +1351,8 @@
             "linesVi": [
               "Hồi chiêu: 15/14/13/12s → 14.5/13/11.5/10s.",
               "Gain 5 fury per enemy hit → Gain 5 Fury per enemy hit, gain 10 Fury instead if the enemy hit is a champion.",
-              "[New] Reign of Anger: when an enemy champion is hit, restore 20 Fury in 2s.",
-              "[New] A single ability cast can grant up to 30 Fury."
+              "[Mới] Reign of Anger: when an enemy champion is hit, restore 20 Fury in 2s.",
+              "[Mới] A single ability cast can grant up to 30 Fury."
             ]
           }
         ]
@@ -1358,7 +1372,7 @@
             "headingVi": "(W) Kẻ Săn Mồi Tàn Nhẫn",
             "linesVi": [
               "Sát thương cơ bản: 10/25/40/55 → 15/30/45/60.",
-              "Base damage of Reign of Anger: 10/25/40/55 → 15/30/45/60."
+              "Sát thương cơ bản of Reign of Anger: 10/25/40/55 → 15/30/45/60."
             ]
           }
         ]
@@ -1374,7 +1388,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 125 → 128.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]

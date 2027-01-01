@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
       "galio": "https://wr-meta.com/uploads/posts/2023-01/1675026058_1644098624_galio_58_11zon.webp",
@@ -95,7 +95,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -158,7 +161,14 @@
         "nameVi": "Giày Phá Giáp T3",
         "nameEn": "Armorcrusher Boots",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 SMCK",
+          "+14 Xuyên Giáp"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
       }
     ],
     "exampleFullBuild": [
@@ -1017,7 +1027,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 125 → 136.",
               "Giáp mỗi cấp: 5 → 5.5.",
-              "Magic Resist per level: 2.5 → 3."
+              "Magic Resist mỗi cấp: 2.5 → 3."
             ]
           }
         ]
@@ -1037,7 +1047,7 @@
           {
             "headingVi": "(E) Dòng Nước Ma Quái",
             "linesVi": [
-              "Duration for stunning: (1.25 + 1% armor penetration)s → (1.5 + 1% armor penetration)s."
+              "Duration for stunning: (1.25 + 1% Xuyên Giáp)s → (1.5 + 1% Xuyên Giáp)s."
             ]
           }
         ]
@@ -1063,7 +1073,7 @@
           {
             "headingVi": "(E) Dòng Nước Ma Quái",
             "linesVi": [
-              "Sát thương: 120/170/220/270 + 100% bonus SMCK → 120/175/230/285 + 100% bonus SMCK."
+              "Sát thương: 120/170/220/270 + 100% SMCK cộng thêm → 120/175/230/285 + 100% SMCK cộng thêm."
             ]
           },
           {
@@ -1090,8 +1100,8 @@
             "headingVi": "(Q) Đâm Thấu Xương",
             "linesVi": [
               "Basic damage: 120/185/250/315 → 130/195/260/325.",
-              "Damage ratio to minions: 80% → 50%.",
-              "Damage ratio to monsters: 90% → 50%."
+              "Tỉ lệ sát thương lên lính: 80% → 50%.",
+              "Tỉ lệ sát thương lên quái rừng: 90% → 50%."
             ]
           },
           {
@@ -1099,7 +1109,7 @@
             "linesVi": [
               "Sát thương cơ bản: 110/160/210/260 → 120/170/220/270.",
               "Base stun duration: 1.25s → 1.5s.",
-              "Damage ratio to monsters: 100% → 50%."
+              "Tỉ lệ sát thương lên quái rừng: 100% → 50%."
             ]
           }
         ]
@@ -1113,13 +1123,13 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Giáp mỗi cấp: 4.3 → 5.",
-              "Magic resist per level: 1.6 → 2.5."
+              "Magic resist mỗi cấp: 1.6 → 2.5."
             ]
           },
           {
             "headingVi": "(P) Quà Của Kẻ Chết Đuối",
             "linesVi": [
-              "Stored damage cap: 60% Health and 140 + 800% the lower value of the bonus SMCK → 65% Health and 160 + 800% the lower value of the bonus SMCK",
+              "Stored damage cap: 60% Health and 140 + 800% the lower value of the SMCK cộng thêm → 65% Health and 160 + 800% the lower value of the SMCK cộng thêm",
               "."
             ]
           },
@@ -1146,7 +1156,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

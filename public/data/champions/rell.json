@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "04 DEC 2026",
+    "updatedDateVi": "04/12/2026",
     "itemStartTipVi": "Khởi đầu trận đấu với Khiên Cổ Vật. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
     "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Pháo Đài Sơn Thạch (+175 Máu) làm món lớn đầu tiên, kế đến là Giày Thép Gai hoặc Giày Thủy Ngân tùy tình huống (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Tụ Bão Zeke (+300 Máu, +25 Giáp, +25 Kháng phép). Sau đó hãy cân nhắc nâng cấp giày lên Giày Thép Gai T3 hoặc Giày Thủy Ngân T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Nâng Cấp Băng Giá (Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Suối Nguồn Sinh Mệnh (Hồi Máu Cho Bản Thân & Đồng Minh), Giáp Cốt (Chống Dồn Sát Thương), Lan Tràn (Tăng Máu Tối Đa); nhánh phụ Pháp Thuật lấy Tốc Biến Ma Thuật (Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
@@ -61,7 +61,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -140,13 +143,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -265,9 +282,20 @@
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif",
         "alternatives": [
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "cost": 2800,
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           },
           {
             "itemId": "frozen-heart",
@@ -612,7 +640,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -717,7 +745,14 @@
             "nameVi": "Giày Phá Giáp T3",
             "nameEn": "Armorcrusher Boots",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+35 SMCK",
+              "+14 Xuyên Giáp"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
           },
           {
             "itemId": "mortal-reminder",

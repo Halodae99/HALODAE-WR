@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "25 NOV 2026",
+    "updatedDateVi": "25/11/2026",
     "matchupAvatarMap": {
       "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
       "sivir": "https://wr-meta.com/uploads/posts/2023-08/1692113336_sivir_11zon.avif",
@@ -159,7 +159,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -751,7 +758,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1080,7 +1087,7 @@
           {
             "headingVi": "(R) Giờ Khắc Cuối Cùng",
             "linesVi": [
-              "Bonus SMCK: 30/40/50 → 40/50/60."
+              "SMCK cộng thêm: 30/40/50 → 40/50/60."
             ]
           }
         ]
@@ -1111,7 +1118,7 @@
           {
             "headingVi": "(W) Mũi Tên Bạc",
             "linesVi": [
-              "True Damage based on Máu tối đa: 2/5/8/11% → 6/7/8/9%."
+              "Sát thương chuẩn based on Máu tối đa: 2/5/8/11% → 6/7/8/9%."
             ]
           },
           {
@@ -1136,7 +1143,7 @@
           {
             "headingVi": "(W) Mũi Tên Bạc",
             "linesVi": [
-              "True damage: 3/6/9/12% → 2/5/8/11%.",
+              "Sát thương chuẩn: 3/6/9/12% → 2/5/8/11%.",
               "Attack Speed: 15/20/25/30 → 10/15/20/25%."
             ]
           }
@@ -1150,7 +1157,7 @@
           {
             "headingVi": "(Q) Nhào Lộn",
             "linesVi": [
-              "Deal Bonus Damage: 40/50/60/70% SMCK → 35/45/55/65% SMCK."
+              "Deal Sát thương cộng thêm: 40/50/60/70% SMCK → 35/45/55/65% SMCK."
             ]
           },
           {
@@ -1195,7 +1202,7 @@
           {
             "headingVi": "(W) Mũi Tên Bạc",
             "linesVi": [
-              "Active: Gain 40/45/50/55% Attack Speed for the next 3 attacks within 5s, and heals for 40/45/50/55% of the damage Silver Bolts dealt → Gain 15/20/25/30% Attack Speed and 10% Omnivamp for 3s."
+              "Kích hoạt: Gain 40/45/50/55% Attack Speed for the next 3 attacks within 5s, and heals for 40/45/50/55% of the damage Silver Bolts dealt → Gain 15/20/25/30% Attack Speed and 10% Omnivamp for 3s."
             ]
           }
         ]
@@ -1211,7 +1218,7 @@
               "Máu cơ bản: 540 → 570.",
               "Máu mỗi cấp: 105 → 120.",
               "Giáp mỗi cấp: 4.3 → 4.5.",
-              "Magic Resist per level: 0.8 → 1.4."
+              "Magic Resist mỗi cấp: 0.8 → 1.4."
             ]
           }
         ]

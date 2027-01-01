@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "monkeyking": "https://wr-meta.com/uploads/posts/2023-01/1675036534_1644097973_wukong_46_11zon.webp",
       "zed": "https://wr-meta.com/uploads/posts/2023-01/1675036691_1644095119_zed_4_11zon.webp",
@@ -106,9 +106,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -887,18 +890,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1129,13 +1138,13 @@
           {
             "headingVi": "(P) Hiểm Họa Tiềm Tàng",
             "linesVi": [
-              "Additional Damage: 10 + 8 × Champion Level + 50% Bonus SMCK → 15 + 8 × Champion Level + 50% Bonus SMCK."
+              "Additional Damage: 10 + 8 × Champion Level + 50% SMCK cộng thêm → 15 + 8 × Champion Level + 50% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(Q) Nếm Mùi Sợ Hãi",
             "linesVi": [
-              "Bonus Damage to Isolated Targets: 100% → 110%."
+              "Sát thương cộng thêm to Isolated Targets: 100% → 110%."
             ]
           }
         ]
@@ -1151,7 +1160,7 @@
               "Máu cơ bản: 610 → 630.",
               "Máu mỗi cấp: 105 → 120.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1164,8 +1173,8 @@
           {
             "headingVi": "(Q) Nếm Mùi Sợ Hãi",
             "linesVi": [
-              "Sát thương: 55/90/125/160 + 130% bonus SMCK → 65/100/135/170 + 130% bonus SMCK.",
-              "Evolved Reaper Claws: 30% of Taste Their Fear's cooldown is refunded against isolated targets → 40% of Taste Their Fear's cooldown is refunded against isolated targets."
+              "Sát thương: 55/90/125/160 + 130% SMCK cộng thêm → 65/100/135/170 + 130% SMCK cộng thêm.",
+              "Evolved Reaper Claws: 30% of Taste Their Fear's Hồi chiêu is refunded against isolated targets → 40% of Taste Their Fear's Hồi chiêu is refunded against isolated targets."
             ]
           }
         ]
@@ -1178,7 +1187,7 @@
           {
             "headingVi": "(P) Hiểm Họa Tiềm Tàng",
             "linesVi": [
-              "Sát thương: 6 + 8 per level + 40% bonus SMCK → 10 + 8 per level + 50% bonus SMCK."
+              "Sát thương: 6 + 8 mỗi cấp + 40% SMCK cộng thêm → 10 + 8 mỗi cấp + 50% SMCK cộng thêm."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "mordekaiser": "https://wr-meta.com/uploads/posts/2022-09/1662400967_mordekaiser_q0_11zon.webp",
       "drmundo": "https://wr-meta.com/uploads/posts/2023-01/1675025769_1644099229_dr-mundo.avif",
@@ -109,9 +109,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -828,8 +831,8 @@
       },
       {
         "groupKeyEn": "HYBRID RESISTANCES",
-        "groupTitleVi": "HYBRID RESISTANCES",
-        "groupDescVi": "Items that reduce physical and magic damage.",
+        "groupTitleVi": "Kháng Hỗn Hợp (Giáp & Kháng Phép)",
+        "groupDescVi": "Các trang bị tăng đồng thời Giáp và Kháng Phép giúp đứng vững trước đội hình hỗn hợp sát thương vật lý lẫn phép thuật.",
         "items": [
           {
             "itemId": "amaranths-twinguard",
@@ -1011,7 +1014,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Máu mỗi cấp: 120 → 130.",
-              "Health Regen per Level: 9 → 12.",
+              "Health Regen mỗi cấp: 9 → 12.",
               "Tốc độ đánh mỗi cấp: 0.012 → 0.024."
             ]
           },
@@ -1121,7 +1124,7 @@
           {
             "headingVi": "(W) Khiên Hỏa Ngục",
             "linesVi": [
-              "Base Damage per giây: 40/55/70/85 → 35/50/65/80."
+              "Sát thương cơ bản per giây: 40/55/70/85 → 35/50/65/80."
             ]
           },
           {
@@ -1182,7 +1185,7 @@
               "Máu cơ bản: 630 → 660.",
               "Máu mỗi cấp: 112 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]

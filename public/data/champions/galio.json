@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "akali": "https://wr-meta.com/uploads/posts/2023-01/1675024912_1644094456_akali_2_11zon.webp",
       "gragas": "https://wr-meta.com/uploads/posts/2023-01/1675026138_1644096731_gragas_24_11zon.webp",
@@ -189,7 +189,14 @@
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -696,10 +703,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -709,7 +726,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1108,15 +1125,15 @@
             "linesVi": [
               "Hồi chiêu: 5/4/3s → 5s.",
               "Gain 40% attack speed when passive is active.",
-              "When an ability hits an enemy champion or epic jungle monster, it reduces Colossus Smash’s cooldown by 3s (each ability can only trigger this once).",
+              "When an ability hits an enemy champion or epic jungle monster, it reduces Colossus Smash’s Hồi chiêu by 3s (each ability can only trigger this once).",
               "Sát thương: 15 + 100% SMCK + 12.5 × (Champion Level - 1) +50% SMPT + 60% Bonus Magic Resist → 15+100% SMCK +10 × (Champion Level - 1) +45% SMPT + 60% Bonus Magic Resist."
             ]
           },
           {
             "headingVi": "(W) Lá Chắn Durand",
             "linesVi": [
-              "Takes Reduced Magic Damage: 25/30/35/40+5% SMPT +8% Bonus Magic Resist → 25/30/35/40 + 4% SMPT +8% Bonus Magic Resist +1%Bonus Health.",
-              "Takes Reduced Physical Damage: 12.5/15/17.5/20+2.5% SMPT +4% Bonus Magic Resist → 12.5/15/17.5/20+2% SMPT +4% Bonus Magic Resist +0.5% Bonus Health.",
+              "Takes Reduced Sát thương phép: 25/30/35/40+5% SMPT +8% Bonus Magic Resist → 25/30/35/40 + 4% SMPT +8% Bonus Magic Resist +1%Bonus Health.",
+              "Takes Reduced Sát thương vật lý: 12.5/15/17.5/20+2.5% SMPT +4% Bonus Magic Resist → 12.5/15/17.5/20+2% SMPT +4% Bonus Magic Resist +0.5% Bonus Health.",
               "The ability’s initial range has been increased, while its total range and charge time remain unchanged.",
               "This ability does not deal damage to minions or jungle monsters.",
               "Channeling can be interrupted when Galio is crowd controlled."
@@ -1157,7 +1174,7 @@
               "Giáp cơ bản: 34 → 40.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
               "Kháng phép cơ bản: 38 → 44.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1223,7 +1240,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

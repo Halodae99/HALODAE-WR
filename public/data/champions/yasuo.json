@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif",
       "ambessa": "https://wr-meta.com/uploads/posts/2024-10/1729619132_gacsdslw8a11au11q0i_11zon.avif"
@@ -136,7 +136,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -828,8 +835,8 @@
           {
             "headingVi": "(P) Đạo Của Lãng Khách",
             "linesVi": [
-              "Standard Critical Strike Damage: 90% → 95%.",
-              "Shield Value: 77-529 (based on level) → 77-630 (based on level)."
+              "Standard Sát thương chí mạng: 90% → 95%.",
+              "Shield Value: 77-529 (theo cấp) → 77-630 (theo cấp)."
             ]
           }
         ]
@@ -853,14 +860,14 @@
           {
             "headingVi": "(P) Đạo Của Lãng Khách",
             "linesVi": [
-              "Excess Critical Rate to SMCK conversion ratio: 0.6 → 0.5.",
-              "Basic attacks and Steel Tempest crits now deal 90% of normal Critical Strike Damage."
+              "Excess Tỉ lệ chí mạng to SMCK conversion ratio: 0.6 → 0.5.",
+              "Basic attacks and Steel Tempest crits now deal 90% of normal Sát thương chí mạng."
             ]
           },
           {
             "headingVi": "(R) Trăn Trối",
             "linesVi": [
-              "Sát thương: 250/400/550 + 160% bonus SMCK → 200/350/500 + 150% bonus SMCK."
+              "Sát thương: 250/400/550 + 160% SMCK cộng thêm → 200/350/500 + 150% SMCK cộng thêm."
             ]
           }
         ]
@@ -873,7 +880,7 @@
           {
             "headingVi": "(P) Đạo Của Lãng Khách",
             "linesVi": [
-              "Lá chắn: 115 ~ 600 (Based on Critical Rate and level) → 125 - 680 (Based on level).",
+              "Lá chắn: 115 ~ 600 (Based on Tỉ lệ chí mạng and level) → 125 - 680 (theo cấp).",
               "Shield generation is slower in the early game and faster in the late game. (roughly +-10%)."
             ]
           },
@@ -886,7 +893,7 @@
           {
             "headingVi": "(E) Quét Kiếm",
             "linesVi": [
-              "Number of repeat-thrust damage amplification stacks: 2 → 3 (Maximum damage amplification remains 75%)."
+              "Number of repeat-thrust damage amplification stacks: 2 → 3 (Sát thương tối đa amplification remains 75%)."
             ]
           },
           {
@@ -931,19 +938,19 @@
             "headingVi": "(Q) Bão Kiếm",
             "linesVi": [
               "Sát thương: 25/60/95/130 + 100%SMCK → 25/60/95/130 + 105%SMCK.",
-              "Damage of Critical Strike: 25/55/85/115 +175% SMCK → 25/55/85/115 +183.75% SMCK."
+              "Sát thương đòn chí mạng: 25/55/85/115 +175% SMCK → 25/55/85/115 +183.75% SMCK."
             ]
           },
           {
             "headingVi": "(E) Quét Kiếm",
             "linesVi": [
-              "Cooldown of casting on the same enemy: 8/7/6/5s → 7/6/5/4s."
+              "Hồi chiêu of casting on the same enemy: 8/7/6/5s → 7/6/5/4s."
             ]
           },
           {
             "headingVi": "(R) Trăn Trối",
             "linesVi": [
-              "Bonus armor penetration gained with Critical Strike: 30% → 50%."
+              "Bonus Xuyên Giáp gained with Critical Strike: 30% → 50%."
             ]
           }
         ]
@@ -964,8 +971,8 @@
           {
             "headingVi": "(P) Đạo Của Lãng Khách",
             "linesVi": [
-              "[Removed] Reducing crit damage by 10%.",
-              "Every 1% excessive crit converted to bonus SMCK: 0.4 SMCK → 0.6 SMCK.",
+              "[Xóa bỏ] Reducing crit damage by 10%.",
+              "Every 1% excessive crit converted to SMCK cộng thêm: 0.4 SMCK → 0.6 SMCK.",
               "Shield duration: 1.5s → 1s."
             ]
           },
@@ -990,7 +997,7 @@
               "Máu cơ bản: 570 → 600.",
               "Máu mỗi cấp: 105 → 112.",
               "Giáp cơ bản: 35 → 40.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]

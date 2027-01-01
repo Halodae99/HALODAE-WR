@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "itemStartTipVi": "Khởi đầu trận đấu với Liềm Ma. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
     "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Lưỡi Hái Sương Đen (Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Đuốc Lửa Đen (Gây sát thương đốt liên tục & cộng dồn SMPT). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Thiên Thạch Bí Ẩn (Triệu Hồi Thiên Thạch Cấu Rỉa) làm Ngọc Siêu Cấp; nhánh chính Áp Đảo gồm Phát Bắn Bẩn (Sát Thương Chuẩn Lên Địch Bị Khống Chế), Liên Hoàn Kích (Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng), Thu Thập Nhãn Cầu (Cộng Dồn Sát Thương Khi Hạ Gục Tướng); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
@@ -61,7 +61,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -367,7 +370,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "CC Support",
+        "titleVi": "Lối Lên Đồ Hỗ Trợ Bảo Kê #1",
         "fullBuild": [
           {
             "itemId": "bulwark-of-the-mountain",
@@ -774,10 +777,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -961,7 +974,7 @@
             "headingVi": "(P) Khu Vườn Gai Góc",
             "linesVi": [
               "Plant’s damage’s SMPT ratio: 15% → 10%.",
-              "[New] Plants now inherit Zyra’s Magic Penetration and Magic Penetration percentage when dealing damage."
+              "[Mới] Plants now inherit Zyra’s Xuyên Kháng Phép and Xuyên Kháng Phép percentage when dealing damage."
             ]
           }
         ]
@@ -1000,41 +1013,41 @@
           {
             "headingVi": "(P) Khu Vườn Gai Góc",
             "linesVi": [
-              "[Adjustment] Thorn Spitters Máu tối đa: (20 ~ 272) + 25% SMPT → (30 ~ 240) + (22% ~ 50%) SMPT.",
-              "[Adjustment] Thorn Spitters Damage: (10~80) + 13% SMPT → (15 ~ 127) + 15% SMPT.",
-              "[Adjustment] Enemy Champion abilities damage to Thorn Spitters: 40% → 35%.",
-              "[Adjustment] Thorn Spitters Damage to Monsters: Deal 50% Damage to Monsters → Deal (15 + Champion Level × 2) Bonus Damage.",
-              "[Adjustment] Thorn Spitters Attack Range: 575 → 550.",
-              "[New] Non-Epic Monsters Deal 35% Damage to Plants.",
-              "[New] Ultimate Stranglethorns Spawns Thorn Spitters when it hits enemies.",
-              "[New] Thorn Spitters can proc Morellonomicon.",
-              "[New] Thorn Spitters can proc Oceanid's Trident."
+              "[Điều chỉnh] Thorn Spitters Máu tối đa: (20 ~ 272) + 25% SMPT → (30 ~ 240) + (22% ~ 50%) SMPT.",
+              "[Điều chỉnh] Thorn Spitters Damage: (10~80) + 13% SMPT → (15 ~ 127) + 15% SMPT.",
+              "[Điều chỉnh] Enemy Champion abilities damage to Thorn Spitters: 40% → 35%.",
+              "[Điều chỉnh] Thorn Spitters Damage to Monsters: Deal 50% Damage to Monsters → Deal (15 + Champion Level × 2) Sát thương cộng thêm.",
+              "[Điều chỉnh] Thorn Spitters Attack Range: 575 → 550.",
+              "[Mới] Non-Epic Monsters Deal 35% Damage to Plants.",
+              "[Mới] Ultimate Stranglethorns Spawns Thorn Spitters when it hits enemies.",
+              "[Mới] Thorn Spitters can proc Morellonomicon.",
+              "[Mới] Thorn Spitters can proc Oceanid's Trident."
             ]
           },
           {
             "headingVi": "(Q) Bó Gai Chết Chóc",
             "linesVi": [
-              "[Adjustment] Cooldown: 7/6.5/6/5.5s → 6.5/6/5.5/5s.",
-              "[Adjustment] Bonus Damage: 50% SMPT → 60% SMPT."
+              "[Điều chỉnh] Hồi chiêu: 7/6.5/6/5.5s → 6.5/6/5.5/5s.",
+              "[Điều chỉnh] Sát thương cộng thêm: 50% SMPT → 60% SMPT."
             ]
           },
           {
             "headingVi": "(W) Sum Sê",
             "linesVi": [
-              "[Adjustment] Cooldown: 15/14/13/12s → 12/11/10/9s.",
+              "[Điều chỉnh] Hồi chiêu: 15/14/13/12s → 12/11/10/9s.",
               "[Rework] Zyra enrages all existing Thorn Spitters within an 11-meter radius around her. The Thorn Spitters become enraged, reset their remaining duration, and gain 35%/40%/45%/50% bonus health and 50% bonus attack speed."
             ]
           },
           {
             "headingVi": "(E) Rễ Cây Trói Buộc",
             "linesVi": [
-              "[Adjustment] Cast Range: 1000 → 900."
+              "[Điều chỉnh] Tầm thi triển: 1000 → 900."
             ]
           },
           {
             "headingVi": "(R) Bụi Gai Kỳ Dị",
             "linesVi": [
-              "[Adjustment] Damage: 170/250/330 + 60% SMPT → 150/225/300 + 50% SMPT."
+              "[Điều chỉnh] Damage: 170/250/330 + 60% SMPT → 150/225/300 + 50% SMPT."
             ]
           }
         ]

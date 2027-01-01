@@ -14,7 +14,7 @@
       "Xạ Thủ"
     ],
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "matchupAvatarMap": {
       "ashe": "https://wr-meta.com/uploads/posts/2023-01/1675025262_1644097676_ashe_38_11zon.webp",
       "corki": "https://wr-meta.com/uploads/posts/2023-01/1675025603_1644098217_corki_51_11zon.webp",
@@ -151,7 +151,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -735,7 +742,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1024,13 +1031,13 @@
           {
             "headingVi": "(Q) Thủy Kiếm Vô Dạng",
             "linesVi": [
-              "Critical Rate to Giáp Penetration Ratio: 35% → 28%."
+              "Tỉ lệ chí mạng to Giáp Penetration Ratio: 35% → 28%."
             ]
           },
           {
             "headingVi": "(R) Vũ Điệu Hân Hoan",
             "linesVi": [
-              "Dot Damage: 60/120/180 + 140% Bonus SMCK → 60/110/160 + 50% Bonus SMCK."
+              "Dot Damage: 60/120/180 + 140% SMCK cộng thêm → 60/110/160 + 50% SMCK cộng thêm."
             ]
           }
         ]
@@ -1058,7 +1065,7 @@
           {
             "headingVi": "(Q) Thủy Kiếm Vô Dạng",
             "linesVi": [
-              "Damage to monsters: 60% → 25%."
+              "Sát thương lên quái rừng: 60% → 25%."
             ]
           }
         ]
@@ -1078,7 +1085,7 @@
           {
             "headingVi": "(Q) Thủy Kiếm Vô Dạng",
             "linesVi": [
-              "[NEW] Active damage ratio of Formless Blade to monsters: 60%."
+              "[Mới] Active damage ratio of Formless Blade to monsters: 60%."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "rengar": "https://wr-meta.com/uploads/posts/2023-01/1675035875_1644098741_rengar_62_11zon.webp",
       "irelia": "https://wr-meta.com/uploads/posts/2023-01/1675026263_1644098750_irelia_63_11zon.webp",
@@ -183,13 +183,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -743,7 +757,14 @@
             "nameVi": "Giày Phá Giáp T3",
             "nameEn": "Armorcrusher Boots",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+35 SMCK",
+              "+14 Xuyên Giáp"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
           },
           {
             "itemId": "mortal-reminder",
@@ -1116,13 +1137,13 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base health regeneration: 7.5 → 10.",
-              "Health per level regeneration: 0.55 → 0.8."
+              "Health mỗi cấp regeneration: 0.55 → 0.8."
             ]
           },
           {
             "headingVi": "(P) Vua Đấu Trường",
             "linesVi": [
-              "Right punch damage: 7 × champion level + 50% bonus SMCK → 9 × champion level + 50% bonus SMCK."
+              "Right punch damage: 7 × champion level + 50% SMCK cộng thêm → 9 × champion level + 50% SMCK cộng thêm."
             ]
           },
           {
@@ -1144,7 +1165,7 @@
               "Máu cơ bản: 610 → 650.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 35 → 40.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1163,7 +1184,7 @@
           {
             "headingVi": "(W) Cuồng Thú Quyền",
             "linesVi": [
-              "Sát thương: 80/105/130/155 + (25% + 0.25% bonus SMCK) Grit consumed → 80/105/130/155 + (25% + 0.275% bonus SMCK) Grit consumed.",
+              "Sát thương: 80/105/130/155 + (25% + 0.25% SMCK cộng thêm) Grit consumed → 80/105/130/155 + (25% + 0.275% SMCK cộng thêm) Grit consumed.",
               "Upper limit of Grit stack: 45% Máu tối đa → 50% Máu tối đa."
             ]
           }
@@ -1183,7 +1204,7 @@
           {
             "headingVi": "(R) Hủy Diệt Đấu Trường",
             "linesVi": [
-              "Sát thương: 200/300/400 + 100% bonus SMCK + 40/50/60% bonus Health of target → 200/300/400 + 100% bonus SMCK + 35/45/55% bonus Health of target."
+              "Sát thương: 200/300/400 + 100% SMCK cộng thêm + 40/50/60% bonus Health of target → 200/300/400 + 100% SMCK cộng thêm + 35/45/55% bonus Health of target."
             ]
           }
         ]
@@ -1196,13 +1217,13 @@
           {
             "headingVi": "(P) Vua Đấu Trường",
             "linesVi": [
-              "Right hook bonus damage: Level 5 + 50% Bonus SMCK → Level 7 + 50% Bonus SMCK."
+              "Right hook Sát thương cộng thêm: Level 5 + 50% SMCK cộng thêm → Level 7 + 50% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(W) Cuồng Thú Quyền",
             "linesVi": [
-              "Ability damage: (25% + 0.2% Bonus SMCK) of Grit consumption → (25% + 0.25% Bonus SMCK) of Grit consumption."
+              "Ability damage: (25% + 0.2% SMCK cộng thêm) of Grit consumption → (25% + 0.25% SMCK cộng thêm) of Grit consumption."
             ]
           }
         ]
@@ -1216,7 +1237,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

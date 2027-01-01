@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp",
       "rengar": "https://wr-meta.com/uploads/posts/2023-01/1675035875_1644098741_rengar_62_11zon.webp",
@@ -178,13 +178,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -751,7 +765,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1224,7 +1238,7 @@
           {
             "headingVi": "(W) Đánh Thọt",
             "linesVi": [
-              "Killing the target refunds 50% of the cooldown and 100% of the Mana cost of (2)."
+              "Killing the target refunds 50% of the Hồi chiêu and 100% of the Mana cost of (2)."
             ]
           }
         ]
@@ -1239,7 +1253,7 @@
             "linesVi": [
               "Sát thương: 15~43 → 18~46.",
               "SMCK boosted with full stack of Hemorrhage: 22~226 → 32~236.",
-              "Damage to monsters: 150% → 180%."
+              "Sát thương lên quái rừng: 150% → 180%."
             ]
           }
         ]
@@ -1255,7 +1269,7 @@
               "Máu cơ bản: 610 → 650.",
               "Máu mỗi cấp: 136 → 144.",
               "Giáp cơ bản: 45 → 52.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1275,7 +1289,7 @@
           {
             "headingVi": "(R) Máy Chém Noxus",
             "linesVi": [
-              "True Damage: 100/200/300 + 75% bonus SMCK → 125/250/375 + 75% bonus SMCK."
+              "Sát thương chuẩn: 100/200/300 + 75% SMCK cộng thêm → 125/250/375 + 75% SMCK cộng thêm."
             ]
           }
         ]
@@ -1288,7 +1302,7 @@
           {
             "headingVi": "(R) Máy Chém Noxus",
             "linesVi": [
-              "When casting Noxian Guillotine and the target dies, moves out of range, becomes untargetable, or activates Zhonya’s Hourglass or Guardian Angel, the mana cost will be refunded and go on a 5s cooldown."
+              "When casting Noxian Guillotine and the target dies, moves out of range, becomes untargetable, or activates Zhonya’s Hourglass or Guardian Angel, the mana cost will be refunded and go on a 5s Hồi chiêu."
             ]
           }
         ]
@@ -1301,7 +1315,7 @@
           {
             "headingVi": "(P) Xuất Huyết",
             "linesVi": [
-              "Damage per stack: (13 + 1.5 x (based on level) + 30% bonus SMCK) in physical damage over 5s → (13 + 2 x (based on level) + 40% bonus SMCK) in physical damage over 5s."
+              "Damage per stack: (13 + 1.5 x (theo cấp) + 30% SMCK cộng thêm) in Sát thương vật lý over 5s → (13 + 2 x (theo cấp) + 40% SMCK cộng thêm) in Sát thương vật lý over 5s."
             ]
           },
           {
@@ -1321,7 +1335,7 @@
             "headingVi": "(P) Xuất Huyết",
             "linesVi": [
               "Bleed damage per stack: 11.5 - 31 → 14.5 - 34.",
-              "Damage to monsters: 200% → 150%."
+              "Sát thương lên quái rừng: 200% → 150%."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "lillia": "https://wr-meta.com/uploads/posts/2023-01/1675035145_1657054098_1085890-min_87_11zon.webp",
       "sylas": "https://wr-meta.com/uploads/posts/2022-10/1665253877_sylas_10_7_11zon.webp",
@@ -105,9 +105,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -170,7 +173,14 @@
         "nameVi": "Giày Phá Giáp T3",
         "nameEn": "Armorcrusher Boots",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 SMCK",
+          "+14 Xuyên Giáp"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
       }
     ],
     "exampleFullBuild": [
@@ -935,18 +945,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1112,7 +1128,7 @@
               "Máu cơ bản: 650 → 660.",
               "Máu mỗi cấp: 112 → 128.",
               "Giáp mỗi cấp: 4.3 → 4.5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1132,7 +1148,7 @@
             "headingVi": "(Q) Tàn Ác",
             "linesVi": [
               "Sát thương cộng thêm: 50/90/130/170 + 5/10/15/20% SMCK → 40/80/120/160 + 5/10/15/20% SMCK.",
-              "Bonus damage with Ferocity: 35 + 15 per Level + 140% SMCK → 25 + 15 per Level + 140% SMCK.",
+              "Sát thương cộng thêm with Ferocity: 35 + 15 mỗi cấp + 140% SMCK → 25 + 15 mỗi cấp + 140% SMCK.",
               "Damage boost with empowered basic attack: 0~75% → 0~55%.",
               "Damage boost with empowered basic attack and Infinity Edge: 0~105% → 0~85%."
             ]
@@ -1140,8 +1156,8 @@
           {
             "headingVi": "(E) Cú Ném Bola",
             "linesVi": [
-              "Sát thương: 70/130/190/250 + 80 bonus SMCK → 70/130/190/250 + 70 bonus SMCK.",
-              "Damage with Ferocity: 47.5 + 17.5 per Level + 80% bonus SMCK → 47.5 + 17.5 per Level + 70% bonus SMCK."
+              "Sát thương: 70/130/190/250 + 80 SMCK cộng thêm → 70/130/190/250 + 70 SMCK cộng thêm.",
+              "Damage with Ferocity: 47.5 + 17.5 mỗi cấp + 80% SMCK cộng thêm → 47.5 + 17.5 mỗi cấp + 70% SMCK cộng thêm."
             ]
           },
           {
@@ -1169,35 +1185,35 @@
           {
             "headingVi": "(P) Thú Săn Mồi Lẩn Khuất",
             "linesVi": [
-              "[New] If Rengar does not gain Ferocity from his basic attacks, and at less than 4 Ferocity, he will be granted 1 Ferocity instantly.",
-              "[New] Rengar gains 30% to 50% bonus Tốc độ di chuyển based on champion level for 1.5s by casting empowered abilities.",
+              "[Mới] If Rengar does not gain Ferocity from his basic attacks, and at less than 4 Ferocity, he will be granted 1 Ferocity instantly.",
+              "[Mới] Rengar gains 30% to 50% bonus Tốc độ di chuyển based on champion level for 1.5s by casting empowered abilities.",
               "All Ferocity will be reset 8s after staying out of combat.",
-              "Bonus SMCK gained from taking down champions: 1/4/9/16/25% → 4/8/12/16/20%."
+              "SMCK cộng thêm gained from taking down champions: 1/4/9/16/25% → 4/8/12/16/20%."
             ]
           },
           {
             "headingVi": "(Q) Tàn Ác",
             "linesVi": [
-              "[New] The first basic attack after casting an ability will always Crit, with it's damage boosted by the Crit Rate, up to a maximum of 100% Critical Rate.",
-              "[New] Deals 60% damage to turrets.",
+              "[Mới] The first basic attack after casting an ability will always Crit, with it's damage boosted by the Crit Rate, up to a maximum of 100% Tỉ lệ chí mạng.",
+              "[Mới] Deals 60% damage to turrets.",
               "Damage of empowered basic attack: 40/80/120/160 + 5%/10%/15%/20% SMCK → 50/90/130/170 + 5%/10%/15%/20% SMCK.",
-              "Damage of empowered basic attack with Ferocity: 25 + 15 per level + 140% SMCK → 35 + 15 per level + 140% SMCK."
+              "Damage of empowered basic attack with Ferocity: 25 + 15 mỗi cấp + 140% SMCK → 35 + 15 mỗi cấp + 140% SMCK."
             ]
           },
           {
             "headingVi": "(W) Tiếng Gầm Chiến Trận",
             "linesVi": [
               "If the target dealing damage to Rengar is a monster, then Rengar restores 100% Health equal to the damage he received in the first 2 giây.",
-              "[Removed] Gains bonus Tốc độ di chuyển effect with casting empowered abilities."
+              "[Xóa bỏ] Gains bonus Tốc độ di chuyển effect with casting empowered abilities."
             ]
           },
           {
             "headingVi": "(E) Cú Ném Bola",
             "linesVi": [
-              "[New] Casting Bola Strike reveals the vision around the target for 2s.",
+              "[Mới] Casting Bola Strike reveals the vision around the target for 2s.",
               "Bola Strike can now be cast during the leap.",
-              "Sát thương: 60/120/180/240 + 80% bonus SMCK → 70/130/190/250 + 80% bonus SMCK.",
-              "Damage with Ferocity: 47.5 + 17.5 per level + 80% bonus SMCK → 57.5 + 17.5 per level + 80% bonus SMCK."
+              "Sát thương: 60/120/180/240 + 80% SMCK cộng thêm → 70/130/190/250 + 80% SMCK cộng thêm.",
+              "Damage with Ferocity: 47.5 + 17.5 mỗi cấp + 80% SMCK cộng thêm → 57.5 + 17.5 mỗi cấp + 80% SMCK cộng thêm."
             ]
           },
           {
@@ -1218,7 +1234,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]
@@ -1231,7 +1247,7 @@
           {
             "headingVi": "(P) Thú Săn Mồi Lẩn Khuất",
             "linesVi": [
-              "Kill champions to gain bonus SMCK: 5/10/15/20/25% → 1/4/9/16/25%."
+              "Kill champions to gain SMCK cộng thêm: 5/10/15/20/25% → 1/4/9/16/25%."
             ]
           },
           {

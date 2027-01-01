@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "veigar": "https://wr-meta.com/uploads/posts/2023-01/1675036484_1644099032_veigar_70_11zon.webp",
@@ -162,7 +162,14 @@
         "nameVi": "Giày Phá Giáp T3",
         "nameEn": "Armorcrusher Boots",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 SMCK",
+          "+14 Xuyên Giáp"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
       }
     ],
     "exampleFullBuild": [
@@ -373,7 +380,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Standard Jg",
+        "titleVi": "Bộ Trang Bị Cộng Đồng #1 (Đường Giữa)",
         "fullBuild": [
           {
             "itemId": "youmuus-ghostblade",
@@ -906,18 +913,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1041,7 +1054,7 @@
           {
             "headingVi": "(W) Ám Khí",
             "linesVi": [
-              "First phase Damage: 35/45/55/65 + 45% Bonus SMCK → 40/50/60/70 + 50% Bonus SMCK.",
+              "First phase Damage: 35/45/55/65 + 45% SMCK cộng thêm → 40/50/60/70 + 50% SMCK cộng thêm.",
               "Damage ratio against jungle monsters: 70% → 80%."
             ]
           }
@@ -1056,7 +1069,7 @@
             "headingVi": "(R) Sát Thủ Vô Hình",
             "linesVi": [
               "Hồi chiêu: 70/60/50s → 65/55/45s.",
-              "Sát thương: 90/130/170 + 100% Bonus SMCK → 90/135/180 + 110% Bonus SMCK."
+              "Sát thương: 90/130/170 + 100% SMCK cộng thêm → 90/135/180 + 110% SMCK cộng thêm."
             ]
           }
         ]
@@ -1069,7 +1082,7 @@
           {
             "headingVi": "(P) Lưỡi Dao Kết Liễu",
             "linesVi": [
-              "Bleeding Base Damage: 80~280 → 100~300.",
+              "Bleeding Sát thương cơ bản: 80~280 → 100~300.",
               "Bonus Tốc độ di chuyển for when an enemy champion is killed while bleeding: 40% → 50%."
             ]
           },
@@ -1077,7 +1090,7 @@
             "headingVi": "(Q) Ngoại Giao Kiểu Noxus",
             "linesVi": [
               "Bonus Attack Range duration after cast: 1s → 1.5s.",
-              "Cooldown reduction for killing the target: 50% → 65%."
+              "Hồi chiêu reduction for killing the target: 50% → 65%."
             ]
           },
           {
@@ -1096,13 +1109,13 @@
           {
             "headingVi": "(W) Ám Khí",
             "linesVi": [
-              "Damage of returning blades: 60/100/140/180+90% bonus SMCK → 60/100/140/180+100% bonus SMCK."
+              "Damage of returning blades: 60/100/140/180+90% SMCK cộng thêm → 60/100/140/180+100% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(R) Sát Thủ Vô Hình",
             "linesVi": [
-              "Sát thương: 80/120/160/+90% bonus SMCK → 90/130/170/+100% bonus SMCK."
+              "Sát thương: 80/120/160/+90% SMCK cộng thêm → 90/130/170/+100% SMCK cộng thêm."
             ]
           }
         ]
@@ -1118,7 +1131,7 @@
               "Máu cơ bản: 630 → 660.",
               "Máu mỗi cấp: 115 → 128.",
               "Giáp mỗi cấp: 4.3 → 4.5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1150,14 +1163,14 @@
           {
             "headingVi": "(W) Ám Khí",
             "linesVi": [
-              "Sending damage: 50/60/70/80 + 45% bonus SMCK → 35/45/55/65 + 45% bonus SMCK.",
-              "Returning damage: 50/90/130/170 + 90% bonus SMCK → 60/100/140/180 + 90% bonus SMCK."
+              "Sending damage: 50/60/70/80 + 45% SMCK cộng thêm → 35/45/55/65 + 45% SMCK cộng thêm.",
+              "Returning damage: 50/90/130/170 + 90% SMCK cộng thêm → 60/100/140/180 + 90% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(E) Con Đường Thích Khách",
             "linesVi": [
-              "Cooldown of vaulting over the same terrain or structure: 110/90/70/50s → 135/110/85/60s."
+              "Hồi chiêu of vaulting over the same terrain or structure: 110/90/70/50s → 135/110/85/60s."
             ]
           }
         ]

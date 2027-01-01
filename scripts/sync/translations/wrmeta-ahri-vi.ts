@@ -84,6 +84,57 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
       'Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).',
     tipsVi: 'Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường.',
   },
+  trinketcontrolward: {
+    shortEffectVi: 'Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch',
+    passiveVi:
+      'Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.',
+    tipsVi: 'Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch.',
+  },
+  trinketsweepienglens: {
+    shortEffectVi: 'Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình',
+    passiveVi:
+      'Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.',
+    tipsVi: 'Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn.',
+  },
+  trinketsweepinglens: {
+    shortEffectVi: 'Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình',
+    passiveVi:
+      'Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.',
+    tipsVi: 'Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn.',
+  },
+  armoredadvance: {
+    shortEffectVi: 'Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+45 Giáp', '+150 Máu Tối Đa'],
+    passiveVi: 'Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công.',
+  },
+  chainlacedcrushers: {
+    shortEffectVi: 'Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+45 Kháng Phép', '+150 Máu Tối Đa'],
+    passiveVi: 'Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật.',
+  },
+  gunmetalgreaves: {
+    shortEffectVi: 'Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+40% Tốc Độ Đánh', '+25 SMCK'],
+    passiveVi: 'Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận.',
+  },
+  crimsonlucidity: {
+    shortEffectVi: 'Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+35 Điểm Hồi Kỹ Năng', '+200 Máu Tối Đa'],
+    passiveVi: 'Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu.',
+  },
+  armorcrusherboots: {
+    shortEffectVi: 'Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+35 SMCK', '+14 Xuyên Giáp'],
+    passiveVi: 'Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý.',
+  },
+  abyssalmask: {
+    cost: 2800,
+    shortEffectVi: 'Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép',
+    statsVi: ['+400 Máu Tối Đa', '+55 Kháng Phép', '+300 Năng Lượng', '+10 Điểm Hồi Kỹ Năng'],
+    passiveVi:
+      'Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.',
+    tipsVi: 'Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép.',
+  },
   blackfiretorch: {
     cost: 2800,
     shortEffectVi: 'Gây sát thương đốt liên tục & cộng dồn SMPT',
@@ -915,6 +966,8 @@ export const COUNTER_GROUP_DESC_VI: Record<string, string> = {
   'ANTI-BURST': 'Các trang bị sinh tồn giúp trụ vững trước pha dồn sát thương chớp nhoáng.',
   'ANTI-CRIT': 'Giảm mạnh lượng sát thương chí mạng từ các chủ lực đánh tay.',
   VISION: 'Trang bị và phụ kiện kiểm soát tầm nhìn, phát hiện tướng tàng hình hoặc bẫy.',
+  'HYBRID RESISTANCES': 'Các trang bị tăng đồng thời Giáp và Kháng Phép giúp đứng vững trước đội hình hỗn hợp sát thương vật lý lẫn phép thuật.',
+  'REVEAL ENEMIES': 'Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.',
 };
 
 export interface CuratedWrMetaChampionVi {

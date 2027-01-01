@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "monkeyking": "https://wr-meta.com/uploads/posts/2023-01/1675036534_1644097973_wukong_46_11zon.webp",
       "reksai": "https://wr-meta.com/uploads/posts/2022-10/1665251101_reksai_10_4_11zon.webp",
@@ -113,9 +113,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -182,7 +185,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -787,7 +797,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1070,8 +1080,8 @@
             "headingVi": "(P) Đồng Nguyên Ấn",
             "linesVi": [
               "Mark Auto-refresh interval on monsters: 30s → 25s.",
-              "Cooldown for using Active to mark enemy champion: 50s → 40s.",
-              "Cooldown for marking the same enemy champion: 150s → 120s."
+              "Hồi chiêu for using Active to mark enemy champion: 50s → 40s.",
+              "Hồi chiêu for marking the same enemy champion: 150s → 120s."
             ]
           }
         ]
@@ -1090,7 +1100,7 @@
           {
             "headingVi": "(E) Sợ Hãi Dâng Trào",
             "linesVi": [
-              "Sát thương: 80/105/130/155 + 70% bonus SMCK → 90/115/140/165 + 80% bonus SMCK."
+              "Sát thương: 80/105/130/155 + 70% SMCK cộng thêm → 90/115/140/165 + 80% SMCK cộng thêm."
             ]
           }
         ]
@@ -1106,7 +1116,7 @@
               "Máu cơ bản: 600 → 630.",
               "Máu mỗi cấp: 112 → 128.",
               "Giáp mỗi cấp: 4.5 → 5.",
-              "Magic Resist per level: 1 → 1.4."
+              "Magic Resist mỗi cấp: 1 → 1.4."
             ]
           }
         ]
@@ -1154,14 +1164,14 @@
           {
             "headingVi": "(Q) Vũ Điệu Xạ Tiễn",
             "linesVi": [
-              "Sát thương: 65/90/115/140 + 70% bonus SMCK → 50/75/100/125 + 70% bonus SMCK."
+              "Sát thương: 65/90/115/140 + 70% SMCK cộng thêm → 50/75/100/125 + 70% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(E) Sợ Hãi Dâng Trào",
             "linesVi": [
-              "Damage of Wolf’s Pounce: 80/105/130/155 + 70% bonus SMCK + target (8 + 1* stack(s) of Mark of the Kindred) % missing Health → 80/105/130/155 + 70% bonus SMCK + target(8+0.5* stack(s) of Mark of the Kindred) % missing Health.",
-              "Damage of Wolf’s Pounce on target with low health 80/105/130/155+70% bonus SMCK + target (12+1.5* stack(s) of Mark of the Kindred) % missing Health → 80/105/130/155 + 70% bonus SMCK + target (12+0.75* stack(s) of Mark of the Kindred) % missing Health."
+              "Damage of Wolf’s Pounce: 80/105/130/155 + 70% SMCK cộng thêm + target (8 + 1* stack(s) of Mark of the Kindred) % missing Health → 80/105/130/155 + 70% SMCK cộng thêm + target(8+0.5* stack(s) of Mark of the Kindred) % missing Health.",
+              "Damage of Wolf’s Pounce on target with low health 80/105/130/155+70% SMCK cộng thêm + target (12+1.5* stack(s) of Mark of the Kindred) % missing Health → 80/105/130/155 + 70% SMCK cộng thêm + target (12+0.75* stack(s) of Mark of the Kindred) % missing Health."
             ]
           }
         ]

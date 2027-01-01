@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "pantheon": "https://wr-meta.com/uploads/posts/2023-01/1675035635_1644098630_pantheon_59_11zon.webp",
@@ -459,7 +459,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "Mid burst control",
+        "titleVi": "Lối Lên Đồ Sốc Sát Thương #1",
         "fullBuild": [
           {
             "itemId": "ludens-echo",
@@ -621,7 +621,7 @@
         ]
       },
       {
-        "titleVi": "Oppressive Scaling",
+        "titleVi": "Lối Lên Đồ Tăng Tiến Cuối Trận #2",
         "fullBuild": [
           {
             "nameVi": "Đuốc Lửa Đen",
@@ -1028,10 +1028,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1464,14 +1474,14 @@
             "headingVi": "(Q) Chuyển Hóa Năng Lượng",
             "linesVi": [
               "Blasts damage 55/70/85/100 + 35% SMPT → 45/60/75/90 + 30% SMPT.",
-              "Bonus magic damage 20/50/80/110 + 100% SMCK + 50% SMPT → 20/45/70/95 + 100% SMCK + 45% SMPT."
+              "Bonus Sát thương phép 20/50/80/110 + 100% SMCK + 50% SMPT → 20/45/70/95 + 100% SMCK + 45% SMPT."
             ]
           },
           {
             "headingVi": "(E) Tia Hextech",
             "linesVi": [
               "Chaos beam damage 90/130/170/210 + 45% SMPT → 75/120/165/210 + 40% SMPT.",
-              "Bonus damage when evolving: 75% SMPT → 70% SMPT."
+              "Sát thương cộng thêm when evolving: 75% SMPT → 70% SMPT."
             ]
           }
         ]
@@ -1489,7 +1499,7 @@
               "Giáp cơ bản: 31 → 34.",
               "Giáp mỗi cấp: 4 → 4.5.",
               "Kháng phép cơ bản: 32 → 36.",
-              "Magic Resist per level: 1 → 1.2."
+              "Magic Resist mỗi cấp: 1 → 1.2."
             ]
           }
         ]

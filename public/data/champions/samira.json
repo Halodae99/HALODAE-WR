@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
       "kaisa": "https://wr-meta.com/uploads/posts/2023-01/1675026561_1644095161_kaisa_5_11zon.webp",
@@ -173,7 +173,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -769,7 +776,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1153,14 +1160,14 @@
             "linesVi": [
               "Máu mỗi cấp: 128 → 136.",
               "Giáp mỗi cấp: 5 → 5.5.",
-              "Kháng phép per Level: 1.4 → 2."
+              "Kháng phép mỗi cấp: 1.4 → 2."
             ]
           },
           {
             "headingVi": "(P) Thích Thể Hiện",
             "linesVi": [
-              "Minimum SMCK ratio for melee damage: 3.5%-10.5% (based on level) → 5.8%-17% (based on level).",
-              "Maximum SMCK ratio for melee damage: 7%-21% (based on level) → 11.6%-34% (based on level)."
+              "Minimum SMCK ratio for melee damage: 3.5%-10.5% (theo cấp) → 5.8%-17% (theo cấp).",
+              "Maximum SMCK ratio for melee damage: 7%-21% (theo cấp) → 11.6%-34% (theo cấp)."
             ]
           },
           {
@@ -1198,21 +1205,21 @@
           {
             "headingVi": "(P) Thích Thể Hiện",
             "linesVi": [
-              "Tốc độ di chuyển bonus per Style grade: 4% → 3/3.25/3.5/3.75/4% (based on level)."
+              "Tốc độ di chuyển bonus per Style grade: 4% → 3/3.25/3.5/3.75/4% (theo cấp)."
             ]
           },
           {
             "headingVi": "(Q) Ứng Biến",
             "linesVi": [
               "Sát thương: 15/20/25/30 + 100/115/130/145% SMCK → 15/20/25/30 + 110% SMCK.",
-              "Critical Damage: current Critical Damage - 50% → 150%-165% (based on Critical Damage).",
-              "[New] Flair damage can no longer trigger Life Steal."
+              "Sát thương chí mạng: current Sát thương chí mạng - 50% → 150%-165% (based on Sát thương chí mạng).",
+              "[Mới] Flair damage can no longer trigger Life Steal."
             ]
           },
           {
             "headingVi": "(W) Lốc Kiếm",
             "linesVi": [
-              "Bonus SMCK ratio: 80% → 50%."
+              "SMCK cộng thêm ratio: 80% → 50%."
             ]
           },
           {
@@ -1227,7 +1234,7 @@
               "Hồi chiêu: 8s → 6s.",
               "Tiêu hao năng lượng: 60/30/0 → 0.",
               "Sát thương: 5/20/35 + 60% SMCK → 20/40/60 + 40% SMCK.",
-              "[New] Damage can now trigger 66.7% Life Steal."
+              "[Mới] Damage can now trigger 66.7% Life Steal."
             ]
           }
         ]
@@ -1240,7 +1247,7 @@
           {
             "headingVi": "(P) Thích Thể Hiện",
             "linesVi": [
-              "Tốc độ di chuyển increased per level-up: 3.5% → 4%."
+              "Tốc độ di chuyển increased mỗi cấp-up: 3.5% → 4%."
             ]
           },
           {
@@ -1268,7 +1275,7 @@
               "Máu cơ bản: 610 → 630.",
               "Máu mỗi cấp: 115 → 128.",
               "Giáp mỗi cấp: 4.5 → 5.",
-              "Magic Resist per level: 1 → 1.4."
+              "Magic Resist mỗi cấp: 1 → 1.4."
             ]
           }
         ]

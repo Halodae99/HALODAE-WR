@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "09 DEC 2026",
+    "updatedDateVi": "09/12/2026",
     "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
     "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Móc Diệt Thủy Quái (+45 SMCK, +35% Tốc đánh, +4% Tốc chạy) làm món lớn đầu tiên, kế đến là Giày Cuồng Nộ (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Cuồng Cung Runaan (+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy). Sau đó hãy cân nhắc nâng cấp giày lên Giày Cuồng Nộ T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Nhịp Độ Chết Người (Tăng Tốc Độ Đánh & Tầm Đánh) làm Ngọc Siêu Cấp; nhánh chính Chuẩn Xác gồm Tàn Bạo (Tăng Sát Thương Đòn Đánh Thường), Nhát Chém Ân Huệ (Tăng Sát Thương Lên Địch Thấp Máu), Huyền Thoại: Tốc Độ Đánh (Tăng Tốc Độ Đánh Vĩnh Viễn); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
@@ -129,7 +129,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -879,7 +886,7 @@
           {
             "headingVi": "(P) Thệ Ước Khởi Nguyên",
             "linesVi": [
-              "Bonus Critical Strike Damage: 8% → 10%."
+              "Bonus Sát thương chí mạng: 8% → 10%."
             ]
           },
           {
@@ -929,7 +936,7 @@
           {
             "headingVi": "(P) Thệ Ước Khởi Nguyên",
             "linesVi": [
-              "Critical bonus damage: 10% (gain 10% per 100 SMPT) → 8% (gain 8% per 100 SMPT)."
+              "Critical Sát thương cộng thêm: 10% (gain 10% per 100 SMPT) → 8% (gain 8% per 100 SMPT)."
             ]
           },
           {

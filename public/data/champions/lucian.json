@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
       "jinx": "https://wr-meta.com/uploads/posts/2023-01/1675026445_1644097592_jinx_36_11zon.webp",
@@ -170,7 +170,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -1056,7 +1063,7 @@
           {
             "headingVi": "(Q) Tia Sáng Xuyên Thấu",
             "linesVi": [
-              "Bonus SMCK Ratio: 100% → 120%."
+              "SMCK cộng thêm Ratio: 100% → 120%."
             ]
           }
         ]
@@ -1088,14 +1095,14 @@
           {
             "headingVi": "(Q) Tia Sáng Xuyên Thấu",
             "linesVi": [
-              "Sát thương: 80/125/170/215 + 65/85/105/125% bonus SMCK → 75/125/175/225 + 100% bonus SMCK."
+              "Sát thương: 80/125/170/215 + 65/85/105/125% SMCK cộng thêm → 75/125/175/225 + 100% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(R) Thanh Trừng",
             "linesVi": [
-              "Bullet count: 22/26/30 → 20 + 20 × Critical Rate + (Critical Damage - 2) × 20 × Critical Rate.",
-              "Damage per bullet: 20/35/50 + 25% SMCK + 10% SMPT → 20/25/30 + 25% SMCK + 15% SMPT."
+              "Bullet count: 22/26/30 → 20 + 20 × Tỉ lệ chí mạng + (Sát thương chí mạng - 2) × 20 × Tỉ lệ chí mạng.",
+              "Sát thương mỗi viên đạn: 20/35/50 + 25% SMCK + 10% SMPT → 20/25/30 + 25% SMCK + 15% SMPT."
             ]
           }
         ]
@@ -1127,7 +1134,7 @@
           {
             "headingVi": "(P) Xạ Thủ Ánh Sáng",
             "linesVi": [
-              "giây Shot Damage: 40/52.5/65% AD → 35/50/65% AD."
+              "giây Shot Damage: 40/52.5/65% SMCK → 35/50/65% SMCK."
             ]
           },
           {
@@ -1202,20 +1209,20 @@
             "linesVi": [
               "SMCK cơ bản: 64 → 58.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
-              "Kháng phép per Level: 0.8 → 1.5."
+              "Kháng phép mỗi cấp: 0.8 → 1.5."
             ]
           },
           {
             "headingVi": "(P) Xạ Thủ Ánh Sáng",
             "linesVi": [
-              "[NEW] Vigilance: When healed or shielded by allied champions, or when a nearby enemy champion is immobilized, Lucian's next two attacks deal an additional (20 + 20% SMCK) magic damage (stores up to four empowered attacks).",
+              "[Mới] Vigilance: When healed or shielded by allied champions, or when a nearby enemy champion is immobilized, Lucian's next two attacks deal an additional (20 + 20% SMCK) Sát thương phép (stores up to four empowered attacks).",
               "Damage of the giây bullet: 50/57.5/65% SMCK → 40/55/70% SMCK."
             ]
           },
           {
             "headingVi": "(W) Tia Sáng Rực Cháy",
             "linesVi": [
-              "[NEW] When allied champions trigger the mark, it grants Lucian Vigilance."
+              "[Mới] When allied champions trigger the mark, it grants Lucian Vigilance."
             ]
           }
         ]

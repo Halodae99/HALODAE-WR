@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "vayne": "https://wr-meta.com/uploads/posts/2025-01/1737556346_vayne-lol-splash-art-uhdpaper_com-4k-609.avif",
@@ -158,7 +158,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -998,13 +1005,13 @@
           {
             "headingVi": "(P) Bước Chân Thần Tốc",
             "linesVi": [
-              "Tốc độ di chuyển bonus: 31-45 (based on level) → 55-70 (based on level)."
+              "Tốc độ di chuyển bonus: 31-45 (theo cấp) → 55-70 (theo cấp)."
             ]
           },
           {
             "headingVi": "(Q) Gươm Boomerang",
             "linesVi": [
-              "Sát thương: 10/30/50/70 + 75/80/85/90% SMCK + 60% SMPT × 50% × Critical Rate → (70/100/130/160 + 70% bonus SMCK + 60% SMPT) × (1 + Critical Rate × 40% + (Critical Damage - 2) × 40% × Critical Rate).",
+              "Sát thương: 10/30/50/70 + 75/80/85/90% SMCK + 60% SMPT × 50% × Tỉ lệ chí mạng → (70/100/130/160 + 70% SMCK cộng thêm + 60% SMPT) × (1 + Tỉ lệ chí mạng × 40% + (Sát thương chí mạng - 2) × 40% × Tỉ lệ chí mạng).",
               "Non-champion damage ratio: 80% → 75%."
             ]
           },
@@ -1020,7 +1027,7 @@
             "linesVi": [
               "Initial Tốc độ di chuyển bonus: 15% → 15/20/25%.",
               "Initial Tốc độ di chuyển duration: 10/11/12s → 8/10/12s.",
-              "Cooldown reduction ratio: 30/35/40% → 20/25/30%.",
+              "Hồi chiêu reduction ratio: 30/35/40% → 20/25/30%.",
               "SMCK per morale stack: 2/3/4 → 2/2.5/3.",
               "Re-triggering now refreshes Hunt duration.",
               "Tốc độ di chuyển granted on re-trigger: 25% → 15/20/25%."
@@ -1071,7 +1078,7 @@
               "Máu cơ bản: 570 → 600.",
               "Máu mỗi cấp: 112 → 128.",
               "Giáp mỗi cấp: 4 → 4.5.",
-              "Magic Resist per level: 1 → 1.4."
+              "Magic Resist mỗi cấp: 1 → 1.4."
             ]
           }
         ]
@@ -1122,7 +1129,7 @@
           {
             "headingVi": "(R) Săn Đuổi",
             "linesVi": [
-              "Cooldown reduction for basic abilities: 30/35/40% → 20/25/30%.",
+              "Hồi chiêu reduction for basic abilities: 30/35/40% → 20/25/30%.",
               "Initial bonus Tốc độ di chuyển: 20/20/20% → 15/15/15%.",
               "Bonus Tốc độ di chuyển at 8 stacks of Unyielding Valor: 30/30/30% → 25/25/25%."
             ]

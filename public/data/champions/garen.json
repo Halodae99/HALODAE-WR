@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "25 NOV 2026",
+    "updatedDateVi": "25/11/2026",
     "matchupAvatarMap": {
       "renekton": "https://wr-meta.com/uploads/posts/2023-01/1675035777_1644098775_renekton_64_11zon.webp",
       "jax": "https://wr-meta.com/uploads/posts/2023-10/1698181357_1336994_11zon.avif",
@@ -181,13 +181,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -739,7 +753,14 @@
             "nameVi": "Giày Phá Giáp T3",
             "nameEn": "Armorcrusher Boots",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+35 SMCK",
+              "+14 Xuyên Giáp"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
           },
           {
             "itemId": "mortal-reminder",
@@ -1228,7 +1249,7 @@
           {
             "headingVi": "(P) Bền Bỉ",
             "linesVi": [
-              "Health regeneration when not struck by damage or enemy abilities for a certain time: 1.3% ~ 5.5% (Based on Level) → 1.2 ~ 4.5% (Based on Level)."
+              "Health regeneration when not struck by damage or enemy abilities for a certain time: 1.3% ~ 5.5% (theo cấp) → 1.2 ~ 4.5% (theo cấp)."
             ]
           },
           {
@@ -1248,19 +1269,19 @@
           {
             "headingVi": "(W) Lòng Dũng Cảm",
             "linesVi": [
-              "[REMOVED] Casting Courage grants Garen up to 70% damage reduction within 1s.",
-              "[New] Passive: Gains 10% bonus armor and Kháng phép.",
-              "[New] Active: Grants a shield that decays over 2.5 giây, absorbing 65 / 95 / 125 / 155 (+20% bonus Health) damage."
+              "[Xóa bỏ] Casting Courage grants Garen up to 70% Giảm sát thương within 1s.",
+              "[Mới] Nội tại: Gains 10% bonus armor and Kháng phép.",
+              "[Mới] Kích hoạt: Grants a shield that decays over 2.5 giây, absorbing 65 / 95 / 125 / 155 (+20% bonus Health) damage."
             ]
           },
           {
             "headingVi": "(E) Phán Quyết",
             "linesVi": [
-              "[REMOVED] Enemies hit by the edge of the blade storm take critical damage.",
-              "[New] The number of spins increases with champion level, up to a maximum of 11 spins.",
-              "[New] Ending Judgment early reduces its cooldown.",
-              "[New] After hitting an enemy champion 6 times, Judgment applies 25% Giáp Shred for 4.5 giây.",
-              "[New] Deals 20% increased damage to the nearest enemy."
+              "[Xóa bỏ] Enemies hit by the edge of the blade storm take Sát thương chí mạng.",
+              "[Mới] The number of spins increases with champion level, up to a maximum of 11 spins.",
+              "[Mới] Ending Judgment early reduces its Hồi chiêu.",
+              "[Mới] After hitting an enemy champion 6 times, Judgment applies 25% Giáp Shred for 4.5 giây.",
+              "[Mới] Deals 20% increased damage to the nearest enemy."
             ]
           }
         ]
@@ -1273,7 +1294,7 @@
           {
             "headingVi": "(E) Phán Quyết",
             "linesVi": [
-              "Base damage per on-hit: 12/16/20/24 → 15/19/23/27."
+              "Sát thương cơ bản per on-hit: 12/16/20/24 → 15/19/23/27."
             ]
           }
         ]
@@ -1307,7 +1328,7 @@
           {
             "headingVi": "(P) Bền Bỉ",
             "linesVi": [
-              "Health Regen: (2% + 0.2% per level) missing Health → (1% + 0.3%* per level) missing Health."
+              "Health Regen: (2% + 0.2% mỗi cấp) missing Health → (1% + 0.3%* mỗi cấp) missing Health."
             ]
           },
           {
@@ -1320,7 +1341,7 @@
           {
             "headingVi": "(W) Lòng Dũng Cảm",
             "linesVi": [
-              "Damage reduction in the first giây: 80% → 70%."
+              "Giảm sát thương in the first giây: 80% → 70%."
             ]
           }
         ]
@@ -1339,14 +1360,14 @@
           {
             "headingVi": "(W) Lòng Dũng Cảm",
             "linesVi": [
-              "Duration of damage reduction: 2/3/4/5s → 4s at all levels.",
-              "Damage reduction at the 1st giây: 70% → 80%."
+              "Duration of Giảm sát thương: 2/3/4/5s → 4s at all levels.",
+              "Giảm sát thương at the 1st giây: 70% → 80%."
             ]
           },
           {
             "headingVi": "(E) Phán Quyết",
             "linesVi": [
-              "Sát thương: 12/16/20/24 + 30/35/40/45% AD → 12/16/20/24 + 35/40/45/50% AD."
+              "Sát thương: 12/16/20/24 + 30/35/40/45% SMCK → 12/16/20/24 + 35/40/45/50% SMCK."
             ]
           }
         ]

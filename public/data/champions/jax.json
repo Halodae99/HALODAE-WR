@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "irelia": "https://wr-meta.com/uploads/posts/2023-01/1675026263_1644098750_irelia_63_11zon.webp",
       "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp",
@@ -190,13 +190,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -1141,7 +1155,7 @@
           {
             "headingVi": "(P) Không Khoan Nhượng",
             "linesVi": [
-              "Tốc độ đánh mỗi cấp: 5 ~ 19 (Based on Level) → 6~20 (Based on Level)."
+              "Tốc độ đánh mỗi cấp: 5 ~ 19 (theo cấp) → 6~20 (theo cấp)."
             ]
           },
           {
@@ -1153,8 +1167,8 @@
           {
             "headingVi": "(R) Bậc Thầy Vũ Khí",
             "linesVi": [
-              "Passive Base Damage: 60/110/160 → 75/130/185.",
-              "Active Base Damage: 150/250/350 → 100/200/300."
+              "Passive Sát thương cơ bản: 60/110/160 → 75/130/185.",
+              "Active Sát thương cơ bản: 150/250/350 → 100/200/300."
             ]
           }
         ]
@@ -1167,8 +1181,8 @@
           {
             "headingVi": "(R) Bậc Thầy Vũ Khí",
             "linesVi": [
-              "Bonus SMCK based on Giáp gained by hitting a champion: 40% → 50%.",
-              "Bonus SMCK based on Magic Resist gained by hitting a champion: 24% → 30%."
+              "SMCK cộng thêm based on Giáp gained by hitting a champion: 40% → 50%.",
+              "SMCK cộng thêm based on Magic Resist gained by hitting a champion: 24% → 30%."
             ]
           }
         ]
@@ -1181,7 +1195,7 @@
           {
             "headingVi": "(W) Vận Sức",
             "linesVi": [
-              "Damage to monsters: 125% → 175%."
+              "Sát thương lên quái rừng: 125% → 175%."
             ]
           }
         ]
@@ -1194,14 +1208,14 @@
           {
             "headingVi": "(Q) Nhảy Và Nện",
             "linesVi": [
-              "[New] Can be cast to wards.",
-              "[Adjustment] Jump speed increased."
+              "[Mới] Can be cast to wards.",
+              "[Điều chỉnh] Jump speed increased."
             ]
           },
           {
             "headingVi": "(E) Phản Công",
             "linesVi": [
-              "[New] Jax now dodges abilities with on-hit effects.."
+              "[Mới] Jax now dodges abilities with on-hit effects.."
             ]
           }
         ]
@@ -1217,7 +1231,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 112 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1230,28 +1244,28 @@
           {
             "headingVi": "(Q) Nhảy Và Nện",
             "linesVi": [
-              "Sát thương: 70/125/180/235 + (100% bonus SMCK + 60% SMPT) → 70/125/180/235 (+100% bonus SMCK)."
+              "Sát thương: 70/125/180/235 + (100% SMCK cộng thêm + 60% SMPT) → 70/125/180/235 (+100% SMCK cộng thêm)."
             ]
           },
           {
             "headingVi": "(W) Vận Sức",
             "linesVi": [
-              "[New] damage to monsters: 125%."
+              "[Mới] damage to monsters: 125%."
             ]
           },
           {
             "headingVi": "(E) Phản Công",
             "linesVi": [
-              "Sát thương: (55/90/125/160 + 50% bonus SMCK) physical damage → (35/75/115/155 + 3% target’s Máu tối đa + 70% SMPT) magic damage."
+              "Sát thương: (55/90/125/160 + 50% SMCK cộng thêm) Sát thương vật lý → (35/75/115/155 + 3% target’s Máu tối đa + 70% SMPT) Sát thương phép."
             ]
           },
           {
             "headingVi": "(R) Bậc Thầy Vũ Khí",
             "linesVi": [
-              "[Removed] Grandmaster’s Might.",
-              "[Adjustment] Passive: Deals an additional (60/110/160 + 70% SMPT) magic damage with every 3 consecutive basic attacks he launches within 3s.",
-              "[New] Active: Swings his stave, dealing (150/250/350 + 100% SMPT) magic damage to nearby enemies. When hitting only one enemy champion, gains 30/50/70 (+ 40% bonus SMCK) Giáp and Magic Resist equal to 60% of that Giáp. If he hits more than one champion, he gains bonus 15/20/25 (+ 10% bonus SMCK) Giáp and Magic Resist equals to 60% of that Giáp for 8s per additional champion hit. During this time, his size increases by 10%, and he deals additional magic damage with every giây attack.",
-              "[New] Damage to monsters: 110%."
+              "[Xóa bỏ] Grandmaster’s Might.",
+              "[Điều chỉnh] Nội tại: Deals an additional (60/110/160 + 70% SMPT) Sát thương phép with every 3 consecutive basic attacks he launches within 3s.",
+              "[Mới] Kích hoạt: Swings his stave, dealing (150/250/350 + 100% SMPT) Sát thương phép to nearby enemies. When hitting only one enemy champion, gains 30/50/70 (+ 40% SMCK cộng thêm) Giáp and Magic Resist equal to 60% of that Giáp. If he hits more than one champion, he gains bonus 15/20/25 (+ 10% SMCK cộng thêm) Giáp and Magic Resist equals to 60% of that Giáp for 8s per additional champion hit. During this time, his size increases by 10%, and he deals additional Sát thương phép with every giây attack.",
+              "[Mới] Damage to monsters: 110%."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "ashe": "https://wr-meta.com/uploads/posts/2023-01/1675025262_1644097676_ashe_38_11zon.webp",
       "zyra": "https://wr-meta.com/uploads/posts/2023-12/1703106451_zyra2_11zon.avif",
@@ -108,7 +108,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -173,7 +176,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       }
     ],
     "exampleFullBuild": [
@@ -634,10 +644,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -829,7 +849,7 @@
             "headingVi": "(R) Đảo Ngược Thời Gian",
             "linesVi": [
               "Hồi chiêu: 90/80/70s → 100/85/70s.",
-              "If the rune bearer does not trigger the rune’s revival effect, 15% → 10% of Chronoshift’s cooldown will be refunded."
+              "If the rune bearer does not trigger the rune’s revival effect, 15% → 10% of Chronoshift’s Hồi chiêu will be refunded."
             ]
           }
         ]
@@ -870,7 +890,7 @@
           {
             "headingVi": "(P) Lọ Trữ Thời Gian",
             "linesVi": [
-              "Added initial Cooldown: 0 → 13s.",
+              "Added initial Hồi chiêu: 0 → 13s.",
               "Experience can be converted every 5s: 40/70/100 (level 1/5/10) → 20/50/80 (level 1/5/10)."
             ]
           },

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
       "kaisa": "https://wr-meta.com/uploads/posts/2023-01/1675026561_1644095161_kaisa_5_11zon.webp",
@@ -99,7 +99,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -162,7 +165,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       }
     ],
     "exampleFullBuild": [
@@ -563,7 +573,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -864,7 +874,7 @@
             "headingVi": "(W) Như Hình Với Bóng!",
             "linesVi": [
               "Hồi chiêu: 10/5/0s → 8/4/0s.",
-              "Heal and Shield Power granted by Passive: 6/7/8/9% → 8/9/10/11%."
+              "Heal and Shield Power granted by Nội tại: 6/7/8/9% → 8/9/10/11%."
             ]
           },
           {
@@ -905,7 +915,7 @@
             "linesVi": [
               "Hồi chiêu: 7/6.5/6/5.5/5 → 5/5/5/5/5.",
               "Max Damage: 80/145/210/275/340 → 100/160/220/280/340.",
-              "Best Friend Bonus | Base Damage: 14/16/18/20/22 → 18/19/20/21/22."
+              "Best Friend Bonus | Sát thương cơ bản: 14/16/18/20/22 → 18/19/20/21/22."
             ]
           },
           {
@@ -931,9 +941,9 @@
           {
             "headingVi": "(Q) Mũi Tên Thơ Thẩn",
             "linesVi": [
-              "Maximum Base Damage: 80/135/190/245/300 → 80/145/210/275/340.",
+              "Maximum Sát thương cơ bản: 80/135/190/245/300 → 80/145/210/275/340.",
               "Slow effect: 25/30/35/40/45% → 45/50/55/60/65%.",
-              "Best Friend’s attack with Bonus Damage: 10/12/14/16/18 → 14/16/18/20/22."
+              "Best Friend’s attack with Sát thương cộng thêm: 10/12/14/16/18 → 14/16/18/20/22."
             ]
           },
           {
@@ -958,44 +968,44 @@
           {
             "headingVi": "(P) Mèo Đồng Hành",
             "linesVi": [
-              "[Removed] Removed Passive: Bop 'n Block",
-              "[New] Added Passive: Feline Friendship",
-              "[New] While attached, Yuumi and her host gain Friendship whenever they kill an enemy champion or minion. The ally with the highest Friendship becomes her Best Friend, empowering Yuumi’s abilities when attached to them.",
-              "[Adjusted] Yuumi’s attacks against enemy champions grant her a permanent shield equal to (35 + Champion Level × 10 + 15% AP), with an 18-giây cooldown. While attached, the shield is transferred to her ally → When Yuumi’s attacks and abilities hit enemy champions, she heals herself for (25 + Champion Level × 7 + 25% AP). If Yuumi attaches to an ally within 4 giây, that ally is also healed."
+              "[Xóa bỏ] Removed Nội tại: Bop 'n Block",
+              "[Mới] Added Nội tại: Feline Friendship",
+              "[Mới] While attached, Yuumi and her host gain Friendship whenever they kill an enemy champion or minion. The ally with the highest Friendship becomes her Best Friend, empowering Yuumi’s abilities when attached to them.",
+              "[Điều chỉnh] Yuumi’s attacks against enemy champions grant her a permanent shield equal to (35 + Champion Level × 10 + 15% SMPT), with an 18-giây Hồi chiêu. While attached, the shield is transferred to her ally → When Yuumi’s attacks and abilities hit enemy champions, she heals herself for (25 + Champion Level × 7 + 25% SMPT). If Yuumi attaches to an ally within 4 giây, that ally is also healed."
             ]
           },
           {
             "headingVi": "(Q) Mũi Tên Thơ Thẩn",
             "linesVi": [
-              "[New] Best Friend Bonus: While attached, Prowling Projectile always slows enemies hit, and hitting an enemy champion grants the host (10/12/14/16/18 + 5% AP) bonus damage.",
-              "[Removed] Projects dealing 2/3/4/5/6% magic damage of current HP.",
-              "[Adjusted] Slow: 20% → 25/30/35/40/45%.",
-              "[Adjusted] Empowered Base Damage: 70/120/170/220/270 → 80/135/190/245/300."
+              "[Mới] Best Friend Bonus: While attached, Prowling Projectile always slows enemies hit, and hitting an enemy champion grants the host (10/12/14/16/18 + 5% SMPT) Sát thương cộng thêm.",
+              "[Xóa bỏ] Projects dealing 2/3/4/5/6% Sát thương phép of current Máu.",
+              "[Điều chỉnh] Slow: 20% → 25/30/35/40/45%.",
+              "[Điều chỉnh] Empowered Sát thương cơ bản: 70/120/170/220/270 → 80/135/190/245/300."
             ]
           },
           {
             "headingVi": "(W) Như Hình Với Bóng!",
             "linesVi": [
-              "[New] Best Friend Bonus: While attached to her Best Friend, Yuumi gains (4/5/6/7% + 0.02% AP) increased healing and shielding power, and her Best Friend gains (3/6/9/12 + 4% AP) bonus healing received.",
-              "[Removed] Grants the attached ally Adaptive Force."
+              "[Mới] Best Friend Bonus: While attached to her Best Friend, Yuumi gains (4/5/6/7% + 0.02% SMPT) increased healing and shielding power, and her Best Friend gains (3/6/9/12 + 4% SMPT) bonus healing received.",
+              "[Xóa bỏ] Grants the attached ally Sức mạnh thích ứng."
             ]
           },
           {
             "headingVi": "(E) Tăng Động",
             "linesVi": [
-              "[Adjusted] Cooldown: 12/11/10/9s → 10s at all levels.",
-              "[Adjusted] Yuumi heals herself for (20/30/40/50 + 10% AP) HP and gains (15 + 3% AP) Tốc độ di chuyển and (20/25/30/35%) attack speed for 3 giây.",
-              "[Adjusted] The next 3 attacks and abilities that hit an enemy restore (20/30/40/50+10%AP) HP → Yuumi grants herself a shield for (70/100/130/160 + 30% AP) and gains (20/25/30/35% + 0.08% AP) attack speed for 3 giây. While the shield is active, the target also gains 20% Tốc độ di chuyển."
+              "[Điều chỉnh] Hồi chiêu: 12/11/10/9s → 10s at all levels.",
+              "[Điều chỉnh] Yuumi heals herself for (20/30/40/50 + 10% SMPT) Máu and gains (15 + 3% SMPT) Tốc độ di chuyển and (20/25/30/35%) attack speed for 3 giây.",
+              "[Điều chỉnh] The next 3 attacks and abilities that hit an enemy restore (20/30/40/50+10%SMPT) Máu → Yuumi grants herself a shield for (70/100/130/160 + 30% SMPT) and gains (20/25/30/35% + 0.08% SMPT) attack speed for 3 giây. While the shield is active, the target also gains 20% Tốc độ di chuyển."
             ]
           },
           {
             "headingVi": "(R) Chương Cuối",
             "linesVi": [
-              "[Adjusted] Waves deal (80/100/120 + 15% AP) magic damage to enemies hit → Waves deal (80/100/120+15%AP) magic damage and apply a 10% slow for 10% to enemies hit, and each additional wave hit increases the slow by 10%.",
-              "[Adjusted] Subsequent waves deal 50% magic damage → Subsequent wave deal (20/30/40 + 5% AP) magic damage.",
-              "[New] Each wave heals allied champions hit for (20/30/40 + 5% AP). Excess healing is converted into a shielding amount.",
-              "[New] Best Friend Bonus: Healing is increased to (26/39/52 + 8% AP) for her Best Friend.",
-              "[Removed] Any enemy champion hit by 3 waves will be rooted for 1.5 giây."
+              "[Điều chỉnh] Waves deal (80/100/120 + 15% SMPT) Sát thương phép to enemies hit → Waves deal (80/100/120+15%SMPT) Sát thương phép and apply a 10% slow for 10% to enemies hit, and each additional wave hit increases the slow by 10%.",
+              "[Điều chỉnh] Subsequent waves deal 50% Sát thương phép → Subsequent wave deal (20/30/40 + 5% SMPT) Sát thương phép.",
+              "[Mới] Each wave heals allied champions hit for (20/30/40 + 5% SMPT). Excess healing is converted into a shielding amount.",
+              "[Mới] Best Friend Bonus: Healing is increased to (26/39/52 + 8% SMPT) for her Best Friend.",
+              "[Xóa bỏ] Any enemy champion hit by 3 waves will be rooted for 1.5 giây."
             ]
           }
         ]
@@ -1011,7 +1021,7 @@
               "Máu cơ bản: 530 → 570.",
               "Máu mỗi cấp: 95 → 104.",
               "Giáp cơ bản: 35 → 40.",
-              "Magic Resist per level: 0.8 → 1.2."
+              "Magic Resist mỗi cấp: 0.8 → 1.2."
             ]
           }
         ]

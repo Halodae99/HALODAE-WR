@@ -21,6 +21,10 @@ import {
   type InlineSkillRef,
 } from '../../shared/InlineSkillText.tsx';
 import {
+  playstyleRatingToPct100,
+  sortDnaStatsForGrid,
+} from '../../core/guide-engine/dna-stats-order.ts';
+import {
   LaneIconSvg,
   PlaystyleAxisIconSvg,
   RuneTreeIconSvg,
@@ -417,7 +421,8 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   // CHẾ ĐỘ TAB 2: CHAMPION DNA (2 CỘT SONG SONG) + KỸ NĂNG & VIDEO MP4
   // =========================================================================
   if (view === 'dna') {
-    const toPct100 = (v: number) => Math.min(100, Math.max(0, Math.round((v / 3) * 100)));
+    const orderedDnaStats = sortDnaStatsForGrid(dnaStats);
+    const toPct100 = (v: number) => playstyleRatingToPct100(v);
     const ratingAxes: Array<{
       axisKey: 'damage' | 'toughness' | 'utility' | 'difficulty';
       label: string;
@@ -529,7 +534,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       <DnaBaseStatsRadarSvg dnaStats={dnaStats} level={dnaLevel} />
                     </div>
                     <div className="grid gap-2.5 sm:grid-cols-2">
-                      {dnaStats.map((st, idx) => {
+                      {orderedDnaStats.map((st, idx) => {
                         const computed = st.baseVal + st.perLvl * (dnaLevel - 1);
                         const formatted =
                           Math.abs(computed - Math.round(computed)) < 0.001

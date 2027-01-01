@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "23 DEC 2026",
+    "updatedDateVi": "23/12/2026",
     "matchupAvatarMap": {
       "swain": "https://wr-meta.com/uploads/posts/2022-10/1665253648_swain_10_6_11zon.webp",
       "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
@@ -95,7 +95,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -192,7 +195,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       }
     ],
     "exampleFullBuild": [
@@ -673,7 +683,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -987,7 +997,7 @@
           {
             "headingVi": "(E) Cái Ôm Ấm Áp",
             "linesVi": [
-              "Shield AP Ratio: 30% AP → 40% AP."
+              "Shield SMPT Ratio: 30% SMPT → 40% SMPT."
             ]
           }
         ]
@@ -1021,7 +1031,7 @@
               "Máu cơ bản: 540 → 600.",
               "Máu mỗi cấp: 96 → 105.",
               "Giáp cơ bản: 30 → 34.",
-              "Magic Resist per level: 1 → 1.2."
+              "Magic Resist mỗi cấp: 1 → 1.2."
             ]
           }
         ]
@@ -1067,7 +1077,7 @@
           {
             "headingVi": "(P) Nổi Lửa!",
             "linesVi": [
-              "Damage over time: 15 + 2.5 per Level + 20% SMPT → 13 + 2 per Level + 20% SMPT."
+              "Damage over time: 15 + 2.5 mỗi cấp + 20% SMPT → 13 + 2 mỗi cấp + 20% SMPT."
             ]
           },
           {

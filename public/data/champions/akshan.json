@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "corki": "https://wr-meta.com/uploads/posts/2023-01/1675025603_1644098217_corki_51_11zon.webp",
@@ -153,7 +153,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -1017,27 +1024,27 @@
           {
             "headingVi": "(P) Không Từ Thủ Đoạn",
             "linesVi": [
-              "Tốc độ di chuyển: 40-120 (based on level) → 20-80 (based on level) × (1 + 100% bonus Attack Speed)."
+              "Tốc độ di chuyển: 40-120 (theo cấp) → 20-80 (theo cấp) × (1 + 100% bonus Attack Speed)."
             ]
           },
           {
             "headingVi": "(Q) Boomerang Hàng Hiệu",
             "linesVi": [
-              "Sát thương: 10/40/70/100 + 85% SMCK → 60/110/160/210 + 70% bonus SMCK.",
-              "Minion damage ratio: 55/70/85/100% → 50/60/70/80%."
+              "Sát thương: 10/40/70/100 + 85% SMCK → 60/110/160/210 + 70% SMCK cộng thêm.",
+              "Tỉ lệ sát thương lên lính: 55/70/85/100% → 50/60/70/80%."
             ]
           },
           {
             "headingVi": "(E) Đu Kiểu Anh Hùng",
             "linesVi": [
-              "Critical Damage: 150% → current Critical Damage × 0.7."
+              "Sát thương chí mạng: 150% → current Sát thương chí mạng × 0.7."
             ]
           },
           {
             "headingVi": "(R) Phát Bắn Nhớ Đời",
             "linesVi": [
-              "Damage per bullet: (20/30/40 + 10% SMCK)-(80/120/160 + 40% SMCK) → (25/35/45 + 15% SMCK)-(75/105/135 + 45% SMCK).",
-              "Damage increase from critical-strike stats: 50% × Critical Rate → 30% × Critical Rate + (Critical Damage - 2) × Critical Rate × 0.3."
+              "Sát thương mỗi viên đạn: (20/30/40 + 10% SMCK)-(80/120/160 + 40% SMCK) → (25/35/45 + 15% SMCK)-(75/105/135 + 45% SMCK).",
+              "Sát thương tăng thêm từ chỉ số chí mạng: 50% × Tỉ lệ chí mạng → 30% × Tỉ lệ chí mạng + (Sát thương chí mạng - 2) × Tỉ lệ chí mạng × 0.3."
             ]
           }
         ]
@@ -1066,7 +1073,7 @@
               "Máu cơ bản: 570 → 630.",
               "Máu mỗi cấp: 115 → 128.",
               "Giáp mỗi cấp: 4.3 → 5.",
-              "Magic Resist per level: 1 → 1.4."
+              "Magic Resist mỗi cấp: 1 → 1.4."
             ]
           }
         ]
@@ -1080,21 +1087,21 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Giáp mỗi cấp: 3.9 → 4.3.",
-              "Kháng phép per Level: 0.8 → 1."
+              "Kháng phép mỗi cấp: 0.8 → 1."
             ]
           },
           {
             "headingVi": "(Q) Boomerang Hàng Hiệu",
             "linesVi": [
               "Sát thương: 5/30/55/80 + 80% SMCK → 5/35/65/95 + 80% SMCK.",
-              "Damage ratio to minions: 60/70/80/90% → 55/70/85/100%."
+              "Tỉ lệ sát thương lên lính: 60/70/80/90% → 55/70/85/100%."
             ]
           },
           {
             "headingVi": "(E) Đu Kiểu Anh Hùng",
             "linesVi": [
-              "Damage of Critical Strike: 125% → 150%.",
-              "Critical Strike damage with Infinity Edge: 155% → 180%."
+              "Sát thương đòn chí mạng: 125% → 150%.",
+              "Sát thương chí mạng: 155% → 180%."
             ]
           }
         ]
@@ -1107,14 +1114,14 @@
           {
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
-              "Attack per level: 4.55 → 5.5."
+              "Attack mỗi cấp: 4.55 → 5.5."
             ]
           },
           {
             "headingVi": "(R) Phát Bắn Nhớ Đời",
             "linesVi": [
-              "Minimum damage: 20/25/30 + 10% SMCK → 20/30/40 + 10% SMCK.",
-              "Maximum damage: 80/100/120 + 40% SMCK → 80/120/160 + 40% SMCK."
+              "Sát thương tối thiểu: 20/25/30 + 10% SMCK → 20/30/40 + 10% SMCK.",
+              "Sát thương tối đa: 80/100/120 + 40% SMCK → 80/120/160 + 40% SMCK."
             ]
           }
         ]
@@ -1128,14 +1135,14 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           },
           {
             "headingVi": "(E) Đu Kiểu Anh Hùng",
             "linesVi": [
-              "Critical strike: 150% Damage → 125% Damage.",
-              "Critical strike with Infinity Edge: 180% Damage → 155% Damage."
+              "Đòn chí mạng: 150% Damage → 125% Damage.",
+              "Đòn chí mạng: 180% Damage → 155% Damage."
             ]
           }
         ]
@@ -1149,7 +1156,7 @@
             "headingVi": "(W) Len Lén Báo Thù",
             "linesVi": [
               "Hồi chiêu: 18/14/10/6s → 14/10/6/2s.",
-              "[NEW] Gain 2% missing mana regen per giây when chasing Scoundrels."
+              "[Mới] Gain 2% missing mana regen per giây when chasing Scoundrels."
             ]
           }
         ]

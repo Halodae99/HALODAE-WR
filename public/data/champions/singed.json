@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp",
       "chogath": "https://wr-meta.com/uploads/posts/2022-07/1656882114_chogath_01-min.avif",
@@ -680,10 +680,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1007,7 +1017,7 @@
               "Máu mỗi cấp: 105 → 112.",
               "Giáp cơ bản: 40 → 46.",
               "Kháng phép cơ bản: 38 → 32.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           },
           {
@@ -1015,7 +1025,7 @@
             "linesVi": [
               "[Remove] Uninterruptive dash towards his target.",
               "[Adjust] Lower the speed of dash.",
-              "[Remove] Cooldown returned for Fling missing the target due to death/Zhongya’s Hourglass/being untargetable."
+              "[Remove] Hồi chiêu returned for Fling missing the target due to death/Zhongya’s Hourglass/being untargetable."
             ]
           }
         ]
@@ -1028,13 +1038,13 @@
           {
             "headingVi": "(P) Xé Gió",
             "linesVi": [
-              "[New] Add a new shield effect performance when granted with Tốc độ di chuyển bonus."
+              "[Mới] Add a new shield effect performance when granted with Tốc độ di chuyển bonus."
             ]
           },
           {
             "headingVi": "(Q) Phun Khói Độc",
             "linesVi": [
-              "[New] Add a new potion bottle effect performance on Singed while activating Poison Trail.",
+              "[Mới] Add a new potion bottle effect performance on Singed while activating Poison Trail.",
               "Sát thương cơ bản: 30/40/50/60 → 25/35/45/55.",
               "SMPT: 35% → 30%."
             ]
@@ -1042,7 +1052,7 @@
           {
             "headingVi": "(W) Keo Siêu Dính",
             "linesVi": [
-              "[New] The adhesive explodes on landing, dealing (50/70/90/110 + 25%SMPT) magic damage to targets in the area.",
+              "[Mới] The adhesive explodes on landing, dealing (50/70/90/110 + 25%SMPT) Sát thương phép to targets in the area.",
               "Hồi chiêu: 13/12/11/10s → 11s.",
               "Sát thương cơ bản: 60/90/120/150 → 50/70/90/110.",
               "SMPT: 35% → 25%."
@@ -1051,8 +1061,8 @@
           {
             "headingVi": "(E) Hất",
             "linesVi": [
-              "[New] Raises his shield and dashes toward the target. If he hits the target, he flings them behind him, and enemies will be knocked aside in his way.",
-              "[New] Dealing up to 500 damage to non-champion targets.",
+              "[Mới] Raises his shield and dashes toward the target. If he hits the target, he flings them behind him, and enemies will be knocked aside in his way.",
+              "[Mới] Dealing up to 500 damage to non-champion targets.",
               "Hồi chiêu: 10s → 12s.",
               "SMPT: 75% → 50%.",
               "Target's Máu tối đa: 6/7/8/% → 5/6/7/8%.",
@@ -1062,9 +1072,9 @@
           {
             "headingVi": "(R) Thuốc Hóa Điên",
             "linesVi": [
-              "[New] Drinks a potent brew of chemicals, gaining buffs and granting 30% of the buffs to the nearest allied champion.",
-              "[New] While the potion is active, it applies 40% Grievous Wounds.",
-              "[New] Add a new halo effect under Singed while the potion is active.",
+              "[Mới] Drinks a potent brew of chemicals, gaining buffs and granting 30% of the buffs to the nearest allied champion.",
+              "[Mới] While the potion is active, it applies 40% Grievous Wounds.",
+              "[Mới] Add a new halo effect under Singed while the potion is active.",
               "Attributes boosted: 40/70/100 → 30/55/80.",
               "Health and mana regeneration: 6/13/20 → 15/20/25.",
               "Thời lượng: 18s → 20s."
@@ -1081,7 +1091,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

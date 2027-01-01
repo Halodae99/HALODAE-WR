@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif"
     },
@@ -631,10 +631,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -817,8 +827,8 @@
           {
             "headingVi": "(E) Bong Bóng Ngủ",
             "linesVi": [
-              "Base AP Damage: 30/80/130/180 → 40/90/140/190.",
-              "Base True Damage: 30/80/130/180 → 40/90/140/190."
+              "Base SMPT Damage: 30/80/130/180 → 40/90/140/190.",
+              "Base Sát thương chuẩn: 30/80/130/180 → 40/90/140/190."
             ]
           }
         ]
@@ -831,7 +841,7 @@
           {
             "headingVi": "(W) Kẻ Trộm Phép",
             "linesVi": [
-              "Missile Base Damage: 20/30/40/50 → 25/35/45/55."
+              "Missile Sát thương cơ bản: 20/30/40/50 → 25/35/45/55."
             ]
           },
           {
@@ -899,7 +909,7 @@
               "Giáp cơ bản: 31 → 34.",
               "Giáp mỗi cấp: 4 → 4.5.",
               "Kháng phép cơ bản: 32 → 36.",
-              "Magic Resist per level: 1 → 1.2."
+              "Magic Resist mỗi cấp: 1 → 1.2."
             ]
           }
         ]
@@ -920,7 +930,7 @@
             "headingVi": "(E) Bong Bóng Ngủ",
             "linesVi": [
               "Sát thương: 40/95/150/205 + 50% SMPT → 30/80/130/180 + 50% SMPT.",
-              "True Damage: 40/95/150/205 + 50% SMPT→ 30/80/130/180 + 50% SMPT."
+              "Sát thương chuẩn: 40/95/150/205 + 50% SMPT→ 30/80/130/180 + 50% SMPT."
             ]
           },
           {
@@ -940,7 +950,7 @@
             "headingVi": "(Q) Nghịch Sao!",
             "linesVi": [
               "Sát thương cơ bản: 45/85/125/165 → 35/75/115/155.",
-              "Maximum base damage: 112.5/212.5/312.5/412.5 → 87.5/187.5/287.5/387.5."
+              "Maximum Sát thương cơ bản: 112.5/212.5/312.5/412.5 → 87.5/187.5/287.5/387.5."
             ]
           },
           {

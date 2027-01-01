@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "rumble": "https://wr-meta.com/uploads/posts/2022-10/1665251971_rumble_10_6_11zon.webp",
       "akali": "https://wr-meta.com/uploads/posts/2023-01/1675024912_1644094456_akali_2_11zon.webp",
@@ -203,13 +203,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -729,7 +743,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1164,8 +1178,8 @@
           {
             "headingVi": "(R) Hành Quyết Công Khai",
             "linesVi": [
-              "Damage Reduction: 30/40/50% → 10/20/30%.",
-              "Base Damage based on Health lost: 20/30/40% → 10/17.5/25%."
+              "Giảm sát thương nhận vào: 30/40/50% → 10/20/30%.",
+              "Sát thương cơ bản: 20/30/40% → 10/17.5/25%."
             ]
           }
         ]
@@ -1178,7 +1192,7 @@
           {
             "headingVi": "(W) Thoái Thác",
             "linesVi": [
-              "Lá chắn: 95 ~ 319 (Based on Level) + 125% Bonus SMCK → 50 ~ 330 (Based on Level) + 120% Bonus SMCK."
+              "Lá chắn: 95 ~ 319 (theo cấp) + 125% SMCK cộng thêm → 50 ~ 330 (theo cấp) + 120% SMCK cộng thêm."
             ]
           }
         ]
@@ -1230,10 +1244,10 @@
             "headingVi": "(Q) Đòn Quét Xảo Quyệt / Cú Đập Phân Tách",
             "linesVi": [
               "Hồi chiêu: 9/8/7/6s → 10/9/8/7s.",
-              "Cunning Sweep Base Damage: 40/50/60/70 → 30/40/50/60.",
-              "Drakehounds edge Base Damage: 80/100/120/140 → 60/80/100/120.",
-              "Sundering Slam First Target Base Damage: 90/120/150/180 → 70/100/130/160.",
-              "Sundering Slam Other Targets Base Damage: 45/60/75/90 → 35/50/65/80."
+              "Cunning Sweep Sát thương cơ bản: 40/50/60/70 → 30/40/50/60.",
+              "Drakehounds edge Sát thương cơ bản: 80/100/120/140 → 60/80/100/120.",
+              "Sundering Slam First Target Sát thương cơ bản: 90/120/150/180 → 70/100/130/160.",
+              "Sundering Slam Other Targets Sát thương cơ bản: 45/60/75/90 → 35/50/65/80."
             ]
           }
         ]
@@ -1246,35 +1260,35 @@
           {
             "headingVi": "(P) Bước Chân Long Khuyển",
             "linesVi": [
-              "[Adjustment] Bonus damage: 1 + champion level × 3 + (1.5%+0.02%bonus SMCK) target Máu tối đa → 11.5 + champion level × 2.5 + 25% bonus SMCK."
+              "[Điều chỉnh] Sát thương cộng thêm: 1 + champion level × 3 + (1.5%+0.02%SMCK cộng thêm) target Máu tối đa → 11.5 + champion level × 2.5 + 25% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(Q) Đòn Quét Xảo Quyệt / Cú Đập Phân Tách",
             "linesVi": [
-              "[Adjustment] Damage in the semi-circle range of Cunning Sweep: 40/65/90/115 + 60%bonus SMCK → (40/50/60/70 + 30% bonus SMCK) + (1.5/2/2.5/3% + 0.02%bonus SMCK) target Máu tối đa.",
-              "[Adjustment] Blade edge damage of Cunning Sweep: 70/105/140/175 + 90% bonus SMCK → (80/100/120/140 + 60% bonus SMCK) + (3/4/5/6%+0.04%bonus SMCK) target Máu tối đa.",
-              "[Adjustment] Damage along the path of Sundering Slam: 55/80/105/130+60%bonus SMCK → (45/60/75/90 + 45% bonus SMCK) + (1.5/2/2.5/3%+0.02%bonus SMCK) target Máu tối đa.",
-              "[Adjustment] Damage to the first target hit by Sundering Slam: 80/120/160/200 + 100% bonus SMCK to 95/160/225/290 + 200%bonus SMCK → (90/120/150/180+90% bonus SMCK) + (3/4/5/6%+0.04% bonus SMCK) target Máu tối đa.",
-              "[New] Damage ratio cap upon monsters’ Máu tối đa is now 55~265 (increase with champion level)."
+              "[Điều chỉnh] Damage in the semi-circle range of Cunning Sweep: 40/65/90/115 + 60%SMCK cộng thêm → (40/50/60/70 + 30% SMCK cộng thêm) + (1.5/2/2.5/3% + 0.02%SMCK cộng thêm) target Máu tối đa.",
+              "[Điều chỉnh] Blade edge damage of Cunning Sweep: 70/105/140/175 + 90% SMCK cộng thêm → (80/100/120/140 + 60% SMCK cộng thêm) + (3/4/5/6%+0.04%SMCK cộng thêm) target Máu tối đa.",
+              "[Điều chỉnh] Damage along the path of Sundering Slam: 55/80/105/130+60%SMCK cộng thêm → (45/60/75/90 + 45% SMCK cộng thêm) + (1.5/2/2.5/3%+0.02%SMCK cộng thêm) target Máu tối đa.",
+              "[Điều chỉnh] Damage to the first target hit by Sundering Slam: 80/120/160/200 + 100% SMCK cộng thêm to 95/160/225/290 + 200%SMCK cộng thêm → (90/120/150/180+90% SMCK cộng thêm) + (3/4/5/6%+0.04% SMCK cộng thêm) target Máu tối đa.",
+              "[Mới] Damage ratio cap upon monsters’ Máu tối đa is now 55~265 (increase with champion level)."
             ]
           },
           {
             "headingVi": "(W) Thoái Thác",
             "linesVi": [
-              "[New] Immune to all Crowd Control effect for 0.5s when casting.",
-              "[Adjustment] Cooldown: 14/13/12/11s → 15/14/13/12s.",
-              "[Adjustment] Damage of the shockwave: 60/90/120/150 + 50%bonus SMCK → 70/100/130/160 + 80% bonus SMCK.",
-              "[Adjustment] Shockwave damage dealt when damage successfully blocked: 95/145/195/245 + 80% bonus SMCK → 105/150/195/240 + 120% bonus SMCK."
+              "[Mới] Immune to all Khống chế cứng effect for 0.5s when casting.",
+              "[Điều chỉnh] Hồi chiêu: 14/13/12/11s → 15/14/13/12s.",
+              "[Điều chỉnh] Damage of the shockwave: 60/90/120/150 + 50%SMCK cộng thêm → 70/100/130/160 + 80% SMCK cộng thêm.",
+              "[Điều chỉnh] Shockwave damage dealt when damage successfully blocked: 95/145/195/245 + 80% SMCK cộng thêm → 105/150/195/240 + 120% SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(R) Hành Quyết Công Khai",
             "linesVi": [
-              "[Removed] Passive: If the enemy champions just received damage from Ambessa are not taken down in 3s, all energy will be restored and reset all basic abilities.",
-              "[Removed] Passive: restore Health according to Health lost.",
-              "[New] Passive: gain 10%/20%/30% Giáp Penetration and 10%/12.5%/15% Ability vamp effect, health restore from minions is reduced to 25%, from monsters reduced to 40%.",
-              "[New] Active: 30%/40%/50% damage reduction gained when Ambessa is unstoppable."
+              "[Xóa bỏ] Nội tại: If the enemy champions just received damage from Ambessa are not taken down in 3s, all energy will be restored and reset all basic abilities.",
+              "[Xóa bỏ] Nội tại: restore Health according to Health lost.",
+              "[Mới] Nội tại: gain 10%/20%/30% Giáp Penetration and 10%/12.5%/15% Ability vamp effect, health restore from minions is reduced to 25%, from monsters reduced to 40%.",
+              "[Mới] Kích hoạt: 30%/40%/50% Giảm sát thương gained when Ambessa is unstoppable."
             ]
           }
         ]
@@ -1287,19 +1301,19 @@
           {
             "headingVi": "(P) Bước Chân Long Khuyển",
             "linesVi": [
-              "Sát thương: 1 + champion level*4+(2%+0.02% bonus SMCK) → 1 + champion level*3+(1.5%+0.02% bonus SMCK)."
+              "Sát thương: 1 + champion level*4+(2%+0.02% SMCK cộng thêm) → 1 + champion level*3+(1.5%+0.02% SMCK cộng thêm)."
             ]
           },
           {
             "headingVi": "(Q) Đòn Quét Xảo Quyệt / Cú Đập Phân Tách",
             "linesVi": [
-              "Damage to monsters: 110% → 100%."
+              "Sát thương lên quái rừng: 110% → 100%."
             ]
           },
           {
             "headingVi": "(R) Hành Quyết Công Khai",
             "linesVi": [
-              "Health regeneration: (50/75/100 + 50% bonus SMCK) to (150/225/300 + 100% bonus SMCK) → (25/50/75 + 45% bonus SMCK) to (75/150/225 + 90% bonus SMCK)."
+              "Health regeneration: (50/75/100 + 50% SMCK cộng thêm) to (150/225/300 + 100% SMCK cộng thêm) → (25/50/75 + 45% SMCK cộng thêm) to (75/150/225 + 90% SMCK cộng thêm)."
             ]
           }
         ]

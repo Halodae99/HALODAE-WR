@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "sion": "https://wr-meta.com/uploads/posts/2023-01/1675036128_1656270877_banner_ask_riot-1_z1o8n3xc52f3vpllwn6x-min_83_11zon.webp",
       "ornn": "https://wr-meta.com/uploads/posts/2022-09/1664571126_or2nn_0_11zon-1.webp",
@@ -185,13 +185,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -796,7 +810,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1218,7 +1232,7 @@
           {
             "headingVi": "(P) Vũ Điệu Kiếm Sư",
             "linesVi": [
-              "Sát thương: 3.5% + 0.05% Bonus SMCK → 4% + 0.055% Bonus SMCK."
+              "Sát thương: 3.5% + 0.05% SMCK cộng thêm → 4% + 0.055% SMCK cộng thêm."
             ]
           }
         ]
@@ -1231,7 +1245,7 @@
           {
             "headingVi": "(P) Vũ Điệu Kiếm Sư",
             "linesVi": [
-              "True Damage of the target’s Máu tối đa: 4% + ( 6% per 100 bonus SMCK) → 3.5% + (5% per 100 bonus SMCK)."
+              "Sát thương chuẩn of the target’s Máu tối đa: 4% + ( 6% per 100 SMCK cộng thêm) → 3.5% + (5% per 100 SMCK cộng thêm)."
             ]
           }
         ]
@@ -1244,24 +1258,24 @@
           {
             "headingVi": "(P) Vũ Điệu Kiếm Sư",
             "linesVi": [
-              "[Adjustment] Reveals and marks Vitals on nearby enemy champions for: 1.75s → 2s.",
-              "[New] The duration of Vitals mark will reduce with Grand Challenge level up."
+              "[Điều chỉnh] Reveals and marks Vitals on nearby enemy champions for: 1.75s → 2s.",
+              "[Mới] The duration of Vitals mark will reduce with Grand Challenge level up."
             ]
           },
           {
             "headingVi": "(Q) Lao Tới",
             "linesVi": [
-              "[New] Speed of Lunge will be impacted by Tốc độ di chuyển.",
-              "[New] May select a neutral or enemy temporary target, with lowest priority, including wards, traps and fruits etc.",
-              "[Adjustment] Search range of Vitals is increased.",
-              "[Adjustment] Basic damage: 85/95/105/115 → 75/85/95/100."
+              "[Mới] Speed of Lunge will be impacted by Tốc độ di chuyển.",
+              "[Mới] May select a neutral or enemy temporary target, with lowest priority, including wards, traps and fruits etc.",
+              "[Điều chỉnh] Search range of Vitals is increased.",
+              "[Điều chỉnh] Basic damage: 85/95/105/115 → 75/85/95/100."
             ]
           },
           {
             "headingVi": "(R) Đại Thử Thách",
             "linesVi": [
-              "[Removed] Cancel the 0.5s waiting for marking Vitals.",
-              "[New] Passive: 0.25/0.5/0.75s reduced for marking Vitals.",
+              "[Xóa bỏ] Cancel the 0.5s waiting for marking Vitals.",
+              "[Mới] Nội tại: 0.25/0.5/0.75s reduced for marking Vitals.",
               "[Fixed] Ult no longer stacks Runes."
             ]
           }
@@ -1278,7 +1292,7 @@
               "Máu cơ bản: 610 → 650.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1297,7 +1311,7 @@
           {
             "headingVi": "(Q) Lao Tới",
             "linesVi": [
-              "Sát thương: 85/95/100/115 + 100/105/110/115% bonus SMCK → 85/95/100/115 + 110/115/120/125% bonus SMCK."
+              "Sát thương: 85/95/100/115 + 100/105/110/115% SMCK cộng thêm → 85/95/100/115 + 110/115/120/125% SMCK cộng thêm."
             ]
           },
           {

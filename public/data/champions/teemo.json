@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "vayne": "https://wr-meta.com/uploads/posts/2025-01/1737556346_vayne-lol-splash-art-uhdpaper_com-4k-609.avif",
       "jax": "https://wr-meta.com/uploads/posts/2023-10/1698181357_1336994_11zon.avif",
@@ -707,10 +707,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -916,18 +926,24 @@
       },
       {
         "groupKeyEn": "REVEAL ENEMIES",
-        "groupTitleVi": "REVEAL ENEMIES",
-        "groupDescVi": "Items that help detect invisible or unseen enemies.",
+        "groupTitleVi": "Soi Tầm Nhìn & Phát Hiện Tàng Hình",
+        "groupDescVi": "Trang bị và phụ kiện giúp làm lộ diện kẻ địch tàng hình, ẩn thân hoặc kiểm soát bụi cỏ nguy hiểm.",
         "items": [
           {
-            "nameVi": "Trinket: Sweepieng Lens",
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
             "nameEn": "Trinket: Sweepieng Lens",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+            "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+            "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+            "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
           },
           {
             "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
             "nameEn": "Trinket: Control Ward",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+            "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+            "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+            "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
           }
         ]
       }
@@ -1102,8 +1118,8 @@
           {
             "headingVi": "(P) Chiến Tranh Du Kích",
             "linesVi": [
-              "Base Damage on impact: 10 ~ 38 (Based on Level) → 8 ~ 36 (Based on Level).",
-              "Base damage per giây: 11 ~ 53 (Based on Level) → 8 ~ 50 (Based on Level)."
+              "Sát thương cơ bản on impact: 10 ~ 38 (theo cấp) → 8 ~ 36 (theo cấp).",
+              "Sát thương cơ bản per giây: 11 ~ 53 (theo cấp) → 8 ~ 50 (theo cấp)."
             ]
           },
           {
@@ -1128,8 +1144,8 @@
           {
             "headingVi": "(R) Bẫy Độc",
             "linesVi": [
-              "Detonation Bonus Damage: 30% SMPT → 25% SMPT.",
-              "Bonus Damage over time: 30% SMPT → 25% SMPT."
+              "Detonation Sát thương cộng thêm: 30% SMPT → 25% SMPT.",
+              "Sát thương cộng thêm over time: 30% SMPT → 25% SMPT."
             ]
           }
         ]
@@ -1155,7 +1171,7 @@
           {
             "headingVi": "(P) Chiến Tranh Du Kích",
             "linesVi": [
-              "Bonus damage dealt by on-hit basic attacks: 8 + Champion level × 3 + 20% SMPT → 8 + Champion level × 2 + 20% SMPT."
+              "Sát thương cộng thêm dealt by on-hit basic attacks: 8 + Champion level × 3 + 20% SMPT → 8 + Champion level × 2 + 20% SMPT."
             ]
           },
           {
@@ -1174,7 +1190,7 @@
           {
             "headingVi": "(P) Chiến Tranh Du Kích",
             "linesVi": [
-              "Base damage with Basic Attacks on-hit: 5+champion level*3 → 8+champion level*3.",
+              "Sát thương cơ bản with Basic Attacks on-hit: 5+champion level*3 → 8+champion level*3.",
               "Following Basic Damage per giây: 5+champion level*3 → 8+champion level*3."
             ]
           }
@@ -1193,7 +1209,7 @@
               "Giáp cơ bản: 30 → 34.",
               "Giáp mỗi cấp: 3.9 → 4.5.",
               "Kháng phép cơ bản: 30 → 36.",
-              "Magic Resist per level: 0.8 → 1.2."
+              "Magic Resist mỗi cấp: 0.8 → 1.2."
             ]
           }
         ]

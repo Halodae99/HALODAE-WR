@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif",
       "ambessa": "https://wr-meta.com/uploads/posts/2024-10/1729619132_gacsdslw8a11au11q0i_11zon.avif"
@@ -134,7 +134,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       }
     ],
     "exampleFullBuild": [
@@ -839,13 +846,13 @@
           {
             "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
             "linesVi": [
-              "[Removed] 80% damage modifier against monsters."
+              "[Xóa bỏ] 80% damage modifier against monsters."
             ]
           },
           {
             "headingVi": "(E) Đường Kiếm Bóng Tối",
             "linesVi": [
-              "[Removed] 60% damage modifier against monsters."
+              "[Xóa bỏ] 60% damage modifier against monsters."
             ]
           }
         ]
@@ -911,7 +918,7 @@
           {
             "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
             "linesVi": [
-              "Damage Dealt to other enemies in the path: 42/72/102/132 + 66% Bonus SMCK → 49/84/119/154 + 77% Bonus SMCK."
+              "Damage Dealt to other enemies in the path: 42/72/102/132 + 66% SMCK cộng thêm → 49/84/119/154 + 77% SMCK cộng thêm."
             ]
           }
         ]
@@ -924,13 +931,13 @@
           {
             "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
             "linesVi": [
-              "Damage to monsters: 100% → 80%."
+              "Sát thương lên quái rừng: 100% → 80%."
             ]
           },
           {
             "headingVi": "(E) Đường Kiếm Bóng Tối",
             "linesVi": [
-              "Sát thương: 70/100/130/160 + 75% bonus SMCK → 65/95/125/155 + 70% bonus SMCK.",
+              "Sát thương: 70/100/130/160 + 75% SMCK cộng thêm → 65/95/125/155 + 70% SMCK cộng thêm.",
               "Subsequent damage from multiple slashes: 60% → 50%."
             ]
           }
@@ -947,7 +954,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 105 → 120.",
               "Giáp mỗi cấp: 4.3 → 5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "18 NOV 2026",
+    "updatedDateVi": "18/11/2026",
     "matchupAvatarMap": {
       "sion": "https://wr-meta.com/uploads/posts/2023-01/1675036128_1656270877_banner_ask_riot-1_z1o8n3xc52f3vpllwn6x-min_83_11zon.webp",
       "vladimir": "https://wr-meta.com/uploads/posts/2023-08/1692112398_f3hfipawaaalq_1b_11zon.avif",
@@ -177,13 +177,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -784,7 +798,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -915,7 +929,14 @@
             "nameVi": "Giày Phá Giáp T3",
             "nameEn": "Armorcrusher Boots",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+35 SMCK",
+              "+14 Xuyên Giáp"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
           },
           {
             "itemId": "mortal-reminder",
@@ -1204,14 +1225,14 @@
           {
             "headingVi": "(P) Đường Kiếm Tuyệt Diệt",
             "linesVi": [
-              "Bonus damage dealt in Basic Attacks: 5~15% Máu tối đa → 4~13% Máu tối đa."
+              "Sát thương cộng thêm trên đòn đánh thường: 5~15% Máu tối đa → 4~13% Máu tối đa."
             ]
           },
           {
             "headingVi": "(Q) Quỷ Kiếm Darkin",
             "linesVi": [
               "Sát thương cơ bản: 15/45/75/105 → 10/40/70/100.",
-              "Bonus damage dealt by sweetspot: 50% → 60%."
+              "Sát thương cộng thêm khi trúng rìa/tâm chiêu: 50% → 60%."
             ]
           }
         ]
@@ -1247,7 +1268,7 @@
               "Máu cơ bản: 600 → 630.",
               "Máu mỗi cấp: 128 → 136.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.5 → 2."
+              "Magic Resist mỗi cấp: 1.5 → 2."
             ]
           }
         ]
@@ -1260,7 +1281,7 @@
           {
             "headingVi": "(Q) Quỷ Kiếm Darkin",
             "linesVi": [
-              "[New] Damage to monsters: 70%."
+              "[Mới] Damage to monsters: 70%."
             ]
           }
         ]
@@ -1292,13 +1313,13 @@
           {
             "headingVi": "(P) Đường Kiếm Tuyệt Diệt",
             "linesVi": [
-              "Healing effect from hitting minions: 50% → 60%."
+              "Hiệu quả hồi máu: 50% → 60%."
             ]
           },
           {
             "headingVi": "(Q) Quỷ Kiếm Darkin",
             "linesVi": [
-              "Damage ratio to minions: 55% → 65%."
+              "Tỉ lệ sát thương lên lính: 55% → 65%."
             ]
           }
         ]

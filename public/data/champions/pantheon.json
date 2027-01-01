@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "nunu": "https://wr-meta.com/uploads/posts/2024-07/1721150812_screenshot-2024-07-16-192103_11zon-1.avif",
       "talon": "https://wr-meta.com/uploads/posts/2022-10/1665254953_talon_10_18_11zon.webp",
@@ -97,9 +97,12 @@
         "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       },
       {
-        "nameVi": "Trinket: Sweepieng Lens",
+        "nameVi": "Máy Quét Oracle (Phụ kiện)",
         "nameEn": "Trinket: Sweepieng Lens",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp",
+        "shortEffectVi": "Quét soi phát hiện & phá mắt, bẫy và tướng tàng hình",
+        "passiveVi": "Kích hoạt máy quét đi theo bản thân trong thời gian ngắn để lộ diện mắt ẩn, bẫy và bóng mờ tướng tàng hình xung quanh.",
+        "tipsVi": "Nên đổi sang Máy Quét từ giữa trận đối với Đi Rừng, Hỗ Trợ và Sát Thủ để dọn tầm nhìn trước khi mở góc bọc sườn."
       }
     ],
     "coreItems": [
@@ -163,7 +166,14 @@
         "nameVi": "Giày Phá Giáp T3",
         "nameEn": "Armorcrusher Boots",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Xuyên Giáp & Bùng Nổ Sát Thương Vật Lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 SMCK",
+          "+14 Xuyên Giáp"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 gia tăng mạnh khả năng xuyên giáp, tối ưu hóa dồn sát thương cho Sát Thủ và Đấu Sĩ vật lý."
       }
     ],
     "exampleFullBuild": [
@@ -1037,7 +1047,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1051,8 +1061,8 @@
             "headingVi": "(Q) Ngọn Giáo Sao Băng",
             "linesVi": [
               "Hồi chiêu: 9.5/9/8.5/8s → 8.5/8/7.5/7s.",
-              "Damage dealt to enemies with health lower than 35%: 110/200/290/380 + 165% bonus SMCK → 110/200/290/380 + 180% bonus SMCK.",
-              "[New] Deals 110% damage to monsters."
+              "Damage dealt to enemies with health lower than 35%: 110/200/290/380 + 165% SMCK cộng thêm → 110/200/290/380 + 180% SMCK cộng thêm.",
+              "[Mới] Deals 110% damage to monsters."
             ]
           }
         ]
@@ -1085,15 +1095,15 @@
           {
             "headingVi": "(Q) Ngọn Giáo Sao Băng",
             "linesVi": [
-              "Bonus SMCK ratio: 110% → 120%.",
-              "Mortal Will bonus SMCK ratio: 110% → 120%.",
-              "Cooldown return on not releasing: 50% → 60%."
+              "SMCK cộng thêm ratio: 110% → 120%.",
+              "Mortal Will SMCK cộng thêm ratio: 110% → 120%.",
+              "Hồi chiêu return on not releasing: 50% → 60%."
             ]
           },
           {
             "headingVi": "(R) Trời Sập",
             "linesVi": [
-              "Spear damage bonus SMCK ratio: 110% → 120%."
+              "Spear damage SMCK cộng thêm ratio: 110% → 120%."
             ]
           }
         ]

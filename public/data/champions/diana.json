@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "23 DEC 2026",
+    "updatedDateVi": "23/12/2026",
     "matchupAvatarMap": {
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
       "seraphine": "https://wr-meta.com/uploads/posts/2023-01/1675035981_1644097248_seraphine_32_11zon.webp",
@@ -704,10 +704,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -1068,13 +1078,13 @@
               "Máu cơ bản: 600 → 630.",
               "Máu mỗi cấp: 125 → 140.",
               "Giáp mỗi cấp: 4.3 → 5.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           },
           {
             "headingVi": "(P) Gươm Ánh Trăng",
             "linesVi": [
-              "[New] Damage to monsters: 75%."
+              "[Mới] Damage to monsters: 75%."
             ]
           },
           {
@@ -1099,17 +1109,17 @@
           {
             "headingVi": "(P) Gươm Ánh Trăng",
             "linesVi": [
-              "[Removed] Casting an ability will allow the next 3 basic attacks to gain bonus attack speed.",
-              "[New] Casting an ability will gain bonus basic attack speed in 4s."
+              "[Xóa bỏ] Casting an ability will allow the next 3 basic attacks to gain bonus attack speed.",
+              "[Mới] Casting an ability will gain bonus basic attack speed in 4s."
             ]
           },
           {
             "headingVi": "(R) Trăng Mờ",
             "linesVi": [
-              "[Removed] Hold to charge, release to cast the ability.",
-              "[New] Summons the moon for up to 1s, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up.",
-              "[New] Click again to stop charging and trigger Moonfall Glow.",
-              "[New] Moonfall Glow: dealing (125/175/225 + 40% SMPT) to (250/350/450 + 80% SMPT) magic damage based on charge time and slowing targets by 20% for 2s."
+              "[Xóa bỏ] Hold to charge, release to cast the ability.",
+              "[Mới] Summons the moon for up to 1s, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up.",
+              "[Mới] Click again to stop charging and trigger Moonfall Glow.",
+              "[Mới] Moonfall Glow: dealing (125/175/225 + 40% SMPT) to (250/350/450 + 80% SMPT) Sát thương phép based on charge time and slowing targets by 20% for 2s."
             ]
           }
         ]
@@ -1145,7 +1155,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

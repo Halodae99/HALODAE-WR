@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "nasus": "https://wr-meta.com/uploads/posts/2023-01/1675035470_1644096405_nasus_19_11zon.webp",
       "tryndamere": "https://wr-meta.com/uploads/posts/2023-01/1675036282_1644096449_tryndamere_21_11zon.webp",
@@ -186,13 +186,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -480,7 +494,7 @@
     ],
     "communityBuilds": [
       {
-        "titleVi": "A TEMPESTADE ETERNA",
+        "titleVi": "Bộ Trang Bị Cộng Đồng #1 (Đường Baron)",
         "fullBuild": [
           {
             "itemId": "boots-plated-steelcaps",
@@ -641,7 +655,7 @@
         ]
       },
       {
-        "titleVi": "Nem eu sei",
+        "titleVi": "Bộ Trang Bị Cộng Đồng #2 (Đường Baron)",
         "fullBuild": [
           {
             "itemId": "warmogs-armor",
@@ -714,7 +728,14 @@
             "nameVi": "Giày Thép Gai T3",
             "nameEn": "Armored Advance",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-            "tierTag": "T3"
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+            "statsVi": [
+              "+45 Tốc Độ Di Chuyển",
+              "+45 Giáp",
+              "+150 Máu Tối Đa"
+            ],
+            "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
           }
         ],
         "runes": [
@@ -1213,7 +1234,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1628,7 +1649,7 @@
           {
             "headingVi": "(P) Bão Tố Cuồng Nộ",
             "linesVi": [
-              "Sát thương: 11-80 (based on level) + 40% SMPT → 12-68 (based on level) + 40% SMPT."
+              "Sát thương: 11-80 (theo cấp) + 40% SMPT → 12-68 (theo cấp) + 40% SMPT."
             ]
           }
         ]
@@ -1667,13 +1688,13 @@
             "headingVi": "(W) Điên Cuồng Cắn Xé",
             "linesVi": [
               "Sát thương cộng thêm: 5% of bonus Health → 6.5% of bonus Health.",
-              "Frenzy bonus damage: 8% of bonus Health → 10.4% of bonus Health."
+              "Frenzy Sát thương cộng thêm: 8% of bonus Health → 10.4% of bonus Health."
             ]
           },
           {
             "headingVi": "(R) Lôi Thần Giáng Thế",
             "linesVi": [
-              "Sát thương: 300/450/600 + 200% of bonus SMCK + 100% SMPT → 300/500/700 + 210% of bonus SMCK + 100% SMPT."
+              "Sát thương: 300/450/600 + 200% of SMCK cộng thêm + 100% SMPT → 300/500/700 + 210% of SMCK cộng thêm + 100% SMPT."
             ]
           }
         ]
@@ -1689,7 +1710,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 120 → 128.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1729,7 +1750,7 @@
             "headingVi": "(W) Điên Cuồng Cắn Xé",
             "linesVi": [
               "Base health regeneration: 10/20/30/40 → 20/30/40/50.",
-              "[NEW] Damage ratio to monsters: 80%."
+              "[Mới] Damage ratio to monsters: 80%."
             ]
           }
         ]

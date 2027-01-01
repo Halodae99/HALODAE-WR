@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
       "swain": "https://wr-meta.com/uploads/posts/2022-10/1665253648_swain_10_6_11zon.webp",
@@ -95,7 +95,10 @@
       {
         "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
         "nameEn": "Trinket: Control Ward",
-        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp",
+        "shortEffectVi": "Cắm Mắt Kiểm Soát phát hiện tàng hình & vô hiệu mắt địch",
+        "passiveVi": "Đặt một Mắt Kiểm Soát tồn tại lâu dài, làm lộ diện đơn vị tàng hình, bẫy và vô hiệu hóa mắt tàng hình của kẻ địch trong phạm vi.",
+        "tipsVi": "Cực kỳ quan trọng khi kiểm soát hang Rồng/Baron hoặc đối đầu tướng tàng hình như Evelynn, Akali, Pyke, Twitch."
       }
     ],
     "coreItems": [
@@ -176,7 +179,14 @@
         "nameVi": "Giày Khai Sáng T3",
         "nameEn": "Crimson Lucidity",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Giảm tối đa Hồi Chiêu Kỹ Năng & Phép Bổ Trợ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+35 Điểm Hồi Kỹ Năng",
+          "+200 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm sâu thời gian hồi kỹ năng lẫn Phép Bổ Trợ và tăng tốc chạy sau khi tung chiêu."
       },
       {
         "nameVi": "Giày Pháp Sư T3",
@@ -725,10 +735,20 @@
             "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
           },
           {
-            "nameVi": "Abyssal Mask",
+            "nameVi": "Mặt Nạ Vực Thẳm",
             "nameEn": "Abyssal Mask",
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
-            "cost": 650
+            "cost": 650,
+            "itemId": "abyssal-mask",
+            "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Kháng Phép",
+              "+300 Năng Lượng",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+            "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
           }
         ]
       },
@@ -738,7 +758,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1114,7 +1134,7 @@
               "Máu cơ bản: 570 → 630.",
               "Máu mỗi cấp: 95 → 104.",
               "Giáp cơ bản: 40 → 45.",
-              "Magic Resist per level: 0.8 → 1.2."
+              "Magic Resist mỗi cấp: 0.8 → 1.2."
             ]
           }
         ]
@@ -1180,44 +1200,44 @@
             "headingVi": "(P) Thuận Gió",
             "linesVi": [
               "Bonus Tốc độ di chuyển gained: 8% → 5%.",
-              "[REMOVED] Ally champions gain 8% Tốc độ di chuyển bonus when moving towards Janna.",
-              "[NEW] Nearby ally champions gain 5% Tốc độ di chuyển bonus."
+              "[Xóa bỏ] Ally champions gain 8% Tốc độ di chuyển bonus when moving towards Janna.",
+              "[Mới] Nearby ally champions gain 5% Tốc độ di chuyển bonus."
             ]
           },
           {
             "headingVi": "(Q) Gió Lốc",
             "linesVi": [
-              "Magic damage: 60/90/120/150+40% SMPT → 60/100/140/180 + 50% SMPT.",
+              "Sát thương phép: 60/90/120/150+40% SMPT → 60/100/140/180 + 50% SMPT.",
               "Time it takes for the storm to reach its destination: 1s → 0.5s.",
-              "[REMOVED] Damage from the storm, knockup effect and range depend on its charging time, reaching maximum potency at 3s.",
-              "[NEW] Charging time for the storm is fixed as 0.75s. Howling Gale gains 1 charge every 12s to cast, with maximum 2 charging stacks."
+              "[Xóa bỏ] Damage from the storm, knockup effect and range depend on its charging time, reaching maximum potency at 3s.",
+              "[Mới] Charging time for the storm is fixed as 0.75s. Howling Gale gains 1 charge every 12s to cast, with maximum 2 charging stacks."
             ]
           },
           {
             "headingVi": "(W) Gió Tây",
             "linesVi": [
-              "Magic damage: 55/105/155/205 + 60% SMPT +25% Bonus Tốc độ di chuyển → 50/90/130/170+50% SMPT + 20% Bonus Tốc độ di chuyển.",
+              "Sát thương phép: 55/105/155/205 + 60% SMPT +25% Bonus Tốc độ di chuyển → 50/90/130/170+50% SMPT + 20% Bonus Tốc độ di chuyển.",
               "Hồi chiêu: 7.5/7/6.5/6s → 9/8.5/8/7.5s",
-              "[REMOVED] Passive: After ability cooldown, Janna gains 6% bonus Tốc độ di chuyển, dealing bonus magic damage when attacking the enemies.",
-              "[REMOVED] Dealing damage and slowing down the chosen target for 2s.",
-              "[NEW] Increasing Janna’s Tốc độ di chuyển by 15%/20%/25%/30% for 2s.",
-              "[NEW] Automatically searching 3 nearby allies or enemies. Janna will increase her ally champions Tốc độ di chuyển by 15%/20%/25%/30%, or deal magic damage to the enemies."
+              "[Xóa bỏ] Nội tại: After ability Hồi chiêu, Janna gains 6% bonus Tốc độ di chuyển, dealing bonus Sát thương phép when attacking the enemies.",
+              "[Xóa bỏ] Dealing damage and slowing down the chosen target for 2s.",
+              "[Mới] Increasing Janna’s Tốc độ di chuyển by 15%/20%/25%/30% for 2s.",
+              "[Mới] Automatically searching 3 nearby allies or enemies. Janna will increase her ally champions Tốc độ di chuyển by 15%/20%/25%/30%, or deal Sát thương phép to the enemies."
             ]
           },
           {
             "headingVi": "(E) Mắt Bão",
             "linesVi": [
               "Shield value: 90/140/190/240 + 80% SMPT → 65/90/115/140 + 60% SMPT.",
-              "[REMOVED] Janna provides a shield to an ally champion or turret that absorbs damage, the shield decays over 5s.",
-              "[NEW] Janna now provides a shield that absorbs damage to herself and an ally champion with lowest health, if there is a turret nearby, the same shield will also be provided to the turret. The shield lasts for 3s without any decay."
+              "[Xóa bỏ] Janna provides a shield to an ally champion or turret that absorbs damage, the shield decays over 5s.",
+              "[Mới] Janna now provides a shield that absorbs damage to herself and an ally champion with lowest health, if there is a turret nearby, the same shield will also be provided to the turret. The shield lasts for 3s without any decay."
             ]
           },
           {
             "headingVi": "(R) Gió Mùa",
             "linesVi": [
               "Health regeneration per giây: 100/150/200 + 50% SMPT → 50/75/100 + 30% SMPT.",
-              "[REMOVED] During the Monsoon, Janna needs to continuously channel it.",
-              "[NEW] Janna can now move freely after casting the Monsoon."
+              "[Xóa bỏ] During the Monsoon, Janna needs to continuously channel it.",
+              "[Mới] Janna can now move freely after casting the Monsoon."
             ]
           }
         ]
@@ -1231,7 +1251,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Base Tốc độ di chuyển +10.",
-              "Crit damage rate 200% → 175%."
+              "Tỉ lệ sát thương chí mạng 200% → 175%."
             ]
           }
         ]

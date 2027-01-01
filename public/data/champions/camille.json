@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp",
       "jayce": "https://wr-meta.com/uploads/posts/2023-01/1675026412_1644099095_jayce_73_11zon.webp",
@@ -182,13 +182,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -1090,7 +1104,7 @@
           {
             "headingVi": "(W) Đá Quét Chiến Thuật",
             "linesVi": [
-              "HP healed when the outer half hits: 50% of the damage dealt to enemy champions → 80% of the damage dealt to enemy champions.",
+              "Máu healed when the outer half hits: 50% of the damage dealt to enemy champions → 80% of the damage dealt to enemy champions.",
               "Damage to Jungle Camps: 80% → 95%."
             ]
           }
@@ -1120,7 +1134,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 120 → 128.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1140,7 +1154,7 @@
             "headingVi": "(W) Đá Quét Chiến Thuật",
             "linesVi": [
               "Mana consumption: 50/55/60/65 → full level 50.",
-              "Sát thương: 90/120/150/180 + 110% bonus SMCK + target’s Máu tối đa 4/6/8/10% → 100/130/160/190 + 110% bonus SMCK + target’s Máu tối đa 4/6/8/10%.",
+              "Sát thương: 90/120/150/180 + 110% SMCK cộng thêm + target’s Máu tối đa 4/6/8/10% → 100/130/160/190 + 110% SMCK cộng thêm + target’s Máu tối đa 4/6/8/10%.",
               "Health regeneration with on-hit by outer half: 40% → 50%."
             ]
           }
@@ -1167,7 +1181,7 @@
           {
             "headingVi": "(W) Đá Quét Chiến Thuật",
             "linesVi": [
-              "Damage ratio to monsters: 50% → 80%."
+              "Tỉ lệ sát thương lên quái rừng: 50% → 80%."
             ]
           }
         ]

@@ -23,7 +23,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "19 NOV 2026",
+    "updatedDateVi": "19/11/2026",
     "matchupAvatarMap": {
       "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp",
       "yone": "https://wr-meta.com/uploads/posts/2022-09/1662399395_esben-lash-rasmussen-riot-yone-esbenlash2_11zon.webp",
@@ -189,13 +189,27 @@
         "nameVi": "Giày Thép Gai T3",
         "nameEn": "Armored Advance",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Giáp & chặn sát thương đòn đánh vật lý",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Giáp",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường và tạo lá chắn vật lý khi bị tấn công."
       },
       {
         "nameVi": "Giày Thủy Ngân T3",
         "nameEn": "Chainlaced Crushers",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Kháng Phép & Kháng Hiệu Ứng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+45 Kháng Phép",
+          "+150 Máu Tối Đa"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giảm thời gian chịu khống chế và tạo lá chắn phép chống sát thương dồn phép thuật."
       }
     ],
     "exampleFullBuild": [
@@ -1037,7 +1051,7 @@
           {
             "headingVi": "(P) Kiếm Cổ Ngữ",
             "linesVi": [
-              "Bonus Damage Ratio: 32% ~ 60% (Based on level) → 22% ~ 50% (Based on level).",
+              "Sát thương cộng thêm Ratio: 32% ~ 60% (theo cấp) → 22% ~ 50% (theo cấp).",
               "Damage Ratio to jungle monsters: 50% → 65%."
             ]
           }
@@ -1052,7 +1066,7 @@
             "headingVi": "(Q) Tam Bộ Kiếm",
             "linesVi": [
               "Sát thương cơ bản: 20/45/70/95 → 30/55/80/105.",
-              "[New] Damage to monsters: 70%."
+              "[Mới] Damage to monsters: 70%."
             ]
           },
           {
@@ -1074,7 +1088,7 @@
               "Máu cơ bản: 650 → 690.",
               "Máu mỗi cấp: 115 → 120.",
               "Giáp cơ bản: 40 → 46.",
-              "Magic Resist per level: 1.6 → 2."
+              "Magic Resist mỗi cấp: 1.6 → 2."
             ]
           }
         ]
@@ -1093,7 +1107,7 @@
           {
             "headingVi": "(R) Lưỡi Kiếm Lưu Đày",
             "linesVi": [
-              "Bonus SMCK: 20% → 25%."
+              "SMCK cộng thêm: 20% → 25%."
             ]
           }
         ]
@@ -1106,7 +1120,7 @@
           {
             "headingVi": "(P) Kiếm Cổ Ngữ",
             "linesVi": [
-              "[New] During Blade of the Exile, every takedown of a target resets the number of Wind Slash casts she has and extends this ability's duration for 3s more, up to 12s.."
+              "[Mới] During Blade of the Exile, every takedown of a target resets the number of Wind Slash casts she has and extends this ability's duration for 3s more, up to 12s.."
             ]
           }
         ]
@@ -1138,7 +1152,7 @@
           {
             "headingVi": "(P) Kiếm Cổ Ngữ",
             "linesVi": [
-              "[NEW] Damage ratio to monsters: 50%."
+              "[Mới] Damage ratio to monsters: 50%."
             ]
           },
           {

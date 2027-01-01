@@ -22,7 +22,7 @@
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
-    "updatedDateVi": "09 DEC 2026",
+    "updatedDateVi": "09/12/2026",
     "matchupAvatarMap": {
       "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
       "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
@@ -190,7 +190,14 @@
         "nameVi": "Giày Cuồng Nộ T3",
         "nameEn": "Gunmetal Greaves",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng vượt trội Tốc Độ Đánh & SMCK cho Xạ Thủ",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+40% Tốc Độ Đánh",
+          "+25 SMCK"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 tối ưu hóa sát thương DPS đánh tay và độ cơ động thả diều cuối trận."
       }
     ],
     "exampleFullBuild": [
@@ -751,7 +758,7 @@
         "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
         "items": [
           {
-            "nameVi": "Ignite",
+            "nameVi": "Thiêu Đốt (Phép bổ trợ)",
             "nameEn": "Ignite",
             "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
             "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
@@ -1053,7 +1060,7 @@
           {
             "headingVi": "(E) Bọc Thuốc Súng",
             "linesVi": [
-              "Explosion Damage: (80/100/120/140 + 100% Bonus SMCK + 50% SMPT) × (1 + Critical Rate × 40% + (Crit Damage - 2) × 40% × Critical Rate) → (80/110/140/170 + 120% Bonus SMCK + 50% SMPT) × (1 + Critical Rate × 50% + (Crit Damage - 2) × 50% × Critical Rate)."
+              "Explosion Damage: (80/100/120/140 + 100% SMCK cộng thêm + 50% SMPT) × (1 + Tỉ lệ chí mạng × 40% + (Crit Damage - 2) × 40% × Tỉ lệ chí mạng) → (80/110/140/170 + 120% SMCK cộng thêm + 50% SMPT) × (1 + Tỉ lệ chí mạng × 50% + (Crit Damage - 2) × 50% × Tỉ lệ chí mạng)."
             ]
           }
         ]
@@ -1080,7 +1087,7 @@
             "headingVi": "(W) Phóng Nhảy Tên Lửa",
             "linesVi": [
               "Hồi chiêu: 22/19/16/13s → 22/20/18/16s.",
-              "Sát thương: 85/155/225/295 + 50% SMPT → 80/120/160/200 + 80% bonus SMCK + 50% SMPT.",
+              "Sát thương: 85/155/225/295 + 50% SMPT → 80/120/160/200 + 80% SMCK cộng thêm + 50% SMPT.",
               "Slow effect: 60% → 50%.",
               "Slow duration: 1.5/2/2.5/3s → 2s."
             ]
@@ -1090,14 +1097,14 @@
             "linesVi": [
               "Hồi chiêu: 15/14/13/12s → 16/15/14/13s.",
               "Passive explosion damage: 65/100/135/170 + 25% SMPT → 60/90/120/150 + 25% SMPT.",
-              "Active explosion damage: 50/75/100/125 + 75/110/145/180% bonus SMCK + 50% SMPT → (80/100/120/140 + 100% bonus SMCK + 50% SMPT) × (1 + Critical Rate × 40% + (Critical Damage - 2) × 40% × Critical Rate).",
+              "Active explosion damage: 50/75/100/125 + 75/110/145/180% SMCK cộng thêm + 50% SMPT → (80/100/120/140 + 100% SMCK cộng thêm + 50% SMPT) × (1 + Tỉ lệ chí mạng × 40% + (Sát thương chí mạng - 2) × 40% × Tỉ lệ chí mạng).",
               "Damage per stack: 30% → 25%."
             ]
           },
           {
             "headingVi": "(R) Đại Bác Đẩy Lùi",
             "linesVi": [
-              "Sát thương: 350/450/550 + 100% SMPT → 300/350/400 + 70% bonus SMCK + 100% SMPT."
+              "Sát thương: 350/450/550 + 100% SMPT → 300/350/400 + 70% SMCK cộng thêm + 100% SMPT."
             ]
           }
         ]
@@ -1142,7 +1149,7 @@
           {
             "headingVi": "(E) Bọc Thuốc Súng",
             "linesVi": [
-              "Sát thương cộng thêm: 65/100/135/170% Bonus SMCK → 75/110/145/180% Bonus SMCK."
+              "Sát thương cộng thêm: 65/100/135/170% SMCK cộng thêm → 75/110/145/180% SMCK cộng thêm."
             ]
           }
         ]
@@ -1158,7 +1165,7 @@
               "Máu cơ bản: 570 → 600.",
               "Máu mỗi cấp: 115 → 128.",
               "Giáp mỗi cấp: 3.5 → 4.",
-              "Magic Resist per level: 0.8 → 1.4."
+              "Magic Resist mỗi cấp: 0.8 → 1.4."
             ]
           }
         ]
