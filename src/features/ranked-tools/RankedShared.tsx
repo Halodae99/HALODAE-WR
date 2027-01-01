@@ -2,30 +2,34 @@ import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Champion, LaneId, RankTierId } from '../../core/types/index.ts';
 import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
-import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
+import { AllLanesIconSvg, LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 /**
- * Huy hiệu bậc lục giác chuẩn 1:1 WR-Meta:
- * Nền tối #0d1317, viền lục giác phát sáng sắc nét, chữ màu nổi bật cực dễ đọc.
+ * Huy hiệu bậc lục giác chính gốc 100% WR-Meta (SP.svg xanh dương điện, S.svg đỏ hồng, A.svg vàng cam, B.svg xanh lá neon).
  */
 export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }> = ({
   tier,
   size = 'sm',
 }) => {
   const t = String(tier || 'A').toUpperCase();
-  const palette =
-    t === 'S+'
-      ? { stroke: '#1cfb8c', text: '#2bff97', fill: '#0b2419' }
-      : t === 'S'
-        ? { stroke: '#60c4ff', text: '#8ad4ff', fill: '#0d1d2b' }
-        : t === 'A'
-          ? { stroke: '#ffc414', text: '#ffda59', fill: '#261e0a' }
-          : t === 'B'
-            ? { stroke: '#a8becb', text: '#e0ecf2', fill: '#182127' }
-            : { stroke: '#8798a3', text: '#cbd6dd', fill: '#151b1f' };
+  const px = size === 'xs' ? 24 : size === 'md' ? 40 : 32;
+  const base = import.meta.env.BASE_URL;
+  const file =
+    t === 'S+' ? 'SP.svg' : t === 'S' ? 'S.svg' : t === 'A' ? 'A.svg' : t === 'B' ? 'B.svg' : null;
 
-  const px = size === 'xs' ? 28 : size === 'md' ? 42 : 36;
-  const fontSize = size === 'xs' ? 11 : size === 'md' ? 14.5 : 13;
+  if (file) {
+    return (
+      <img
+        src={`${base}assets/tiers/${file}`}
+        alt={`Bậc ${t}`}
+        width={px}
+        height={px}
+        loading="lazy"
+        style={{ width: px, height: px }}
+        className="inline-block shrink-0 object-contain select-none"
+      />
+    );
+  }
 
   return (
     <span
@@ -36,8 +40,8 @@ export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }>
       <svg viewBox="0 0 36 36" width={px} height={px} className="block" aria-hidden="true">
         <polygon
           points="18,2 32.5,10 32.5,26 18,34 3.5,26 3.5,10"
-          fill={palette.fill}
-          stroke={palette.stroke}
+          fill="#141a1f"
+          stroke="#8fa3b0"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
@@ -46,8 +50,8 @@ export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }>
           y="18.6"
           textAnchor="middle"
           dominantBaseline="central"
-          fill={palette.text}
-          fontSize={fontSize}
+          fill="#cbd6dd"
+          fontSize="14"
           fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
           fontWeight="900"
         >
@@ -97,15 +101,6 @@ export const ChampPortrait: React.FC<{
     </div>
   );
 };
-
-/**
- * Icon "Tất cả đường" hình khung vuông đồng bộ với thanh bộ lọc WR-Meta.
- */
-const AllLanesIconSvg: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M4 4H20V20H4V4ZM7 7V17H17V7H7ZM9.5 9.5H14.5V14.5H9.5V9.5Z" />
-  </svg>
-);
 
 /**
  * Thanh bộ lọc 1:1 chuẩn WR-Meta (6 ô icon đường liền nhau có gạch chân neon + dropdown Bậc Rank gọn đẹp + slot mở rộng bên phải).
