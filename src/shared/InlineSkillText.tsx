@@ -49,6 +49,358 @@ function baseSkillKeyOf(token: string): 'P' | 'Q' | 'W' | 'E' | 'R' | undefined 
   return undefined;
 }
 
+const GENERIC_SKILL_ALIAS_STOPWORDS = new Set([
+  'passive',
+  'active',
+  'recast',
+  'toggle',
+  'bonus',
+  'stack',
+  'stacks',
+  'first',
+  'second',
+  'third',
+  'damage',
+  'shield',
+  'strike',
+  'blast',
+  'surge',
+  'slash',
+  'dash',
+  'leap',
+  'range',
+  'speed',
+  'armor',
+  'health',
+  'magic',
+  'physical',
+  'nội tại',
+  'kích hoạt',
+  'chủ động',
+  'bị động',
+  'tái kích hoạt',
+  'sát thương',
+  'lá chắn',
+  'hồi máu',
+  'làm chậm',
+  'làm choáng',
+]);
+
+interface SkillSpan {
+  start: number;
+  end: number;
+  priority: number;
+  kind: 'skill' | 'attack';
+  resolvedKey?: 'P' | 'Q' | 'W' | 'E' | 'R';
+  displayKey?: string;
+  displayLabel?: string;
+  isEmpoweredAttack?: boolean;
+}
+
+interface SkillAliasEntry {
+  raw: string;
+  keyLabel: 'P' | 'Q' | 'W' | 'E' | 'R';
+  /** true nếu là tên tiếng Anh gốc (cần thay bằng nameVi tiếng Việt để không sót chữ Anh) */
+  replaceWithVi: boolean;
+  /** true nếu giữ nguyên chuỗi đã khớp (VD: alias ngắn "Tibbers" hoặc tên tiếng Việt) */
+  preserveMatchedText: boolean;
+}
+
+function extractSkillAliases(skills: InlineSkillRef[]): SkillAliasEntry[] {
+  const seen = new Set<string>();
+  const entries: SkillAliasEntry[] = [];
+
+  const pushAlias = (entry: SkillAliasEntry) => {
+    const norm = entry.raw.trim();
+    const low = norm.toLowerCase();
+    if (norm.length < 4 || seen.has(low) || GENERIC_SKILL_ALIAS_STOPWORDS.has(low)) return;
+    if (/^(ability|passive)\b/i.test(norm)) return;
+    seen.add(low);
+    entries.push({ ...entry, raw: norm });
+  };
+
+  for (const sk of skills) {
+    const en = sk.nameEn?.trim();
+    const vi = sk.nameVi?.trim();
+
+    if (en && en.length >= 4) {
+      pushAlias({
+        raw: en,
+        keyLabel: sk.keyLabel,
+        replaceWithVi: true,
+        preserveMatchedText: false,
+      });
+
+      // Tách bí danh sau dấu ":" (VD: "SUMMON: TIBBERS" -> "Tibbers") hoặc "/" (VD: "SONIC WAVE / RESONATING STRIKE")
+      if (en.includes(':')) {
+        const afterColon = en.split(':').slice(1).join(':').trim();
+        if (afterColon.length >= 5) {
+          const inViName = Boolean(vi && vi.toLowerCase().includes(afterColon.toLowerCase()));
+          pushAlias({
+            raw: afterColon,
+            keyLabel: sk.keyLabel,
+            replaceWithVi: !inViName,
+            preserveMatchedText: inViName,
+          });
+        }
+      }
+      if (en.includes('/')) {
+        for (const part of en.split('/').map((p) => p.trim())) {
+          if (part.length >= 5) {
+            pushAlias({
+              raw: part,
+              keyLabel: sk.keyLabel,
+              replaceWithVi: true,
+              preserveMatchedText: false,
+            });
+          }
+        }
+      }
+    }
+
+    if (vi && vi.length >= 5) {
+      pushAlias({
+        raw: vi,
+        keyLabel: sk.keyLabel,
+        replaceWithVi: false,
+        preserveMatchedText: true,
+      });
+      if (vi.includes(':')) {
+        const afterColonVi = vi.split(':').slice(1).join(':').trim();
+        if (afterColonVi.length >= 5) {
+          pushAlias({
+            raw: afterColonVi,
+            keyLabel: sk.keyLabel,
+            replaceWithVi: false,
+            preserveMatchedText: true,
+          });
+        }
+      }
+      if (vi.includes('/')) {
+        for (const part of vi.split('/').map((p) => p.trim())) {
+          if (part.length >= 5) {
+            pushAlias({
+              raw: part,
+              keyLabel: sk.keyLabel,
+              replaceWithVi: false,
+              preserveMatchedText: true,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  entries.sort((a, b) => b.raw.length - a.raw.length);
+  return entries;
+}
+
+/**
+ * Bộ tách 2 tầng chống trùng lặp icon tuyệt đối (Spec 027):
+ * - Tầng 1 (`giu` không phân biệt HOA/thường): cụm ghép tiếng Việt ("Nội tại (P) ...", "Chiêu cuối (R) ...",
+ *   "Chiêu 1/2/3", "Tuyệt kỹ"), cụm "(Q3) <tên chiêu>", tên tiếng Anh `nameEn` (kể cả viết HOA toàn bộ như
+ *   `PYROMANIA`, `DISINTEGRATE`, `STEEL TEMPEST`), bí danh sau dấu `:` (`Tibbers`), và tên tiếng Việt `nameVi`.
+ * - Tầng 2 (`gu` phân biệt HOA/thường chặt): phím rời in HOA `P/Q/W/E/R` + recast `Q1-3/W1-3/E1-3/R1-3`
+ *   và đòn đánh `(AA)` / `(eAA)` — không bao giờ bắt nhầm chữ thường trong tiếng Việt.
+ */
+function findSkillSpans(
+  text: string,
+  skills: InlineSkillRef[],
+  includeAttacks: boolean,
+): SkillSpan[] {
+  const skillByKey = new Map<'P' | 'Q' | 'W' | 'E' | 'R', InlineSkillRef>();
+  for (const sk of skills) skillByKey.set(sk.keyLabel, sk);
+
+  const candidates: SkillSpan[] = [];
+  const aliases = extractSkillAliases(skills);
+  const aliasesByKey = new Map<'P' | 'Q' | 'W' | 'E' | 'R', string[]>();
+  for (const al of aliases) {
+    const arr = aliasesByKey.get(al.keyLabel) ?? [];
+    arr.push(escapeRegExp(al.raw));
+    aliasesByKey.set(al.keyLabel, arr);
+  }
+
+  const keySlotDefs: Array<{
+    keyLabel: 'P' | 'Q' | 'W' | 'E' | 'R';
+    prefixPattern: string;
+    keyTokenPattern: string;
+    negativeSuffix?: string;
+  }> = [
+    {
+      keyLabel: 'P',
+      prefixPattern: 'Nội\\s+tại',
+      keyTokenPattern: 'P[12]?',
+      negativeSuffix: '(?!\\s*(?:duy\\s+nhất|trang\\s+bị|của\\s+trang\\s+bị|\\/))',
+    },
+    {
+      keyLabel: 'Q',
+      prefixPattern: '(?:Chiêu\\s+1|Kỹ\\s+năng\\s+1|Chiêu\\s+Q)',
+      keyTokenPattern: 'Q[123]?',
+    },
+    {
+      keyLabel: 'W',
+      prefixPattern: '(?:Chiêu\\s+2|Kỹ\\s+năng\\s+2|Chiêu\\s+W)',
+      keyTokenPattern: 'W[123]?',
+    },
+    {
+      keyLabel: 'E',
+      prefixPattern: '(?:Chiêu\\s+3|Kỹ\\s+năng\\s+3|Chiêu\\s+E)',
+      keyTokenPattern: 'E[123]?',
+    },
+    {
+      keyLabel: 'R',
+      prefixPattern: '(?:Chiêu\\s+cuối|Tuyệt\\s+kỹ|Chiêu\\s+4|Kỹ\\s+năng\\s+4|Chiêu\\s+R)',
+      keyTokenPattern: 'R[123]?',
+    },
+  ];
+
+  // Tầng 1A: Cụm tiếng Việt ghép (VD: "Nội tại (P) Vũ Điệu Kiếm Sư", "Chiêu cuối (R) Đại Thử Thách", "chiêu 1", "nội tại")
+  for (const def of keySlotDefs) {
+    const sk = skillByKey.get(def.keyLabel);
+    if (!sk) continue;
+    const keyNames = aliasesByKey.get(def.keyLabel) ?? [];
+    const optNameGroup = keyNames.length > 0 ? `(?:\\s+(${keyNames.join('|')}))?` : '';
+    const re = new RegExp(
+      `(?<![\\p{L}\\p{N}])(${def.prefixPattern})(?:\\s*\\((${def.keyTokenPattern})\\))?${optNameGroup}${def.negativeSuffix ?? ''}(?![\\p{L}\\p{N}])`,
+      'giu',
+    );
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+      const prefixText = m[1];
+      const parenKey = m[2];
+      const matchedName = m[3];
+      const displayKey = parenKey ? parenKey.toUpperCase() : def.keyLabel;
+
+      let displayLabel = prefixText;
+      if (matchedName) {
+        const matchedEntry = aliases.find(
+          (a) => a.keyLabel === def.keyLabel && a.raw.toLowerCase() === matchedName.toLowerCase(),
+        );
+        const cleanName = matchedEntry?.replaceWithVi ? sk.nameVi : matchedName;
+        displayLabel = `${prefixText} ${cleanName}`;
+      }
+
+      candidates.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        priority: matchedName ? 100 : parenKey ? 90 : 75,
+        kind: 'skill',
+        resolvedKey: def.keyLabel,
+        displayKey,
+        displayLabel,
+      });
+    }
+
+    // Tầng 1B: Cụm "(Q3) <Tên chiêu>" hoặc "(E) Nhất Kiếm Nhị Dụng" -> chỉ 1 icon duy nhất
+    if (keyNames.length > 0) {
+      const parenThenNameRe = new RegExp(
+        `\\((${def.keyTokenPattern})\\)\\s+(${keyNames.join('|')})(?![\\p{L}\\p{N}])`,
+        'giu',
+      );
+      while ((m = parenThenNameRe.exec(text)) !== null) {
+        const matchedName = m[2];
+        const matchedEntry = aliases.find(
+          (a) => a.keyLabel === def.keyLabel && a.raw.toLowerCase() === matchedName.toLowerCase(),
+        );
+        candidates.push({
+          start: m.index,
+          end: m.index + m[0].length,
+          priority: 95,
+          kind: 'skill',
+          resolvedKey: def.keyLabel,
+          displayKey: m[1].toUpperCase(),
+          displayLabel: matchedEntry?.replaceWithVi ? sk.nameVi : matchedName,
+        });
+      }
+    }
+  }
+
+  // Tầng 1C: Tên kỹ năng không phân biệt HOA/thường (nameEn ALL CAPS như PYROMANIA/DISINTEGRATE, alias Tibbers, nameVi)
+  if (aliases.length > 0) {
+    const aliasMap = new Map<string, SkillAliasEntry>();
+    for (const al of aliases) aliasMap.set(al.raw.toLowerCase(), al);
+    const aliasRe = new RegExp(
+      `(?<![\\p{L}\\p{N}])(${aliases.map((a) => escapeRegExp(a.raw)).join('|')})(?:\\s*\\(([PQWER][123]?)\\))?(?![\\p{L}\\p{N}])`,
+      'giu',
+    );
+    let m: RegExpExecArray | null;
+    while ((m = aliasRe.exec(text)) !== null) {
+      const entry = aliasMap.get(m[1].toLowerCase());
+      if (!entry) continue;
+      const sk = skillByKey.get(entry.keyLabel);
+      if (!sk) continue;
+      const parenKey = m[2]?.toUpperCase();
+      const validParenKey =
+        parenKey && baseSkillKeyOf(parenKey) === entry.keyLabel ? parenKey : entry.keyLabel;
+
+      candidates.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        priority: entry.replaceWithVi ? 85 : 80,
+        kind: 'skill',
+        resolvedKey: entry.keyLabel,
+        displayKey: validParenKey,
+        displayLabel: entry.replaceWithVi ? sk.nameVi : m[1],
+      });
+    }
+  }
+
+  // Tầng 2 (`gu` phân biệt HOA/thường chặt): (Q3), Q, W, E, R, P và (eAA)/(AA)
+  const shortParts: string[] = [];
+  if (includeAttacks) {
+    shortParts.push('\\((eAA|AA)\\)', '(?<![\\p{L}\\p{N}])(eAA|AA)(?![\\p{L}\\p{N}])');
+  }
+  shortParts.push(
+    '\\(([PQWER][123]?)\\)',
+    '(?<![\\p{L}\\p{N}])([PQWER][123]?)(?![\\p{L}\\p{N}])',
+  );
+  const shortRe = new RegExp(shortParts.join('|'), 'gu');
+  let sm: RegExpExecArray | null;
+  while ((sm = shortRe.exec(text)) !== null) {
+    const atkToken = includeAttacks ? sm[1] || sm[2] : undefined;
+    if (atkToken) {
+      candidates.push({
+        start: sm.index,
+        end: sm.index + sm[0].length,
+        priority: 70,
+        kind: 'attack',
+        isEmpoweredAttack: atkToken.toUpperCase() === 'EAA',
+      });
+      continue;
+    }
+
+    const keyToken = includeAttacks ? sm[3] || sm[4] : sm[1] || sm[2];
+    const resolvedKey = keyToken ? baseSkillKeyOf(keyToken) : undefined;
+    if (resolvedKey && skillByKey.has(resolvedKey)) {
+      candidates.push({
+        start: sm.index,
+        end: sm.index + sm[0].length,
+        priority: sm[0].startsWith('(') ? 65 : 60,
+        kind: 'skill',
+        resolvedKey,
+        displayKey: keyToken!.toUpperCase(),
+      });
+    }
+  }
+
+  // Gộp span không chồng lấn: ưu tiên bắt đầu sớm nhất -> dài nhất -> priority cao nhất
+  candidates.sort((a, b) => {
+    if (a.start !== b.start) return a.start - b.start;
+    const lenDiff = b.end - b.start - (a.end - a.start);
+    if (lenDiff !== 0) return lenDiff;
+    return b.priority - a.priority;
+  });
+
+  const accepted: SkillSpan[] = [];
+  let cursor = 0;
+  for (const cand of candidates) {
+    if (cand.start < cursor) continue;
+    accepted.push(cand);
+    cursor = cand.end;
+  }
+  return accepted;
+}
+
 /**
  * Hiển thị văn bản hướng dẫn tiếng Việt có gắn trực tiếp [Icon kỹ năng + Phím P/Q/W/E/R]
  * ngay trong dòng chữ (đồng bộ phong cách trực quan của wrchina.gg/vi/guida/).
@@ -61,67 +413,25 @@ export const InlineSkillText: React.FC<InlineSkillTextProps> = ({
   if (!text) return null;
 
   const skillByKey = new Map<'P' | 'Q' | 'W' | 'E' | 'R', InlineSkillRef>();
-  const nameToKey = new Map<string, 'P' | 'Q' | 'W' | 'E' | 'R'>();
-  const namedPatterns: string[] = [];
+  for (const sk of skills) skillByKey.set(sk.keyLabel, sk);
 
-  for (const sk of skills) {
-    skillByKey.set(sk.keyLabel, sk);
-    const en = sk.nameEn?.trim();
-    if (en && en.length >= 4 && !/^(ability|passive)\b/i.test(en)) {
-      const low = en.toLowerCase();
-      nameToKey.set(low, sk.keyLabel);
-      namedPatterns.push(`${escapeRegExp(en)}(?:\\s*\\(${sk.keyLabel}[123]?\\))?`);
-    }
-  }
-
-  namedPatterns.sort((a, b) => b.length - a.length);
-
-  const patternParts = [
-    ...namedPatterns,
-    '\\(([PQWER][123]?)\\)',
-    '(?<![\\p{L}\\p{N}])([QWERP][123]?)(?![\\p{L}\\p{N}])',
-  ];
-  const matcher = new RegExp(patternParts.join('|'), 'gu');
-
+  const spans = findSkillSpans(text, skills, false);
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
-  let match: RegExpExecArray | null;
   let chipCounter = 0;
 
-  while ((match = matcher.exec(text)) !== null) {
-    const full = match[0];
-    const start = match.index;
-    if (start > lastIndex) {
-      nodes.push(text.slice(lastIndex, start));
+  for (const sp of spans) {
+    if (sp.start > lastIndex) {
+      nodes.push(text.slice(lastIndex, sp.start));
     }
 
-    const rawKeyToken = match[1] || match[2];
-    let displayKey = rawKeyToken ? rawKeyToken.toUpperCase() : undefined;
-    let resolvedKey = rawKeyToken ? baseSkillKeyOf(rawKeyToken) : undefined;
-    let showViName = false;
-
-    if (!resolvedKey) {
-      const stripped = full.replace(/\s*\([PQWER][123]?\)\s*$/i, '').trim().toLowerCase();
-      resolvedKey = nameToKey.get(stripped);
-      if (resolvedKey) {
-        displayKey = resolvedKey;
-        showViName = true;
-      } else {
-        const parenM = full.match(/\(([PQWER][123]?)\)$/);
-        if (parenM) {
-          displayKey = parenM[1].toUpperCase();
-          resolvedKey = baseSkillKeyOf(displayKey);
-        }
-      }
-    }
-
-    const sk = resolvedKey ? skillByKey.get(resolvedKey) : undefined;
-    if (resolvedKey && displayKey && sk) {
+    const sk = sp.resolvedKey ? skillByKey.get(sp.resolvedKey) : undefined;
+    if (sp.resolvedKey && sp.displayKey && sk) {
       chipCounter += 1;
-      const badgeCls = KEY_BADGE_COLORS[resolvedKey];
+      const badgeCls = KEY_BADGE_COLORS[sp.resolvedKey];
       nodes.push(
         <span
-          key={`sk-${chipCounter}-${start}`}
+          key={`sk-${chipCounter}-${sp.start}`}
           title={`${sk.nameVi}${sk.nameEn && sk.nameEn !== sk.nameVi ? ` (${sk.nameEn})` : ''}`}
           className="mx-0.5 inline-flex items-center gap-1 align-middle"
         >
@@ -129,24 +439,27 @@ export const InlineSkillText: React.FC<InlineSkillTextProps> = ({
             <img
               src={sk.iconUrl}
               alt={sk.nameVi}
+              loading="lazy"
               className="inline-block h-[18px] w-[18px] rounded border border-slate-600/80 object-cover align-middle"
             />
           )}
           <span
             className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border px-1 text-[10px] font-black leading-none ${badgeCls}`}
           >
-            {displayKey}
+            {sp.displayKey}
           </span>
-          {showViName && (
-            <span className={`font-bold ${KEY_TEXT_COLORS[resolvedKey]}`}>{sk.nameVi}</span>
+          {sp.displayLabel && (
+            <span className={`font-bold ${KEY_TEXT_COLORS[sp.resolvedKey]}`}>
+              {sp.displayLabel}
+            </span>
           )}
         </span>,
       );
     } else {
-      nodes.push(full);
+      nodes.push(text.slice(sp.start, sp.end));
     }
 
-    lastIndex = start + full.length;
+    lastIndex = sp.end;
   }
 
   if (lastIndex < text.length) {
@@ -379,8 +692,10 @@ function renderEntityAndStatSlice(
 }
 
 /**
- * Bộ hiển thị 3 lớp hợp nhất chuẩn WR-Meta cho toàn bộ văn bản hướng dẫn:
- *  1) Kỹ năng (P/Q/W/E/R + recast Q1-3/W1-3/E1-3/R1-3 + tên chiêu Anh→Việt + tên chiêu Việt) & kiếm AA / kiếm phát sáng eAA.
+ * Bộ hiển thị 3 lớp hợp nhất chuẩn WR-Meta cho toàn bộ văn bản hướng dẫn (Spec 026 + 027):
+ *  1) Kỹ năng & Nội tại 2 tầng chống lặp đôi: khớp HOA/thường `nameEn` (PYROMANIA/DISINTEGRATE -> tên Việt),
+ *     bí danh sau `:` (Tibbers), cụm tiếng Việt (Nội tại, Chiêu 1/2/3, Chiêu cuối, Tuyệt kỹ),
+ *     phím recast Q1-3/W1-3/E1-3/R1-3, và kiếm AA / kiếm phát sáng eAA.
  *  2) Trang bị, Giày Thường, Ngọc (tô màu nhánh) & Phép Bổ Trợ kèm icon 16x16.
  *  3) Đầy đủ Chỉ số (13 icon .webp gốc WR-Meta) & Hiệu ứng chiến đấu/CC tô màu nổi bật.
  */
@@ -394,57 +709,28 @@ export const RichSkillText: React.FC<InlineSkillTextProps> = ({
 
   const compiledEntities = getCompiledEntityMatcher(entities);
   const skillByKey = new Map<'P' | 'Q' | 'W' | 'E' | 'R', InlineSkillRef>();
-  const enNameToKey = new Map<string, 'P' | 'Q' | 'W' | 'E' | 'R'>();
-  const viNameToKey = new Map<string, 'P' | 'Q' | 'W' | 'E' | 'R'>();
-  const namedPatterns: string[] = [];
+  for (const sk of skills) skillByKey.set(sk.keyLabel, sk);
 
-  for (const sk of skills) {
-    skillByKey.set(sk.keyLabel, sk);
-    const en = sk.nameEn?.trim();
-    if (en && en.length >= 4 && !/^(ability|passive)\b/i.test(en)) {
-      enNameToKey.set(en.toLowerCase(), sk.keyLabel);
-      namedPatterns.push(`(?<![\\p{L}\\p{N}])${escapeRegExp(en)}(?:\\s*\\(${sk.keyLabel}[123]?\\))?(?![\\p{L}\\p{N}])`);
-    }
-    const vi = sk.nameVi?.trim();
-    if (vi && vi.length >= 5 && vi.toLowerCase() !== en?.toLowerCase()) {
-      viNameToKey.set(vi.toLowerCase(), sk.keyLabel);
-      namedPatterns.push(`(?<![\\p{L}\\p{N}])${escapeRegExp(vi)}(?![\\p{L}\\p{N}])`);
-    }
-  }
-  namedPatterns.sort((a, b) => b.length - a.length);
-
-  const patternParts = [
-    ...namedPatterns,
-    '\\(([PQWER][123]?)\\)',
-    '\\((eAA|AA)\\)',
-    '(?<![\\p{L}\\p{N}])(eAA|AA)(?![\\p{L}\\p{N}])',
-    '(?<![\\p{L}\\p{N}])([QWERP][123]?)(?![\\p{L}\\p{N}])',
-  ];
-  const matcher = new RegExp(patternParts.join('|'), 'gu');
-
+  const spans = findSkillSpans(text, skills, true);
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
-  let match: RegExpExecArray | null;
   let chipCounter = 0;
 
-  while ((match = matcher.exec(text)) !== null) {
-    const full = match[0];
-    const start = match.index;
-    if (start > lastIndex) {
+  for (const sp of spans) {
+    if (sp.start > lastIndex) {
       nodes.push(
-        <React.Fragment key={`txt-${start}`}>
-          {renderEntityAndStatSlice(text.slice(lastIndex, start), `sl-${start}`, compiledEntities)}
+        <React.Fragment key={`txt-${sp.start}`}>
+          {renderEntityAndStatSlice(text.slice(lastIndex, sp.start), `sl-${sp.start}`, compiledEntities)}
         </React.Fragment>,
       );
     }
 
-    const attackToken = match[2] || match[3];
-    if (attackToken) {
+    if (sp.kind === 'attack') {
       chipCounter += 1;
-      const isEmpowered = attackToken.toUpperCase() === 'EAA';
+      const isEmpowered = Boolean(sp.isEmpoweredAttack);
       nodes.push(
         <span
-          key={`atk-${chipCounter}-${start}`}
+          key={`atk-${chipCounter}-${sp.start}`}
           title={isEmpowered ? 'Đòn đánh cường hóa (eAA)' : 'Đòn đánh thường (AA)'}
           className={`mx-0.5 inline-flex items-center gap-1 rounded border px-1 py-0.5 align-middle font-mono text-[10px] font-black leading-none ${
             isEmpowered
@@ -461,78 +747,45 @@ export const RichSkillText: React.FC<InlineSkillTextProps> = ({
           <span>{isEmpowered ? 'eAA' : 'AA'}</span>
         </span>,
       );
-      lastIndex = start + full.length;
+      lastIndex = sp.end;
       continue;
     }
 
-    const keyGroup = match[1] || match[4];
-    let displayKey = keyGroup ? keyGroup.toUpperCase() : undefined;
-    let resolvedKey = keyGroup ? baseSkillKeyOf(keyGroup) : undefined;
-    let showNameAfterChip: string | null = null;
-    let suppressIconBecausePreceded = false;
-
-    if (!resolvedKey) {
-      const stripped = full.replace(/\s*\([PQWER][123]?\)\s*$/i, '').trim().toLowerCase();
-      const fromEn = enNameToKey.get(stripped);
-      const fromVi = viNameToKey.get(stripped);
-      if (fromEn) {
-        resolvedKey = fromEn;
-        displayKey = fromEn;
-        const skObj = skillByKey.get(fromEn);
-        showNameAfterChip = skObj?.nameVi ?? full;
-      } else if (fromVi) {
-        resolvedKey = fromVi;
-        displayKey = fromVi;
-        const before = text.slice(Math.max(0, start - 7), start);
-        if (/\([PQWER][123]?\)\s*$/i.test(before)) {
-          suppressIconBecausePreceded = true;
-        }
-        showNameAfterChip = full;
-      }
-    }
-
-    const sk = resolvedKey ? skillByKey.get(resolvedKey) : undefined;
-    if (resolvedKey && displayKey && sk) {
+    const sk = sp.resolvedKey ? skillByKey.get(sp.resolvedKey) : undefined;
+    if (sp.resolvedKey && sp.displayKey && sk) {
       chipCounter += 1;
-      const badgeCls = KEY_BADGE_COLORS[resolvedKey];
-      if (suppressIconBecausePreceded && showNameAfterChip) {
-        nodes.push(
-          <span key={`rnm-${chipCounter}-${start}`} className={`font-bold ${KEY_TEXT_COLORS[resolvedKey]}`}>
-            {showNameAfterChip}
-          </span>,
-        );
-      } else {
-        nodes.push(
+      const badgeCls = KEY_BADGE_COLORS[sp.resolvedKey];
+      nodes.push(
+        <span
+          key={`rsk-${chipCounter}-${sp.start}`}
+          title={`${sk.nameVi}${sk.nameEn && sk.nameEn !== sk.nameVi ? ` (${sk.nameEn})` : ''}`}
+          className="mx-0.5 inline-flex items-center gap-1 align-middle"
+        >
+          {sk.iconUrl && (
+            <img
+              src={sk.iconUrl}
+              alt={sk.nameVi}
+              loading="lazy"
+              className="inline-block h-[18px] w-[18px] rounded border border-slate-600/80 object-cover align-middle"
+            />
+          )}
           <span
-            key={`rsk-${chipCounter}-${start}`}
-            title={`${sk.nameVi}${sk.nameEn && sk.nameEn !== sk.nameVi ? ` (${sk.nameEn})` : ''}`}
-            className="mx-0.5 inline-flex items-center gap-1 align-middle"
+            className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border px-1 text-[10px] font-black leading-none ${badgeCls}`}
           >
-            {sk.iconUrl && (
-              <img
-                src={sk.iconUrl}
-                alt={sk.nameVi}
-                className="inline-block h-[18px] w-[18px] rounded border border-slate-600/80 object-cover align-middle"
-              />
-            )}
-            <span
-              className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border px-1 text-[10px] font-black leading-none ${badgeCls}`}
-            >
-              {displayKey}
+            {sp.displayKey}
+          </span>
+          {sp.displayLabel && (
+            <span className={`font-bold ${KEY_TEXT_COLORS[sp.resolvedKey]}`}>
+              {sp.displayLabel}
             </span>
-            {showNameAfterChip && (
-              <span className={`font-bold ${KEY_TEXT_COLORS[resolvedKey]}`}>
-                {showNameAfterChip}
-              </span>
-            )}
-          </span>,
-        );
-      }
+          )}
+        </span>,
+      );
     } else {
-      nodes.push(full);
+      nodes.push(text.slice(sp.start, sp.end));
     }
 
-    lastIndex = start + full.length;
+    lastIndex = sp.end;
   }
 
   if (lastIndex < text.length) {

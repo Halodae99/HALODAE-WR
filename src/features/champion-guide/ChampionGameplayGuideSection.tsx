@@ -11,7 +11,7 @@ import type {
   ChampionDetailFile,
   ChampionDetailWrChinaGuideBlock,
 } from '../../core/types/champion-detail-file.ts';
-import { InlineSkillText, RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import { RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import type { InlineEntityRef } from '../../shared/InlineEntityText.tsx';
 import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
@@ -514,13 +514,22 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
           </summary>
           <div className="space-y-4 border-t border-[#263036] p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5">
             <p>
-              <InlineSkillText text={wrchinaGuide.introVi} skills={inlineSkills} />
+              <RichSkillText
+                text={wrchinaGuide.introVi}
+                skills={inlineSkills}
+                entities={guideEntities}
+              />
             </p>
             {wrchinaGuide.combosVi.length > 0 && (
               <ul className="space-y-1.5 border-t border-[#263036] pt-3">
                 {wrchinaGuide.combosVi.map((c, i) => (
                   <li key={i}>
-                    • <InlineSkillText text={c} skills={inlineSkills} />
+                    •{' '}
+                    <RichSkillText
+                      text={c}
+                      skills={inlineSkills}
+                      entities={guideEntities}
+                    />
                   </li>
                 ))}
               </ul>
@@ -529,7 +538,12 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               <ul className="space-y-1.5 border-t border-[#263036] pt-3">
                 {wrchinaGuide.proTipsVi.map((t, i) => (
                   <li key={i}>
-                    • <InlineSkillText text={t} skills={inlineSkills} />
+                    •{' '}
+                    <RichSkillText
+                      text={t}
+                      skills={inlineSkills}
+                      entities={guideEntities}
+                    />
                   </li>
                 ))}
               </ul>

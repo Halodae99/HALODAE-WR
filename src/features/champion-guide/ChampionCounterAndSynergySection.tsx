@@ -7,6 +7,8 @@ import type {
   ChampionDetailItemRef,
 } from '../../core/types/champion-detail-file.ts';
 import type { EncyclopediaItemEntry } from '../../core/types/encyclopedia.ts';
+import type { InlineEntityRef } from '../../shared/InlineEntityText.tsx';
+import { RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 
 interface ChampionCounterAndSynergySectionProps {
   champion: Champion;
@@ -14,6 +16,8 @@ interface ChampionCounterAndSynergySectionProps {
   championMap: Map<string, Champion>;
   itemMap: Map<string, Item>;
   encyclopediaItems: EncyclopediaItemEntry[];
+  inlineSkills?: InlineSkillRef[];
+  guideEntities?: InlineEntityRef[];
   view?: 'counters' | 'counter-items';
 }
 
@@ -59,7 +63,16 @@ const ChampionPortraitCard: React.FC<{
 
 export const ChampionCounterAndSynergySection: React.FC<
   ChampionCounterAndSynergySectionProps
-> = ({ champion, detail, championMap, itemMap, encyclopediaItems, view = 'counters' }) => {
+> = ({
+  champion,
+  detail,
+  championMap,
+  itemMap,
+  encyclopediaItems,
+  inlineSkills,
+  guideEntities,
+  view = 'counters',
+}) => {
   const [threatTab, setThreatTab] = useState<ThreatTabId>('even');
   const [synergyTab, setSynergyTab] = useState<SynergyTabId>('low');
   const [selectedCounterItem, setSelectedCounterItem] = useState<ChampionDetailItemRef | null>(
@@ -70,6 +83,17 @@ export const ChampionCounterAndSynergySection: React.FC<
     () => new Map(encyclopediaItems.map((i) => [i.itemId ?? i.id ?? '', i])),
     [encyclopediaItems],
   );
+
+  const resolvedSkills = useMemo<InlineSkillRef[]>(() => {
+    if (inlineSkills && inlineSkills.length > 0) return inlineSkills;
+    if (!detail) return [];
+    return detail.wrmeta.abilities.map((ab) => ({
+      keyLabel: ab.keyLabel,
+      nameVi: ab.nameVi,
+      nameEn: ab.nameEn,
+      iconUrl: ab.iconUrl,
+    }));
+  }, [inlineSkills, detail]);
 
   if (!detail) {
     return (
@@ -126,7 +150,11 @@ export const ChampionCounterAndSynergySection: React.FC<
                   </div>
                   {grp.groupDescVi && (
                     <p className="mt-1 text-[11px] leading-relaxed text-[#7f8e95]">
-                      {grp.groupDescVi}
+                      <RichSkillText
+                        text={grp.groupDescVi}
+                        skills={resolvedSkills}
+                        entities={guideEntities}
+                      />
                     </p>
                   )}
 
@@ -206,7 +234,11 @@ export const ChampionCounterAndSynergySection: React.FC<
                     </h3>
                     {selectedCounterItem.shortEffectVi && (
                       <div className="mt-0.5 text-xs font-semibold text-[#1cfb8c]">
-                        {selectedCounterItem.shortEffectVi}
+                        <RichSkillText
+                          text={selectedCounterItem.shortEffectVi}
+                          skills={resolvedSkills}
+                          entities={guideEntities}
+                        />
                       </div>
                     )}
                   </div>
@@ -232,14 +264,22 @@ export const ChampionCounterAndSynergySection: React.FC<
               {selectedCounterItem.passiveVi && (
                 <p className="mt-2.5 rounded border border-[#263036] bg-[#0e1214] p-2.5 text-xs leading-relaxed text-slate-200">
                   <strong className="text-[#ffbc00]">Nội tại / Kích hoạt: </strong>
-                  {selectedCounterItem.passiveVi}
+                  <RichSkillText
+                    text={selectedCounterItem.passiveVi}
+                    skills={resolvedSkills}
+                    entities={guideEntities}
+                  />
                 </p>
               )}
 
               {selectedCounterItem.tipsVi && (
                 <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">
                   <strong className="text-[#1cfb8c]">Lý do khắc chế: </strong>
-                  {selectedCounterItem.tipsVi}
+                  <RichSkillText
+                    text={selectedCounterItem.tipsVi}
+                    skills={resolvedSkills}
+                    entities={guideEntities}
+                  />
                 </p>
               )}
             </div>

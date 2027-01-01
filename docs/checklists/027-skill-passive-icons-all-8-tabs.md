@@ -1,0 +1,9 @@
+# Checklist 027 — Vá Triệt Để Icon Kỹ Năng & Nội Tại Trên Đủ 8/8 Tab Nhỏ
+
+| Mã | Hạng mục kiểm định | Tiêu chí PASS | Trạng thái |
+|---|---|---|---|
+| **C27.1** | Khớp không phân biệt hoa/thường `nameEn` & `nameVi` trên HTML thật (`renderToStaticMarkup`) | `RichSkillText` nhận `"Disintegrate"`, `"Pyromania"`, `"Steel Tempest"`, `"Last Breath"` từ dữ liệu thật `annie.json`/`yasuo.json` (vốn lưu `nameEn` IN HOA) và xuất đúng `<img src="...">` + tên tiếng Việt (`Hỏa Cầu`, `Hỏa Cuồng`, `Bão Kiếm`, `Trăn Trối`). | `[ ]` |
+| **C27.2** | Gắn đúng icon cho `Nội tại`, `Chiêu cuối`, `Chiêu 1/2/3` & chống lặp đôi icon | `"Nội tại"` / `"nội tại"` sinh đúng ảnh Nội tại `P`; `"Chiêu cuối"` / `"chiêu cuối"` sinh đúng ảnh Chiêu cuối `R`; `"Chiêu 1/2/3"` sinh đúng ảnh `Q/W/E`; câu `"Nội tại (P) Vũ Điệu Kiếm Sư"` hoặc `"Chiêu Cuối (R) Phi Hồ"` chỉ sinh **đúng 1 ảnh** (không lặp 2 icon liền nhau). | `[ ]` |
+| **C27.3** | Kết hợp trọn vẹn 3 lớp trong cùng 1 câu (Kỹ năng/Recast/`AA`/`eAA` + Trang bị/Ngọc/Phép + Hiệu ứng/Chỉ số) | Render thật 1 câu tổng hợp có đủ `<img src="...eaa.webp">`, `<img src="...aa.png">`, icon `(Q3)`, icon `Đồng Hồ Cát Zhonya`, icon `Tốc Biến`, và màu + icon `ap.webp` cho `% SMPT` + màu cyan cho `làm choáng`. | `[ ]` |
+| **C27.4** | Phủ đủ 8/8 tab nhỏ trang tướng (`Build`, `DNA & Kỹ Năng`, `Bản Vá`, `Khắc Chế`, `Đồ Khắc Chế`, `Combo`, `Mẹo Chơi` + ngăn WRChina, `Mạnh & Yếu` + Hero) | `ChampionCounterAndSynergySection.tsx`, `ChampionDetailPage.tsx`, `ChampionWrMetaBuildSection.tsx`, `ChampionGameplayGuideSection.tsx` đều truyền đủ `inlineSkills` + `guideEntities` và dùng `RichSkillText`. | `[ ]` |
+| **C27.5** | Kiểm định toàn hệ thống, cập nhật Skill `/wr` & Live Deploy | `tsc --noEmit` 0 lỗi, **41/41 bộ test PASS** (37/37 test lock nguyên vẹn), `npm run build` xanh, đồng bộ `/wr` + Dashboard, GitHub Actions `conclusion=success`, live `build-version.json` HTTP 200. | `[ ]` |

@@ -846,6 +846,8 @@ export const ChampionDetailPage: React.FC = () => {
               championMap={championMap}
               itemMap={itemMap}
               encyclopediaItems={encItems}
+              inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
               view="counters"
             />
           )}
@@ -857,6 +859,8 @@ export const ChampionDetailPage: React.FC = () => {
               championMap={championMap}
               itemMap={itemMap}
               encyclopediaItems={encItems}
+              inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
               view="counter-items"
             />
           )}

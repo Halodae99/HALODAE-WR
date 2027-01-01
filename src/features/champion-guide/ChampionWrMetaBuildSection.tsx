@@ -14,9 +14,8 @@ import type {
   ChampionDetailItemRef,
   ChampionDetailSpellRef,
 } from '../../core/types/champion-detail-file.ts';
-import { InlineEntityText, type InlineEntityRef } from '../../shared/InlineEntityText.tsx';
+import type { InlineEntityRef } from '../../shared/InlineEntityText.tsx';
 import {
-  InlineSkillText,
   RichSkillText,
   type InlineSkillRef,
 } from '../../shared/InlineSkillText.tsx';
@@ -791,15 +790,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       <div className="space-y-2.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
                         {activeSkill.tipsVi.map((tip, tIdx) => (
                           <p key={tIdx}>
-                            {tIdx === -1 ? (
-                              <InlineSkillText text={tip} skills={inlineSkills} />
-                            ) : (
-                              <RichSkillText
-                                text={tip}
-                                skills={inlineSkills}
-                                entities={mergedGuideEntities}
-                              />
-                            )}
+                            <RichSkillText
+                              text={tip}
+                              skills={inlineSkills}
+                              entities={mergedGuideEntities}
+                            />
                           </p>
                         ))}
                       </div>
@@ -1113,7 +1108,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
             {wm.itemStartTipVi && (
               <p className="mt-2 font-mono text-xs leading-relaxed text-[#c9c9c9]">
                 <span className="font-bold text-[#1cfb8c]">MẸO KHỞI ĐẦU: </span>
-                <InlineEntityText text={wm.itemStartTipVi} entities={itemTipEntities} />
+                <RichSkillText
+                  text={wm.itemStartTipVi}
+                  skills={inlineSkills}
+                  entities={mergedGuideEntities}
+                />
               </p>
             )}
           </div>
@@ -1236,7 +1235,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
             {wm.itemCoreTipVi && (
               <p className="font-mono text-xs leading-relaxed text-[#c9c9c9]">
                 <span className="font-bold text-[#1cfb8c]">MẸO LÊN ĐỒ: </span>
-                <InlineEntityText text={wm.itemCoreTipVi} entities={itemTipEntities} />
+                <RichSkillText
+                  text={wm.itemCoreTipVi}
+                  skills={inlineSkills}
+                  entities={mergedGuideEntities}
+                />
               </p>
             )}
 
@@ -1505,7 +1508,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                 </div>
                 {selectedSpell.descriptionVi && (
                   <p className="mt-2 text-xs leading-relaxed text-slate-200">
-                    {selectedSpell.descriptionVi}
+                    <RichSkillText
+                      text={selectedSpell.descriptionVi}
+                      skills={inlineSkills}
+                      entities={mergedGuideEntities}
+                    />
                   </p>
                 )}
               </div>
@@ -1523,7 +1530,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               </h3>
               {wm.runeIntroVi && (
                 <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
-                  <InlineEntityText text={wm.runeIntroVi} entities={runeTipEntities} />
+                  <RichSkillText
+                    text={wm.runeIntroVi}
+                    skills={inlineSkills}
+                    entities={mergedGuideEntities}
+                  />
                 </p>
               )}
             </div>
