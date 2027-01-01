@@ -29,7 +29,7 @@ import { useAppData } from './DataContext.tsx';
 import { searchChampions, searchItems } from '../core/search/index.ts';
 import { ChampionAvatar } from './ChampionAvatar.tsx';
 import { LANE_MAP_VI } from './constants-vi.ts';
-import { RoleIconSvg } from './WrMetaIcons.tsx';
+import { RoleIconSvg, WrMetaUiIcon } from './WrMetaIcons.tsx';
 import { PostMatchFeedbackBox } from '../features/match-assistant/PostMatchFeedbackBox.tsx';
 
 interface SidebarNavItem {
@@ -38,6 +38,7 @@ interface SidebarNavItem {
   shortLabel: string;
   badge?: string;
   icon: React.ComponentType<{ className?: string }>;
+  wrmetaIcon?: string;
   end: boolean;
   hidden?: boolean;
 }
@@ -52,15 +53,15 @@ const CHAMPION_ROLE_SUBITEMS: Array<{ role: ChampionRole; label: string }> = [
 ];
 
 const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
-  { to: '/meta', label: 'Bảng Xếp Hạng', shortLabel: 'Xếp Hạng', badge: 'TIER', icon: Trophy, end: false },
-  { to: '/ranked-tools/tier-maker', label: 'Tự Xếp Hạng', shortLabel: 'Tự Xếp', icon: ListOrdered, end: false, hidden: true },
-  { to: '/ranked-tools/meta-trends', label: 'Xu Hướng Meta', shortLabel: 'Xu Hướng', badge: 'MỚI', icon: Shuffle, end: false },
-  { to: '/ranked-tools/meta-shift', label: 'Biến Động Bậc', shortLabel: 'Biến Động', icon: History, end: false },
-  { to: '/ranked-tools/matchup-prediction', label: 'Dự Đoán Kèo 5v5', shortLabel: 'Kèo 5v5', icon: Swords, end: false },
-  { to: '/ranked-tools/analytics', label: 'Phân Tích & So Sánh', shortLabel: 'Phân Tích', icon: LineChart, end: false },
-  { to: '/ranked-tools/statistics', label: 'Bảng Thống Kê', shortLabel: 'Thống Kê', icon: BarChart3, end: false },
-  { to: '/ranked-tools/top-meta', label: 'Top Meta', shortLabel: 'Top Meta', icon: Zap, end: false },
-  { to: '/ranked-tools/timing-map', label: 'Bản Đồ Mục Tiêu', shortLabel: 'Bản Đồ', icon: Clock, end: false },
+  { to: '/meta', label: 'Bảng Xếp Hạng', shortLabel: 'Xếp Hạng', badge: 'TIER', icon: Trophy, wrmetaIcon: 'fa-trophy-alt', end: false },
+  { to: '/ranked-tools/tier-maker', label: 'Tự Xếp Hạng', shortLabel: 'Tự Xếp', icon: ListOrdered, wrmetaIcon: 'list', end: false, hidden: true },
+  { to: '/ranked-tools/meta-trends', label: 'Xu Hướng Meta', shortLabel: 'Xu Hướng', badge: 'MỚI', icon: Shuffle, wrmetaIcon: 'random-solid', end: false },
+  { to: '/ranked-tools/meta-shift', label: 'Biến Động Bậc', shortLabel: 'Biến Động', icon: History, wrmetaIcon: 'history', end: false },
+  { to: '/ranked-tools/matchup-prediction', label: 'Dự Đoán Kèo 5v5', shortLabel: 'Kèo 5v5', icon: Swords, wrmetaIcon: 'draft', end: false },
+  { to: '/ranked-tools/analytics', label: 'Phân Tích & So Sánh', shortLabel: 'Phân Tích', icon: LineChart, wrmetaIcon: 'fa-user-chart', end: false },
+  { to: '/ranked-tools/statistics', label: 'Bảng Thống Kê', shortLabel: 'Thống Kê', icon: BarChart3, wrmetaIcon: 'fa-analytics', end: false },
+  { to: '/ranked-tools/top-meta', label: 'Top Meta', shortLabel: 'Top Meta', icon: Zap, wrmetaIcon: 'bolt', end: false },
+  { to: '/ranked-tools/timing-map', label: 'Bản Đồ Mục Tiêu', shortLabel: 'Bản Đồ', icon: Clock, wrmetaIcon: 'clock', end: false },
 ];
 
 const UTILITY_TOOL_ITEMS: SidebarNavItem[] = [
@@ -171,7 +172,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         }
       >
         <span className={`flex min-w-0 items-center ${mini ? '' : 'gap-2.5'}`}>
-          <Icon className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+          {item.wrmetaIcon ? (
+            <WrMetaUiIcon name={item.wrmetaIcon} className="h-[18px] w-[18px]" />
+          ) : (
+            <Icon className="h-[18px] w-[18px] shrink-0 text-[#1cfb8c]" />
+          )}
           {!mini && <span className="truncate">{item.label}</span>}
         </span>
         {!mini && item.badge && (
@@ -202,7 +207,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             mini ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2'
           }`}
         >
-          <BookOpen className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+          <WrMetaUiIcon name="champions" className="h-[18px] w-[18px]" />
           {!mini && <span className="truncate">Hướng Dẫn Tướng</span>}
         </NavLink>
         {!mini && (
@@ -238,7 +243,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
                 }`}
               >
-                <RoleIconSvg role={role} className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+                <RoleIconSvg role={role} className="h-[18px] w-[18px] shrink-0" />
                 <span>{label}</span>
               </Link>
             );
@@ -344,7 +349,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               )}
               {renderChampionsAccordion(sidebarCollapsed)}
               {renderLinkItem(
-                { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
+                { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, wrmetaIcon: 'axe', end: false },
                 sidebarCollapsed,
               )}
             </nav>

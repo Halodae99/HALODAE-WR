@@ -2,53 +2,50 @@ import React from 'react';
 import type { ChampionRole, LaneId } from '../core/types/index.ts';
 
 /**
- * 6 Biểu tượng vai trò vector chuẩn phong cách WR-Meta (tô màu xanh neon #1cfb8c hoặc currentColor).
+ * Biểu tượng UI Sidebar / Công Cụ Xếp Hạng chính gốc 100% WR-Meta (tải từ /templates/WRM-2/assets/ui/).
+ */
+export const WrMetaUiIcon: React.FC<{
+  name: string;
+  className?: string;
+}> = ({ name, className = 'h-5 w-5' }) => (
+  <img
+    src={`${import.meta.env.BASE_URL}assets/wrmeta-icons/${name}.svg`}
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    className={`inline-block shrink-0 object-contain select-none ${className}`}
+  />
+);
+
+/**
+ * 6 Biểu tượng vai trò chính gốc 100% WR-Meta (role-assassin, role-fighter, role-mage, role-marksman, role-support, role-tank).
  */
 export const RoleIconSvg: React.FC<{
   role: ChampionRole | string;
   className?: string;
-}> = ({ role, className = 'h-4 w-4' }) => {
+}> = ({ role, className = 'h-5 w-5' }) => {
   const key = role.toLowerCase();
-  if (key.includes('assassin') || key.includes('sát thủ')) {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2L9.2 7.2L12 10.6L14.8 7.2L12 2ZM5.5 9.2L3 14.5L9.5 18.8L8.2 13.4L5.5 9.2ZM18.5 9.2L15.8 13.4L14.5 18.8L21 14.5L18.5 9.2ZM12 12.2L9.8 15.2L12 22L14.2 15.2L12 12.2Z" />
-      </svg>
-    );
-  }
-  if (key.includes('fighter') || key.includes('đấu sĩ')) {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M7 3L9 6L12 3L15 6L17 3L19 7H5L7 3ZM6 9H18V14.5C18 17.8 15.3 20.4 12 21.5C8.7 20.4 6 17.8 6 14.5V9ZM9 11V14.5L12 16.5L15 14.5V11H9Z" />
-      </svg>
-    );
-  }
-  if (key.includes('mage') || key.includes('pháp sư')) {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2C10.2 5.4 8.5 7.4 8.5 10.2C8.5 12.2 10.1 13.8 12 13.8C13.9 13.8 15.5 12.2 15.5 10.2C15.5 7.4 13.8 5.4 12 2ZM12 11.4C11.1 11.4 10.5 10.8 10.5 9.9C10.5 8.8 11.2 7.8 12 6.5C12.8 7.8 13.5 8.8 13.5 9.9C13.5 10.8 12.9 11.4 12 11.4ZM4 15.5L12 18.2L20 15.5L18.8 18.2L12 21.5L5.2 18.2L4 15.5Z" />
-      </svg>
-    );
-  }
-  if (key.includes('marksman') || key.includes('xạ thủ')) {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2L14 6.5L19.5 7.5L15.5 11.5L17 17L12 14.2L7 17L8.5 11.5L4.5 7.5L10 6.5L12 2ZM12 16.2L13.6 22H10.4L12 16.2Z" />
-      </svg>
-    );
-  }
-  if (key.includes('support') || key.includes('hỗ trợ')) {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M4 5.5C7.2 6.2 9.4 8.2 10.6 11.2L8.2 13.2C6.4 11.5 4.8 9.2 4 5.5ZM20 5.5C19.2 9.2 17.6 11.5 15.8 13.2L13.4 11.2C14.6 8.2 16.8 6.2 20 5.5ZM12 4L14.2 8.8L12 21.5L9.8 8.8L12 4Z" />
-      </svg>
-    );
-  }
-  // tank / đỡ đòn
+  const file =
+    key.includes('assassin') || key.includes('sát thủ')
+      ? 'role-assassin'
+      : key.includes('fighter') || key.includes('đấu sĩ')
+        ? 'role-fighter'
+        : key.includes('mage') || key.includes('pháp sư')
+          ? 'role-mage'
+          : key.includes('marksman') || key.includes('xạ thủ')
+            ? 'role-marksman'
+            : key.includes('support') || key.includes('hỗ trợ')
+              ? 'role-support'
+              : 'role-tank';
+
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 2.5L4 5.8V12.2C4 17 7.4 20.6 12 22C16.6 20.6 20 17 20 12.2V5.8L12 2.5ZM12 5.2L17.4 7.4V12.1C17.4 15.5 15.1 18.2 12 19.4C8.9 18.2 6.6 15.5 6.6 12.1V7.4L12 5.2ZM9.2 9.2H14.8V11.2H13V16H11V11.2H9.2V9.2Z" />
-    </svg>
+    <img
+      src={`${import.meta.env.BASE_URL}assets/wrmeta-icons/${file}.svg`}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      className={`inline-block shrink-0 object-contain select-none ${className}`}
+    />
   );
 };
 
