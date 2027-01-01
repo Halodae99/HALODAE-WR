@@ -58,42 +58,42 @@ export const RoleIconSvg: React.FC<{
 export const LaneIconSvg: React.FC<{
   lane: LaneId;
   className?: string;
-}> = ({ lane, className = 'h-4 w-4' }) => {
+}> = ({ lane, className = 'h-5 w-5' }) => {
   if (lane === 'baron') {
     return (
       <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M4 4H16V7.5H7.5V16H4V4Z" />
-        <path d="M10.5 10.5H20V20H10.5V10.5Z" opacity="0.35" />
+        <path d="M3 3H17V7.2H7.2V17H3V3Z" />
+        <path d="M10.2 10.2H21V21H10.2V10.2Z" opacity="0.45" />
       </svg>
     );
   }
   if (lane === 'jungle') {
     return (
       <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 3C9.6 6.8 8.8 10.2 10.4 14.2C8.3 12.4 7 10.1 6.5 7.4C4.8 10.8 5.4 14.8 8.4 17.6L12 21L15.6 17.6C18.6 14.8 19.2 10.8 17.5 7.4C17 10.1 15.7 12.4 13.6 14.2C15.2 10.2 14.4 6.8 12 3Z" />
+        <path d="M12 2.5C9.4 6.5 8.6 10 10.3 14.3C8.1 12.4 6.8 10 6.2 7.2C4.4 10.8 5.1 15 8.2 18L12 21.5L15.8 18C18.9 15 19.6 10.8 17.8 7.2C17.2 10 15.9 12.4 13.7 14.3C15.4 10 14.6 6.5 12 2.5Z" />
       </svg>
     );
   }
   if (lane === 'mid') {
     return (
       <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M4 4H10L4 10V4ZM20 20H14L20 14V20Z" opacity="0.35" />
-        <path d="M18.6 3.5L20.5 5.4L5.4 20.5L3.5 18.6L18.6 3.5Z" />
+        <path d="M3 3H10.5L3 10.5V3ZM21 21H13.5L21 13.5V21Z" opacity="0.45" />
+        <path d="M18.4 2.8L21.2 5.6L5.6 21.2L2.8 18.4L18.4 2.8Z" />
       </svg>
     );
   }
   if (lane === 'dragon') {
     return (
       <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M4 4H13.5V13.5H4V4Z" opacity="0.35" />
-        <path d="M20 20H8V16.5H16.5V8H20V20Z" />
+        <path d="M3 3H13.8V13.8H3V3Z" opacity="0.45" />
+        <path d="M21 21H7V16.8H16.8V7H21V21Z" />
       </svg>
     );
   }
   // support
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M4 7.5L9.2 10L7.8 13.2L4 7.5ZM20 7.5L16.2 13.2L14.8 10L20 7.5ZM12 5L14.2 9.5L12 20L9.8 9.5L12 5Z" />
+      <path d="M3 7L9 9.8L7.4 13.4L3 7ZM21 7L16.6 13.4L15 9.8L21 7ZM12 4L14.6 9.2L12 21L9.4 9.2L12 4Z" />
     </svg>
   );
 };

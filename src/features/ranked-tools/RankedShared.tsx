@@ -15,17 +15,17 @@ export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }>
   const t = String(tier || 'A').toUpperCase();
   const palette =
     t === 'S+'
-      ? { stroke: '#1cfb8c', text: '#1cfb8c', fill: '#0b1e16' }
+      ? { stroke: '#1cfb8c', text: '#2bff97', fill: '#0b2419' }
       : t === 'S'
-        ? { stroke: '#60b6ff', text: '#7ac7ff', fill: '#0c1824' }
+        ? { stroke: '#60c4ff', text: '#8ad4ff', fill: '#0d1d2b' }
         : t === 'A'
-          ? { stroke: '#ffbc00', text: '#ffd147', fill: '#1f190b' }
+          ? { stroke: '#ffc414', text: '#ffda59', fill: '#261e0a' }
           : t === 'B'
-            ? { stroke: '#8fa3b0', text: '#c2d0d9', fill: '#13191e' }
-            : { stroke: '#5a6872', text: '#9aa8b2', fill: '#101417' };
+            ? { stroke: '#a8becb', text: '#e0ecf2', fill: '#182127' }
+            : { stroke: '#8798a3', text: '#cbd6dd', fill: '#151b1f' };
 
-  const px = size === 'xs' ? 24 : size === 'md' ? 34 : 28;
-  const fontSize = size === 'xs' ? 9.5 : size === 'md' ? 12.5 : 10.5;
+  const px = size === 'xs' ? 28 : size === 'md' ? 42 : 36;
+  const fontSize = size === 'xs' ? 11 : size === 'md' ? 14.5 : 13;
 
   return (
     <span
@@ -33,17 +33,17 @@ export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }>
       style={{ width: px, height: px }}
       aria-label={`Bậc ${t}`}
     >
-      <svg viewBox="0 0 32 32" width={px} height={px} className="block" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width={px} height={px} className="block" aria-hidden="true">
         <polygon
-          points="16,2 28.5,9 28.5,23 16,30 3.5,23 3.5,9"
+          points="18,2 32.5,10 32.5,26 18,34 3.5,26 3.5,10"
           fill={palette.fill}
           stroke={palette.stroke}
-          strokeWidth="2.1"
+          strokeWidth="2.5"
           strokeLinejoin="round"
         />
         <text
-          x="16"
-          y="16.5"
+          x="18"
+          y="18.6"
           textAnchor="middle"
           dominantBaseline="central"
           fill={palette.text}
@@ -129,14 +129,14 @@ export const WrMetaFilterBar: React.FC<{
               title="Tất cả đường"
               aria-label="Tất cả đường"
               onClick={() => onLaneChange('all')}
-              className={`relative flex h-10 w-10 items-center justify-center border-r border-[#1f282e] transition ${
+              className={`relative flex h-12 w-12 items-center justify-center border-r border-[#1f282e] transition ${
                 lane === 'all'
-                  ? 'bg-[#10241b] text-[#1cfb8c]'
-                  : 'text-[#3f7a5c] hover:bg-[#131b20] hover:text-[#1cfb8c]'
+                  ? 'bg-[#10291e] text-[#1cfb8c]'
+                  : 'text-[#66b88e] hover:bg-[#131b20] hover:text-[#1cfb8c]'
               }`}
             >
-              <AllLanesIconSvg className="h-[18px] w-[18px]" />
-              {lane === 'all' && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1cfb8c]" />}
+              <AllLanesIconSvg className="h-6 w-6" />
+              {lane === 'all' && <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1cfb8c]" />}
             </button>
           )}
           {LANES_VI.map((l, idx) => {
@@ -148,16 +148,16 @@ export const WrMetaFilterBar: React.FC<{
                 title={l.label}
                 aria-label={l.label}
                 onClick={() => onLaneChange(l.id)}
-                className={`relative flex h-10 w-10 items-center justify-center transition ${
+                className={`relative flex h-12 w-12 items-center justify-center transition ${
                   idx < LANES_VI.length - 1 ? 'border-r border-[#1f282e]' : ''
                 } ${
                   active
-                    ? 'bg-[#10241b] text-[#1cfb8c]'
-                    : 'text-[#3f7a5c] hover:bg-[#131b20] hover:text-[#1cfb8c]'
+                    ? 'bg-[#10291e] text-[#1cfb8c]'
+                    : 'text-[#66b88e] hover:bg-[#131b20] hover:text-[#1cfb8c]'
                 }`}
               >
-                <LaneIconSvg lane={l.id} className="h-[18px] w-[18px]" />
-                {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1cfb8c]" />}
+                <LaneIconSvg lane={l.id} className="h-6 w-6" />
+                {active && <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1cfb8c]" />}
               </button>
             );
           })}
@@ -170,7 +170,7 @@ export const WrMetaFilterBar: React.FC<{
           value={rankTier}
           onChange={(e) => onRankChange(e.target.value as RankTierId)}
           aria-label="Chọn bậc rank"
-          className="h-10 appearance-none rounded border border-[#263036] bg-[#0c0f10] pl-3.5 pr-9 text-xs font-bold text-white outline-none transition hover:border-[#3b4b54] focus:border-[#1cfb8c]"
+          className="h-12 appearance-none rounded border border-[#263036] bg-[#0c0f10] pl-4 pr-10 text-xs font-bold text-white outline-none transition hover:border-[#3b4b54] focus:border-[#1cfb8c]"
         >
           {RANK_TIERS_VI.map((rk) => (
             <option key={rk.id} value={rk.id}>
@@ -192,8 +192,8 @@ export const LaneBadgeInline: React.FC<{ lane: LaneId | 'all' }> = ({ lane }) =>
     return <span className="text-[#9eb0b8]">Đa đường</span>;
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-[#9eb0b8]">
-      <LaneIconSvg lane={lane} className="h-3.5 w-3.5 text-[#1cfb8c]" />
+    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#c9d6de]">
+      <LaneIconSvg lane={lane} className="h-5 w-5 text-[#1cfb8c]" />
       <span>{LANE_MAP_VI[lane].replace('Đường ', '')}</span>
     </span>
   );
