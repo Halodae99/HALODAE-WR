@@ -1,0 +1,7 @@
+# CHECKLIST 029 — Nâng Cấp Bách Khoa (`#/bach-khoa`) Chuẩn `wr-meta.com/items/`
+
+- [ ] **C29.1 (0 `gtimg` toàn file + 7 Giày T3 + 3 Phụ Kiện + Ảnh `.avif` Tốc Chiến):** Toàn bộ `public/data/game-encyclopedia.json` có **0 URL `game.gtimg.cn`** (kể cả ARAM), **0 chữ Trung**, **0 `Vương Miện Hậu Vương Tan Vỡ`**, đủ **7 đôi Giày Bậc 3 (T3)** và **3 Phụ Kiện (`trinkets`: Mắt Vật Tổ, Máy Quét Oracle, Mắt Kiểm Soát)** 100% tiếng Việt; ảnh Trang bị/Ngọc/Phép đồng bộ ảnh `.avif`/`.webp` sắc nét WR-Meta.
+- [ ] **C29.2 (Đủ 10 nhóm Trang bị WR-Meta):** Trang bị Xếp Hạng gắn đủ 10 nhóm `wrmetaCategory` (`fighter`, `assassin`, `marksman`, `magic`, `defense`, `support`, `boots_t2`, `boots_t3`, `mid_tier`, `basic`), mỗi nhóm đều có dữ liệu thật.
+- [ ] **C29.3 (Giao diện `#/bach-khoa` chuẩn WR-Meta + RichSkillText):** `EncyclopediaPage.tsx` hiển thị 5 tab (`Trang Bị`, `Bảng Ngọc`, `Phép Bổ Trợ`, `Phụ Kiện`, `Cơ Bản Game`), 10 nhóm trang bị viền màu theo hệ, 5 nhóm nhánh ngọc kèm `RuneTreeIconSvg`, chi tiết render qua `RichSkillText` (13 icon chỉ số `.webp` + tô màu hiệu ứng), giữ trọn bộ lọc ARAM & cây ghép đồ, **0 chuỗi `"0% AI"`**.
+- [ ] **C29.4 (Đồng bộ Skill `wr` & Dashboard):** Ghi quy tắc Bách Khoa Spec 029 vào `wr` (3 thư mục `.gemini`, `.agents`, `.claude` + rebuild `SKILL\index.html`).
+- [ ] **C29.5 (Kiểm định & Deploy sống):** `tsc --noEmit` 0 lỗi, **43/43 bộ test PASS**, `tests/01..42` bất biến, SHA-256 `tests/43` khớp 100%, `npm run build` xanh, GitHub Actions `conclusion=success`, live `build-version.json` HTTP 200.

@@ -8,15 +8,30 @@ export type EncyclopediaItemGroup =
   | 'support'
   | 'boots_enchant';
 
+export type WrMetaItemCategory =
+  | 'fighter'
+  | 'assassin'
+  | 'marksman'
+  | 'magic'
+  | 'defense'
+  | 'support'
+  | 'boots_t2'
+  | 'boots_t3'
+  | 'mid_tier'
+  | 'basic';
+
 export type ItemGameMode = 'ranked' | 'aram';
 
 export interface EncyclopediaItem {
   itemId: string;
   nameVi: string;
+  nameEn?: string;
   iconUrl: string;
   cost: number;
   tier: ItemFingerprintTier;
   group: EncyclopediaItemGroup;
+  wrmetaCategory?: WrMetaItemCategory;
+  tone?: string;
   gameModes: ItemGameMode[];
   aramExclusive?: boolean;
   statsSummaryVi: string;
@@ -32,10 +47,13 @@ export interface EncyclopediaItemEntry {
   id?: string;
   itemId?: string;
   nameVi: string;
+  nameEn?: string;
   iconUrl: string;
   cost: number;
   tier?: ItemFingerprintTier | string;
   group?: EncyclopediaItemGroup | string;
+  wrmetaCategory?: WrMetaItemCategory;
+  tone?: string;
   gameModes?: ItemGameMode[];
   aramExclusive?: boolean;
   statsSummaryVi: string;
@@ -90,6 +108,15 @@ export interface GameBasicsSection {
   cards: GameBasicsCard[];
 }
 
+export interface EncyclopediaTrinketEntry {
+  id: string;
+  nameVi: string;
+  nameEn: string;
+  iconUrl: string;
+  cooldownVi: string;
+  descriptionVi: string;
+}
+
 export interface GameEncyclopediaData {
   version: 1;
   patch: string;
@@ -97,5 +124,6 @@ export interface GameEncyclopediaData {
   items: EncyclopediaItem[];
   runes: EncyclopediaRune[];
   spells: EncyclopediaSpell[];
+  trinkets?: EncyclopediaTrinketEntry[];
   basics: GameBasicsSection[];
 }
