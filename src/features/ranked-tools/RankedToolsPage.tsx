@@ -95,7 +95,7 @@ function resolveToolId(raw?: string): RankedToolId {
 export const RankedToolsPage: React.FC = () => {
   const { tool } = useParams<{ tool?: string }>();
   const navigate = useNavigate();
-  const { dictionary, championMap, metaCn, matchups } = useAppData();
+  const { dictionary, championMap, matchups, wrmetaRanked } = useAppData();
 
   const activeTool = resolveToolId(tool);
   const [lane, setLane] = useState<LaneId | 'all'>('all');
@@ -103,8 +103,11 @@ export const RankedToolsPage: React.FC = () => {
 
   const metaInfo = TOOL_META[activeTool];
   const HeaderIcon = metaInfo.icon;
-  const needsLaneRankFilter = activeTool !== 'timing-map';
-  const needsLaneFilter = activeTool !== 'timing-map' && activeTool !== 'matchup-prediction';
+  const needsLaneRankFilter = activeTool !== 'timing-map' && activeTool !== 'analytics';
+  const needsLaneFilter =
+    activeTool !== 'timing-map' &&
+    activeTool !== 'matchup-prediction' &&
+    activeTool !== 'analytics';
 
   return (
     <div className="space-y-4">
@@ -213,26 +216,26 @@ export const RankedToolsPage: React.FC = () => {
 
       {/* Nội dung từng công cụ */}
       {activeTool === 'statistics' && (
-        <StatisticsView metaCn={metaCn} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <StatisticsView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
       )}
       {activeTool === 'meta-trends' && (
-        <MetaTrendsView metaCn={metaCn} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <MetaTrendsView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} />
       )}
       {activeTool === 'meta-shift' && (
-        <MetaShiftView metaCn={metaCn} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <MetaShiftView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
       )}
       {activeTool === 'top-meta' && (
-        <TopMetaView metaCn={metaCn} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <TopMetaView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
       )}
       {activeTool === 'analytics' && (
-        <AnalyticsView metaCn={metaCn} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <AnalyticsView wrmetaRanked={wrmetaRanked} championMap={championMap} rankTier={rankTier} />
       )}
       {activeTool === 'matchup-prediction' && (
         <MatchupPredictionView
           champions={dictionary?.champions ?? []}
           championMap={championMap}
           matchups={matchups}
-          metaCn={metaCn}
+          wrmetaRanked={wrmetaRanked}
           rankTier={rankTier}
         />
       )}
@@ -240,7 +243,7 @@ export const RankedToolsPage: React.FC = () => {
         <TierMakerView
           champions={dictionary?.champions ?? []}
           championMap={championMap}
-          metaCn={metaCn}
+          wrmetaRanked={wrmetaRanked}
           lane={lane}
           rankTier={rankTier}
         />

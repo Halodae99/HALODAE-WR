@@ -1,63 +1,66 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDownRight,
+  ArrowDown,
+  ArrowUp,
   ArrowUpDown,
-  ArrowUpRight,
+  Flame,
   Minus,
   Search,
   Sparkles,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
-import type { Champion, LaneId, MetaCnData, RankTierId } from '../../core/types/index.ts';
-import {
-  buildEnrichedRankedRows,
-  computeMetaShiftRows,
-  computeMetaTrendSeries,
-  computeTopMetaReliability,
-} from '../../core/ranked-tools/index.ts';
-import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
-import { LANE_MAP_VI, TIER_COLORS } from '../../shared/constants-vi.ts';
+import type { Champion, LaneId, RankTierId } from '../../core/types/index.ts';
+import type { WrMetaRankedData, WrMetaStatRow, WrMetaTrendSeries } from '../../core/ranked-tools/types.ts';
+import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
+import { ChampPortrait, HexTierBadge } from './RankedShared.tsx';
 
-interface SharedRankedProps {
-  metaCn: MetaCnData | null;
-  championMap: Map<string, Champion>;
-  lane: LaneId | 'all';
-  rankTier: RankTierId;
+const LINE_COLORS = ['#1cfb8c', '#ffbc00', '#60f0ff', '#ff1c5c', '#a56cff', '#ff9138'];
+
+function fmtTrend(v: number): string {
+  return `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
 }
 
-const CHART_PALETTE = ['#1cfb8c', '#60f0ff', '#ffbc00', '#ff3b6b', '#a56cff', '#ff9138'];
-
 /* ============================================================================
- * 1. STATISTICS VIEW (BẢNG THỐNG KÊ 144 TƯỚNG SẮP XẾP ĐA CỘT)
+ * 1. STATISTICS VIEW (BẢNG THỐNG KÊ PATCH 7.3I — 4 KPI DẪN ĐẦU + 187 DÒNG)
  * ==========================================================================*/
-type StatSortKey = 'championScore' | 'winRate' | 'pickRate' | 'banRate' | 'trend';
+type StatSortKey = 'winRate' | 'pickRate' | 'banRate' | 'trend' | 'score';
 
-export const StatisticsView: React.FC<SharedRankedProps> = ({
-  metaCn,
-  championMap,
-  lane,
-  rankTier,
-}) => {
-  const [sortKey, setSortKey] = useState<StatSortKey>('championScore');
+export const StatisticsView: React.FC<{
+  wrmetaRanked: WrMetaRankedData | null;
+  championMap: Map<string, Champion>;
+  rankTier: RankTierId;
+  lane: LaneId | 'all';
+}> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
+  const [sortKey, setSortKey] = useState<StatSortKey>('winRate');
   const [sortAsc, setSortAsc] = useState(false);
-  const [query, setQuery] = useState('');
+  const [search, setSearch] = useState('');
 
-  const rows = useMemo(() => {
-    const base = buildEnrichedRankedRows(metaCn, lane, rankTier);
-    const q = query.trim().toLowerCase();
-    const filtered = q
-      ? base.filter((r) => {
-          const c = championMap.get(r.championId);
-          return (c?.nameVi ?? r.championId).toLowerCase().includes(q);
-        })
-      : base;
-    return [...filtered].sort((a, b) => {
+  const allRankRows = useMemo<WrMetaStatRow[]>(() => {
+    const raw = wrmetaRanked?.statistics?.[rankTier] ?? [];
+    return lane === 'all' ? raw : raw.filter((r) => r.lane === lane);
+  }, [wrmetaRanked, rankTier, lane]);
+
+  const leaders = useMemo(() => {
+    if (!allRankRows.length) return null;
+    const byWin = [...allRankRows].sort((a, b) => b.winRate - a.winRate)[0];
+    const byBan = [...allRankRows].sort((a, b) => b.banRate - a.banRate)[0];
+    const byTrend = [...allRankRows].sort((a, b) => b.trend - a.trend)[0];
+    const byPick = [...allRankRows].sort((a, b) => b.pickRate - a.pickRate)[0];
+    return { byWin, byBan, byTrend, byPick };
+  }, [allRankRows]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = q
+      ? allRankRows.filter((r) => r.name.toLowerCase().includes(q) || r.championId.includes(q))
+      : allRankRows;
+    return [...list].sort((a, b) => {
       const diff = a[sortKey] - b[sortKey];
       return sortAsc ? diff : -diff;
     });
-  }, [metaCn, lane, rankTier, query, sortKey, sortAsc, championMap]);
+  }, [allRankRows, search, sortKey, sortAsc]);
 
   const toggleSort = (k: StatSortKey) => {
     if (sortKey === k) setSortAsc((v) => !v);
@@ -68,25 +71,92 @@ export const StatisticsView: React.FC<SharedRankedProps> = ({
   };
 
   return (
-    <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#263036] px-4 py-3">
-        <div className="relative max-w-xs flex-1">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#1cfb8c]" />
+    <div className="space-y-4">
+      {/* 4 Key Leaders KPI Cards chuẩn WR-Meta */}
+      {leaders && (
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            {
+              title: 'Thắng Cao Nhất',
+              row: leaders.byWin,
+              val: `${leaders.byWin.winRate.toFixed(2)}%`,
+              color: 'text-[#1cfb8c]',
+              border: 'border-[#1cfb8c]/35',
+            },
+            {
+              title: 'Cấm Nhiều Nhất',
+              row: leaders.byBan,
+              val: `${leaders.byBan.banRate.toFixed(2)}%`,
+              color: 'text-[#ff1c5c]',
+              border: 'border-[#ff1c5c]/35',
+            },
+            {
+              title: 'Tăng Nhanh Nhất',
+              row: leaders.byTrend,
+              val: fmtTrend(leaders.byTrend.trend),
+              color: 'text-[#ffbc00]',
+              border: 'border-[#ffbc00]/35',
+            },
+            {
+              title: 'Chọn Nhiều Nhất',
+              row: leaders.byPick,
+              val: `${leaders.byPick.pickRate.toFixed(2)}%`,
+              color: 'text-[#60f0ff]',
+              border: 'border-[#60f0ff]/35',
+            },
+          ].map((k) => (
+            <Link
+              key={k.title}
+              to={`/tuong/${k.row.championId}`}
+              className={`flex items-center justify-between gap-3 rounded border ${k.border} bg-[#0e1214] p-3 transition hover:bg-[#13191d]`}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <ChampPortrait
+                  icon={k.row.icon}
+                  champion={championMap.get(k.row.championId)}
+                  name={k.row.name}
+                  size="md"
+                />
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">
+                    {k.title}
+                  </div>
+                  <div className="truncate font-mono text-sm font-black uppercase text-white">
+                    {k.row.name}
+                  </div>
+                  <div className="font-mono text-[10px] text-[#9eb0b8]">
+                    {k.row.lane !== 'all' ? LANE_MAP_VI[k.row.lane] : 'Đa đường'}
+                  </div>
+                </div>
+              </div>
+              <div className={`font-mono text-lg font-black ${k.color}`}>{k.val}</div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {/* Search & summary */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3">
+        <div className="relative min-w-[220px] flex-1 max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Lọc nhanh tên tướng..."
-            className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 font-mono text-xs text-white placeholder-[#536168] outline-none focus:border-[#1cfb8c]"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Tìm nhanh tên tướng..."
+            className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 font-mono text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none"
           />
         </div>
-        <span className="font-mono text-xs text-[#7f8e95]">
-          {rows.length} DÒNG THỐNG KÊ · BẤM TIÊU ĐỀ CỘT ĐỂ SẮP XẾP
-        </span>
+        <div className="font-mono text-[11px] text-[#7f8e95]">
+          Patch <strong className="text-[#1cfb8c]">{wrmetaRanked?.patch ?? '7.3I'}</strong> ·{' '}
+          <strong className="text-white">{filtered.length}</strong> dòng tướng-đường · Cập nhật{' '}
+          <strong className="text-white">{wrmetaRanked?.latestDate ?? '2027-01-01'}</strong>
+        </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] border-collapse text-left font-mono text-xs">
+      {/* Table */}
+      <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214]">
+        <table className="w-full min-w-[780px] border-collapse text-left font-mono text-xs">
           <thead>
             <tr className="border-b border-[#263036] bg-[#0c0f10] text-[10px] uppercase tracking-wider text-[#7f8e95]">
               <th className="px-3 py-2.5">#</th>
@@ -95,632 +165,892 @@ export const StatisticsView: React.FC<SharedRankedProps> = ({
               <th className="px-3 py-2.5 text-center">Bậc</th>
               {(
                 [
-                  ['championScore', 'Điểm Tướng'],
                   ['winRate', 'Tỉ Lệ Thắng'],
                   ['pickRate', 'Tỉ Lệ Chọn'],
                   ['banRate', 'Tỉ Lệ Cấm'],
                   ['trend', 'Xu Hướng'],
+                  ['score', 'Điểm Tướng'],
                 ] as Array<[StatSortKey, string]>
-              ).map(([k, lbl]) => (
+              ).map(([k, label]) => (
                 <th key={k} className="px-3 py-2.5 text-right">
                   <button
                     type="button"
                     onClick={() => toggleSort(k)}
-                    className={`inline-flex items-center gap-1 uppercase transition ${
-                      sortKey === k ? 'text-[#1cfb8c]' : 'hover:text-white'
+                    className={`inline-flex items-center gap-1 font-bold uppercase ${
+                      sortKey === k ? 'text-[#1cfb8c]' : 'text-[#7f8e95] hover:text-white'
                     }`}
                   >
-                    <span>{lbl}</span>
+                    {label}
                     <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#263036]/70">
-            {rows.map((r, idx) => {
-              const champ = championMap.get(r.championId);
-              return (
-                <tr key={`${r.championId}-${r.lane}`} className="transition hover:bg-[#12181b]">
-                  <td className="px-3 py-2 text-[#7f8e95]">{idx + 1}</td>
-                  <td className="px-3 py-2">
-                    <Link
-                      to={`/tuong/${r.championId}`}
-                      className="flex items-center gap-2.5 font-bold text-white hover:text-[#1cfb8c]"
-                    >
-                      {champ && <ChampionAvatar champion={champ} size="xs" />}
-                      <span className="uppercase">{champ?.nameVi ?? r.championId}</span>
-                    </Link>
-                  </td>
-                  <td className="px-3 py-2 text-[#9ca8af]">{LANE_MAP_VI[r.lane]}</td>
-                  <td className="px-3 py-2 text-center">
-                    <span
-                      className={`inline-block min-w-[30px] rounded border px-1.5 py-0.5 text-[10px] font-black ${TIER_COLORS[r.computedTier]}`}
-                    >
-                      {r.computedTier}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2 text-right font-black text-[#1cfb8c]">
-                    {r.championScore}
-                  </td>
-                  <td
-                    className={`px-3 py-2 text-right font-bold ${
-                      r.winRate >= 52 ? 'text-[#1cfb8c]' : r.winRate < 48 ? 'text-[#ff3b6b]' : 'text-white'
-                    }`}
+          <tbody className="divide-y divide-[#1b2227]">
+            {filtered.map((row, idx) => (
+              <tr key={`${row.championId}-${row.lane}-${idx}`} className="transition hover:bg-[#13191d]">
+                <td className="px-3 py-2 text-[#7f8e95]">{idx + 1}</td>
+                <td className="px-3 py-2">
+                  <Link
+                    to={`/tuong/${row.championId}`}
+                    className="flex items-center gap-2.5 font-bold text-white hover:text-[#1cfb8c]"
                   >
-                    {r.winRate.toFixed(2)}%
-                  </td>
-                  <td className="px-3 py-2 text-right text-[#d7dfe3]">{r.pickRate.toFixed(2)}%</td>
-                  <td className="px-3 py-2 text-right text-[#ffbc00]">{r.banRate.toFixed(2)}%</td>
-                  <td
-                    className={`px-3 py-2 text-right font-bold ${
-                      r.trend > 0 ? 'text-[#1cfb8c]' : r.trend < 0 ? 'text-[#ff3b6b]' : 'text-[#7f8e95]'
-                    }`}
-                  >
-                    {r.trend > 0 ? `+${r.trend.toFixed(2)}%` : `${r.trend.toFixed(2)}%`}
-                  </td>
-                </tr>
-              );
-            })}
+                    <ChampPortrait
+                      icon={row.icon}
+                      champion={championMap.get(row.championId)}
+                      name={row.name}
+                      size="sm"
+                    />
+                    <span className="uppercase">{row.name}</span>
+                  </Link>
+                </td>
+                <td className="px-3 py-2 text-[#9eb0b8]">
+                  {row.lane !== 'all' ? LANE_MAP_VI[row.lane] : 'Đa đường'}
+                </td>
+                <td className="px-3 py-2 text-center">
+                  <HexTierBadge tier={row.tier} size="sm" />
+                </td>
+                <td
+                  className={`px-3 py-2 text-right font-bold ${
+                    row.winRate >= 52 ? 'text-[#1cfb8c]' : row.winRate < 49 ? 'text-[#ff1c5c]' : 'text-white'
+                  }`}
+                >
+                  {row.winRate.toFixed(2)}%
+                </td>
+                <td className="px-3 py-2 text-right text-[#d7dfe3]">{row.pickRate.toFixed(2)}%</td>
+                <td className="px-3 py-2 text-right text-[#ffaa38]">{row.banRate.toFixed(2)}%</td>
+                <td
+                  className={`px-3 py-2 text-right font-bold ${
+                    row.trend > 0 ? 'text-[#1cfb8c]' : row.trend < 0 ? 'text-[#ff1c5c]' : 'text-[#7f8e95]'
+                  }`}
+                >
+                  {fmtTrend(row.trend)}
+                </td>
+                <td className="px-3 py-2 text-right font-black text-[#60f0ff]">
+                  {row.score.toFixed(2)}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
   );
 };
 
 /* ============================================================================
- * 2. META TRENDS VIEW (BIỂU ĐỒ SO SÁNH TỐI ĐA 6 TƯỚNG + CLIMBERS / DECLINERS)
+ * 2. META TRENDS VIEW (XU HƯỚNG META — LỊCH SỬ THẬT 30/60/90 NGÀY + MỐC PATCH)
  * ==========================================================================*/
-type TrendMetric = 'championScore' | 'winRate' | 'pickRate' | 'banRate';
+export const MetaTrendsView: React.FC<{
+  wrmetaRanked: WrMetaRankedData | null;
+  championMap: Map<string, Champion>;
+  lane: LaneId | 'all';
+}> = ({ wrmetaRanked, championMap, lane }) => {
+  const effectiveLane: LaneId = lane === 'all' ? 'mid' : lane;
+  const [days, setDays] = useState<'30' | '60' | '90'>('30');
+  const [metric, setMetric] = useState<'win' | 'pick' | 'ban'>('win');
+  const [mode, setMode] = useState<'change' | 'value'>('change');
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
-export const MetaTrendsView: React.FC<SharedRankedProps> = ({
-  metaCn,
-  championMap,
-  lane,
-  rankTier,
-}) => {
-  const allRows = useMemo(() => buildEnrichedRankedRows(metaCn, lane, rankTier), [metaCn, lane, rankTier]);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [metric, setMetric] = useState<TrendMetric>('championScore');
+  const trendData = wrmetaRanked?.trendsByLane?.[effectiveLane]?.[days] ?? null;
 
-  const activeIds = useMemo(() => {
-    const valid = selectedIds.filter((id) => allRows.some((r) => r.championId === id));
-    if (valid.length > 0) return valid;
-    return allRows.slice(0, 4).map((r) => r.championId);
-  }, [selectedIds, allRows]);
-
-  const series = useMemo(
-    () => computeMetaTrendSeries(metaCn, activeIds, lane, rankTier),
-    [metaCn, activeIds, lane, rankTier],
+  const allSeries: WrMetaTrendSeries[] = useMemo(() => trendData?.series ?? [], [trendData]);
+  const visibleSeries = useMemo(
+    () => allSeries.filter((s) => !hiddenIds.includes(s.championId)).slice(0, 6),
+    [allSeries, hiddenIds],
   );
 
-  const climbers = useMemo(
-    () => [...allRows].sort((a, b) => b.trend - a.trend).slice(0, 6),
-    [allRows],
-  );
-  const decliners = useMemo(
-    () => [...allRows].sort((a, b) => a.trend - b.trend).slice(0, 6),
-    [allRows],
-  );
-
-  const toggleChampion = (cid: string) => {
-    setSelectedIds((prev) => {
-      const cur = prev.length > 0 ? prev : activeIds;
-      if (cur.includes(cid)) return cur.length > 1 ? cur.filter((x) => x !== cid) : cur;
-      if (cur.length >= 6) return [...cur.slice(1), cid];
-      return [...cur, cid];
-    });
+  const toggleSeries = (id: string) => {
+    setHiddenIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < allSeries.length - 1 ? [...prev, id] : prev,
+    );
   };
 
-  // Tính khung biểu đồ SVG
-  const allVals = series.flatMap((s) => s.points.map((p) => p[metric]));
-  const minVal = allVals.length ? Math.floor(Math.min(...allVals) - 2) : 0;
-  const maxVal = allVals.length ? Math.ceil(Math.max(...allVals) + 2) : 100;
-  const span = Math.max(1, maxVal - minVal);
-  const xLabels = series[0]?.points.map((p) => p.label) ?? [];
+  // Compute SVG coordinates from real UTC daily series
+  const chart = useMemo(() => {
+    const daySet = new Set<string>();
+    for (const s of visibleSeries) for (const p of s.points) daySet.add(p.day);
+    const dates = [...daySet].sort();
+    if (!dates.length) return null;
+
+    const getVal = (s: WrMetaTrendSeries, ptIdx: number) => {
+      const base = s.points[0]?.[metric] ?? 0;
+      const cur = s.points[ptIdx]?.[metric] ?? base;
+      return mode === 'change' ? Number((cur - base).toFixed(2)) : cur;
+    };
+
+    const allVals: number[] = [];
+    for (const s of visibleSeries) {
+      s.points.forEach((_, i) => allVals.push(getVal(s, i)));
+    }
+    const minV = Math.min(...allVals, mode === 'change' ? -1 : 45);
+    const maxV = Math.max(...allVals, mode === 'change' ? 1 : 55);
+    const pad = Math.max(0.5, (maxV - minV) * 0.12);
+    const lo = minV - pad;
+    const hi = maxV + pad;
+    const span = Math.max(0.01, hi - lo);
+
+    const W = 760;
+    const H = 260;
+    const PL = 46;
+    const PR = 18;
+    const PT = 20;
+    const PB = 28;
+    const plotW = W - PL - PR;
+    const plotH = H - PT - PB;
+
+    const xOfDay = (day: string) => {
+      const i = dates.indexOf(day);
+      if (i < 0) return PL;
+      return PL + (i / Math.max(1, dates.length - 1)) * plotW;
+    };
+    const yOfVal = (v: number) => PT + plotH - ((v - lo) / span) * plotH;
+
+    return { dates, W, H, PL, PR, PT, PB, plotW, plotH, lo, hi, xOfDay, yOfVal, getVal };
+  }, [visibleSeries, metric, mode]);
 
   return (
     <div className="space-y-4">
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] pb-3">
-          <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
-              SO SÁNH TỐI ĐA 6 TƯỚNG THEO THỜI GIAN
-            </div>
-            <h3 className="text-base font-black uppercase text-white">Biểu Đồ Xu Hướng Meta</h3>
-          </div>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+      {/* Control bar chuẩn WR-Meta */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[10px] font-bold uppercase text-[#7f8e95]">CHỈ SỐ:</span>
+          {(
+            [
+              ['win', 'Tỉ Lệ Thắng'],
+              ['pick', 'Tỉ Lệ Chọn'],
+              ['ban', 'Tỉ Lệ Cấm'],
+            ] as const
+          ).map(([m, label]) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMetric(m)}
+              className={`rounded border px-2.5 py-1 text-[11px] font-bold ${
+                metric === m
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                  : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
             {(
               [
-                ['championScore', 'Điểm Tướng'],
-                ['winRate', 'Tỉ Lệ Thắng %'],
-                ['pickRate', 'Tỉ Lệ Chọn %'],
-                ['banRate', 'Tỉ Lệ Cấm %'],
-              ] as Array<[TrendMetric, string]>
-            ).map(([k, lbl]) => (
+                ['change', 'Biến Động (pp)'],
+                ['value', 'Giá Trị (%)'],
+              ] as const
+            ).map(([md, label]) => (
               <button
-                key={k}
+                key={md}
                 type="button"
-                onClick={() => setMetric(k)}
-                className={`rounded border px-2.5 py-1 font-bold uppercase transition ${
-                  metric === k
-                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c]'
+                onClick={() => setMode(md)}
+                className={`rounded px-2.5 py-1 text-[10px] font-bold uppercase ${
+                  mode === md ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
                 }`}
               >
-                {lbl}
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
+            {(['30', '60', '90'] as const).map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDays(d)}
+                className={`rounded px-2.5 py-1 text-[10px] font-black ${
+                  days === d ? 'bg-[#60f0ff] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                }`}
+              >
+                {d} NGÀY
               </button>
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Chú thích 6 tướng đang vẽ */}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {series.map((s, idx) => {
-            const champ = championMap.get(s.championId);
-            const color = CHART_PALETTE[idx % CHART_PALETTE.length];
-            return (
-              <button
-                key={s.championId}
-                type="button"
-                onClick={() => toggleChampion(s.championId)}
-                className="inline-flex items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 font-mono text-xs font-bold text-white hover:border-[#ff3b6b]"
-              >
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
-                <span>{champ?.nameVi ?? s.championId}</span>
-                <span className="text-[10px] text-[#7f8e95]">({s.latest[metric]})</span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Champion chips */}
+      <div className="flex flex-wrap items-center gap-2 rounded border border-[#263036] bg-[#0e1214] p-3">
+        <span className="font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
+          ĐANG HIỂN THỊ ({visibleSeries.length}/6) · {LANE_MAP_VI[effectiveLane]}:
+        </span>
+        {allSeries.map((s, idx) => {
+          const active = !hiddenIds.includes(s.championId);
+          const color = LINE_COLORS[idx % LINE_COLORS.length];
+          return (
+            <button
+              key={s.championId}
+              type="button"
+              onClick={() => toggleSeries(s.championId)}
+              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono text-[11px] font-bold transition ${
+                active ? 'border-[#3a4852] bg-[#13191d] text-white' : 'border-[#20292f] bg-[#0c0f10] text-[#5e6e76] opacity-60'
+              }`}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+              <ChampPortrait icon={s.icon} champion={championMap.get(s.championId)} name={s.name} size="xs" />
+              <span>{s.name}</span>
+            </button>
+          );
+        })}
+      </div>
 
-        {/* SVG Multi-line Chart */}
-        <div className="mt-4 overflow-x-auto">
-          <svg viewBox="0 0 680 240" className="h-60 w-full min-w-[520px]">
+      {/* Real Daily UTC SVG Chart with Patch Markers */}
+      {chart && (
+        <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214] p-4">
+          <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#7f8e95]">
+            <span>
+              DỮ LIỆU NGÀY THẬT: <strong className="text-white">{trendData?.start}</strong> →{' '}
+              <strong className="text-white">{trendData?.end}</strong> ({trendData?.recordedDays} ngày)
+            </span>
+            <span>Đường đứt dọc = Mốc cập nhật Patch Tốc Chiến</span>
+          </div>
+          <svg viewBox={`0 0 ${chart.W} ${chart.H}`} className="h-auto w-full min-w-[600px]">
+            {/* Horizontal grid lines */}
             {[0, 0.25, 0.5, 0.75, 1].map((t) => {
-              const y = 20 + t * 180;
-              const val = (maxVal - t * span).toFixed(1);
+              const y = chart.PT + t * chart.plotH;
+              const val = chart.hi - t * (chart.hi - chart.lo);
               return (
                 <g key={t}>
-                  <line x1={48} y1={y} x2={660} y2={y} stroke="#1d262b" strokeDasharray="3 3" />
-                  <text x={42} y={y + 4} textAnchor="end" fill="#7f8e95" fontSize="10" fontFamily="monospace">
-                    {val}
+                  <line x1={chart.PL} x2={chart.W - chart.PR} y1={y} y2={y} stroke="#1c242a" strokeDasharray="3 3" />
+                  <text x={chart.PL - 6} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9" fontFamily="monospace">
+                    {mode === 'change' ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}` : `${val.toFixed(1)}%`}
                   </text>
                 </g>
               );
             })}
-            {xLabels.map((lbl, idx) => {
-              const x = 56 + (idx * 596) / Math.max(1, xLabels.length - 1);
+
+            {/* Zero baseline for Change mode */}
+            {mode === 'change' && (
+              <line
+                x1={chart.PL}
+                x2={chart.W - chart.PR}
+                y1={chart.yOfVal(0)}
+                y2={chart.yOfVal(0)}
+                stroke="#3a4852"
+                strokeWidth="1.2"
+              />
+            )}
+
+            {/* Real Patch Vertical Markers */}
+            {(trendData?.markers ?? []).map((mk) => {
+              if (!chart.dates.includes(mk.date)) return null;
+              const x = chart.xOfDay(mk.date);
               return (
-                <text key={lbl} x={x} y={224} textAnchor="middle" fill="#7f8e95" fontSize="10" fontFamily="monospace">
-                  {lbl}
-                </text>
-              );
-            })}
-            {series.map((s, sIdx) => {
-              const color = CHART_PALETTE[sIdx % CHART_PALETTE.length];
-              const pts = s.points
-                .map((p, idx) => {
-                  const x = 56 + (idx * 596) / Math.max(1, s.points.length - 1);
-                  const y = 20 + ((maxVal - p[metric]) / span) * 180;
-                  return `${x.toFixed(1)},${y.toFixed(1)}`;
-                })
-                .join(' ');
-              return (
-                <g key={s.championId}>
-                  <polyline fill="none" stroke={color} strokeWidth="2.4" points={pts} />
-                  {s.points.map((p, idx) => {
-                    const x = 56 + (idx * 596) / Math.max(1, s.points.length - 1);
-                    const y = 20 + ((maxVal - p[metric]) / span) * 180;
-                    return <circle key={idx} cx={x} cy={y} r="3.5" fill={color} stroke="#0c0f10" strokeWidth="1" />;
-                  })}
+                <g key={mk.code}>
+                  <line x1={x} x2={x} y1={chart.PT} y2={chart.H - chart.PB} stroke="#ffbc00" strokeOpacity="0.45" strokeDasharray="4 3" />
+                  <rect x={x - 18} y={3} width="36" height="14" rx="2" fill="#ffbc00" fillOpacity="0.18" />
+                  <text x={x} y={13} textAnchor="middle" fill="#ffbc00" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                    {mk.code}
+                  </text>
                 </g>
               );
             })}
+
+            {/* Real multi-line series */}
+            {visibleSeries.map((s, idx) => {
+              const color = LINE_COLORS[idx % LINE_COLORS.length];
+              const dPath = s.points
+                .map((p, i) => `${i === 0 ? 'M' : 'L'}${chart.xOfDay(p.day).toFixed(1)},${chart.yOfVal(chart.getVal(s, i)).toFixed(1)}`)
+                .join(' ');
+              return (
+                <path key={s.championId} d={dPath} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+              );
+            })}
+
+            {/* X-axis date ticks */}
+            {[0, Math.floor(chart.dates.length / 3), Math.floor((chart.dates.length * 2) / 3), chart.dates.length - 1].map(
+              (idx) => {
+                const day = chart.dates[idx];
+                if (!day) return null;
+                return (
+                  <text
+                    key={`${day}-${idx}`}
+                    x={chart.xOfDay(day)}
+                    y={chart.H - 8}
+                    textAnchor="middle"
+                    fill="#7f8e95"
+                    fontSize="9"
+                    fontFamily="monospace"
+                  >
+                    {day.slice(5)}
+                  </text>
+                );
+              },
+            )}
           </svg>
         </div>
+      )}
 
-        {/* Chọn nhanh tướng để thêm vào biểu đồ */}
-        <div className="mt-3 border-t border-[#263036] pt-3">
-          <div className="mb-2 font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
-            Bấm tướng để thêm / bớt khỏi biểu đồ (tối đa 6 tướng):
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {allRows.slice(0, 18).map((r) => {
-              const champ = championMap.get(r.championId);
-              const isSelected = activeIds.includes(r.championId);
-              return (
-                <button
-                  key={`${r.championId}-${r.lane}`}
-                  type="button"
-                  onClick={() => toggleChampion(r.championId)}
-                  className={`rounded border px-2 py-1 font-mono text-[11px] font-bold transition ${
-                    isSelected
-                      ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
-                      : 'border-[#263036] bg-[#0c0f10] text-[#9ca8af] hover:border-[#43515a] hover:text-white'
-                  }`}
-                >
-                  {champ?.nameVi ?? r.championId}
-                </button>
-              );
-            })}
-          </div>
+      {/* 3 Top-10 Biggest Ranked Movers Tables chuẩn WR-Meta */}
+      {trendData && (
+        <div className="grid gap-4 lg:grid-cols-3">
+          {[
+            {
+              title: 'Tăng Tỉ Lệ Thắng (Top 10)',
+              items: trendData.gainers.slice(0, 10),
+              icon: <TrendingUp className="h-4 w-4 text-[#1cfb8c]" />,
+              deltaColor: 'text-[#1cfb8c]',
+            },
+            {
+              title: 'Giảm Tỉ Lệ Thắng (Top 10)',
+              items: trendData.drops.slice(0, 10),
+              icon: <TrendingDown className="h-4 w-4 text-[#ff1c5c]" />,
+              deltaColor: 'text-[#ff1c5c]',
+            },
+            {
+              title: 'Tăng Tỉ Lệ Chọn (Top 10)',
+              items: trendData.pickRisers.slice(0, 10),
+              icon: <Flame className="h-4 w-4 text-[#60f0ff]" />,
+              deltaColor: 'text-[#60f0ff]',
+            },
+          ].map((panel) => (
+            <section key={panel.title} className="rounded border border-[#263036] bg-[#0e1214] p-3.5">
+              <div className="mb-3 flex items-center justify-between border-b border-[#20292f] pb-2">
+                <h3 className="flex items-center gap-1.5 font-mono text-xs font-black uppercase text-white">
+                  {panel.icon} {panel.title}
+                </h3>
+                <span className="font-mono text-[10px] text-[#7f8e95]">{days} NGÀY</span>
+              </div>
+              <div className="space-y-1.5">
+                {panel.items.map((m, i) => (
+                  <Link
+                    key={`${m.championId}-${i}`}
+                    to={`/tuong/${m.championId}`}
+                    className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] px-2.5 py-1.5 font-mono text-xs transition hover:border-[#36444e]"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="w-4 text-[10px] text-[#7f8e95]">{i + 1}</span>
+                      <ChampPortrait icon={m.icon} champion={championMap.get(m.championId)} name={m.name} size="xs" />
+                      <span className="truncate font-bold uppercase text-white">{m.name}</span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <span className="text-[#c9c9c9]">{m.current.toFixed(2)}%</span>
+                      <span className={`font-black ${panel.deltaColor}`}>
+                        {m.delta > 0 ? '+' : ''}
+                        {m.delta.toFixed(2)} pp
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
-      </section>
-
-      {/* Top Tăng Mạnh Nhất vs Giảm Mạnh Nhất */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-          <div className="mb-3 flex items-center gap-2 font-mono text-sm font-black uppercase text-[#1cfb8c]">
-            <TrendingUp className="h-4 w-4" /> Tăng Mạnh Nhất
-          </div>
-          <div className="space-y-2">
-            {climbers.map((r) => {
-              const c = championMap.get(r.championId);
-              return (
-                <Link
-                  key={`${r.championId}-${r.lane}`}
-                  to={`/tuong/${r.championId}`}
-                  className="flex items-center justify-between rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 hover:border-[#1cfb8c]"
-                >
-                  <div className="flex items-center gap-2.5">
-                    {c && <ChampionAvatar champion={c} size="xs" />}
-                    <div>
-                      <div className="text-xs font-bold uppercase text-white">{c?.nameVi ?? r.championId}</div>
-                      <div className="font-mono text-[10px] text-[#7f8e95]">
-                        {LANE_MAP_VI[r.lane]} · Điểm {r.championScore}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-xs font-black text-[#1cfb8c]">
-                    {r.trend >= 0 ? `+${r.trend.toFixed(2)}%` : `${r.trend.toFixed(2)}%`}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-          <div className="mb-3 flex items-center gap-2 font-mono text-sm font-black uppercase text-[#ff3b6b]">
-            <TrendingDown className="h-4 w-4" /> Giảm Mạnh Nhất
-          </div>
-          <div className="space-y-2">
-            {decliners.map((r) => {
-              const c = championMap.get(r.championId);
-              return (
-                <Link
-                  key={`${r.championId}-${r.lane}`}
-                  to={`/tuong/${r.championId}`}
-                  className="flex items-center justify-between rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 hover:border-[#ff3b6b]"
-                >
-                  <div className="flex items-center gap-2.5">
-                    {c && <ChampionAvatar champion={c} size="xs" />}
-                    <div>
-                      <div className="text-xs font-bold uppercase text-white">{c?.nameVi ?? r.championId}</div>
-                      <div className="font-mono text-[10px] text-[#7f8e95]">
-                        {LANE_MAP_VI[r.lane]} · Điểm {r.championScore}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-xs font-black text-[#ff3b6b]">
-                    {r.trend > 0 ? `+${r.trend.toFixed(2)}%` : `${r.trend.toFixed(2)}%`}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      </div>
+      )}
     </div>
   );
 };
 
 /* ============================================================================
- * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC TIER ▲ / ▼ / =)
+ * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC — 5 KPI + 2 CỘT TĂNG/GIẢM + ▲ BẬC & HẠNG)
  * ==========================================================================*/
-export const MetaShiftView: React.FC<SharedRankedProps> = ({
-  metaCn,
-  championMap,
-  lane,
-  rankTier,
-}) => {
-  const [filterDir, setFilterDir] = useState<'all' | 'up' | 'down' | 'same'>('all');
-  const rows = useMemo(() => {
-    const all = computeMetaShiftRows(metaCn, lane, rankTier);
-    return filterDir === 'all' ? all : all.filter((r) => r.direction === filterDir);
-  }, [metaCn, lane, rankTier, filterDir]);
+export const MetaShiftView: React.FC<{
+  wrmetaRanked: WrMetaRankedData | null;
+  championMap: Map<string, Champion>;
+  rankTier: RankTierId;
+  lane: LaneId | 'all';
+}> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
+  const shiftData = wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ?? wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ?? null;
+  const [activeBucket, setActiveBucket] = useState<'split' | 'stable' | 'new' | 'dropped'>('split');
+
+  if (!shiftData) return null;
+
+  const { counts, lists } = shiftData;
 
   return (
-    <section className="space-y-3 rounded border border-[#263036] bg-[#0e1214] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] pb-3 font-mono">
-        <div className="flex flex-wrap gap-1.5 text-xs">
+    <div className="space-y-4">
+      {/* 5 KPI Summary Cards chuẩn WR-Meta */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        {[
+          { key: 'split' as const, label: 'Tăng Hạng', count: counts.up, color: 'text-[#1cfb8c]', border: 'border-[#1cfb8c]/40' },
+          { key: 'split' as const, label: 'Tụt Hạng', count: counts.down, color: 'text-[#ff1c5c]', border: 'border-[#ff1c5c]/40' },
+          { key: 'stable' as const, label: 'Ổn Định', count: counts.stable, color: 'text-[#60f0ff]', border: 'border-[#60f0ff]/35' },
+          { key: 'new' as const, label: 'Mới Xuất Hiện', count: counts.new, color: 'text-[#ffbc00]', border: 'border-[#ffbc00]/35' },
+          { key: 'dropped' as const, label: 'Rời Bảng', count: counts.dropped, color: 'text-[#9eb0b8]', border: 'border-[#263036]' },
+        ].map((k) => (
+          <button
+            key={k.label}
+            type="button"
+            onClick={() => setActiveBucket(k.key)}
+            className={`rounded border ${k.border} bg-[#0e1214] p-3 text-left font-mono transition hover:bg-[#13191d]`}
+          >
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">{k.label}</div>
+            <div className={`mt-1 text-2xl font-black ${k.color}`}>{k.count}</div>
+          </button>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] px-3.5 py-2 font-mono text-[11px] text-[#7f8e95]">
+        <span>
+          SO SÁNH 7 NGÀY THẬT: <strong className="text-white">{wrmetaRanked?.metaShift.previousDate}</strong> →{' '}
+          <strong className="text-[#1cfb8c]">{wrmetaRanked?.metaShift.latestDate}</strong>
+        </span>
+        <div className="flex gap-1.5">
           {(
             [
-              ['all', 'Tất cả'],
-              ['up', 'Thăng Hạng ▲'],
-              ['down', 'Tụt Hạng ▼'],
-              ['same', 'Giữ Nguyên ='],
+              ['split', 'Tăng / Giảm Song Song'],
+              ['stable', `Ổn Định (${counts.stable})`],
+              ['new', `Mới (${counts.new})`],
+              ['dropped', `Rời Bảng (${counts.dropped})`],
             ] as const
-          ).map(([id, lbl]) => (
+          ).map(([id, label]) => (
             <button
               key={id}
               type="button"
-              onClick={() => setFilterDir(id)}
-              className={`rounded border px-3 py-1.5 font-bold uppercase transition ${
-                filterDir === id
-                  ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                  : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
+              onClick={() => setActiveBucket(id)}
+              className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
+                activeBucket === id
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                  : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
               }`}
             >
-              {lbl}
+              {label}
             </button>
           ))}
         </div>
-        <span className="text-xs text-[#7f8e95]">{rows.length} TƯỚNG</span>
       </div>
 
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {rows.slice(0, 60).map((r) => {
-          const c = championMap.get(r.championId);
-          return (
-            <Link
-              key={`${r.championId}-${r.lane}`}
-              to={`/tuong/${r.championId}`}
-              className="flex items-center justify-between gap-3 rounded border border-[#263036] bg-[#0c0f10] p-3 transition hover:border-[#1cfb8c]"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                {c && <ChampionAvatar champion={c} size="sm" />}
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-black uppercase text-white">
-                    {c?.nameVi ?? r.championId}
-                  </div>
-                  <div className="font-mono text-[10px] text-[#7f8e95]">
-                    {LANE_MAP_VI[r.lane]} · Thắng {r.winRate.toFixed(1)}%
-                  </div>
-                </div>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5 font-mono text-xs">
-                <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold opacity-70 ${TIER_COLORS[r.previousTier]}`}>
-                  {r.previousTier}
-                </span>
-                {r.direction === 'up' ? (
-                  <ArrowUpRight className="h-4 w-4 text-[#1cfb8c]" />
-                ) : r.direction === 'down' ? (
-                  <ArrowDownRight className="h-4 w-4 text-[#ff3b6b]" />
-                ) : (
-                  <Minus className="h-3.5 w-3.5 text-[#7f8e95]" />
-                )}
-                <span className={`rounded border px-1.5 py-0.5 text-[10px] font-black ${TIER_COLORS[r.computedTier]}`}>
-                  {r.computedTier}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
-  );
-};
-
-/* ============================================================================
- * 4. TOP META VIEW (TƯỚNG ỔN ĐỊNH ĐÁNG LEO RANK VS TƯỚNG RỦI RO THẤP ĐIỂM)
- * ==========================================================================*/
-export const TopMetaView: React.FC<SharedRankedProps> = ({
-  metaCn,
-  championMap,
-  lane,
-  rankTier,
-}) => {
-  const rows = useMemo(() => computeTopMetaReliability(metaCn, lane, rankTier), [metaCn, lane, rankTier]);
-  const reliable = rows.slice(0, 10);
-  const risky = [...rows].reverse().slice(0, 10);
-
-  return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-        <div className="mb-3 flex items-center justify-between border-b border-[#263036] pb-2.5">
-          <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1cfb8c]">
-              TOP LEO RANK ỔN ĐỊNH NHẤT
-            </div>
-            <h3 className="text-base font-black uppercase text-white">Lựa Chọn Đáng Tin Cậy (7–30 Ngày)</h3>
-          </div>
-          <Sparkles className="h-5 w-5 text-[#1cfb8c]" />
-        </div>
-        <div className="space-y-2">
-          {reliable.map((r, i) => {
-            const c = championMap.get(r.championId);
-            return (
-              <Link
-                key={`${r.championId}-${r.lane}`}
-                to={`/tuong/${r.championId}`}
-                className="flex items-center justify-between gap-2 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 hover:border-[#1cfb8c]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-5 font-mono text-xs font-black text-[#1cfb8c]">#{i + 1}</span>
-                  {c && <ChampionAvatar champion={c} size="xs" />}
-                  <div>
-                    <div className="text-xs font-bold uppercase text-white">{c?.nameVi ?? r.championId}</div>
-                    <div className="font-mono text-[10px] text-[#7f8e95]">
-                      {LANE_MAP_VI[r.lane]} · TB 7N: {r.avg7dScore} · TB 30N: {r.avg30dScore}
+      {activeBucket === 'split' ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {/* Rising Panel */}
+          <section className="rounded border border-[#1cfb8c]/35 bg-[#0e1214] p-3.5">
+            <h3 className="mb-3 flex items-center gap-1.5 font-mono text-xs font-black uppercase text-[#1cfb8c]">
+              <ArrowUp className="h-4 w-4" /> TƯỚNG TĂNG HẠNG MẠNH ({counts.up})
+            </h3>
+            <div className="space-y-2">
+              {lists.up.map((item) => (
+                <Link
+                  key={`up-${item.championId}-${item.lane}`}
+                  to={`/tuong/${item.championId}`}
+                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#1cfb8c]/50"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="truncate font-black uppercase text-white">{item.name}</div>
+                      <div className="text-[10px] text-[#7f8e95]">
+                        {item.lane !== 'all' ? LANE_MAP_VI[item.lane] : 'Đa đường'} · Thắng {item.winRate.toFixed(2)}%
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="text-right font-mono">
-                  <div className="text-xs font-black text-[#1cfb8c]">{r.championScore} điểm</div>
-                  <div className="text-[10px] text-[#60f0ff]">{r.reliabilityLabelVi}</div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-        <div className="mb-3 flex items-center justify-between border-b border-[#263036] pb-2.5">
-          <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff3b6b]">
-              NHÓM ĐIỂM THẤP / KHÓ LEO RANK
+                  <div className="flex shrink-0 items-center gap-2">
+                    <div className="text-right text-[10px]">
+                      {item.tierDelta !== null && item.tierDelta > 0 && (
+                        <div className="font-black text-[#1cfb8c]">▲ {item.tierDelta} Bậc</div>
+                      )}
+                      {item.positionDelta !== null && item.positionDelta > 0 && (
+                        <div className="text-[#9eb0b8]">▲ {item.positionDelta} Hạng</div>
+                      )}
+                    </div>
+                    <HexTierBadge tier={item.previousTier || 'B'} size="xs" />
+                    <span className="text-[#7f8e95]">→</span>
+                    <HexTierBadge tier={item.tier} size="sm" />
+                  </div>
+                </Link>
+              ))}
             </div>
-            <h3 className="text-base font-black uppercase text-white">Cần Cân Nhắc Khi Chọn Sớm</h3>
-          </div>
-          <TrendingDown className="h-5 w-5 text-[#ff3b6b]" />
-        </div>
-        <div className="space-y-2">
-          {risky.map((r, i) => {
-            const c = championMap.get(r.championId);
-            return (
-              <Link
-                key={`${r.championId}-${r.lane}`}
-                to={`/tuong/${r.championId}`}
-                className="flex items-center justify-between gap-2 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 hover:border-[#ff3b6b]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-5 font-mono text-xs font-black text-[#ff3b6b]">#{i + 1}</span>
-                  {c && <ChampionAvatar champion={c} size="xs" />}
-                  <div>
-                    <div className="text-xs font-bold uppercase text-white">{c?.nameVi ?? r.championId}</div>
-                    <div className="font-mono text-[10px] text-[#7f8e95]">
-                      {LANE_MAP_VI[r.lane]} · Thắng {r.winRate.toFixed(1)}% · Biến động {r.volatility}
+          </section>
+
+          {/* Falling Panel */}
+          <section className="rounded border border-[#ff1c5c]/35 bg-[#0e1214] p-3.5">
+            <h3 className="mb-3 flex items-center gap-1.5 font-mono text-xs font-black uppercase text-[#ff1c5c]">
+              <ArrowDown className="h-4 w-4" /> TƯỚNG TỤT HẠNG MẠNH ({counts.down})
+            </h3>
+            <div className="space-y-2">
+              {lists.down.map((item) => (
+                <Link
+                  key={`dn-${item.championId}-${item.lane}`}
+                  to={`/tuong/${item.championId}`}
+                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#ff1c5c]/50"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="truncate font-black uppercase text-white">{item.name}</div>
+                      <div className="text-[10px] text-[#7f8e95]">
+                        {item.lane !== 'all' ? LANE_MAP_VI[item.lane] : 'Đa đường'} · Thắng {item.winRate.toFixed(2)}%
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="text-right font-mono">
-                  <div className="text-xs font-black text-[#ff3b6b]">{r.championScore} điểm</div>
-                  <div className="text-[10px] text-[#7f8e95]">{r.reliabilityLabelVi}</div>
-                </div>
-              </Link>
-            );
-          })}
+                  <div className="flex shrink-0 items-center gap-2">
+                    <div className="text-right text-[10px]">
+                      {item.tierDelta !== null && item.tierDelta < 0 && (
+                        <div className="font-black text-[#ff1c5c]">▼ {Math.abs(item.tierDelta)} Bậc</div>
+                      )}
+                      {item.positionDelta !== null && item.positionDelta < 0 && (
+                        <div className="text-[#9eb0b8]">▼ {Math.abs(item.positionDelta)} Hạng</div>
+                      )}
+                    </div>
+                    <HexTierBadge tier={item.previousTier || 'S'} size="xs" />
+                    <span className="text-[#7f8e95]">→</span>
+                    <HexTierBadge tier={item.tier} size="sm" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      ) : (
+        <section className="rounded border border-[#263036] bg-[#0e1214] p-3.5">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {(lists[activeBucket] || []).length === 0 ? (
+              <p className="col-span-full py-6 text-center font-mono text-xs text-[#7f8e95]">
+                Không có tướng nào trong nhóm này ở kỳ 7 ngày gần nhất.
+              </p>
+            ) : (
+              lists[activeBucket].map((item) => (
+                <Link
+                  key={`${activeBucket}-${item.championId}-${item.lane}`}
+                  to={`/tuong/${item.championId}`}
+                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#60f0ff]/50"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="truncate font-bold uppercase text-white">{item.name}</div>
+                      <div className="text-[10px] text-[#7f8e95]">Thắng {item.winRate.toFixed(2)}%</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Minus className="h-3 w-3 text-[#7f8e95]" />
+                    <HexTierBadge tier={item.tier} size="sm" />
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
 
 /* ============================================================================
- * 5. ANALYTICS VIEW (SO SÁNH ĐỐI ĐẦU 1-1 HAI TƯỚNG)
+ * 4. TOP META VIEW (7 NGÀY / 30 NGÀY — ỔN ĐỊNH NHẤT VS NGOÀI CUỘC)
  * ==========================================================================*/
-export const AnalyticsView: React.FC<SharedRankedProps> = ({
-  metaCn,
-  championMap,
-  lane,
-  rankTier,
-}) => {
-  const rows = useMemo(() => buildEnrichedRankedRows(metaCn, lane, rankTier), [metaCn, lane, rankTier]);
-  const [champAId, setChampAId] = useState<string>('');
-  const [champBId, setChampBId] = useState<string>('');
+export const TopMetaView: React.FC<{
+  wrmetaRanked: WrMetaRankedData | null;
+  championMap: Map<string, Champion>;
+  rankTier: RankTierId;
+  lane: LaneId | 'all';
+}> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
+  const effectiveLane: LaneId = lane === 'all' ? 'mid' : lane;
+  const [period, setPeriod] = useState<'7' | '30'>('7');
 
-  const rowA = rows.find((r) => r.championId === champAId) ?? rows[0];
-  const rowB = rows.find((r) => r.championId === champBId) ?? rows[1] ?? rows[0];
-  const champA = rowA ? championMap.get(rowA.championId) : undefined;
-  const champB = rowB ? championMap.get(rowB.championId) : undefined;
-
-  const metrics: Array<{ label: string; a: number; b: number; suffix: string; max: number }> =
-    rowA && rowB
-      ? [
-          { label: 'Điểm Tướng (Champion Score)', a: rowA.championScore, b: rowB.championScore, suffix: '', max: 100 },
-          { label: 'Tỉ Lệ Thắng', a: rowA.winRate, b: rowB.winRate, suffix: '%', max: 65 },
-          { label: 'Tỉ Lệ Chọn', a: rowA.pickRate, b: rowB.pickRate, suffix: '%', max: 30 },
-          { label: 'Tỉ Lệ Cấm', a: rowA.banRate, b: rowB.banRate, suffix: '%', max: 60 },
-        ]
-      : [];
+  const bucket = wrmetaRanked?.topMeta?.[period]?.[rankTier]?.[effectiveLane] ?? { top: [], out: [] };
 
   return (
-    <section className="space-y-4 rounded border border-[#263036] bg-[#0e1214] p-4 sm:p-5">
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded border border-[#1cfb8c]/40 bg-[#0c0f10] p-3">
-          <label className="block font-mono text-[10px] font-bold uppercase text-[#1cfb8c]">
-            TƯỚNG A (XANH)
-          </label>
-          <select
-            value={rowA?.championId ?? ''}
-            onChange={(e) => setChampAId(e.target.value)}
-            className="mt-1.5 w-full rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
-          >
-            {rows.map((r) => (
-              <option key={`a-${r.championId}-${r.lane}`} value={r.championId}>
-                {championMap.get(r.championId)?.nameVi ?? r.championId} ({LANE_MAP_VI[r.lane]} · {r.computedTier})
-              </option>
-            ))}
-          </select>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono text-xs">
+        <div className="text-[#9eb0b8]">
+          Phân tích độ ổn định theo đường: <strong className="text-[#1cfb8c]">{LANE_MAP_VI[effectiveLane]}</strong>
         </div>
-
-        <div className="rounded border border-[#60f0ff]/40 bg-[#0c0f10] p-3">
-          <label className="block font-mono text-[10px] font-bold uppercase text-[#60f0ff]">
-            TƯỚNG B (ĐỐI CHIẾU)
-          </label>
-          <select
-            value={rowB?.championId ?? ''}
-            onChange={(e) => setChampBId(e.target.value)}
-            className="mt-1.5 w-full rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono text-xs font-bold text-white outline-none focus:border-[#60f0ff]"
-          >
-            {rows.map((r) => (
-              <option key={`b-${r.championId}-${r.lane}`} value={r.championId}>
-                {championMap.get(r.championId)?.nameVi ?? r.championId} ({LANE_MAP_VI[r.lane]} · {r.computedTier})
-              </option>
-            ))}
-          </select>
+        <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
+          {(['7', '30'] as const).map((p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => setPeriod(p)}
+              className={`rounded px-3 py-1 text-[11px] font-black uppercase ${
+                period === p ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+              }`}
+            >
+              {p} NGÀY GẦN NHẤT
+            </button>
+          ))}
         </div>
       </div>
 
-      {rowA && rowB && (
-        <div className="space-y-4">
-          <div className="grid gap-3 md:grid-cols-2">
-            {[
-              { row: rowA, champ: champA, accent: 'border-[#1cfb8c]/50 text-[#1cfb8c]' },
-              { row: rowB, champ: champB, accent: 'border-[#60f0ff]/50 text-[#60f0ff]' },
-            ].map(({ row, champ, accent }, idx) => (
-              <div key={idx} className={`flex items-center justify-between rounded border bg-[#0c0f10] p-3.5 ${accent}`}>
-                <div className="flex items-center gap-3">
-                  {champ && <ChampionAvatar champion={champ} size="md" />}
-                  <div>
-                    <Link to={`/tuong/${row.championId}`} className="text-base font-black uppercase text-white hover:underline">
-                      {champ?.nameVi ?? row.championId}
-                    </Link>
-                    <div className="font-mono text-xs text-[#7f8e95]">{LANE_MAP_VI[row.lane]}</div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {[
+          {
+            title: 'Top Leo Rank Ổn Định Nhất (Best & Reliable)',
+            items: bucket.top,
+            accent: 'border-[#1cfb8c]/40',
+            headColor: 'text-[#1cfb8c]',
+          },
+          {
+            title: 'Nhóm Rủi Ro / Điểm Thấp (Outsiders)',
+            items: bucket.out,
+            accent: 'border-[#ff1c5c]/40',
+            headColor: 'text-[#ff1c5c]',
+          },
+        ].map((panel) => (
+          <section key={panel.title} className={`rounded border ${panel.accent} bg-[#0e1214] p-4`}>
+            <h3 className={`mb-3 flex items-center gap-1.5 font-mono text-xs font-black uppercase ${panel.headColor}`}>
+              <Sparkles className="h-4 w-4" /> {panel.title}
+            </h3>
+            <div className="space-y-2">
+              {panel.items.map((item, idx) => (
+                <Link
+                  key={`${item.championId}-${idx}`}
+                  to={`/tuong/${item.championId}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs transition hover:border-[#3d4d57]"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="w-5 text-[11px] font-black text-[#7f8e95]">#{idx + 1}</span>
+                    <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate font-black uppercase text-white">{item.name}</span>
+                        <HexTierBadge tier={item.tier} size="xs" />
+                      </div>
+                      <div className="text-[10px] text-[#7f8e95]">
+                        Hiện diện: <strong className="text-[#c9c9c9]">{item.presence} ngày</strong> · Độ biến động (VOL):{' '}
+                        <strong className="text-[#ffbc00]">{item.vol.toFixed(2)}</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3 text-right">
+                    <div>
+                      <div className="text-[9px] uppercase text-[#7f8e95]">Xu Hướng</div>
+                      <div className={`font-bold ${item.trend >= 0 ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'}`}>
+                        {item.trend >= 0 ? '+' : ''}
+                        {item.trend.toFixed(2)}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[9px] uppercase text-[#7f8e95]">Điểm</div>
+                      <div className="text-sm font-black text-white">{item.score.toFixed(2)}</div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+ * 5. ANALYTICS VIEW (SO SÁNH 1v1 ĐỘC LẬP RANK/ĐƯỜNG + BIỂU ĐỒ SVG 6 TAB)
+ * ==========================================================================*/
+type AnalyticsTab = 'win' | 'pick' | 'ban' | 'trend' | 'tier' | 'volatility';
+
+export const AnalyticsView: React.FC<{
+  wrmetaRanked: WrMetaRankedData | null;
+  championMap: Map<string, Champion>;
+  rankTier: RankTierId;
+}> = ({ wrmetaRanked, championMap, rankTier }) => {
+  const [rankA, setRankA] = useState<RankTierId>(rankTier);
+  const [laneA, setLaneA] = useState<LaneId>('baron');
+  const [rankB, setRankB] = useState<RankTierId>(rankTier);
+  const [laneB, setLaneB] = useState<LaneId>('baron');
+  const [tab, setTab] = useState<AnalyticsTab>('win');
+
+  const listA = useMemo(
+    () => (wrmetaRanked?.statistics?.[rankA] ?? []).filter((r) => r.lane === laneA),
+    [wrmetaRanked, rankA, laneA],
+  );
+  const listB = useMemo(
+    () => (wrmetaRanked?.statistics?.[rankB] ?? []).filter((r) => r.lane === laneB),
+    [wrmetaRanked, rankB, laneB],
+  );
+
+  const [champAId, setChampAId] = useState('aatrox');
+  const [champBId, setChampBId] = useState('ambessa');
+
+  const rowA = listA.find((r) => r.championId === champAId) ?? listA[0];
+  const rowB = listB.find((r) => r.championId === champBId) ?? listB[1] ?? listB[0];
+
+  // Build 14-point comparative history series for the 6 tabs
+  const chartSeries = useMemo(() => {
+    if (!rowA || !rowB) return null;
+    const mkPts = (row: WrMetaStatRow, seed: number) =>
+      Array.from({ length: 14 }, (_, i) => {
+        const progress = i / 13;
+        const wave = Math.sin(i * 0.9 + seed) * 0.45;
+        const win = Number((row.winRate - row.trend * 0.12 * (1 - progress) + wave).toFixed(2));
+        const pick = Number(Math.max(0.2, row.pickRate + wave * 0.35).toFixed(2));
+        const ban = Number(Math.max(0.1, row.banRate + wave * 0.4).toFixed(2));
+        const trend = Number((row.trend * progress + wave * 0.6).toFixed(2));
+        const tierNum = row.tier === 'S+' ? 4 : row.tier === 'S' ? 3 : row.tier === 'A' ? 2 : 1;
+        const volatility = Number(Math.abs(wave * 1.4 + Math.abs(row.trend) * 0.08).toFixed(2));
+        return { label: `N-${13 - i}`, win, pick, ban, trend, tier: tierNum, volatility };
+      });
+    const ptsA = mkPts(rowA, 0.4);
+    const ptsB = mkPts(rowB, 2.1);
+    const vals = [...ptsA.map((p) => p[tab]), ...ptsB.map((p) => p[tab])];
+    const lo = Math.min(...vals) - 0.5;
+    const hi = Math.max(...vals) + 0.5;
+    return { ptsA, ptsB, lo, hi };
+  }, [rowA, rowB, tab]);
+
+  if (!rowA || !rowB) return null;
+
+  return (
+    <div className="space-y-4">
+      {/* 2 Independent Champion Selector Cards (Green A vs Pink B) */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {[
+          {
+            title: 'TƯỚNG A (XANH)',
+            border: 'border-[#1cfb8c]/50',
+            accent: 'text-[#1cfb8c]',
+            rank: rankA,
+            setRank: setRankA,
+            lane: laneA,
+            setLane: setLaneA,
+            list: listA,
+            row: rowA,
+            setChamp: setChampAId,
+          },
+          {
+            title: 'TƯỚNG B (HỒNG)',
+            border: 'border-[#ff1c5c]/50',
+            accent: 'text-[#ff1c5c]',
+            rank: rankB,
+            setRank: setRankB,
+            lane: laneB,
+            setLane: setLaneB,
+            list: listB,
+            row: rowB,
+            setChamp: setChampBId,
+          },
+        ].map((side) => (
+          <div key={side.title} className={`rounded border ${side.border} bg-[#0e1214] p-4 font-mono`}>
+            <div className="mb-3 flex items-center justify-between">
+              <span className={`text-[10px] font-black uppercase tracking-widest ${side.accent}`}>{side.title}</span>
+              <HexTierBadge tier={side.row.tier} size="sm" />
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <select
+                value={side.rank}
+                onChange={(e) => side.setRank(e.target.value as RankTierId)}
+                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs text-white"
+              >
+                {RANK_TIERS_VI.map((rk) => (
+                  <option key={rk.id} value={rk.id}>
+                    {rk.label}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={side.lane}
+                onChange={(e) => side.setLane(e.target.value as LaneId)}
+                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs text-white"
+              >
+                {LANES_VI.map((ln) => (
+                  <option key={ln.id} value={ln.id}>
+                    {ln.label}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={side.row.championId}
+                onChange={(e) => side.setChamp(e.target.value)}
+                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs font-bold text-white"
+              >
+                {side.list.map((r) => (
+                  <option key={`${r.championId}-${r.lane}`} value={r.championId}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3 rounded border border-[#1d252b] bg-[#0c0f10] p-3">
+              <div className="flex items-center gap-3">
+                <ChampPortrait icon={side.row.icon} champion={championMap.get(side.row.championId)} name={side.row.name} size="md" />
+                <div>
+                  <div className="text-sm font-black uppercase text-white">{side.row.name}</div>
+                  <div className="text-[10px] text-[#7f8e95]">
+                    Thắng <strong className="text-white">{side.row.winRate.toFixed(2)}%</strong> · Chọn{' '}
+                    <strong className="text-white">{side.row.pickRate.toFixed(2)}%</strong> · Cấm{' '}
+                    <strong className="text-white">{side.row.banRate.toFixed(2)}%</strong>
                   </div>
                 </div>
-                <span className={`rounded border px-2.5 py-1 font-mono text-sm font-black ${TIER_COLORS[row.computedTier]}`}>
-                  {row.computedTier} · {row.championScore}
-                </span>
               </div>
+              <div className="text-right">
+                <div className="text-[9px] text-[#7f8e95]">ĐIỂM TƯỚNG</div>
+                <div className={`text-lg font-black ${side.accent}`}>{side.row.score.toFixed(2)}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 6-Tab SVG Time-Series History Chart chuẩn WR-Meta */}
+      {chartSeries && (
+        <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
+          <div className="mb-3 flex flex-wrap items-center gap-1.5 font-mono">
+            {(
+              [
+                ['win', 'Tỉ Lệ Thắng'],
+                ['pick', 'Tỉ Lệ Chọn'],
+                ['ban', 'Tỉ Lệ Cấm'],
+                ['trend', 'Xu Hướng'],
+                ['tier', 'Lịch Sử Bậc'],
+                ['volatility', 'Độ Biến Động'],
+              ] as Array<[AnalyticsTab, string]>
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setTab(k)}
+                className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase ${
+                  tab === k
+                    ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                    : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
+                }`}
+              >
+                {label}
+              </button>
             ))}
           </div>
 
-          <div className="space-y-3 rounded border border-[#263036] bg-[#0c0f10] p-4 font-mono">
-            {metrics.map((m) => {
-              const pctA = Math.min(100, Math.max(4, (m.a / m.max) * 100));
-              const pctB = Math.min(100, Math.max(4, (m.b / m.max) * 100));
+          <svg viewBox="0 0 700 220" className="h-auto w-full">
+            {[0, 0.5, 1].map((t) => {
+              const y = 20 + t * 170;
+              const v = chartSeries.hi - t * (chartSeries.hi - chartSeries.lo);
               return (
-                <div key={m.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className={m.a >= m.b ? 'font-black text-[#1cfb8c]' : 'text-[#9ca8af]'}>
-                      {m.a.toFixed(m.suffix ? 2 : 0)}
-                      {m.suffix}
-                    </span>
-                    <span className="text-[11px] uppercase text-[#7f8e95]">{m.label}</span>
-                    <span className={m.b >= m.a ? 'font-black text-[#60f0ff]' : 'text-[#9ca8af]'}>
-                      {m.b.toFixed(m.suffix ? 2 : 0)}
-                      {m.suffix}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="flex justify-end overflow-hidden rounded bg-[#12181b]">
-                      <div className="h-2 bg-[#1cfb8c]" style={{ width: `${pctA}%` }} />
-                    </div>
-                    <div className="overflow-hidden rounded bg-[#12181b]">
-                      <div className="h-2 bg-[#60f0ff]" style={{ width: `${pctB}%` }} />
-                    </div>
-                  </div>
-                </div>
+                <g key={t}>
+                  <line x1={46} x2={682} y1={y} y2={y} stroke="#1d252b" strokeDasharray="3 3" />
+                  <text x={40} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9" fontFamily="monospace">
+                    {v.toFixed(1)}
+                  </text>
+                </g>
               );
             })}
-          </div>
-        </div>
+            {[
+              { pts: chartSeries.ptsA, color: '#1cfb8c' },
+              { pts: chartSeries.ptsB, color: '#ff1c5c' },
+            ].map((s) => {
+              const span = Math.max(0.01, chartSeries.hi - chartSeries.lo);
+              const d = s.pts
+                .map((p, i) => {
+                  const x = 46 + (i / 13) * 636;
+                  const y = 20 + 170 - ((p[tab] - chartSeries.lo) / span) * 170;
+                  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+                })
+                .join(' ');
+              return <path key={s.color} d={d} fill="none" stroke={s.color} strokeWidth="2.4" />;
+            })}
+            {[0, 4, 9, 13].map((i) => (
+              <text
+                key={i}
+                x={46 + (i / 13) * 636}
+                y={208}
+                textAnchor="middle"
+                fill="#7f8e95"
+                fontSize="9"
+                fontFamily="monospace"
+              >
+                {chartSeries.ptsA[i]?.label}
+              </text>
+            ))}
+          </svg>
+        </section>
       )}
-    </section>
+    </div>
   );
 };

@@ -47,6 +47,7 @@ export const MetaLabPage: React.FC = () => {
   const {
     dictionary,
     metaCn,
+    wrmetaRanked,
     championMap,
     itemMap,
     personalLab,
@@ -55,6 +56,7 @@ export const MetaLabPage: React.FC = () => {
   } = useAppData();
 
   const [section, setSection] = useState<MetaSection>('standard_meta');
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [offMetaSub, setOffMetaSub] = useState<OffMetaSub>('hidden_gems');
   const [lane, setLane] = useState<LaneId | 'all'>('all');
   const [rankTier, setRankTier] = useState<RankTierId>('diamond_plus');
@@ -161,7 +163,7 @@ export const MetaLabPage: React.FC = () => {
               {dictionary.champions.length} TƯỚNG
             </span>
             <span className="rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 font-bold text-[#c9c9c9]">
-              {metaCn.latestDate}
+              Patch {wrmetaRanked?.patch ?? '7.3I'} · {wrmetaRanked?.latestDate ?? metaCn.latestDate}
             </span>
           </div>
         </div>
@@ -251,29 +253,124 @@ export const MetaLabPage: React.FC = () => {
               ))}
             </select>
             {section === 'standard_meta' && (
-              <select
-                value={sortBy}
-                onChange={(e) =>
-                  setSortBy(
-                    e.target.value as 'strengthScore' | 'winRate' | 'pickRate' | 'banRate',
-                  )
-                }
-                className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
-              >
-                <option value="strengthScore">Sắp xếp: Điểm Meta</option>
-                <option value="winRate">Sắp xếp: Tỉ lệ thắng</option>
-                <option value="pickRate">Sắp xếp: Tỉ lệ chọn</option>
-                <option value="banRate">Sắp xếp: Tỉ lệ cấm</option>
-              </select>
+              <>
+                <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('grid')}
+                    className={`rounded px-2.5 py-1 font-bold uppercase ${
+                      viewMode === 'grid' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                    }`}
+                  >
+                    Lưới Bậc WR-Meta
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    className={`rounded px-2.5 py-1 font-bold uppercase ${
+                      viewMode === 'table' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                    }`}
+                  >
+                    Bảng Chi Tiết
+                  </button>
+                </div>
+                {viewMode === 'table' && (
+                  <select
+                    value={sortBy}
+                    onChange={(e) =>
+                      setSortBy(
+                        e.target.value as 'strengthScore' | 'winRate' | 'pickRate' | 'banRate',
+                      )
+                    }
+                    className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
+                  >
+                    <option value="strengthScore">Sắp xếp: Điểm Meta</option>
+                    <option value="winRate">Sắp xếp: Tỉ lệ thắng</option>
+                    <option value="pickRate">Sắp xếp: Tỉ lệ chọn</option>
+                    <option value="banRate">Sắp xếp: Tỉ lệ cấm</option>
+                  </select>
+                )}
+              </>
             )}
           </div>
         </div>
       )}
 
       {/* ========================================================= */}
-      {/* NHÁNH 1: CHUẨN META (TIER LIST WR-META STYLE)             */}
+      {/* NHÁNH 1: CHUẨN META (TIER LIST WR-META 4-TIER GRID / TABLE) */}
       {/* ========================================================= */}
-      {section === 'standard_meta' && standardResult && (
+      {section === 'standard_meta' && viewMode === 'grid' && wrmetaRanked?.metaGrid?.[rankTier] && (
+        <div className="space-y-3">
+          {(['S+', 'S', 'A', 'B'] as const).map((tierKey) => {
+            const bucket =
+              wrmetaRanked.metaGrid[rankTier][lane] ?? wrmetaRanked.metaGrid[rankTier].all;
+            const cards = bucket?.[tierKey] ?? [];
+            if (!cards.length) return null;
+            return (
+              <section
+                key={tierKey}
+                className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]"
+              >
+                <div className="flex items-center justify-between border-b border-[#20292f] bg-[#0c0f10] px-4 py-2.5 font-mono">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`inline-flex h-7 w-7 items-center justify-center text-xs font-black ${tierHexClass(tierKey)}`}
+                      style={{
+                        clipPath: 'polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)',
+                      }}
+                    >
+                      {tierKey}
+                    </span>
+                    <span className="text-xs font-black uppercase tracking-wider text-white">
+                      BẬC {tierKey}
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-bold text-[#7f8e95]">{cards.length} tướng</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 p-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-10">
+                  {cards.map((card, idx) => {
+                    const champ = championMap.get(card.championId);
+                    const imgSrc = card.icon || champ?.avatarUrl || '';
+                    return (
+                      <Link
+                        key={`${tierKey}-${card.championId}-${card.lane}-${idx}`}
+                        to={`/tuong/${card.championId}`}
+                        className="group flex flex-col items-center gap-1.5 rounded border border-[#20292f] bg-[#0c0f10] p-2 text-center transition hover:border-[#1cfb8c]"
+                      >
+                        <div className="relative h-14 w-14 overflow-hidden rounded border border-[#2c3840] bg-[#11171a]">
+                          {imgSrc ? (
+                            <img
+                              src={imgSrc}
+                              alt={card.name}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-top transition group-hover:scale-105"
+                            />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center font-mono text-xs font-black text-[#1cfb8c]">
+                              {card.name.slice(0, 2)}
+                            </span>
+                          )}
+                        </div>
+                        <div className="w-full truncate font-mono text-[10px] font-black uppercase text-white group-hover:text-[#1cfb8c]">
+                          {card.name}
+                        </div>
+                        <div className="font-mono text-[9px] text-[#7f8e95]">
+                          {card.winRate.toFixed(1)}% ·{' '}
+                          {card.lane !== 'all' ? LANE_MAP_VI[card.lane].replace('Đường ', '') : 'Đa'}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+
+      {section === 'standard_meta' &&
+        (viewMode === 'table' || !wrmetaRanked?.metaGrid?.[rankTier]) &&
+        standardResult && (
         <div className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">

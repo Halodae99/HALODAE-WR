@@ -1,0 +1,15 @@
+# Checklist 031
+- [x] `public/data/wrmeta-ranked.json` synced from live WR-Meta Patch 7.3I (`187` Diamond+ rows, `up: 53` Meta Shift, `7d/30d` Top Meta, `30/60/90d` Meta Trends)
+- [x] `public/assets/maps/timing-map.webp` downloaded locally (> 80 KB)
+- [ ] `WILD_RIFT_TIMING_MAP_EVENTS` updated to exact 12 WR-Meta Patch 7.3I timestamps (`00:00`, `06:00` x3, `06:05`, `07:30`, `11:00` x2, `11:15`, `15:00`, `19:00`, `25:00`)
+- [ ] `HexTierBadge` & `ChampPortrait` used across all 9 Ranked Tools (zero 2-letter text-initial boxes)
+- [ ] `TierListPage` defaults to WR-Meta 4-tier portrait grid (`S+/S/A/B`) powered by `wrmeta-ranked.json`
+- [ ] `StatisticsView` has 4 Key Leaders KPI cards + 187-row WR-Meta data
+- [ ] `MetaTrendsView` has 30/60/90d, Change/Value, real daily SVG chart with Patch markers, 3 Top-10 tables
+- [ ] `MetaShiftView` has 5 KPI cards + 2-column Rising/Falling + position & tier deltas
+- [ ] `TopMetaView` has 7d/30d toggle + Score/Vol/Trend/Presence + Tier hex
+- [ ] `MatchupPredictionView` has visual 5v5 TEAM A/B portrait slots + 144-champ portrait pool + 5-pillar 140-pt model
+- [ ] `AnalyticsView` has independent Rank/Role per champ + 6-tab SVG history chart
+- [ ] `TierMakerView` has 144/144 portraits + drag-and-drop + Undo/Redo + editable title + Export PNG
+- [ ] `TimingMapView` has Left 4-phase list + Right real `timing-map.webp` terrain map + 4-color legend + floating tooltip
+- [ ] Locked `tests/45` PASS + 45/45 suites PASS + `npm run build` PASS + GitHub Actions `success`

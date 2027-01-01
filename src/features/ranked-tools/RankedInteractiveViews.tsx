@@ -1,379 +1,600 @@
 import React, { useMemo, useState } from 'react';
-import { Clock, Download, RotateCcw, Shield, Swords, Upload } from 'lucide-react';
-import type {
-  Champion,
-  LaneId,
-  MatchupsData,
-  MetaCnData,
-  MetaTierGrade,
-  RankTierId,
-} from '../../core/types/index.ts';
+import {
+  ArrowLeftRight,
+  Clock,
+  Download,
+  Redo2,
+  RotateCcw,
+  Search,
+  Swords,
+  Trash2,
+  Undo2,
+  Upload,
+} from 'lucide-react';
+import type { Champion, ChampionRole, LaneId, MatchupsData, RankTierId } from '../../core/types/index.ts';
+import type { WrMetaRankedData } from '../../core/ranked-tools/types.ts';
 import {
   WILD_RIFT_TIMING_MAP_EVENTS,
-  buildEnrichedRankedRows,
-  predictTeamMatchup5v5,
+  predictDraft5Pillar140,
   type TimingMapPhase,
 } from '../../core/ranked-tools/index.ts';
-import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
-import { LANE_MAP_VI } from '../../shared/constants-vi.ts';
+import { LANE_MAP_VI, LANES_VI, ROLES_VI } from '../../shared/constants-vi.ts';
+import { ChampPortrait, HexTierBadge } from './RankedShared.tsx';
 
 /* ============================================================================
- * 6. MATCHUP PREDICTION VIEW (DỰ ĐOÁN KÈO 5v5 BLUE VS RED — KHÔNG GIỚI HẠN LƯỢT)
+ * 6. MATCHUP PREDICTION VIEW (DỰ ĐOÁN KÈO 5v5 — BẢNG DRAFT ẢNH + 5 TRỤ CỘT 140 ĐIỂM)
  * ==========================================================================*/
-const DRAFT_LANES: LaneId[] = ['baron', 'jungle', 'mid', 'dragon', 'support'];
-
 export const MatchupPredictionView: React.FC<{
   champions: Champion[];
   championMap: Map<string, Champion>;
   matchups: MatchupsData | null;
-  metaCn: MetaCnData | null;
+  wrmetaRanked: WrMetaRankedData | null;
   rankTier: RankTierId;
-}> = ({ champions, championMap, matchups, metaCn, rankTier }) => {
-  const [blueIds, setBlueIds] = useState<string[]>(['fiora', 'leesin', 'ahri', 'jinx', 'thresh']);
-  const [redIds, setRedIds] = useState<string[]>(['darius', 'vi', 'yasuo', 'ezreal', 'lux']);
+}> = ({ champions, championMap, matchups, wrmetaRanked, rankTier }) => {
+  const [teamA, setTeamA] = useState<Array<string | null>>([null, null, null, null, null]);
+  const [teamB, setTeamB] = useState<Array<string | null>>([null, null, null, null, null]);
+  const [pickTarget, setPickTarget] = useState<'teamA' | 'teamB'>('teamA');
+  const [poolLane, setPoolLane] = useState<LaneId | 'all'>('all');
+  const [poolQuery, setPoolQuery] = useState('');
 
-  const sortedChamps = useMemo(
-    () => [...champions].sort((a, b) => a.nameVi.localeCompare(b.nameVi, 'vi')),
-    [champions],
-  );
+  const statsRows = useMemo(() => wrmetaRanked?.statistics?.[rankTier] ?? [], [wrmetaRanked, rankTier]);
 
-  const prediction = useMemo(
-    () =>
-      predictTeamMatchup5v5({
-        blueIds,
-        redIds,
-        matchups,
-        meta: metaCn,
-        championMap,
-        rankTier,
-      }),
-    [blueIds, redIds, matchups, metaCn, championMap, rankTier],
-  );
+  const iconById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const r of statsRows) if (r.icon && !map.has(r.championId)) map.set(r.championId, r.icon);
+    return map;
+  }, [statsRows]);
 
-  const setSlot = (team: 'blue' | 'red', idx: number, val: string) => {
-    if (team === 'blue') setBlueIds((prev) => prev.map((x, i) => (i === idx ? val : x)));
-    else setRedIds((prev) => prev.map((x, i) => (i === idx ? val : x)));
+  const pickedSet = useMemo(() => new Set([...teamA, ...teamB].filter(Boolean) as string[]), [teamA, teamB]);
+
+  const poolChampions = useMemo(() => {
+    const q = poolQuery.trim().toLowerCase();
+    return champions.filter((c) => {
+      if (poolLane !== 'all' && !c.primaryLanes.includes(poolLane)) return false;
+      if (q && !c.nameVi.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [champions, poolLane, poolQuery]);
+
+  const assignChampion = (champId: string) => {
+    if (pickedSet.has(champId)) return;
+    if (pickTarget === 'teamA') {
+      const idx = teamA.findIndex((s) => s === null);
+      if (idx >= 0) {
+        const next = [...teamA];
+        next[idx] = champId;
+        setTeamA(next);
+        if (next.every(Boolean)) setPickTarget('teamB');
+      }
+    } else {
+      const idx = teamB.findIndex((s) => s === null);
+      if (idx >= 0) {
+        const next = [...teamB];
+        next[idx] = champId;
+        setTeamB(next);
+      }
+    }
   };
+
+  const result = useMemo(
+    () =>
+      predictDraft5Pillar140({
+        teamA: teamA.filter(Boolean) as string[],
+        teamB: teamB.filter(Boolean) as string[],
+        statsRows,
+        champions,
+        matchups,
+      }),
+    [teamA, teamB, statsRows, champions, matchups],
+  );
+
+  const countA = teamA.filter(Boolean).length;
+  const countB = teamB.filter(Boolean).length;
 
   return (
     <div className="space-y-4">
-      {/* Thanh tỉ lệ thắng tổng hợp Blue vs Red */}
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
-          <div className="text-lg font-black text-[#1cfb8c]">
-            ĐỘI XANH · {prediction.blueWinProbPct}%
-          </div>
-          <span className="rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 text-[10px] font-bold uppercase text-[#9ca8af]">
-            MÔ HÌNH 4 TRỤ CỘT · KHÔNG GIỚI HẠN LƯỢT
-          </span>
-          <div className="text-lg font-black text-[#ff3b6b]">
-            {prediction.redWinProbPct}% · ĐỘI ĐỎ
-          </div>
+      {/* Top Draft Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono text-xs">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPickTarget('teamA')}
+            className={`rounded border px-3 py-1.5 font-black uppercase ${
+              pickTarget === 'teamA'
+                ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
+                : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
+            }`}
+          >
+            Chọn cho ĐỘI XANH ({countA}/5)
+          </button>
+          <button
+            type="button"
+            onClick={() => setPickTarget('teamB')}
+            className={`rounded border px-3 py-1.5 font-black uppercase ${
+              pickTarget === 'teamB'
+                ? 'border-[#a56cff] bg-[#a56cff]/20 text-[#a56cff]'
+                : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
+            }`}
+          >
+            Chọn cho ĐỘI ĐỎ ({countB}/5)
+          </button>
         </div>
-        <div className="mt-3 flex h-3.5 overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
-          <div
-            className="bg-gradient-to-r from-[#1cfb8c] to-[#60f0ff] transition-all duration-300"
-            style={{ width: `${prediction.blueWinProbPct}%` }}
-          />
-          <div
-            className="bg-gradient-to-r from-[#ff3b6b] to-[#ff1c5c] transition-all duration-300"
-            style={{ width: `${prediction.redWinProbPct}%` }}
-          />
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setTeamA(teamB);
+              setTeamB(teamA);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-[11px] font-bold text-[#c9c9c9] hover:border-[#1cfb8c]"
+          >
+            <ArrowLeftRight className="h-3.5 w-3.5" /> Đổi Đội
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTeamA([null, null, null, null, null]);
+              setTeamB([null, null, null, null, null]);
+              setPickTarget('teamA');
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#ff1c5c]/40 bg-[#ff1c5c]/10 px-2.5 py-1.5 text-[11px] font-bold text-[#ff1c5c]"
+          >
+            <Trash2 className="h-3.5 w-3.5" /> Xóa Draft
+          </button>
         </div>
-        <p className="mt-2.5 font-mono text-xs text-[#d7dfe3]">{prediction.summaryVi}</p>
+      </div>
 
-        {/* 4 Trụ cột chấm điểm */}
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 font-mono">
-          {[
-            { label: 'Kèo Khắc Chế (144 Tướng)', val: prediction.pillars.counterEdge },
-            { label: 'Cộng Hợp Đồng Minh', val: prediction.pillars.synergyEdge },
-            { label: 'Độ Phủ Vai Trò & Sát Thương', val: prediction.pillars.roleCoverageEdge },
-            { label: 'Sức Mạnh Bậc Tier Meta', val: prediction.pillars.tierStrengthEdge },
-          ].map((p) => (
-            <div key={p.label} className="rounded border border-[#263036] bg-[#0c0f10] p-3">
-              <div className="text-[10px] uppercase text-[#7f8e95]">{p.label}</div>
-              <div
-                className={`mt-1 text-base font-black ${
-                  p.val > 0 ? 'text-[#1cfb8c]' : p.val < 0 ? 'text-[#ff3b6b]' : 'text-white'
-                }`}
-              >
-                {p.val > 0 ? `+${p.val}` : p.val}
+      {/* TEAM A (Green 0/5) vs TEAM B (Purple 0/5) Portrait Slots */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {[
+          {
+            label: 'ĐỘI XANH (TEAM A)',
+            slots: teamA,
+            setSlots: setTeamA,
+            count: countA,
+            total: result.teamATotal,
+            border: 'border-[#1cfb8c]/45',
+            accent: 'text-[#1cfb8c]',
+          },
+          {
+            label: 'ĐỘI ĐỎ (TEAM B)',
+            slots: teamB,
+            setSlots: setTeamB,
+            count: countB,
+            total: result.teamBTotal,
+            border: 'border-[#a56cff]/45',
+            accent: 'text-[#a56cff]',
+          },
+        ].map((team) => (
+          <div key={team.label} className={`rounded border ${team.border} bg-[#0e1214] p-4 font-mono`}>
+            <div className="mb-3 flex items-center justify-between">
+              <span className={`text-xs font-black uppercase ${team.accent}`}>
+                {team.label} · {team.count}/5
+              </span>
+              <span className="text-sm font-black text-white">
+                {team.total.toFixed(1)} <span className="text-[10px] text-[#7f8e95]">/ 140</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {team.slots.map((cid, idx) => {
+                const c = cid ? championMap.get(cid) : undefined;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      if (!cid) return;
+                      const next = [...team.slots];
+                      next[idx] = null;
+                      team.setSlots(next);
+                    }}
+                    className="flex flex-col items-center justify-center gap-1 rounded border border-[#263036] bg-[#0c0f10] p-2 text-center hover:border-[#ff1c5c]"
+                  >
+                    {c ? (
+                      <>
+                        <ChampPortrait icon={iconById.get(c.id)} champion={c} name={c.nameVi} size="md" />
+                        <span className="w-full truncate text-[9px] font-bold uppercase text-white">
+                          {c.nameVi}
+                        </span>
+                      </>
+                    ) : (
+                      <div className="flex h-11 w-11 items-center justify-center rounded border border-dashed border-[#34424b] text-[10px] text-[#6a7a82]">
+                        +0{idx + 1}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 5-Pillar 140-Point Model Breakdown */}
+      <section className="rounded border border-[#263036] bg-[#0e1214] p-4 font-mono">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-black uppercase text-white">
+            <Swords className="h-4 w-4 text-[#1cfb8c]" /> MÔ HÌNH 5 TRỤ CỘT 140 ĐIỂM (MIỄN PHÍ KHÔNG GIỚI HẠN)
+          </h3>
+          <span className="text-[11px] text-[#1cfb8c]">{result.summaryVi}</span>
+        </div>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {result.pillars.map((p) => (
+            <div key={p.id} className="rounded border border-[#1d252b] bg-[#0c0f10] p-3">
+              <div className="text-[10px] font-bold uppercase text-[#7f8e95]">
+                {p.labelVi} ({p.maxPoints}đ)
               </div>
+              <div className="mt-1.5 flex items-baseline justify-between text-sm font-black">
+                <span className="text-[#1cfb8c]">{p.teamAPoints}</span>
+                <span className="text-[10px] text-[#5e6e76]">vs</span>
+                <span className="text-[#a56cff]">{p.teamBPoints}</span>
+              </div>
+              <p className="mt-1 text-[10px] leading-snug text-[#7f8e95]">{p.noteVi}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Chọn 5v5 theo từng đường + Phân tích từng kèo */}
-      <section className="space-y-2.5 rounded border border-[#263036] bg-[#0e1214] p-4">
-        {DRAFT_LANES.map((ln, idx) => {
-          const bChamp = championMap.get(blueIds[idx]);
-          const rChamp = championMap.get(redIds[idx]);
-          const brk = prediction.laneBreakdowns[idx];
-          return (
-            <div
-              key={ln}
-              className="grid items-center gap-3 rounded border border-[#263036] bg-[#0c0f10] p-3 lg:grid-cols-[1fr_auto_1fr]"
+      {/* 144-Champion Portrait Pool */}
+      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-[200px] flex-1 max-w-xs">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
+            <input
+              type="text"
+              value={poolQuery}
+              onChange={(e) => setPoolQuery(e.target.value)}
+              placeholder={`Tìm trong ${champions.length} tướng...`}
+              className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 font-mono text-xs text-white"
+            />
+          </div>
+          <div className="flex flex-wrap gap-1 font-mono text-[10px]">
+            <button
+              type="button"
+              onClick={() => setPoolLane('all')}
+              className={`rounded border px-2 py-1 font-bold uppercase ${
+                poolLane === 'all' ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]' : 'border-[#263036] text-[#9eb0b8]'
+              }`}
             >
-              <div className="flex items-center gap-2.5">
-                {bChamp && <ChampionAvatar champion={bChamp} size="sm" />}
-                <select
-                  aria-label={`Đội Xanh ${LANE_MAP_VI[ln]}`}
-                  value={blueIds[idx]}
-                  onChange={(e) => setSlot('blue', idx, e.target.value)}
-                  className="flex-1 rounded border border-[#1cfb8c]/45 bg-[#0e1214] px-2.5 py-1.5 font-mono text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
-                >
-                  {sortedChamps.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.nameVi}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              Tất cả
+            </button>
+            {LANES_VI.map((ln) => (
+              <button
+                key={ln.id}
+                type="button"
+                onClick={() => setPoolLane(ln.id)}
+                className={`rounded border px-2 py-1 font-bold uppercase ${
+                  poolLane === ln.id ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]' : 'border-[#263036] text-[#9eb0b8]'
+                }`}
+              >
+                {ln.shortLabel}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <div className="text-center font-mono">
-                <div className="text-[10px] font-bold uppercase text-[#7f8e95]">{LANE_MAP_VI[ln]}</div>
-                <div
-                  className={`mt-0.5 inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-black ${
-                    brk.advantage >= 2
-                      ? 'border-[#1cfb8c]/50 bg-[#1cfb8c]/15 text-[#1cfb8c]'
-                      : brk.advantage <= -2
-                        ? 'border-[#ff3b6b]/50 bg-[#ff3b6b]/15 text-[#ff3b6b]'
-                        : 'border-[#263036] bg-[#12181b] text-[#9ca8af]'
-                  }`}
-                >
-                  <Swords className="h-3 w-3" />
-                  <span>{brk.verdictVi}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-row-reverse items-center gap-2.5">
-                {rChamp && <ChampionAvatar champion={rChamp} size="sm" />}
-                <select
-                  aria-label={`Đội Đỏ ${LANE_MAP_VI[ln]}`}
-                  value={redIds[idx]}
-                  onChange={(e) => setSlot('red', idx, e.target.value)}
-                  className="flex-1 rounded border border-[#ff3b6b]/45 bg-[#0e1214] px-2.5 py-1.5 font-mono text-xs font-bold text-white outline-none focus:border-[#ff3b6b]"
-                >
-                  {sortedChamps.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.nameVi}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          );
-        })}
+        <div className="grid max-h-[300px] grid-cols-5 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
+          {poolChampions.map((c) => {
+            const used = pickedSet.has(c.id);
+            return (
+              <button
+                key={c.id}
+                type="button"
+                disabled={used}
+                onClick={() => assignChampion(c.id)}
+                className={`flex flex-col items-center gap-1 rounded border p-1 transition ${
+                  used
+                    ? 'border-[#1c2328] bg-[#0a0d0f] opacity-30'
+                    : 'border-[#263036] bg-[#0c0f10] hover:border-[#1cfb8c]'
+                }`}
+              >
+                <ChampPortrait icon={iconById.get(c.id)} champion={c} name={c.nameVi} size="sm" />
+                <span className="w-full truncate text-center font-mono text-[9px] font-bold text-[#c9c9c9]">
+                  {c.nameVi}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </section>
     </div>
   );
 };
 
 /* ============================================================================
- * 7. TIER LIST MAKER VIEW (TỰ XẾP HẠNG + NẠP TIER LIST HIỆN TẠI + XUẤT PNG)
+ * 7. TIER LIST MAKER VIEW (144/144 TƯỚNG ẢNH CHÂN DUNG + KÉO THẢ + UNDO/REDO + PNG)
  * ==========================================================================*/
-const MAKER_TIERS: Array<{ id: MetaTierGrade; bg: string; border: string; label: string }> = [
-  { id: 'S+', bg: 'bg-[#ffbc00]/20 text-[#ffbc00]', border: 'border-[#ffbc00]/60', label: 'S+' },
-  { id: 'S', bg: 'bg-[#1cfb8c]/20 text-[#1cfb8c]', border: 'border-[#1cfb8c]/60', label: 'S' },
-  { id: 'A', bg: 'bg-[#60f0ff]/20 text-[#60f0ff]', border: 'border-[#60f0ff]/60', label: 'A' },
-  { id: 'B', bg: 'bg-[#a56cff]/20 text-[#d3b3ff]', border: 'border-[#a56cff]/60', label: 'B' },
-  { id: 'C', bg: 'bg-[#263036] text-[#c9c9c9]', border: 'border-[#43515a]', label: 'C' },
-];
+type MakerTier = 'S+' | 'S' | 'A' | 'B';
+const MAKER_TIERS: MakerTier[] = ['S+', 'S', 'A', 'B'];
+type BoardState = Record<MakerTier, string[]>;
+const EMPTY_BOARD: BoardState = { 'S+': [], S: [], A: [], B: [] };
 
 export const TierMakerView: React.FC<{
   champions: Champion[];
   championMap: Map<string, Champion>;
-  metaCn: MetaCnData | null;
-  lane: LaneId | 'all';
+  wrmetaRanked: WrMetaRankedData | null;
   rankTier: RankTierId;
-}> = ({ champions, championMap, metaCn, lane, rankTier }) => {
-  const [board, setBoard] = useState<Record<MetaTierGrade, string[]>>({
-    'S+': [],
-    S: [],
-    A: [],
-    B: [],
-    C: [],
-    D: [],
-  });
-  const [targetTier, setTargetTier] = useState<MetaTierGrade>('S+');
-  const [poolQuery, setPoolQuery] = useState('');
+  lane: LaneId | 'all';
+}> = ({ champions, championMap, wrmetaRanked, rankTier, lane }) => {
+  const [title, setTitle] = useState('BẢNG XẾP HẠNG TỐC CHIẾN CỦA TÔI');
+  const [history, setHistory] = useState<BoardState[]>([EMPTY_BOARD]);
+  const [histIdx, setHistIdx] = useState(0);
+  const [activeTier, setActiveTier] = useState<MakerTier>('S+');
+  const [search, setSearch] = useState('');
+  const [roleFilter, setRoleFilter] = useState<ChampionRole | 'all'>('all');
+  const [dragChampId, setDragChampId] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  const assignedSet = useMemo(
-    () => new Set(Object.values(board).flat()),
-    [board],
-  );
+  const board = history[histIdx] ?? EMPTY_BOARD;
+  const pushBoard = (next: BoardState) => {
+    const sliced = history.slice(0, histIdx + 1);
+    setHistory([...sliced, next]);
+    setHistIdx(sliced.length);
+  };
 
-  const loadFromCurrentMeta = () => {
-    const rows = buildEnrichedRankedRows(metaCn, lane, rankTier);
-    const next: Record<MetaTierGrade, string[]> = { 'S+': [], S: [], A: [], B: [], C: [], D: [] };
-    const seen = new Set<string>();
-    for (const r of rows) {
-      if (seen.has(r.championId)) continue;
-      seen.add(r.championId);
-      next[r.computedTier].push(r.championId);
+  const iconById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const r of wrmetaRanked?.statistics?.[rankTier] ?? []) {
+      if (r.icon && !map.has(r.championId)) map.set(r.championId, r.icon);
     }
-    setBoard(next);
-  };
+    return map;
+  }, [wrmetaRanked, rankTier]);
 
-  const resetBoard = () => setBoard({ 'S+': [], S: [], A: [], B: [], C: [], D: [] });
-
-  const addChampToTier = (cid: string, tier: MetaTierGrade) => {
-    setBoard((prev) => {
-      const next: Record<MetaTierGrade, string[]> = {
-        'S+': prev['S+'].filter((x) => x !== cid),
-        S: prev.S.filter((x) => x !== cid),
-        A: prev.A.filter((x) => x !== cid),
-        B: prev.B.filter((x) => x !== cid),
-        C: prev.C.filter((x) => x !== cid),
-        D: prev.D.filter((x) => x !== cid),
-      };
-      next[tier] = [...next[tier], cid];
-      return next;
-    });
-  };
-
-  const removeChamp = (cid: string) => {
-    setBoard((prev) => ({
-      'S+': prev['S+'].filter((x) => x !== cid),
-      S: prev.S.filter((x) => x !== cid),
-      A: prev.A.filter((x) => x !== cid),
-      B: prev.B.filter((x) => x !== cid),
-      C: prev.C.filter((x) => x !== cid),
-      D: prev.D.filter((x) => x !== cid),
-    }));
-  };
-
-  const exportTextSummary = () => {
-    const lines = MAKER_TIERS.map((t) => {
-      const names = board[t.id].map((id) => championMap.get(id)?.nameVi ?? id).join(', ');
-      return `[${t.id}] ${names || '(Trống)'}`;
-    }).join('\n');
-    const blob = new Blob([`HALODAE WR — BẢNG XẾP HẠNG TỰ TẠO\n${lines}\n`], {
-      type: 'text/plain;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'halodae-wr-tier-list.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const placedSet = useMemo(() => new Set(MAKER_TIERS.flatMap((t) => board[t])), [board]);
 
   const pool = useMemo(() => {
-    const q = poolQuery.trim().toLowerCase();
-    return champions
-      .filter((c) => !assignedSet.has(c.id))
-      .filter((c) => !q || c.nameVi.toLowerCase().includes(q))
-      .slice(0, 60);
-  }, [champions, assignedSet, poolQuery]);
+    const q = search.trim().toLowerCase();
+    return champions.filter((c) => {
+      if (placedSet.has(c.id)) return false;
+      if (lane !== 'all' && !c.primaryLanes.includes(lane)) return false;
+      if (roleFilter !== 'all' && !c.roles.includes(roleFilter)) return false;
+      if (q && !c.nameVi.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [champions, placedSet, lane, roleFilter, search]);
+
+  const placeInTier = (champId: string, tier: MakerTier) => {
+    const next: BoardState = {
+      'S+': board['S+'].filter((id) => id !== champId),
+      S: board.S.filter((id) => id !== champId),
+      A: board.A.filter((id) => id !== champId),
+      B: board.B.filter((id) => id !== champId),
+    };
+    next[tier] = [...next[tier], champId];
+    pushBoard(next);
+  };
+
+  const removeFromBoard = (champId: string) => {
+    pushBoard({
+      'S+': board['S+'].filter((id) => id !== champId),
+      S: board.S.filter((id) => id !== champId),
+      A: board.A.filter((id) => id !== champId),
+      B: board.B.filter((id) => id !== champId),
+    });
+  };
+
+  const loadCurrentMeta = () => {
+    const grid = wrmetaRanked?.metaGrid?.[rankTier]?.[lane] ?? wrmetaRanked?.metaGrid?.[rankTier]?.all;
+    if (!grid) return;
+    pushBoard({
+      'S+': (grid['S+'] ?? []).map((x) => x.championId),
+      S: (grid.S ?? []).map((x) => x.championId),
+      A: (grid.A ?? []).map((x) => x.championId),
+      B: (grid.B ?? []).map((x) => x.championId),
+    });
+    setStatusMsg(`Đã nạp bảng xếp hạng Meta Patch ${wrmetaRanked?.patch ?? '7.3I'} thật!`);
+  };
+
+  const exportPng = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1920;
+    canvas.height = 1080;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#0c0f10';
+    ctx.fillRect(0, 0, 1920, 1080);
+    ctx.fillStyle = '#1cfb8c';
+    ctx.font = 'bold 42px monospace';
+    ctx.fillText(title, 48, 72);
+    ctx.fillStyle = '#7f8e95';
+    ctx.font = '20px monospace';
+    ctx.fillText(`HALODAE WR · ${placedSet.size} / ${champions.length} TƯỚNG ĐÃ XẾP`, 48, 108);
+
+    const rowColors: Record<MakerTier, string> = { 'S+': '#ff1c5c', S: '#ffaa38', A: '#ffbc00', B: '#60f0ff' };
+    MAKER_TIERS.forEach((tier, idx) => {
+      const y = 140 + idx * 225;
+      ctx.fillStyle = '#12181c';
+      ctx.fillRect(48, y, 1824, 205);
+      ctx.fillStyle = rowColors[tier];
+      ctx.fillRect(48, y, 130, 205);
+      ctx.fillStyle = tier === 'S+' ? '#ffffff' : '#0c0f10';
+      ctx.font = 'bold 52px monospace';
+      ctx.fillText(tier, 82, y + 120);
+      ctx.fillStyle = '#d7dfe3';
+      ctx.font = 'bold 20px monospace';
+      const names = board[tier].map((id) => championMap.get(id)?.nameVi ?? id);
+      const line1 = names.slice(0, 12).join(' · ');
+      const line2 = names.slice(12, 24).join(' · ');
+      ctx.fillText(line1, 200, y + 86);
+      if (line2) ctx.fillText(line2, 200, y + 132);
+    });
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'halodae-wr-tier-list-1920x1080.png';
+    a.click();
+    setStatusMsg('Đã xuất ảnh PNG 1920×1080 thành công!');
+  };
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3.5 font-mono">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={loadFromCurrentMeta}
-            className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c] bg-[#1cfb8c]/15 px-3 py-1.5 text-xs font-black uppercase text-[#1cfb8c] hover:bg-[#1cfb8c]/25"
-          >
-            <Upload className="h-3.5 w-3.5" /> Nạp Tier List Hiện Tại
-          </button>
-          <button
-            type="button"
-            onClick={resetBoard}
-            className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold uppercase text-[#c9c9c9] hover:border-[#ff3b6b] hover:text-[#ff3b6b]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> Xóa Bảng
-          </button>
-          <button
-            type="button"
-            onClick={exportTextSummary}
-            className="inline-flex items-center gap-1.5 rounded border border-[#60f0ff]/45 bg-[#60f0ff]/10 px-3 py-1.5 text-xs font-bold uppercase text-[#60f0ff] hover:bg-[#60f0ff]/20"
-          >
-            <Download className="h-3.5 w-3.5" /> Xuất Danh Sách
-          </button>
-        </div>
-        <span className="text-[11px] text-[#7f8e95]">
-          Chọn bậc mục tiêu rồi bấm tướng bên dưới để xếp hạng (bấm lại tướng trong bảng để gỡ)
-        </span>
-      </div>
-
-      {/* Bảng 5 bậc S+ / S / A / B / C */}
-      <div className="space-y-2 rounded border border-[#263036] bg-[#0e1214] p-3.5">
-        {MAKER_TIERS.map((t) => {
-          const active = targetTier === t.id;
-          return (
-            <div
-              key={t.id}
-              onClick={() => setTargetTier(t.id)}
-              className={`flex min-h-[72px] cursor-pointer items-stretch overflow-hidden rounded border transition ${
-                active ? 'border-[#1cfb8c] ring-1 ring-[#1cfb8c]/40' : 'border-[#263036]'
-              }`}
-            >
-              <div
-                className={`flex w-16 shrink-0 flex-col items-center justify-center border-r font-mono text-lg font-black ${t.bg} ${t.border}`}
-              >
-                <span>{t.label}</span>
-                <span className="text-[9px] opacity-80">{board[t.id].length}</span>
-              </div>
-              <div className="flex flex-1 flex-wrap items-center gap-2 bg-[#0c0f10] p-2.5">
-                {board[t.id].length === 0 ? (
-                  <span className="font-mono text-[11px] text-[#536168]">
-                    {active ? 'Đang chọn bậc này — bấm tướng bên dưới để thêm...' : 'Trống'}
-                  </span>
-                ) : (
-                  board[t.id].map((cid) => {
-                    const c = championMap.get(cid);
-                    return (
-                      <button
-                        key={cid}
-                        type="button"
-                        title={`Bấm để gỡ ${c?.nameVi ?? cid}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeChamp(cid);
-                        }}
-                        className="group flex items-center gap-1.5 rounded border border-[#263036] bg-[#0e1214] px-2 py-1 hover:border-[#ff3b6b]"
-                      >
-                        {c && <ChampionAvatar champion={c} size="xs" />}
-                        <span className="font-mono text-[11px] font-bold text-white group-hover:text-[#ff3b6b]">
-                          {c?.nameVi ?? cid}
-                        </span>
-                      </button>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Kho tướng chờ xếp */}
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="font-mono text-xs font-black uppercase text-white">
-            Kho Tướng Chờ Xếp → Thêm vào bậc <span className="text-[#1cfb8c]">{targetTier}</span>
-          </div>
+      {/* Editable Title + Undo/Redo + Load Meta + Export PNG */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono">
+        <div className="flex min-w-[240px] flex-1 items-center gap-2">
           <input
             type="text"
-            value={poolQuery}
-            onChange={(e) => setPoolQuery(e.target.value)}
-            placeholder="Tìm tướng..."
-            className="w-48 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1 font-mono text-xs text-white outline-none focus:border-[#1cfb8c]"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="w-full max-w-md rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-black uppercase text-white focus:border-[#1cfb8c] focus:outline-none"
           />
+          <span className="shrink-0 text-[11px] font-bold text-[#1cfb8c]">
+            {placedSet.size} / {champions.length} ĐÃ XẾP
+          </span>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button
+            type="button"
+            disabled={histIdx <= 0}
+            onClick={() => setHistIdx((i) => Math.max(0, i - 1))}
+            className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-[#c9c9c9] disabled:opacity-40"
+          >
+            <Undo2 className="h-3.5 w-3.5" /> Hoàn tác
+          </button>
+          <button
+            type="button"
+            disabled={histIdx >= history.length - 1}
+            onClick={() => setHistIdx((i) => Math.min(history.length - 1, i + 1))}
+            className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-[#c9c9c9] disabled:opacity-40"
+          >
+            <Redo2 className="h-3.5 w-3.5" /> Làm lại
+          </button>
+          <button
+            type="button"
+            onClick={loadCurrentMeta}
+            className="inline-flex items-center gap-1 rounded border border-[#1cfb8c]/50 bg-[#1cfb8c]/15 px-2.5 py-1.5 font-bold text-[#1cfb8c]"
+          >
+            <Upload className="h-3.5 w-3.5" /> Nạp Meta Hiện Tại
+          </button>
+          <button
+            type="button"
+            onClick={() => pushBoard(EMPTY_BOARD)}
+            className="inline-flex items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-[#9eb0b8]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" /> Xóa Trắng
+          </button>
+          <button
+            type="button"
+            onClick={exportPng}
+            className="inline-flex items-center gap-1 rounded bg-[#1cfb8c] px-3 py-1.5 font-black uppercase text-[#0c0f10]"
+          >
+            <Download className="h-3.5 w-3.5" /> Xuất Ảnh PNG
+          </button>
+        </div>
+      </div>
+
+      {statusMsg && (
+        <div className="rounded border border-[#1cfb8c]/40 bg-[#1cfb8c]/10 px-3 py-1.5 font-mono text-xs text-[#1cfb8c]">
+          {statusMsg}
+        </div>
+      )}
+
+      {/* 4 Default Tier Rows (S+, S, A, B) with Drag-and-Drop */}
+      <div className="space-y-2">
+        {MAKER_TIERS.map((tier) => (
+          <div
+            key={tier}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={() => {
+              if (dragChampId) {
+                placeInTier(dragChampId, tier);
+                setDragChampId(null);
+              }
+            }}
+            onClick={() => setActiveTier(tier)}
+            className={`flex min-h-[74px] items-stretch overflow-hidden rounded border transition ${
+              activeTier === tier ? 'border-[#1cfb8c]' : 'border-[#263036]'
+            } bg-[#0e1214]`}
+          >
+            <div className="flex w-16 shrink-0 flex-col items-center justify-center border-r border-[#263036] bg-[#0c0f10] p-2">
+              <HexTierBadge tier={tier} size="md" />
+              <span className="mt-1 font-mono text-[9px] text-[#7f8e95]">{board[tier].length}</span>
+            </div>
+            <div className="flex flex-1 flex-wrap items-center gap-1.5 p-2">
+              {board[tier].length === 0 ? (
+                <span className="font-mono text-[11px] text-[#5e6e76]">
+                  Kéo thả hoặc bấm tướng bên dưới để xếp vào bậc {tier}...
+                </span>
+              ) : (
+                board[tier].map((cid) => {
+                  const c = championMap.get(cid);
+                  return (
+                    <button
+                      key={cid}
+                      type="button"
+                      draggable
+                      onDragStart={() => setDragChampId(cid)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeFromBoard(cid);
+                      }}
+                      title={`Bấm để gỡ ${c?.nameVi ?? cid}`}
+                      className="group flex flex-col items-center gap-0.5 rounded border border-[#263036] bg-[#0c0f10] p-1 hover:border-[#ff1c5c]"
+                    >
+                      <ChampPortrait icon={iconById.get(cid)} champion={c} name={c?.nameVi ?? cid} size="sm" />
+                      <span className="max-w-[46px] truncate font-mono text-[8px] font-bold text-[#c9c9c9]">
+                        {c?.nameVi ?? cid}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Full 144-Champion Portrait Pool with Search + Class Filter */}
+      <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-[200px] flex-1 max-w-xs">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Kho tướng (${pool.length} khả dụng)...`}
+              className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 font-mono text-xs text-white"
+            />
+          </div>
+          <div className="flex flex-wrap gap-1 font-mono text-[10px]">
+            <button
+              type="button"
+              onClick={() => setRoleFilter('all')}
+              className={`rounded border px-2 py-1 font-bold uppercase ${
+                roleFilter === 'all' ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]' : 'border-[#263036] text-[#9eb0b8]'
+              }`}
+            >
+              Mọi Hệ
+            </button>
+            {ROLES_VI.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => setRoleFilter(r.id)}
+                className={`rounded border px-2 py-1 font-bold uppercase ${
+                  roleFilter === r.id ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]' : 'border-[#263036] text-[#9eb0b8]'
+                }`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid max-h-[340px] grid-cols-5 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
           {pool.map((c) => (
             <button
               key={c.id}
               type="button"
-              onClick={() => addChampToTier(c.id, targetTier)}
-              className="flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-2 py-1 hover:border-[#1cfb8c]"
+              draggable
+              onDragStart={() => setDragChampId(c.id)}
+              onClick={() => placeInTier(c.id, activeTier)}
+              className="flex flex-col items-center gap-1 rounded border border-[#263036] bg-[#0c0f10] p-1 transition hover:border-[#1cfb8c]"
             >
-              <ChampionAvatar champion={c} size="xs" />
-              <span className="font-mono text-[11px] font-bold text-[#d7dfe3]">{c.nameVi}</span>
+              <ChampPortrait icon={iconById.get(c.id)} champion={c} name={c.nameVi} size="sm" />
+              <span className="w-full truncate text-center font-mono text-[9px] font-bold text-[#c9c9c9]">
+                {c.nameVi}
+              </span>
             </button>
           ))}
         </div>
@@ -383,153 +604,184 @@ export const TierMakerView: React.FC<{
 };
 
 /* ============================================================================
- * 8. TIMING MAP VIEW (BẢN ĐỒ MỤC TIÊU TƯƠNG TÁC 4 GIAI ĐOẠN RIFT GUIDE)
+ * 8. TIMING MAP VIEW (BỐ CỤC CHUẨN WR-META: TRÁI 4 GIAI ĐOẠN · PHẢI BẢN ĐỒ ĐỊA HÌNH THẬT)
  * ==========================================================================*/
-const TIMING_PHASES: Array<{ id: TimingMapPhase | 'all'; label: string; timeVi: string }> = [
-  { id: 'all', label: 'Tất Cả Giai Đoạn', timeVi: '00:00 – 20:00+' },
-  { id: 'early', label: 'Đầu Trận', timeVi: '00:00 – 05:00' },
-  { id: 'mid', label: 'Giữa Trận', timeVi: '05:00 – 12:00' },
-  { id: 'late', label: 'Cuối Trận', timeVi: '12:00 – 18:00' },
-  { id: 'end', label: 'Tàn Trận', timeVi: '18:00+' },
+const PHASE_TABS: Array<{ id: TimingMapPhase; label: string; sub: string }> = [
+  { id: 'early', label: 'Đầu Trận', sub: '00:00' },
+  { id: 'mid', label: 'Giữa Trận', sub: '06:00 – 07:30' },
+  { id: 'late', label: 'Cuối Trận', sub: '11:00 – 15:00' },
+  { id: 'end', label: 'Tàn Trận', sub: '19:00 – 25:00' },
 ];
 
 export const TimingMapView: React.FC = () => {
-  const [phase, setPhase] = useState<TimingMapPhase | 'all'>('all');
-  const [activeId, setActiveId] = useState<string>(WILD_RIFT_TIMING_MAP_EVENTS[4].id);
-
+  const [phase, setPhase] = useState<TimingMapPhase>('mid');
   const visibleEvents = useMemo(
-    () =>
-      phase === 'all'
-        ? WILD_RIFT_TIMING_MAP_EVENTS
-        : WILD_RIFT_TIMING_MAP_EVENTS.filter((e) => e.phase === phase),
+    () => WILD_RIFT_TIMING_MAP_EVENTS.filter((ev) => ev.phase === phase),
     [phase],
   );
+  const [activeId, setActiveId] = useState<string>(visibleEvents[0]?.id ?? 'dragon');
+  const [activePointIdx, setActivePointIdx] = useState(0);
 
-  const activeEvent =
-    visibleEvents.find((e) => e.id === activeId) ?? visibleEvents[0] ?? WILD_RIFT_TIMING_MAP_EVENTS[0];
+  const activeEvent = visibleEvents.find((e) => e.id === activeId) ?? visibleEvents[0];
+  const activePoint = activeEvent?.points[activePointIdx] ?? activeEvent?.points[0];
+  const mapImgSrc = `${import.meta.env.BASE_URL}assets/maps/timing-map.webp`;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono">
-        {TIMING_PHASES.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => setPhase(p.id)}
-            className={`rounded border px-3 py-1.5 text-left transition ${
-              phase === p.id
-                ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
-                : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
-            }`}
-          >
-            <div className="text-xs font-black uppercase">{p.label}</div>
-            <div className="text-[10px] opacity-80">{p.timeVi}</div>
-          </button>
-        ))}
+      {/* 4 Phase Tabs chuẩn WR-Meta */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono">
+        <div className="flex flex-wrap gap-1.5">
+          {PHASE_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setPhase(t.id);
+                const first = WILD_RIFT_TIMING_MAP_EVENTS.find((e) => e.phase === t.id);
+                if (first) {
+                  setActiveId(first.id);
+                  setActivePointIdx(0);
+                }
+              }}
+              className={`rounded border px-3 py-1.5 text-xs font-black uppercase transition ${
+                phase === t.id
+                  ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                  : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8] hover:text-white'
+              }`}
+            >
+              {t.label} <span className="ml-1 text-[10px] opacity-70">({t.sub})</span>
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase text-[#9eb0b8]">
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ffbc00]" /> Mục Tiêu
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#60f0ff]" /> Bùa Lợi
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1cfb8c]" /> Thay Đổi Bản Đồ
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff1c5c]" /> Nguy Hiểm
+          </span>
+        </div>
       </div>
 
+      {/* Reversed to match WR-Meta: LEFT = Events by Game Phase, RIGHT = Real Terrain Map */}
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* Bản đồ Summoner's Rift SVG tương tác */}
-        <section className="rounded border border-[#263036] bg-[#0e1214] p-4 lg:col-span-6">
-          <div className="mb-2 flex items-center justify-between font-mono text-[11px] uppercase text-[#7f8e95]">
-            <span>BẢN ĐỒ TỐC CHIẾN · CHẤM SÁNG VỊ TRÍ MỤC TIÊU</span>
-            <span className="text-[#1cfb8c]">{visibleEvents.length} SỰ KIỆN</span>
+        {/* LEFT: Events by Game Phase */}
+        <section className="space-y-2 rounded border border-[#263036] bg-[#0e1214] p-4 lg:col-span-5">
+          <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-[#1cfb8c]" /> ĐỒNG HỒ TRẬN ĐẤU (12 MỐC RIFT GUIDE)
+            </span>
+            <span>{visibleEvents.length} sự kiện</span>
           </div>
-          <div className="relative aspect-square w-full overflow-hidden rounded border border-[#263036] bg-[#080d0f]">
-            <svg viewBox="0 0 100 100" className="h-full w-full">
-              {/* Khung bản đồ, 3 đường chính & con sông chéo */}
-              <rect x="4" y="4" width="92" height="92" rx="4" fill="#0b1316" stroke="#1f2d33" strokeWidth="1" />
-              {/* Sông chéo */}
-              <line x1="12" y1="12" x2="88" y2="88" stroke="#12313b" strokeWidth="7" strokeLinecap="round" />
-              {/* 3 Đường Baron - Mid - Rồng */}
-              <polyline points="12,88 12,12 88,12" fill="none" stroke="#1c272c" strokeWidth="4" />
-              <line x1="12" y1="88" x2="88" y2="12" stroke="#1c272c" strokeWidth="3.5" />
-              <polyline points="12,88 88,88 88,12" fill="none" stroke="#1c272c" strokeWidth="4" />
-              {/* Hang Baron & Hang Rồng */}
-              <circle cx="34" cy="31" r="6" fill="#a56cff22" stroke="#a56cff66" strokeWidth="0.7" />
-              <circle cx="66" cy="69" r="6" fill="#ff3b6b22" stroke="#ff3b6b66" strokeWidth="0.7" />
-              {/* Nhà chính Xanh & Đỏ */}
-              <circle cx="13" cy="87" r="4.5" fill="#1cfb8c33" stroke="#1cfb8c" strokeWidth="0.8" />
-              <circle cx="87" cy="13" r="4.5" fill="#ff3b6b33" stroke="#ff3b6b" strokeWidth="0.8" />
-              <text x="34" y="23" textAnchor="middle" fill="#a56cff" fontSize="3.2" fontFamily="monospace" fontWeight="bold">
-                HANG BARON
-              </text>
-              <text x="66" y="79" textAnchor="middle" fill="#ff3b6b" fontSize="3.2" fontFamily="monospace" fontWeight="bold">
-                HANG RỒNG
-              </text>
-            </svg>
 
-            {/* Các chấm phát sáng có thể bấm chọn */}
+          <div className="space-y-2">
             {visibleEvents.map((ev) => {
-              const isSelected = activeEvent?.id === ev.id;
+              const selected = activeEvent?.id === ev.id;
               return (
                 <button
                   key={ev.id}
                   type="button"
-                  title={`${ev.timeLabelVi} — ${ev.titleVi}`}
-                  onClick={() => setActiveId(ev.id)}
-                  style={{ left: `${ev.xPct}%`, top: `${ev.yPct}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition ${
-                    isSelected ? 'z-20 h-6 w-6 scale-125 border-white shadow-[0_0_20px_#1cfb8c]' : 'z-10 h-4 w-4 border-[#0c0f10] opacity-85 hover:scale-110'
+                  onClick={() => {
+                    setActiveId(ev.id);
+                    setActivePointIdx(0);
+                  }}
+                  className={`flex w-full items-start gap-3 rounded border p-3 text-left font-mono transition ${
+                    selected
+                      ? 'border-[#1cfb8c] bg-[#1cfb8c]/12 text-white'
+                      : 'border-[#20292f] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#3e4c56]'
                   }`}
                 >
                   <span
-                    className="block h-full w-full rounded-full"
+                    className="mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-black text-[#0c0f10]"
                     style={{ backgroundColor: ev.accentColor }}
-                  />
+                  >
+                    {ev.time}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-black uppercase text-white">{ev.titleVi}</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#9eb0b8]">{ev.descVi}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {ev.tagsVi.map((tg) => (
+                        <span
+                          key={tg}
+                          className="rounded border border-[#263036] bg-[#11171a] px-1.5 py-0.5 text-[9px] uppercase text-[#7f8e95]"
+                        >
+                          {tg}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </button>
               );
             })}
           </div>
         </section>
 
-        {/* Chi tiết mốc mục tiêu đang chọn + Danh sách mốc thời gian */}
-        <section className="space-y-3 lg:col-span-6">
-          {activeEvent && (
-            <div className="rounded border border-[#1cfb8c]/50 bg-[#0e1214] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
-                <span className="inline-flex items-center gap-1.5 rounded border border-[#1cfb8c]/45 bg-[#1cfb8c]/15 px-2.5 py-0.5 text-xs font-black text-[#1cfb8c]">
-                  <Clock className="h-3.5 w-3.5" /> {activeEvent.timeLabelVi}
-                </span>
-                <span className="text-[11px] font-bold text-[#ffbc00]">{activeEvent.respawnVi}</span>
-              </div>
-              <h3 className="mt-2 text-lg font-black uppercase text-white">{activeEvent.titleVi}</h3>
-              <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#d7dfe3]">
-                {activeEvent.descVi}
-              </p>
-            </div>
-          )}
+        {/* RIGHT: Real Summoner's Rift Terrain Map (assets/maps/timing-map.webp) + Floating Tooltip */}
+        <section className="rounded border border-[#263036] bg-[#0e1214] p-4 lg:col-span-7">
+          <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
+            <span>VỊ TRÍ MỤC TIÊU TRÊN BẢN ĐỒ TỐC CHIẾN</span>
+            <span className="text-[#1cfb8c]">{activeEvent?.time} · {activeEvent?.categoryVi}</span>
+          </div>
 
-          <div className="space-y-2 rounded border border-[#263036] bg-[#0e1214] p-3.5">
-            <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7f8e95]">
-              <Shield className="h-3.5 w-3.5 text-[#1cfb8c]" /> DANH SÁCH MỐC THỜI GIAN CHUẨN RIFT GUIDE
-            </div>
-            <div className="max-h-[340px] space-y-1.5 overflow-y-auto pr-1">
-              {visibleEvents.map((ev) => {
+          <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded border border-[#263036] bg-[#0a0f12]">
+            <img
+              src={mapImgSrc}
+              alt="Bản đồ địa hình Tốc Chiến Summoner's Rift"
+              className="h-full w-full object-cover select-none"
+            />
+
+            {/* Exact WR-Meta percentage markers */}
+            {visibleEvents.flatMap((ev) =>
+              ev.points.map((pt, idx) => {
                 const isSelected = activeEvent?.id === ev.id;
+                const isExactPt = isSelected && activePointIdx === idx;
                 return (
                   <button
-                    key={ev.id}
+                    key={`${ev.id}-${idx}`}
                     type="button"
-                    onClick={() => setActiveId(ev.id)}
-                    className={`flex w-full items-center justify-between gap-3 rounded border px-3 py-2 text-left font-mono transition ${
-                      isSelected
-                        ? 'border-[#1cfb8c] bg-[#1cfb8c]/12 text-white'
-                        : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
+                    title={`${ev.time} ${ev.titleVi} — ${pt.labelVi}`}
+                    onClick={() => {
+                      setActiveId(ev.id);
+                      setActivePointIdx(idx);
+                    }}
+                    style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition ${
+                      isExactPt
+                        ? 'z-30 h-6 w-6 scale-125 border-white shadow-[0_0_20px_#1cfb8c]'
+                        : isSelected
+                          ? 'z-20 h-5 w-5 border-white/80'
+                          : 'z-10 h-4 w-4 border-[#0c0f10] opacity-85 hover:scale-110'
                     }`}
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: ev.accentColor }}
-                      />
-                      <span className="truncate text-xs font-bold">{ev.titleVi}</span>
-                    </div>
-                    <span className="shrink-0 text-xs font-black text-[#1cfb8c]">{ev.timeLabelVi}</span>
+                    <span className="block h-full w-full rounded-full" style={{ backgroundColor: ev.accentColor }} />
                   </button>
                 );
-              })}
-            </div>
+              }),
+            )}
+
+            {/* Floating Detail Tooltip Overlay inside Map */}
+            {activeEvent && activePoint && (
+              <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-40 rounded border border-[#1cfb8c]/60 bg-[#0c0f10]/92 p-3 font-mono backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-black uppercase text-white">
+                    {activeEvent.titleVi} — <span className="text-[#1cfb8c]">{activePoint.labelVi}</span>
+                  </span>
+                  <span className="rounded bg-[#1cfb8c]/20 px-2 py-0.5 text-[11px] font-black text-[#1cfb8c]">
+                    {activeEvent.time}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#d7dfe3]">
+                  {activePoint.descVi || activeEvent.descVi}
+                </p>
+              </div>
+            )}
           </div>
         </section>
       </div>

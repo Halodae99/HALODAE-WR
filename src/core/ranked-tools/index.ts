@@ -7,6 +7,9 @@ import type {
   MetaTierGrade,
   RankTierId,
 } from '../types/index.ts';
+import type { Draft5PillarResult, WrMetaStatRow } from './types.ts';
+
+export * from './types.ts';
 
 export type RankedToolId =
   | 'tier-maker'
@@ -78,16 +81,28 @@ export interface TeamMatchupPrediction5v5 {
 
 export type TimingMapPhase = 'early' | 'mid' | 'late' | 'end';
 
+export interface TimingMapPoint {
+  x: number;
+  y: number;
+  labelVi: string;
+  descVi?: string;
+}
+
 export interface TimingMapEvent {
   id: string;
   phase: TimingMapPhase;
+  time: string;
+  timeSec: number;
   timeLabelVi: string;
   respawnVi: string;
   titleVi: string;
-  categoryVi: 'Bùa & Rừng' | 'Mục Tiêu Lớn' | 'Trụ & Lính' | 'Cuối Trận';
+  type: 'good' | 'blue' | 'objective' | 'warn' | 'green' | 'danger';
+  categoryVi: 'Mục Tiêu' | 'Bùa Lợi' | 'Thay Đổi Bản Đồ' | 'Nguy Hiểm';
   accentColor: string;
   xPct: number;
   yPct: number;
+  points: TimingMapPoint[];
+  tagsVi: string[];
   descVi: string;
 }
 
@@ -450,151 +465,389 @@ export function predictTeamMatchup5v5(params: {
 }
 
 /**
- * Mốc thời gian & tọa độ chuẩn Rift Guide Tốc Chiến cho công cụ Bản Đồ Mục Tiêu (Timing Map).
+ * Mô hình Dự Đoán Kèo 5v5 chuẩn WR-Meta gồm 5 trụ cột tổng 140 điểm:
+ * 56 Sức mạnh bậc Meta + 36 Độ phủ vai trò + 20 Lợi thế khắc chế + 18 Cộng hưởng đồng minh + 10 Đặc điểm đội hình.
+ */
+export function predictDraft5Pillar140(params: {
+  teamA: string[];
+  teamB: string[];
+  statsRows: WrMetaStatRow[];
+  champions: Champion[];
+  matchups: MatchupsData | null;
+}): Draft5PillarResult {
+  const { teamA, teamB, statsRows, champions, matchups } = params;
+  const champMap = new Map(champions.map((c) => [c.id, c]));
+  const scoreMap = new Map<string, number>();
+  for (const r of statsRows) {
+    const prev = scoreMap.get(r.championId) ?? 0;
+    if (r.score > prev) scoreMap.set(r.championId, r.score);
+  }
+
+  const cleanA = teamA.filter(Boolean);
+  const cleanB = teamB.filter(Boolean);
+
+  // 1. Tier strength (max 56)
+  const avgScore = (ids: string[]) => {
+    if (!ids.length) return 50;
+    return ids.reduce((sum, id) => sum + (scoreMap.get(id) ?? 50), 0) / ids.length;
+  };
+  const sA = avgScore(cleanA);
+  const sB = avgScore(cleanB);
+  const tierA = Number(Math.max(12, Math.min(56, 28 + (sA - 50) * 1.6)).toFixed(1));
+  const tierB = Number(Math.max(12, Math.min(56, 28 + (sB - 50) * 1.6)).toFixed(1));
+
+  // 2. Role coverage (max 36)
+  const roleScore = (ids: string[]) => {
+    if (!ids.length) return 18;
+    const roles = new Set<string>();
+    const dmg = new Set<string>();
+    for (const id of ids) {
+      const c = champMap.get(id);
+      if (c) {
+        c.roles.forEach((r) => roles.add(r));
+        if (c.damageType) dmg.add(c.damageType);
+      }
+    }
+    return Number(Math.min(36, 14 + roles.size * 4.2 + dmg.size * 3.5).toFixed(1));
+  };
+  const roleA = roleScore(cleanA);
+  const roleB = roleScore(cleanB);
+
+  // 3. Counters (max 20)
+  let cHitsA = 0;
+  let cHitsB = 0;
+  if (matchups?.champions) {
+    for (const a of cleanA) {
+      const m = matchups.champions[a];
+      if (!m) continue;
+      for (const b of cleanB) {
+        if (m.strongAgainst?.some((x) => x.championId === b)) cHitsA += 1;
+        if (m.weakAgainst?.some((x) => x.championId === b)) cHitsB += 1;
+      }
+    }
+  }
+  const counterA = Number(Math.max(4, Math.min(20, 10 + (cHitsA - cHitsB) * 2.2)).toFixed(1));
+  const counterB = Number(Math.max(4, Math.min(20, 10 + (cHitsB - cHitsA) * 2.2)).toFixed(1));
+
+  // 4. Synergies (max 18)
+  const synScore = (ids: string[]) => {
+    if (!matchups?.champions || ids.length < 2) return 9;
+    let hits = 0;
+    for (const id of ids) {
+      const m = matchups.champions[id];
+      if (!m) continue;
+      for (const other of ids) {
+        if (other !== id && m.synergies?.some((x) => x.championId === other)) hits += 1;
+      }
+    }
+    return Number(Math.max(4, Math.min(18, 9 + hits * 1.8)).toFixed(1));
+  };
+  const synA = synScore(cleanA);
+  const synB = synScore(cleanB);
+
+  // 5. Draft traits (max 10) — front-line / CC / engage / scaling balance
+  const traitScore = (ids: string[]) => {
+    if (!ids.length) return 5;
+    let pts = 4.5;
+    const hasTankOrFighter = ids.some((id) =>
+      champMap.get(id)?.roles.some((r) => r === 'tank' || r === 'fighter'),
+    );
+    const hasMarksmanOrMage = ids.some((id) =>
+      champMap.get(id)?.roles.some((r) => r === 'marksman' || r === 'mage'),
+    );
+    const hasSupport = ids.some((id) => champMap.get(id)?.roles.includes('support'));
+    if (hasTankOrFighter) pts += 2.0;
+    if (hasMarksmanOrMage) pts += 2.0;
+    if (hasSupport) pts += 1.5;
+    return Number(Math.min(10, pts).toFixed(1));
+  };
+  const traitA = traitScore(cleanA);
+  const traitB = traitScore(cleanB);
+
+  const teamATotal = Number((tierA + roleA + counterA + synA + traitA).toFixed(1));
+  const teamBTotal = Number((tierB + roleB + counterB + synB + traitB).toFixed(1));
+  const diff = teamATotal - teamBTotal;
+  const favored: Draft5PillarResult['favored'] =
+    diff >= 2.5 ? 'teamA' : diff <= -2.5 ? 'teamB' : 'even';
+
+  return {
+    teamATotal,
+    teamBTotal,
+    maxTotal: 140,
+    favored,
+    pillars: [
+      {
+        id: 'tier_strength',
+        labelVi: 'Sức Mạnh Bậc Meta',
+        maxPoints: 56,
+        teamAPoints: tierA,
+        teamBPoints: tierB,
+        noteVi: 'Tổng điểm WR-Meta Patch 7.3I của 5 tướng theo bậc rank đang chọn.',
+      },
+      {
+        id: 'role_coverage',
+        labelVi: 'Độ Phủ Vai Trò & Sát Thương',
+        maxPoints: 36,
+        teamAPoints: roleA,
+        teamBPoints: roleB,
+        noteVi: 'Cân bằng nguồn sát thương Vật lý / Phép / Chống chịu & đa dạng chất tướng.',
+      },
+      {
+        id: 'counters',
+        labelVi: 'Lợi Thế Khắc Chế',
+        maxPoints: 20,
+        teamAPoints: counterA,
+        teamBPoints: counterB,
+        noteVi: 'Đối chiếu trực tiếp bảng kèo khắc chế mạnh/yếu giữa 2 đội hình.',
+      },
+      {
+        id: 'synergies',
+        labelVi: 'Cộng Hưởng Đồng Minh',
+        maxPoints: 18,
+        teamAPoints: synA,
+        teamBPoints: synB,
+        noteVi: 'Độ ăn ý combo giao tranh tổng và phối hợp giữa các cặp tướng cùng đội.',
+      },
+      {
+        id: 'draft_traits',
+        labelVi: 'Đặc Điểm Đội Hình (Draft Traits)',
+        maxPoints: 10,
+        teamAPoints: traitA,
+        teamBPoints: traitB,
+        noteVi: 'Tuyến trước chống chịu, nguồn sát thương chủ lực và công cụ bảo kê/mở giao tranh.',
+      },
+    ],
+    summaryVi:
+      favored === 'teamA'
+        ? `Đội Xanh nhỉnh hơn +${diff.toFixed(1)} điểm tổng lực Draft (trên thang 140 chuẩn WR-Meta).`
+        : favored === 'teamB'
+          ? `Đội Đỏ nhỉnh hơn +${Math.abs(diff).toFixed(1)} điểm tổng lực Draft (trên thang 140 chuẩn WR-Meta).`
+          : 'Hai đội hình cực kỳ cân bằng theo thang 140 điểm — kỹ năng đi đường và kiểm soát mục tiêu sẽ quyết định.',
+  };
+}
+
+/**
+ * 12 mốc thời gian & tọa độ phần trăm chuẩn 100% WR-Meta (Patch 7.3I / Rift Guide) trên ảnh bản đồ timing-map.webp.
  */
 export const WILD_RIFT_TIMING_MAP_EVENTS: TimingMapEvent[] = [
   {
-    id: 'minions-spawn',
+    id: 'spawn',
     phase: 'early',
-    timeLabelVi: '00:05',
-    respawnVi: 'Mỗi 25 giây',
-    titleVi: 'Đợt Lính Đầu Tiên Xuất Phát',
-    categoryVi: 'Trụ & Lính',
+    time: '00:00',
+    timeSec: 0,
+    timeLabelVi: '00:00',
+    respawnVi: 'Khởi đầu trận',
+    titleVi: 'Bắt Đầu Trận Đấu',
+    type: 'good',
+    categoryVi: 'Thay Đổi Bản Đồ',
+    accentColor: '#1cfb8c',
+    xPct: 10.75,
+    yPct: 86.4,
+    points: [
+      { x: 10.75, y: 86.4, labelVi: 'Bệ đá cổ đồng minh', descVi: 'Bạn xuất phát tại góc dưới bên trái bản đồ.' },
+      { x: 74.1, y: 18.2, labelVi: 'Nhà Chính đối phương', descVi: 'Phá hủy Nhà Chính đối phương ở góc trên bên phải để chiến thắng.' },
+    ],
+    tagsVi: ['Đầu Trận', 'Macro'],
+    descVi: 'Trận đấu bắt đầu. Xuất phát từ bệ đá cổ, kiểm soát tầm nhìn sớm và hướng tới mục tiêu phá hủy Nhà Chính địch.',
+  },
+  {
+    id: 'buffs_up_1',
+    phase: 'mid',
+    time: '06:00',
+    timeSec: 360,
+    timeLabelVi: '06:00',
+    respawnVi: 'Nâng cấp bậc 1',
+    titleVi: 'Bùa Đỏ & Bùa Xanh Nâng Cấp (Bậc 1)',
+    type: 'blue',
+    categoryVi: 'Bùa Lợi',
     accentColor: '#60f0ff',
-    xPct: 50,
-    yPct: 50,
-    descVi: 'Lính ra từ nhà chính trên cả 3 đường Baron, Giữa và Rồng. Tranh đẩy đợt đầu lên cấp 2 sớm để ép giao tranh.',
+    xPct: 32.51,
+    yPct: 41.93,
+    points: [
+      { x: 32.51, y: 41.93, labelVi: 'Bãi Bùa Rừng trên' },
+      { x: 51.68, y: 66.47, labelVi: 'Bãi Bùa Rừng dưới' },
+    ],
+    tagsVi: ['Giữa Trận', 'Đi Rừng'],
+    descVi: 'Bùa Đỏ Brambleback và Bùa Xanh Sentinel nhận đợt nâng cấp sức mạnh đầu tiên ở phút 06:00.',
   },
   {
-    id: 'buffs-spawn',
-    phase: 'early',
-    timeLabelVi: '00:20',
-    respawnVi: 'Hồi sinh sau 150s',
-    titleVi: 'Bùa Đỏ & Bùa Xanh Xuất Hiện',
-    categoryVi: 'Bùa & Rừng',
-    accentColor: '#ff9138',
-    xPct: 28,
-    yPct: 68,
-    descVi: 'Hai bãi bùa chính xuất hiện sớm ở 00:20. Rừng dọn vòng đầu để đạt cấp 3–4 chuẩn bị tranh Cua Kỳ Cục.',
+    id: 'herald',
+    phase: 'mid',
+    time: '06:00',
+    timeSec: 360,
+    timeLabelVi: '06:00',
+    respawnVi: 'Mục tiêu lớn hang trên',
+    titleVi: 'Sứ Giả Khe Nứt Xuất Hiện',
+    type: 'objective',
+    categoryVi: 'Mục Tiêu',
+    accentColor: '#ffbc00',
+    xPct: 38.6,
+    yPct: 27.87,
+    points: [{ x: 38.6, y: 27.87, labelVi: 'Hang Sứ Giả' }],
+    tagsVi: ['Giữa Trận', 'Mục Tiêu'],
+    descVi: 'Sứ Giả Khe Nứt xuất hiện lần đầu. Hãy chuẩn bị tầm nhìn và đẩy lính ưu tiên trước khi mở giao tranh.',
   },
   {
-    id: 'scuttle-crab',
-    phase: 'early',
-    timeLabelVi: '01:25',
-    respawnVi: 'Hồi sinh sau 120s',
-    titleVi: 'Cua Kỳ Cục Sông Trên & Dưới',
-    categoryVi: 'Bùa & Rừng',
+    id: 'dragon',
+    phase: 'mid',
+    time: '06:00',
+    timeSec: 360,
+    timeLabelVi: '06:00',
+    respawnVi: 'Mục tiêu lớn hang dưới',
+    titleVi: 'Rồng Nguyên Tố Xuất Hiện',
+    type: 'objective',
+    categoryVi: 'Mục Tiêu',
+    accentColor: '#ffbc00',
+    xPct: 62.31,
+    yPct: 58.29,
+    points: [{ x: 62.31, y: 58.29, labelVi: 'Hang Rồng' }],
+    tagsVi: ['Giữa Trận', 'Mục Tiêu'],
+    descVi: 'Rồng Nguyên Tố đầu tiên xuất hiện ở hang dưới. Kiểm soát mắt sông và thế đẩy đường Rồng/Giữa trước khi ăn.',
+  },
+  {
+    id: 'strat',
+    phase: 'mid',
+    time: '06:05',
+    timeSec: 365,
+    timeLabelVi: '06:05',
+    respawnVi: 'Cảnh báo chiến lược',
+    titleVi: 'Mục Tiêu Chiến Lược Kích Hoạt',
+    type: 'warn',
+    categoryVi: 'Mục Tiêu',
+    accentColor: '#ffaa38',
+    xPct: 57.9,
+    yPct: 35.0,
+    points: [{ x: 57.9, y: 35.0, labelVi: 'Khu vực Mục tiêu chiến lược' }],
+    tagsVi: ['Giữa Trận', 'Mục Tiêu'],
+    descVi: 'Rift Guide đánh dấu mốc kích hoạt Mục tiêu chiến lược lúc 06:05 — chuẩn bị di chuyển tập trung cùng đồng đội.',
+  },
+  {
+    id: 'gates',
+    phase: 'mid',
+    time: '07:30',
+    timeSec: 450,
+    timeLabelVi: '07:30',
+    respawnVi: 'Mở cổng di chuyển',
+    titleVi: 'Cổng Phép Thuật Kích Hoạt',
+    type: 'green',
+    categoryVi: 'Thay Đổi Bản Đồ',
     accentColor: '#1cfb8c',
-    xPct: 37,
-    yPct: 40,
-    descVi: 'Ăn Cua Kỳ Cục cho vàng, kinh nghiệm lớn và vùng tầm nhìn + tăng tốc chạy dọc sông suốt 90 giây.',
+    xPct: 65.03,
+    yPct: 70.04,
+    points: [
+      { x: 65.03, y: 70.04, labelVi: 'Cổng Phép Thuật cánh dưới' },
+      { x: 33.29, y: 33.32, labelVi: 'Cổng Phép Thuật cánh trên' },
+    ],
+    tagsVi: ['Giữa Trận', 'Đảo Đường'],
+    descVi: 'Cổng Phép Thuật (Enchanted Gates) mở khóa ở phút 07:30, giúp đảo đường và hỗ trợ giao tranh xuyên bản đồ cực nhanh.',
   },
   {
-    id: 'turret-plates-active',
-    phase: 'early',
-    timeLabelVi: '00:00 – 07:30',
-    respawnVi: 'Rơi khiên ở 07:30',
-    titleVi: 'Lớp Giáp Trụ (Khiên Trụ)',
-    categoryVi: 'Trụ & Lính',
-    accentColor: '#ffbc00',
-    xPct: 22,
-    yPct: 22,
-    descVi: 'Trụ ngoài có 3 lớp giáp trụ mang lại lượng vàng lớn khi bào trụ sớm trước phút 07:30.',
-  },
-  {
-    id: 'first-dragon',
-    phase: 'mid',
-    timeLabelVi: '05:00',
-    respawnVi: 'Hồi sinh sau 5 phút',
-    titleVi: 'Rồng Nguyên Tố Đầu Tiên',
-    categoryVi: 'Mục Tiêu Lớn',
-    accentColor: '#ff3b6b',
-    xPct: 66,
-    yPct: 69,
-    descVi: 'Rồng Nguyên Tố đầu tiên xuất hiện ở hang Rồng. Đội ăn đủ 3 Rồng sẽ nhận bùa lợi Linh Hồn Rồng cực mạnh.',
-  },
-  {
-    id: 'rift-herald',
-    phase: 'mid',
-    timeLabelVi: '05:00',
-    respawnVi: 'Biến mất ở 11:30',
-    titleVi: 'Sứ Giả Khe Nứt / Bọ Hư Không',
-    categoryVi: 'Mục Tiêu Lớn',
-    accentColor: '#a56cff',
-    xPct: 34,
-    yPct: 31,
-    descVi: 'Xuất hiện đồng thời với Rồng ở hang Baron. Thả Sứ Giả giúp húc vỡ trụ ngoài và mở rộng bản đồ giữa trận.',
-  },
-  {
-    id: 'turret-plates-fall',
-    phase: 'mid',
-    timeLabelVi: '07:30',
-    respawnVi: 'Cố định 1 lần',
-    titleVi: 'Lớp Giáp Trụ Rơi Xuống',
-    categoryVi: 'Trụ & Lính',
-    accentColor: '#ffbc00',
-    xPct: 78,
-    yPct: 78,
-    descVi: 'Kết thúc giai đoạn đi đường đầu trận; các đường bắt đầu đảo gank, đổi đường và tập trung giao tranh mục tiêu.',
-  },
-  {
-    id: 'shared-buffs',
-    phase: 'mid',
-    timeLabelVi: '07:30',
-    respawnVi: 'Mỗi 150s',
-    titleVi: 'Bùa Đỏ / Xanh Tiến Hóa (Chia Sẻ)',
-    categoryVi: 'Bùa & Rừng',
-    accentColor: '#6093ff',
-    xPct: 72,
-    yPct: 32,
-    descVi: 'Từ 07:30 trở đi, hạ gục Bùa Đỏ/Xanh sẽ rơi thêm 1 vòng bùa cho đồng đội đứng gần cùng nhận hiệu ứng.',
-  },
-  {
-    id: 'baron-nashor',
+    id: 'baron',
     phase: 'late',
-    timeLabelVi: '12:00',
-    respawnVi: 'Hồi sinh sau 3 phút 30s',
+    time: '11:00',
+    timeSec: 660,
+    timeLabelVi: '11:00',
+    respawnVi: 'Mục tiêu định đoạt',
     titleVi: 'Baron Nashor Xuất Hiện',
-    categoryVi: 'Mục Tiêu Lớn',
-    accentColor: '#a56cff',
-    xPct: 34,
-    yPct: 31,
-    descVi: 'Mục tiêu lớn định đoạt thế trận: tăng mạnh SMCK/SMPT, cường hóa lính đẩy siêu tốc và giảm thời gian Biến Về.',
+    type: 'objective',
+    categoryVi: 'Mục Tiêu',
+    accentColor: '#ffbc00',
+    xPct: 38.99,
+    yPct: 27.87,
+    points: [{ x: 38.99, y: 27.87, labelVi: 'Hang Baron' }],
+    tagsVi: ['Cuối Trận', 'Mục Tiêu'],
+    descVi: 'Baron Nashor xuất hiện lần đầu ở phút 11:00. Thiết lập tầm nhìn sâu và tạo áp lực lính trước khi tranh chấp.',
   },
   {
-    id: 'dragon-soul-fight',
+    id: 'buffs_up_2',
     phase: 'late',
+    time: '11:00',
+    timeSec: 660,
+    timeLabelVi: '11:00',
+    respawnVi: 'Nâng cấp bậc 2',
+    titleVi: 'Bùa Đỏ & Bùa Xanh Nâng Cấp (Bậc 2)',
+    type: 'blue',
+    categoryVi: 'Bùa Lợi',
+    accentColor: '#60f0ff',
+    xPct: 32.51,
+    yPct: 41.93,
+    points: [
+      { x: 32.51, y: 41.93, labelVi: 'Bãi Bùa Rừng trên' },
+      { x: 51.68, y: 66.47, labelVi: 'Bãi Bùa Rừng dưới' },
+    ],
+    tagsVi: ['Cuối Trận', 'Đi Rừng'],
+    descVi: 'Bùa Đỏ và Bùa Xanh nhận đợt nâng cấp sức mạnh lần thứ hai đồng thời với mốc Baron 11:00.',
+  },
+  {
+    id: 'siege',
+    phase: 'late',
+    time: '11:15',
+    timeSec: 675,
+    timeLabelVi: '11:15',
+    respawnVi: 'Áp lực đẩy trụ',
+    titleVi: 'Lính Xe Công Thành Tăng Cường Tấn Công',
+    type: 'warn',
+    categoryVi: 'Mục Tiêu',
+    accentColor: '#ffaa38',
+    xPct: 50.65,
+    yPct: 41.51,
+    points: [
+      { x: 80.18, y: 73.39, labelVi: 'Đường Rồng' },
+      { x: 50.65, y: 41.51, labelVi: 'Đường Giữa' },
+      { x: 27.33, y: 17.59, labelVi: 'Đường Baron' },
+    ],
+    tagsVi: ['Cuối Trận', 'Đẩy Trụ'],
+    descVi: 'Rift Guide cảnh báo đợt lính xe công thành gây áp lực mạnh trên cả 3 đường từ 11:15. Chú ý quản lý đợt lính.',
+  },
+  {
+    id: 'shield',
+    phase: 'late',
+    time: '15:00',
+    timeSec: 900,
     timeLabelVi: '15:00',
-    respawnVi: 'Trước Rồng Ngàn Tuổi',
-    titleVi: 'Giao Tranh Linh Hồn Rồng',
-    categoryVi: 'Mục Tiêu Lớn',
-    accentColor: '#ff3b6b',
-    xPct: 66,
-    yPct: 69,
-    descVi: 'Giai đoạn bản lề tranh Rồng thứ 3 để khóa Linh Hồn Rồng; cần kiểm soát mắt trước ít nhất 45 giây.',
-  },
-  {
-    id: 'elder-dragon',
-    phase: 'end',
-    timeLabelVi: '18:00',
-    respawnVi: 'Hồi sinh sau 4 phút',
-    titleVi: 'Rồng Ngàn Tuổi Xuất Hiện',
-    categoryVi: 'Cuối Trận',
+    respawnVi: 'Cảnh báo căn cứ',
+    titleVi: 'Khiên Nhà Chính Bị Phá Vỡ',
+    type: 'danger',
+    categoryVi: 'Nguy Hiểm',
     accentColor: '#ff1c5c',
-    xPct: 66,
-    yPct: 69,
-    descVi: 'Bùa lợi kết thúc trận đấu: đốt sát thương chuẩn và tự động kết liễu kẻ địch dưới ngưỡng máu thấp.',
+    xPct: 20.21,
+    yPct: 75.49,
+    points: [{ x: 20.21, y: 75.49, labelVi: 'Nhà Chính' }],
+    tagsVi: ['Cuối Trận', 'Nhà Chính'],
+    descVi: 'Rift Guide đánh dấu mốc khiên bảo vệ Nhà Chính vỡ lúc 15:00 — phòng thủ căn cứ cẩn trọng trước các pha đẩy lẻ.',
   },
   {
-    id: 'nexus-shield-end',
+    id: 'elder',
     phase: 'end',
-    timeLabelVi: '20:00+',
-    respawnVi: 'Thời gian hồi sinh dài',
-    titleVi: 'Giai Đoạn Kết Thúc Trận Đấu',
-    categoryVi: 'Cuối Trận',
-    accentColor: '#1cfb8c',
-    xPct: 86,
-    yPct: 14,
-    descVi: 'Thời gian đếm số lên cao; chỉ cần 1 pha bắt lẻ hoặc thắng giao tranh Baron/Rồng Ngàn Tuổi là đủ đẩy thẳng Nhà Chính.',
+    time: '19:00',
+    timeSec: 1140,
+    timeLabelVi: '19:00',
+    respawnVi: 'Bùa kết liễu',
+    titleVi: 'Rồng Ngàn Tuổi Xuất Hiện',
+    type: 'danger',
+    categoryVi: 'Nguy Hiểm',
+    accentColor: '#ff1c5c',
+    xPct: 62.95,
+    yPct: 58.5,
+    points: [{ x: 62.95, y: 58.5, labelVi: 'Hang Rồng Ngàn Tuổi' }],
+    tagsVi: ['Tàn Trận', 'Mục Tiêu'],
+    descVi: 'Rồng Ngàn Tuổi xuất hiện lần đầu ở phút 19:00. Tập trung đủ 5 thành viên và kiểm soát tầm nhìn trước khi tranh chấp.',
+  },
+  {
+    id: 'burn',
+    phase: 'end',
+    time: '25:00',
+    timeSec: 1500,
+    timeLabelVi: '25:00',
+    respawnVi: 'Áp lực tàn trận',
+    titleVi: 'Trụ Bắt Đầu Bốc Cháy',
+    type: 'danger',
+    categoryVi: 'Nguy Hiểm',
+    accentColor: '#ff1c5c',
+    xPct: 27.72,
+    yPct: 67.1,
+    points: [{ x: 27.72, y: 67.1, labelVi: 'Hệ thống Trụ bảo vệ' }],
+    tagsVi: ['Tàn Trận', 'Đẩy Trụ'],
+    descVi: 'Rift Guide báo hiệu trụ bắt đầu tự mất máu (cháy trụ) từ phút 25:00, đẩy nhanh nhịp độ kết thúc trận đấu.',
   },
 ];
