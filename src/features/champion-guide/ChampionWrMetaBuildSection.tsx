@@ -15,10 +15,17 @@ import type {
   ChampionDetailSpellRef,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineEntityText, type InlineEntityRef } from '../../shared/InlineEntityText.tsx';
-import { InlineSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import {
+  InlineSkillText,
+  RichSkillText,
+  type InlineSkillRef,
+} from '../../shared/InlineSkillText.tsx';
 import {
   LaneIconSvg,
+  PlaystyleAxisIconSvg,
   RuneTreeIconSvg,
+  WRMETA_STAT_ICON_URLS,
+  getDnaStatIconUrl,
   getRuneVisualTheme,
   type RuneVisualTheme,
 } from '../../shared/WrMetaIcons.tsx';
@@ -66,7 +73,7 @@ const DnaBaseStatsRadarSvg: React.FC<{
     return { ...def, val, ratio, angle };
   });
 
-  const ringLevels = [0.25, 0.5, 0.75, 1];
+  const ringLevels = [0.2, 0.4, 0.6, 0.8, 1];
   const dataPoints = axes
     .map((ax) => {
       const [x, y] = polarPoint(cx, cy, maxR * ax.ratio, ax.angle);
@@ -76,7 +83,7 @@ const DnaBaseStatsRadarSvg: React.FC<{
 
   return (
     <svg viewBox="0 0 320 296" className="mx-auto w-full max-w-[330px]" role="img" aria-label="Biểu đồ Radar 10 chỉ số cơ bản">
-      {/* 4 vòng mạng nhện đa giác */}
+      {/* 5 vòng mạng nhện đa giác chuẩn WR-Meta */}
       {ringLevels.map((lvl) => (
         <polygon
           key={lvl}
@@ -149,7 +156,7 @@ const DnaPlaystyleRadarSvg: React.FC<{
   const cy = 148;
   const maxR = 96;
   const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
-  const ringLevels = [0.25, 0.5, 0.75, 1];
+  const ringLevels = [0.2, 0.4, 0.6, 0.8, 1];
 
   const dataPoints = axes
     .map((ax, i) => {
@@ -411,30 +418,45 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   // =========================================================================
   if (view === 'dna') {
     const toPct100 = (v: number) => Math.min(100, Math.max(0, Math.round((v / 3) * 100)));
-    const ratingAxes = [
+    const ratingAxes: Array<{
+      axisKey: 'damage' | 'toughness' | 'utility' | 'difficulty';
+      label: string;
+      subVi: string;
+      score100: number;
+      barCls: string;
+      accentTextCls: string;
+    }> = [
       {
+        axisKey: 'damage',
         label: 'SÁT THƯƠNG',
         subVi: 'Khả năng gây sát thương',
         score100: toPct100(ratings.damage),
-        barCls: 'bg-[#ff1c5c]',
+        barCls: 'bg-[#1cfb8c]',
+        accentTextCls: 'text-[#1cfb8c]',
       },
       {
+        axisKey: 'toughness',
         label: 'CHỐNG CHỊU',
         subVi: 'Khả năng sống sót',
         score100: toPct100(ratings.toughness),
         barCls: 'bg-[#1cfb8c]',
+        accentTextCls: 'text-[#1cfb8c]',
       },
       {
+        axisKey: 'utility',
         label: 'TIỆN ÍCH',
         subVi: 'Hỗ trợ & kiểm soát',
         score100: toPct100(ratings.utility),
-        barCls: 'bg-[#60f0ff]',
+        barCls: 'bg-[#1cfb8c]',
+        accentTextCls: 'text-[#1cfb8c]',
       },
       {
+        axisKey: 'difficulty',
         label: 'ĐỘ KHÓ',
         subVi: 'Độ khó làm chủ',
         score100: toPct100(ratings.difficulty),
-        barCls: 'bg-[#ffbc00]',
+        barCls: 'bg-[#ff1c5c]',
+        accentTextCls: 'text-[#ff1c5c]',
       },
     ];
 
@@ -522,17 +544,25 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                             key={`${st.keyEn}-${idx}`}
                             className="space-y-1.5 rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono"
                           >
-                            <div className="flex items-baseline justify-between gap-2">
-                              <div className="min-w-0">
-                                <div className="truncate text-[10px] font-bold uppercase text-[#7f8e95]">
-                                  {st.labelVi}
-                                </div>
-                                <div className="text-sm font-black text-white">
-                                  {formatted}
-                                  {st.suffix ?? ''}
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex min-w-0 items-center gap-2.5">
+                                <img
+                                  src={getDnaStatIconUrl(st.keyEn)}
+                                  alt={st.labelVi}
+                                  loading="lazy"
+                                  className="h-5 w-5 shrink-0 object-contain"
+                                />
+                                <div className="min-w-0">
+                                  <div className="truncate text-[10px] font-bold uppercase text-[#7f8e95]">
+                                    {st.labelVi}
+                                  </div>
+                                  <div className="text-sm font-black text-white">
+                                    {formatted}
+                                    {st.suffix ?? ''}
+                                  </div>
                                 </div>
                               </div>
-                              <div className="shrink-0 text-[10px] font-bold text-[#1cfb8c]">
+                              <div className="shrink-0 text-[10px] font-bold text-[#7f8e95]">
                                 {st.perLvl > 0 ? `+${st.perLvl}/LV` : '+0/LV'}
                               </div>
                             </div>
@@ -574,12 +604,18 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                 <div className="space-y-3">
                   {ratingAxes.map((ax) => (
                     <div key={ax.label} className="space-y-1.5 rounded border border-[#263036] bg-[#0e1214] p-3">
-                      <div className="flex items-baseline justify-between font-mono">
-                        <div>
-                          <div className="text-xs font-black uppercase text-white">{ax.label}</div>
-                          <div className="text-[10px] text-[#7f8e95]">{ax.subVi}</div>
+                      <div className="flex items-center justify-between gap-2 font-mono">
+                        <div className="flex items-center gap-2.5">
+                          <PlaystyleAxisIconSvg
+                            axis={ax.axisKey}
+                            className={`h-4 w-4 shrink-0 ${ax.accentTextCls}`}
+                          />
+                          <div>
+                            <div className="text-xs font-black uppercase text-white">{ax.label}</div>
+                            <div className="text-[10px] text-[#7f8e95]">{ax.subVi}</div>
+                          </div>
                         </div>
-                        <span className="text-sm font-black text-[#1cfb8c]">
+                        <span className={`text-sm font-black ${ax.accentTextCls}`}>
                           {ax.score100}
                           <span className="text-[10px] text-[#7f8e95]">/100</span>
                         </span>
@@ -684,12 +720,24 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                         {activeSkill.nameVi}
                       </h3>
                       <div className="mt-1.5 flex flex-wrap gap-2 font-mono text-[11px]">
-                        <span className="rounded border border-[#60f0ff]/35 bg-[#60f0ff]/10 px-2 py-0.5 font-bold text-[#60f0ff]">
-                          HỒI CHIÊU: {activeSkill.cooldownText}
+                        <span className="inline-flex items-center gap-1.5 rounded border border-[#60f0ff]/35 bg-[#60f0ff]/10 px-2 py-0.5 font-bold text-[#60f0ff]">
+                          <img
+                            src={WRMETA_STAT_ICON_URLS.cdr}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 object-contain"
+                          />
+                          <span>HỒI CHIÊU: {activeSkill.cooldownText}</span>
                         </span>
                         {activeSkill.costText && (
-                          <span className="rounded border border-[#a56cff]/35 bg-[#a56cff]/10 px-2 py-0.5 font-bold text-[#a56cff]">
-                            TIÊU HAO: {activeSkill.costText}
+                          <span className="inline-flex items-center gap-1.5 rounded border border-[#a56cff]/35 bg-[#a56cff]/10 px-2 py-0.5 font-bold text-[#a56cff]">
+                            <img
+                              src={WRMETA_STAT_ICON_URLS.mana}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 object-contain"
+                            />
+                            <span>TIÊU HAO: {activeSkill.costText}</span>
                           </span>
                         )}
                       </div>
@@ -698,18 +746,19 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
 
                   {activeSkill.wrStatsLineVi && (
                     <div className="rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-3 py-2 font-mono text-xs font-bold text-[#ffbc00]">
-                      Thông số kỹ năng: {activeSkill.wrStatsLineVi}
+                      Thông số kỹ năng:{' '}
+                      <RichSkillText text={activeSkill.wrStatsLineVi} skills={inlineSkills} />
                     </div>
                   )}
 
-                  <div className="space-y-2.5 text-sm leading-relaxed text-[#e5e7eb]">
+                  <div className="space-y-2.5 font-mono text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
                     {activeSkill.descriptionVi
                       .split(/\n+/)
                       .map((p) => p.trim())
                       .filter(Boolean)
                       .map((para, pIdx) => (
                         <p key={pIdx}>
-                          <InlineSkillText text={para} skills={inlineSkills} />
+                          <RichSkillText text={para} skills={inlineSkills} />
                         </p>
                       ))}
                   </div>
@@ -722,7 +771,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       <div className="space-y-2.5 font-mono text-xs leading-relaxed text-[#c9c9c9]">
                         {activeSkill.tipsVi.map((tip, tIdx) => (
                           <p key={tIdx}>
-                            <InlineSkillText text={tip} skills={inlineSkills} />
+                            {tIdx === -1 ? (
+                              <InlineSkillText text={tip} skills={inlineSkills} />
+                            ) : (
+                              <RichSkillText text={tip} skills={inlineSkills} />
+                            )}
                           </p>
                         ))}
                       </div>
@@ -1440,9 +1493,9 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   <div className="relative z-10 flex items-center gap-3.5">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center">
                       <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${primaryTheme.borderCls} ${primaryTheme.outerRingCls} ${primaryTheme.textCls}`}
+                        className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-[#0c0f10] shadow-md ${primaryTheme.borderCls} ${primaryTheme.textCls}`}
                       >
-                        <RuneTreeIconSvg tree={primaryTheme.treeKey} className="h-5 w-5" />
+                        <RuneTreeIconSvg tree={primaryTheme.treeKey} className="h-6 w-6" />
                       </div>
                     </div>
                     <div>
@@ -1469,9 +1522,9 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   <div className="relative z-10 flex items-center gap-3.5">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center">
                       <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 bg-[#0c0f10] ring-2 ring-offset-2 ring-offset-[#0c0f10] ${secondaryTheme.borderCls} ${secondaryTheme.outerRingCls} ${secondaryTheme.textCls}`}
+                        className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-[#0c0f10] shadow-md ${secondaryTheme.borderCls} ${secondaryTheme.textCls}`}
                       >
-                        <RuneTreeIconSvg tree={secondaryTheme.treeKey} className="h-5 w-5" />
+                        <RuneTreeIconSvg tree={secondaryTheme.treeKey} className="h-6 w-6" />
                       </div>
                     </div>
                     <div>

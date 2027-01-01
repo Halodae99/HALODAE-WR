@@ -250,50 +250,118 @@ export function getRuneVisualTheme(input: {
 }
 
 /**
- * 5 Biểu tượng nhánh ngọc vector chuẩn Tốc Chiến / WR-Meta.
+ * 13 Biểu tượng chỉ số chính chủ từ wr-meta.com/templates/WRM-2/assets/icons/stats/ (đã xác minh HTTP 200).
+ */
+export const WRMETA_STAT_ICON_URLS = {
+  ad: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/ad.webp',
+  ap: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/ap.webp',
+  hp: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/Heal_power_icon.webp',
+  hpreg: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/hpreg.webp',
+  as: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/as.webp',
+  mana: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/Mana.webp',
+  mpreg: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/mpreg.webp',
+  ms: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/ms.webp',
+  ar: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/ar.webp',
+  mres: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/mres.webp',
+  csc: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/csc.webp',
+  perlevel: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/perlevel.webp',
+  cdr: 'https://wr-meta.com/templates/WRM-2/assets/icons/stats/cdr.webp',
+} as const;
+
+export function getDnaStatIconUrl(keyEn: string): string {
+  const k = keyEn.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (k === 'attackdamage') return WRMETA_STAT_ICON_URLS.ad;
+  if (k === 'attackspeed') return WRMETA_STAT_ICON_URLS.as;
+  if (k === 'heal' || k === 'health') return WRMETA_STAT_ICON_URLS.hp;
+  if (k === 'healthregeneration') return WRMETA_STAT_ICON_URLS.hpreg;
+  if (k === 'mana') return WRMETA_STAT_ICON_URLS.mana;
+  if (k === 'manaregeneration') return WRMETA_STAT_ICON_URLS.mpreg;
+  if (k === 'movementspeed') return WRMETA_STAT_ICON_URLS.ms;
+  if (k === 'armor') return WRMETA_STAT_ICON_URLS.ar;
+  if (k === 'magicresistance') return WRMETA_STAT_ICON_URLS.mres;
+  if (k === 'criticalstrikechance' || k === 'criticalstrikedamage') return WRMETA_STAT_ICON_URLS.csc;
+  return WRMETA_STAT_ICON_URLS.ad;
+}
+
+/**
+ * 4 Biểu tượng Hồ Sơ Lối Chơi (Sát Thương, Chống Chịu, Tiện Ích, Độ Khó) chuẩn Tab DNA của WR-Meta.
+ */
+export const PlaystyleAxisIconSvg: React.FC<{
+  axis: 'damage' | 'toughness' | 'utility' | 'difficulty';
+  className?: string;
+}> = ({ axis, className = 'h-4 w-4' }) => {
+  if (axis === 'damage') {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M20.7 3.3L15.6 4.2L12 7.8L8.4 4.2L3.3 3.3L4.2 8.4L7.8 12L5.2 14.6L3.6 13.8L2.5 14.9L5.1 17.5L3 19.6L4.4 21L6.5 18.9L9.1 21.5L10.2 20.4L9.4 18.8L12 16.2L14.6 18.8L13.8 20.4L14.9 21.5L17.5 18.9L19.6 21L21 19.6L18.9 17.5L21.5 14.9L20.4 13.8L18.8 14.6L16.2 12L19.8 8.4L20.7 3.3Z" />
+      </svg>
+    );
+  }
+  if (axis === 'toughness') {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12 2L4 5.5V11.8C4 16.8 7.4 20.7 12 22C16.6 20.7 20 16.8 20 11.8V5.5L12 2Z" />
+      </svg>
+    );
+  }
+  if (axis === 'utility') {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M11 4C9.6 4 8.5 5.2 8.5 6.8V12.5L5.2 14.8C4.4 15.4 4.2 16.5 4.8 17.3L6.2 19.2C6.8 20 7.9 20.2 8.7 19.6L11.5 17.5V5.2C11.5 4.5 11.3 4 11 4ZM13 4C12.7 4 12.5 4.5 12.5 5.2V17.5L15.3 19.6C16.1 20.2 17.2 20 17.8 19.2L19.2 17.3C19.8 16.5 19.6 15.4 18.8 14.8L15.5 12.5V6.8C15.5 5.2 14.4 4 13 4Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11V19.5H5.5C4.7 19.5 4 18.8 4 18V5.5ZM13 4H18.5C19.3 4 20 4.7 20 5.5V18C20 18.8 19.3 19.5 18.5 19.5H13V4Z" />
+    </svg>
+  );
+};
+
+/**
+ * 5 Biểu tượng nhánh ngọc vector nhúng trực tiếp đường nét SVG gốc 100% từ wr-meta.com
+ * (rune-sorcery.svg, rune-precision.svg, rune-resolve.svg, rune-domination.svg).
  */
 export const RuneTreeIconSvg: React.FC<{
   tree: RuneTreeKey | string;
   className?: string;
-}> = ({ tree, className = 'h-4 w-4' }) => {
+}> = ({ tree, className = 'h-6 w-6' }) => {
   const key = getRuneVisualTheme({ treeVi: tree }).treeKey;
 
   if (key === 'resolve') {
-    // Kiên Định: Khiên 3 trụ sắc nét giống wr-meta.com
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M5 4H8.5V16.5L5 14V4ZM10.25 3H13.75V21L12 22L10.25 21V3ZM15.5 4H19V14L15.5 16.5V4Z" />
+      <svg viewBox="0 0 779.169 1112.243" fill="currentColor" className={className} aria-hidden="true">
+        <path
+          d="M428 833Q395 817 375.5 802.0Q356 787 346 770Q338 756 336.0 746.5Q334 737 334 709V675L326 667L321 663Q314 656 311 655L305 651L295 664Q285 678 282 681L279 685L271 682Q245 669 222.0 654.0Q199 639 186 626L183 623Q175 616 172.5 610.5Q170 605 169 590Q169 579 169 539V452L179 437Q198 408 202 386Q207 360 207.0 300.5Q207 241 202 224Q195 200 178 179L169 166V67L207 42Q247 14 372 -65L392 -78Q453 -116 478 -133Q499 -147 502 -147L642 -59Q739 0 809 49L829 64V112Q829 144 828 153Q828 166 825 174Q823 180 815 194L814 195Q805 210 800 220L797 228V327Q797 369 797 381Q798 397 801 405Q803 411 810 422L815 431Q823 443 825 449Q828 457 829 473Q829 484 829 523V612L819 621Q775 658 737 679L723 686L716 676Q710 668 703 657L697 648Q696 648 682 662Q673 671 670.5 674.5Q668 678 667.5 681.5Q667 685 665 724Q665 737 663 758V766Q660 773 650 782Q632 799 605 815Q595 822 571.0 834.5Q547 847 546 846L543 812Q541 774 540 768L539 759H462L461 786Q460 808 458.0 826.0Q456 844 455.0 845.0Q454 846 428 833ZM530 594 547 582 546 323Q546 65 544 59Q543 55 530.0 38.0Q517 21 515.0 20.0Q513 19 500.0 22.0Q487 25 483.5 27.0Q480 29 468 41L456 53L455 67Q454 76 454 331V582L464 589Q487 606 495 609L502 612L508 609ZM341 461Q341 456 341 428L342 285V141L330 142Q315 143 307.5 146.5Q300 150 293 159Q289 165 287.5 173.5Q286 182 285 210V299Q285 371 285 391Q286 419 288 431Q290 440 296 454Q304 474 309.0 479.5Q314 485 327 489L329 490Q335 492 337.0 491.5Q339 491 339.5 486.5Q340 482 341 467ZM703 479 715 468V360Q717 198 712 170Q712 166 710.0 163.0Q708 160 703 155Q696 148 686.5 142.0Q677 136 673.0 136.0Q669 136 665.5 140.0Q662 144 660 149Q659 152 659 316V450Q660 479 661.0 480.0Q662 481 673.0 485.5Q684 490 688 491Q689 491 693.5 487.5Q698 484 703 479Z"
+          transform="translate(-109.416 905.659) scale(1 -1)"
+        />
       </svg>
     );
   }
   if (key === 'domination') {
-    // Áp Đảo: 3 móng vuốt vương miện đỏ giống wr-meta.com
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2.5L14.3 9.2L12 12.2L9.7 9.2L12 2.5ZM4.5 7.5L9.4 12.8L8.4 16.5L4.5 13V7.5ZM19.5 7.5V13L15.6 16.5L14.6 12.8L19.5 7.5ZM9.2 17.5L12 21.5L14.8 17.5L12 14.8L9.2 17.5Z" />
+      <svg viewBox="0 0 1005.051 1078.560" fill="currentColor" className={className} aria-hidden="true">
+        <path
+          d="M477 836Q492 835 495 818Q535 615 607 429Q589 406 560 382Q632 307 602 207Q541 149 505 68Q498 54 486 63Q421 165 380 234Q371 282 384 327Q416 362 440 396Q413 432 366 429Q382 518 444 586Q459 658 412 711Q453 774 477 836ZM218 605Q260 598 255 554Q216 466 194 364Q189 301 204 244Q217 168 292 169Q290 205 319 225Q482 124 444 -62Q413 -36 394 -2Q369 22 347 -2Q397 -67 338 -127Q287 -49 199 -25Q166 -37 125 -44Q129 -14 144 21Q113 82 65 160Q44 238 56 318Q79 359 120 382Q123 429 102 466Q169 541 218 605ZM755 605Q822 549 880 475Q880 434 857 401Q897 355 935 318Q959 196 889 95Q862 62 838 26Q861 -5 866 -44Q833 -39 787 -25Q702 -52 653 -127Q594 -75 634 -11Q631 16 607 7Q574 -32 532 -53Q512 129 671 225Q725 115 778 225Q823 346 769 466Q747 501 727 549Q733 580 755 605Z"
+          transform="translate(6.144 893.780) scale(1 -1)"
+        />
       </svg>
     );
   }
   if (key === 'precision') {
-    // Chuẩn Xác: Kiếm & vòng sáng vàng
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 22L9.8 12.8L3.5 10.5L9.8 8.2L12 2ZM12 6.8L10.8 10.5L12 14.8L13.2 10.5L12 6.8Z" />
+      <svg viewBox="0 0 930.560 1078.560" fill="currentColor" className={className} aria-hidden="true">
+        <path
+          d="M486 836Q512 827 519 799Q541 750 551 702Q533 613 495 531Q400 683 486 836ZM134 716Q220 704 292 669Q351 679 398 707Q433 682 412 646Q361 599 296 558Q174 630 88 693Q104 702 134 716ZM810 716Q860 717 903 693Q815 628 694 558Q620 604 569 669Q571 695 593 707Q640 679 699 669Q762 681 810 716ZM144 595Q144 604 153 605Q270 542 357 489Q304 442 352 392Q540 472 403 332Q476 282 495 197Q516 283 588 332Q449 475 639 392Q687 442 634 489Q721 542 838 605Q835 497 732 447Q720 431 718 406Q760 318 810 248Q740 247 667 262Q650 262 630 253Q594 144 537 -53Q520 -93 495 -127Q410 27 389 197L361 253Q341 262 324 262Q252 244 181 248Q237 329 273 406Q272 428 259 447Q214 476 185 503Q161 553 144 595Z"
+          transform="translate(-30.220 893.780) scale(1 -1)"
+        />
       </svg>
     );
   }
-  if (key === 'inspiration') {
-    // Cảm Hứng: Tinh tú la bàn lục lam
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2ZM12 8.2L10.7 12L12 15.8L13.3 12L12 8.2Z" />
-      </svg>
-    );
-  }
-  // Pháp Thuật (sorcery): Vòng phép & lõi sao
+  // Pháp Thuật (sorcery) & Cảm Hứng (inspiration): đường nét gốc rune-sorcery.svg của wr-meta.com
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3ZM12 5.4C15.64 5.4 18.6 8.36 18.6 12C18.6 15.64 15.64 18.6 12 18.6C8.36 18.6 5.4 15.64 5.4 12C5.4 8.36 8.36 5.4 12 5.4ZM12 7.5L13.5 10.5L16.5 12L13.5 13.5L12 16.5L10.5 13.5L7.5 12L10.5 10.5L12 7.5Z" />
+    <svg viewBox="0 0 77 78" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M53 33.49 L43 33.86 L42 33.24 L39.44 30 L35.68 27 L34.06 22 L31.21 19 L29.8 13 L36.02 2 L37 1.55 L39 4.72 L41.58 7 L43.73 15 L44.75 17 L49 20.39 L58 25.57 L59.33 27 L58.22 31 L53 33.49 Z M33 31.07 L32 30.97 L25.67 24 L25.3 21 L27 18.93 L28 19.17 L31.81 26 L33.52 28 L33.78 29 L33 31.07 Z M28 37.35 L20 34.63 L18.6 33 L16.83 29 L18.43 27 L18.49 23 L19 22.42 L22 23.26 L26.52 29 L29.76 35 L29.73 36 L28 37.35 Z M60 41.33 L46 40.43 L45.39 39 L47 37.1 L48 36.7 L58 34.4 L62.74 36 L62.9 37 L61.55 40 L60 41.33 Z M38 74.65 L37 74.92 L31.51 70 L30.83 69 L29.03 61 L26.36 55 L23.75 52 L20.46 50 L16.09 43 L13.01 40 L12.77 39 L16 36.13 L31 40.58 L33.38 43 L36.24 49 L36.56 56 L37.66 60 L39.92 64 L43.94 68 L43.67 69 L38 74.65 Z M46 63.39 L45 63.59 L43.71 63 L41.61 59 L39.79 53 L39.56 49 L41.53 44 L43 41.84 L48 43.33 L55 43.47 L55.76 45 L55.38 49 L49.91 54 L48.63 56 L46 63.39 Z" />
     </svg>
   );
 };

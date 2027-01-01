@@ -1,0 +1,7 @@
+# CHECKLIST 023 — Rà Soát Trường Hợp Biên Trước Khi Khóa Test
+
+- [ ] **E23.1 — Radar DNA đủ 5 vòng đồng tâm trên cả 2 biểu đồ:** Cả `DnaBaseStatsRadarSvg` và `DnaPlaystyleRadarSvg` dùng `ringLevels = [0.2, 0.4, 0.6, 0.8, 1]` (5 vòng mạng nhện).
+- [ ] **E23.2 — Đủ 14 icon chỉ số màu gốc WR-Meta ở Tab DNA:** 10 chỉ số cơ bản hiển thị đúng 10 ảnh `.webp` từ `wr-meta.com/templates/WRM-2/assets/icons/stats/` (đã xác minh `HTTP 200`); 4 trục Hồ Sơ Lối Chơi hiển thị đủ 4 icon màu (`#1cfb8c` cho 3 trục đầu, `#ff1c5c` cho Độ Khó).
+- [ ] **E23.3 — Mô tả & Mẹo kỹ năng nổi bật màu + icon chỉ số (không làm gãy icon kỹ năng `(Q)/(W)/(E)/(R)`):** `RichSkillText` phân tách trước các cụm kỹ năng qua `InlineSkillText` rồi mới tô màu & gắn icon chỉ số (`ap.webp`, `ad.webp`, `perlevel.webp`, `Heal_power_icon.webp`) cho phần văn bản thường → không bao giờ chèn đè hay vỡ thẻ HTML.
+- [ ] **E23.4 — 5 biểu tượng nhánh ngọc chuẩn 100% đường nét gốc WR-Meta:** `RuneTreeIconSvg` nhúng trực tiếp vector path gốc của `rune-sorcery.svg`, `rune-precision.svg`, `rune-resolve.svg`, `rune-domination.svg`, vòng đầu nhánh 1 viền dày sắc nét + biểu tượng `h-6 w-6` giống hệt Ảnh 4 & Ảnh 5.
+- [ ] **E23.5 — 32/32 tệp test khóa cũ (`tests/01..36`) nguyên vẹn 100%:** Giữ `InlineSkillText`, `DnaBaseStatsRadarSvg`, `DnaPlaystyleRadarSvg`, `RuneTreeIconSvg`, `getRuneVisualTheme`, `object-contain`, `0` `game.gtimg.cn`, `0` chữ Trung Quốc, `0` `"0% AI"`.
