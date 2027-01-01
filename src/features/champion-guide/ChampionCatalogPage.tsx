@@ -10,6 +10,7 @@ import {
   ROLE_MAP_VI,
   ROLES_VI,
 } from '../../shared/constants-vi.ts';
+import { AllLanesIconSvg, LaneIconSvg, RoleIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 interface CatalogChampionEntry {
   id: string;
@@ -183,30 +184,63 @@ export const ChampionCatalogPage: React.FC = () => {
             </select>
           </div>
 
+          {/* 6 Kiểu Tướng (Sát Thủ, Đấu Sĩ, Pháp Sư, Xạ Thủ, Hỗ Trợ, Đỡ Đòn) kèm icon chính gốc WR-Meta */}
+          <div className="flex flex-wrap gap-1.5 font-mono">
+            <button
+              type="button"
+              onClick={() => updateFilters('all', lane)}
+              className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
+                role === 'all'
+                  ? 'border-[#1cfb8c] bg-[#10291e] text-[#1cfb8c]'
+                  : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
+              }`}
+            >
+              <span>Tất cả hệ ({allChampions.length})</span>
+            </button>
+            {ROLES_VI.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => updateFilters(r.id, lane)}
+                className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
+                  role === r.id
+                    ? 'border-[#1cfb8c] bg-[#10291e] text-[#1cfb8c]'
+                    : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
+                }`}
+              >
+                <RoleIconSvg role={r.id} className="h-4 w-4 shrink-0" />
+                <span>{r.label} ({roleCounts[r.id]})</span>
+              </button>
+            ))}
+          </div>
+
+          {/* 6 Đường kèm icon lane chính gốc 100% WR-Meta */}
           <div className="flex flex-wrap gap-1.5 font-mono">
             <button
               type="button"
               onClick={() => updateFilters(role, 'all')}
-              className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
+              className={`inline-flex items-center gap-2 rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                 lane === 'all'
-                  ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                  ? 'border-[#1cfb8c] bg-[#10291e] text-[#1cfb8c]'
                   : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
               }`}
             >
-              Tất cả ({allChampions.length})
+              <AllLanesIconSvg className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+              <span>Tất cả ({allChampions.length})</span>
             </button>
             {LANES_VI.map((l) => (
               <button
                 key={l.id}
                 type="button"
                 onClick={() => updateFilters(role, l.id)}
-                className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
+                className={`inline-flex items-center gap-2 rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
                   lane === l.id
-                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
+                    ? 'border-[#1cfb8c] bg-[#10291e] text-[#1cfb8c]'
                     : 'border-[#263036] bg-[#0e1214] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
                 }`}
               >
-                {l.shortLabel} ({laneCounts[l.id]})
+                <LaneIconSvg lane={l.id} className="h-4 w-4 shrink-0 text-[#1cfb8c]" />
+                <span>{l.shortLabel} ({laneCounts[l.id]})</span>
               </button>
             ))}
           </div>

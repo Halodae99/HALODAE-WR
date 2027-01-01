@@ -201,6 +201,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           to="/tuong"
           title="Hướng Dẫn Tướng"
           onClick={() => {
+            setChampionsOpen(true);
             if (closeDrawer) setMobileMenuOpen(false);
           }}
           className={`flex min-w-0 flex-1 items-center font-mono text-xs font-bold tracking-wide ${
