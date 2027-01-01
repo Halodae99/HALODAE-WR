@@ -25,7 +25,7 @@ import {
 } from '../../core/meta-engine/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
-import { HexTierBadge } from '../ranked-tools/RankedShared.tsx';
+import { HexTierBadge, WrMetaFilterBar } from '../ranked-tools/RankedShared.tsx';
 import {
   LANE_MAP_VI,
   LANES_VI,
@@ -210,90 +210,58 @@ export const MetaLabPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Bộ lọc Đường & Bậc Rank */}
+      {/* Bộ lọc Đường & Bậc Rank chuẩn 1:1 WR-Meta */}
       {section !== 'notebook' && (
-        <div className="flex flex-col gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-1.5 font-mono">
-            <button
-              type="button"
-              onClick={() => setLane('all')}
-              className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
-                lane === 'all'
-                  ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                  : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
-              }`}
-            >
-              Tất cả đường
-            </button>
-            {LANES_VI.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setLane(l.id)}
-                className={`rounded border px-3 py-1.5 text-xs font-bold uppercase transition ${
-                  lane === l.id
-                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#1cfb8c]/60 hover:text-white'
-                }`}
-              >
-                {l.shortLabel}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 font-mono">
-            <select
-              value={rankTier}
-              onChange={(e) => setRankTier(e.target.value as RankTierId)}
-              className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
-            >
-              {RANK_TIERS_VI.map((t) => (
-                <option key={t.id} value={t.id}>
-                  Bậc {t.label}
-                </option>
-              ))}
-            </select>
-            {section === 'standard_meta' && (
-              <>
-                <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('grid')}
-                    className={`rounded px-2.5 py-1 font-bold uppercase ${
-                      viewMode === 'grid' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
-                    }`}
-                  >
-                    Lưới Bậc WR-Meta
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('table')}
-                    className={`rounded px-2.5 py-1 font-bold uppercase ${
-                      viewMode === 'table' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
-                    }`}
-                  >
-                    Bảng Chi Tiết
-                  </button>
+        <div className="rounded border border-[#263036] bg-[#0e1214] p-3">
+          <WrMetaFilterBar
+            lane={lane}
+            onLaneChange={setLane}
+            showAllLane
+            rankTier={rankTier}
+            onRankChange={setRankTier}
+            rightSlot={
+              section === 'standard_meta' ? (
+                <div className="ml-auto flex flex-wrap items-center gap-2 font-mono">
+                  <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('grid')}
+                      className={`rounded px-2.5 py-1 font-bold uppercase ${
+                        viewMode === 'grid' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                      }`}
+                    >
+                      Lưới Bậc WR-Meta
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('table')}
+                      className={`rounded px-2.5 py-1 font-bold uppercase ${
+                        viewMode === 'table' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                      }`}
+                    >
+                      Bảng Chi Tiết
+                    </button>
+                  </div>
+                  {viewMode === 'table' && (
+                    <select
+                      value={sortBy}
+                      onChange={(e) =>
+                        setSortBy(
+                          e.target.value as 'strengthScore' | 'winRate' | 'pickRate' | 'banRate',
+                        )
+                      }
+                      className="h-9 rounded border border-[#263036] bg-[#0c0f10] px-3 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
+                    >
+                      <option value="strengthScore">Sắp xếp: Điểm Meta</option>
+                      <option value="winRate">Sắp xếp: Tỉ lệ thắng</option>
+                      <option value="pickRate">Sắp xếp: Tỉ lệ chọn</option>
+                      <option value="banRate">Sắp xếp: Tỉ lệ cấm</option>
+                    </select>
+                  )}
                 </div>
-                {viewMode === 'table' && (
-                  <select
-                    value={sortBy}
-                    onChange={(e) =>
-                      setSortBy(
-                        e.target.value as 'strengthScore' | 'winRate' | 'pickRate' | 'banRate',
-                      )
-                    }
-                    className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-[#1cfb8c]"
-                  >
-                    <option value="strengthScore">Sắp xếp: Điểm Meta</option>
-                    <option value="winRate">Sắp xếp: Tỉ lệ thắng</option>
-                    <option value="pickRate">Sắp xếp: Tỉ lệ chọn</option>
-                    <option value="banRate">Sắp xếp: Tỉ lệ cấm</option>
-                  </select>
-                )}
-              </>
-            )}
-          </div>
+              ) : undefined
+            }
+          />
         </div>
       )}
 

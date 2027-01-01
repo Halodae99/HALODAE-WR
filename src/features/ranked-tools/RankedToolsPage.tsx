@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  Activity,
   BarChart3,
   Clock,
   History,
@@ -15,7 +14,7 @@ import {
 import type { LaneId, RankTierId } from '../../core/types/index.ts';
 import type { RankedToolId } from '../../core/ranked-tools/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
-import { LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
+import { WrMetaFilterBar } from './RankedShared.tsx';
 import {
   AnalyticsView,
   MetaShiftView,
@@ -102,11 +101,12 @@ export const RankedToolsPage: React.FC = () => {
 
   const metaInfo = TOOL_META[activeTool];
   const HeaderIcon = metaInfo.icon;
-  const needsLaneRankFilter = activeTool !== 'timing-map' && activeTool !== 'analytics';
-  const needsLaneFilter =
+  const needsOuterFilterBar =
     activeTool !== 'timing-map' &&
-    activeTool !== 'matchup-prediction' &&
-    activeTool !== 'analytics';
+    activeTool !== 'analytics' &&
+    activeTool !== 'statistics';
+  const showLaneIcons = activeTool !== 'matchup-prediction';
+  const showAllLaneIcon = activeTool !== 'top-meta' && activeTool !== 'meta-trends';
 
   return (
     <div className="space-y-4">
@@ -158,64 +158,34 @@ export const RankedToolsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Bộ lọc chung: 5 Bậc Rank Việt Nam + 5 Đường */}
-      {needsLaneRankFilter && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase text-[#7f8e95]">
-              <Activity className="h-3.5 w-3.5 text-[#1cfb8c]" /> BẬC RANK:
-            </span>
-            {RANK_TIERS_VI.map((rk) => (
-              <button
-                key={rk.id}
-                type="button"
-                onClick={() => setRankTier(rk.id)}
-                className={`rounded border px-2.5 py-1 text-xs font-bold uppercase transition ${
-                  rankTier === rk.id
-                    ? 'border-[#ffbc00] bg-[#ffbc00]/15 text-[#ffbc00]'
-                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
-                }`}
-              >
-                {rk.label}
-              </button>
-            ))}
-          </div>
-
-          {needsLaneFilter && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setLane('all')}
-                className={`rounded border px-2.5 py-1 text-xs font-bold uppercase transition ${
-                  lane === 'all'
-                    ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                    : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
-                }`}
-              >
-                Mọi Đường
-              </button>
-              {LANES_VI.map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setLane(l.id)}
-                  className={`rounded border px-2.5 py-1 text-xs font-bold uppercase transition ${
-                    lane === l.id
-                      ? 'border-[#1cfb8c] bg-[#1cfb8c] text-[#0c0f10]'
-                      : 'border-[#263036] bg-[#0c0f10] text-[#c9c9c9] hover:border-[#43515a]'
-                  }`}
-                >
-                  {l.shortLabel}
-                </button>
-              ))}
-            </div>
-          )}
+      {/* Bộ lọc chuẩn 1:1 WR-Meta: 6 icon đường + dropdown 5 Bậc Rank VN */}
+      {needsOuterFilterBar && (
+        <div className="rounded border border-[#263036] bg-[#0e1214] p-3">
+          <WrMetaFilterBar
+            lane={lane}
+            onLaneChange={showLaneIcons ? setLane : undefined}
+            showAllLane={showAllLaneIcon}
+            rankTier={rankTier}
+            onRankChange={setRankTier}
+            rightSlot={
+              <span className="ml-auto font-mono text-[11px] font-bold uppercase text-[#1cfb8c]">
+                PATCH {wrmetaRanked?.patch ?? '7.3I'} · {wrmetaRanked?.latestDate ?? '2027-01-01'}
+              </span>
+            }
+          />
         </div>
       )}
 
       {/* Nội dung từng công cụ */}
       {activeTool === 'statistics' && (
-        <StatisticsView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <StatisticsView
+          wrmetaRanked={wrmetaRanked}
+          championMap={championMap}
+          lane={lane}
+          onLaneChange={setLane}
+          rankTier={rankTier}
+          onRankChange={setRankTier}
+        />
       )}
       {activeTool === 'meta-trends' && (
         <MetaTrendsView

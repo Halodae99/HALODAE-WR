@@ -20,7 +20,7 @@ import type {
   WrMetaTrendSeries,
 } from '../../core/ranked-tools/types.ts';
 import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
-import { ChampPortrait, HexTierBadge } from './RankedShared.tsx';
+import { ChampPortrait, HexTierBadge, LaneBadgeInline, WrMetaFilterBar } from './RankedShared.tsx';
 
 const LINE_COLORS = ['#1cfb8c', '#60b6ff', '#ffaa38', '#a56cff', '#ff5c8a', '#47e2ff'];
 
@@ -40,7 +40,7 @@ function rankLabelVi(rankTier: RankTierId): string {
 }
 
 /* ============================================================================
- * 1. STATISTICS VIEW (BẢNG THỐNG KÊ PATCH 7.3I — 4 KPI DẪN ĐẦU + 187 DÒNG)
+ * 1. STATISTICS VIEW (1:1 WR-META SCREENSHOT 3 — 4 THẺ TOP 01/02/03 + BẢNG 7 CỘT)
  * ==========================================================================*/
 type StatSortKey = 'winRate' | 'pickRate' | 'banRate' | 'trend' | 'score';
 
@@ -48,8 +48,10 @@ export const StatisticsView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
   championMap: Map<string, Champion>;
   rankTier: RankTierId;
+  onRankChange: (rank: RankTierId) => void;
   lane: LaneId | 'all';
-}> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
+  onLaneChange: (lane: LaneId | 'all') => void;
+}> = ({ wrmetaRanked, championMap, rankTier, onRankChange, lane, onLaneChange }) => {
   const [sortKey, setSortKey] = useState<StatSortKey>('winRate');
   const [sortAsc, setSortAsc] = useState(false);
   const [search, setSearch] = useState('');
@@ -61,10 +63,10 @@ export const StatisticsView: React.FC<{
 
   const leaders = useMemo(() => {
     if (!allRankRows.length) return null;
-    const byWin = [...allRankRows].sort((a, b) => b.winRate - a.winRate)[0];
-    const byBan = [...allRankRows].sort((a, b) => b.banRate - a.banRate)[0];
-    const byTrend = [...allRankRows].sort((a, b) => b.trend - a.trend)[0];
-    const byPick = [...allRankRows].sort((a, b) => b.pickRate - a.pickRate)[0];
+    const byWin = [...allRankRows].sort((a, b) => b.winRate - a.winRate).slice(0, 3);
+    const byBan = [...allRankRows].sort((a, b) => b.banRate - a.banRate).slice(0, 3);
+    const byTrend = [...allRankRows].sort((a, b) => b.trend - a.trend).slice(0, 3);
+    const byPick = [...allRankRows].sort((a, b) => b.pickRate - a.pickRate).slice(0, 3);
     return { byWin, byBan, byTrend, byPick };
   }, [allRankRows]);
 
@@ -88,181 +90,214 @@ export const StatisticsView: React.FC<{
   };
 
   return (
-    <div className="space-y-4">
-      {/* 4 Key Leaders KPI Cards chuẩn WR-Meta */}
+    <div className="space-y-5">
+      {/* TOP SECTION: RANKED CHAMPION PERFORMANCE HIGHLIGHTS (4 cards × Top 01/02/03 chuẩn 1:1 WR-Meta) */}
       {leaders && (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {[
-            {
-              title: 'Thắng Cao Nhất',
-              row: leaders.byWin,
-              val: `${leaders.byWin.winRate.toFixed(2)}%`,
-              color: 'text-[#1cfb8c]',
-              border: 'border-[#1cfb8c]/35',
-            },
-            {
-              title: 'Cấm Nhiều Nhất',
-              row: leaders.byBan,
-              val: `${leaders.byBan.banRate.toFixed(2)}%`,
-              color: 'text-[#ff1c5c]',
-              border: 'border-[#ff1c5c]/35',
-            },
-            {
-              title: 'Tăng Nhanh Nhất',
-              row: leaders.byTrend,
-              val: fmtTrend(leaders.byTrend.trend),
-              color: 'text-[#ffbc00]',
-              border: 'border-[#ffbc00]/35',
-            },
-            {
-              title: 'Chọn Nhiều Nhất',
-              row: leaders.byPick,
-              val: `${leaders.byPick.pickRate.toFixed(2)}%`,
-              color: 'text-[#60f0ff]',
-              border: 'border-[#60f0ff]/35',
-            },
-          ].map((k) => (
-            <Link
-              key={k.title}
-              to={`/tuong/${k.row.championId}`}
-              className={`flex items-center justify-between gap-3 rounded border ${k.border} bg-[#0e1214] p-3 transition hover:bg-[#13191d]`}
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <ChampPortrait
-                  icon={k.row.icon}
-                  champion={championMap.get(k.row.championId)}
-                  name={k.row.name}
-                  size="md"
-                />
-                <div className="min-w-0">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">
-                    {k.title}
-                  </div>
-                  <div className="truncate font-mono text-sm font-black uppercase text-white">
-                    {k.row.name}
-                  </div>
-                  <div className="font-mono text-[10px] text-[#9eb0b8]">
-                    {k.row.lane !== 'all' ? LANE_MAP_VI[k.row.lane] : 'Đa đường'}
-                  </div>
+        <section className="space-y-2.5">
+          <div className="flex flex-wrap items-end justify-between gap-2 font-mono">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+                DỮ LIỆU XẾP HẠNG / DẪN ĐẦU CHỈ SỐ
+              </div>
+              <h2 className="text-lg font-black uppercase tracking-wide text-white">
+                ĐIỂM NHẤN HIỆU SUẤT TƯỚNG XẾP HẠNG
+              </h2>
+            </div>
+            <span className="text-[10px] font-bold uppercase text-[#7f8e95]">
+              {rankLabelVi(rankTier)} · {lane === 'all' ? 'TẤT CẢ ĐƯỜNG' : LANE_MAP_VI[lane].toUpperCase()}
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                title: 'Thắng Cao Nhất',
+                rows: leaders.byWin,
+                fmt: (r: WrMetaStatRow) => `${r.winRate.toFixed(2)}%`,
+                valColor: 'text-[#1cfb8c]',
+              },
+              {
+                title: 'Cấm Nhiều Nhất',
+                rows: leaders.byBan,
+                fmt: (r: WrMetaStatRow) => `${r.banRate.toFixed(2)}%`,
+                valColor: 'text-white',
+              },
+              {
+                title: 'Tăng Nhanh Nhất',
+                rows: leaders.byTrend,
+                fmt: (r: WrMetaStatRow) => fmtTrend(r.trend),
+                valColor: 'text-[#1cfb8c]',
+              },
+              {
+                title: 'Chọn Nhiều Nhất',
+                rows: leaders.byPick,
+                fmt: (r: WrMetaStatRow) => `${r.pickRate.toFixed(2)}%`,
+                valColor: 'text-white',
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                className="rounded border border-[#263036] bg-[#0e1214] p-3.5 font-mono"
+              >
+                <div className="mb-2.5 border-b border-[#1d252b] pb-2 text-[10px] font-black uppercase tracking-widest text-[#8fa3b0]">
+                  {card.title}
+                </div>
+                <div className="space-y-2">
+                  {card.rows.map((r, i) => (
+                    <Link
+                      key={`${card.title}-${r.championId}-${r.lane}-${i}`}
+                      to={`/tuong/${r.championId}`}
+                      className="flex items-center justify-between gap-2 rounded px-1 py-0.5 transition hover:bg-[#141c21]"
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="w-4 text-[10px] font-bold text-[#62737d]">0{i + 1}</span>
+                        <ChampPortrait
+                          icon={r.icon}
+                          champion={championMap.get(r.championId)}
+                          name={r.name}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <div className="truncate text-[11px] font-black uppercase text-white">
+                            {r.name}
+                          </div>
+                          <div className="text-[10px] text-[#7f8e95]">
+                            {r.lane !== 'all' ? LANE_MAP_VI[r.lane].replace('Đường ', '') : 'Đa đường'}
+                          </div>
+                        </div>
+                      </div>
+                      <span className={`shrink-0 text-xs font-black ${card.valColor}`}>
+                        {card.fmt(r)}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               </div>
-              <div className={`font-mono text-lg font-black ${k.color}`}>{k.val}</div>
-            </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* Search & summary */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3">
-        <div className="relative min-w-[220px] flex-1 max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm nhanh tên tướng..."
-            className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 font-mono text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none"
+      {/* BOTTOM SECTION: CHAMPION WIN, PICK AND BAN RATES (1:1 WR-Meta) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2 font-mono">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+              TỐC CHIẾN / BẢNG XẾP HẠNG TƯỚNG
+            </div>
+            <h2 className="text-lg font-black uppercase tracking-wide text-white">
+              TỈ LỆ THẮNG, CHỌN VÀ CẤM TƯỚNG
+            </h2>
+          </div>
+          <span className="text-[10px] font-bold uppercase text-[#7f8e95]">
+            {filtered.length} DÒNG · PATCH {wrmetaRanked?.patch ?? '7.3I'}
+          </span>
+        </div>
+
+        {/* Unified 1-Row Filter Bar chuẩn WR-Meta Screenshot 3 */}
+        <div className="rounded border border-[#263036] bg-[#0e1214] p-3">
+          <WrMetaFilterBar
+            lane={lane}
+            onLaneChange={onLaneChange}
+            showAllLane
+            rankTier={rankTier}
+            onRankChange={onRankChange}
+            rightSlot={
+              <>
+                <div className="relative min-w-[200px] flex-1 max-w-md">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Tìm kiếm tướng..."
+                    className="h-10 w-full rounded border border-[#263036] bg-[#0c0f10] pl-9 pr-3 font-mono text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none"
+                  />
+                </div>
+                <span className="font-mono text-[11px] font-bold uppercase text-[#7f8e95]">
+                  {filtered.length} KẾT QUẢ
+                </span>
+              </>
+            }
           />
         </div>
-        <div className="font-mono text-[11px] text-[#7f8e95]">
-          Patch <strong className="text-[#1cfb8c]">{wrmetaRanked?.patch ?? '7.3I'}</strong> ·{' '}
-          <strong className="text-white">{filtered.length}</strong> dòng tướng-đường · Cập nhật{' '}
-          <strong className="text-white">{wrmetaRanked?.latestDate ?? '2027-01-01'}</strong>
-        </div>
-      </div>
 
-      {/* Table chuẩn WR-Meta */}
-      <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214]">
-        <table className="w-full min-w-[780px] border-collapse text-left font-mono text-xs">
-          <thead>
-            <tr className="border-b border-[#263036] bg-[#0c0f10] text-[10px] uppercase tracking-wider text-[#7f8e95]">
-              <th className="px-3 py-2.5">#</th>
-              <th className="px-3 py-2.5">Tướng</th>
-              <th className="px-3 py-2.5">Đường</th>
-              <th className="px-3 py-2.5 text-center">Bậc</th>
-              {(
-                [
-                  ['winRate', 'Tỉ Lệ Thắng'],
-                  ['pickRate', 'Tỉ Lệ Chọn'],
-                  ['banRate', 'Tỉ Lệ Cấm'],
-                  ['trend', 'Xu Hướng'],
-                  ['score', 'Điểm Tướng'],
-                ] as Array<[StatSortKey, string]>
-              ).map(([k, label]) => (
-                <th key={k} className="px-3 py-2.5 text-right">
-                  <button
-                    type="button"
-                    onClick={() => toggleSort(k)}
-                    className={`inline-flex items-center gap-1 font-bold uppercase ${
-                      sortKey === k ? 'text-[#1cfb8c]' : 'text-[#7f8e95] hover:text-white'
-                    }`}
-                  >
-                    {label}
-                    <ArrowUpDown className="h-3 w-3" />
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#1b2227]">
-            {filtered.map((row, idx) => (
-              <tr key={`${row.championId}-${row.lane}-${idx}`} className="transition hover:bg-[#13191d]">
-                <td className="px-3 py-2 text-[#7f8e95]">{idx + 1}</td>
-                <td className="px-3 py-2">
-                  <Link
-                    to={`/tuong/${row.championId}`}
-                    className="flex items-center gap-2.5 font-bold text-white hover:text-[#1cfb8c]"
-                  >
-                    <ChampPortrait
-                      icon={row.icon}
-                      champion={championMap.get(row.championId)}
-                      name={row.name}
-                      size="sm"
-                    />
-                    <span className="uppercase">{row.name}</span>
-                  </Link>
-                </td>
-                <td className="px-3 py-2 text-[#9eb0b8]">
-                  {row.lane !== 'all' ? LANE_MAP_VI[row.lane] : 'Đa đường'}
-                </td>
-                <td className="px-3 py-2 text-center">
-                  <HexTierBadge tier={row.tier} size="sm" />
-                </td>
-                <td className="px-3 py-2 text-right">
-                  <div
-                    className={`font-bold ${
+        {/* Clean 7-Column WR-Meta Table */}
+        <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214]">
+          <table className="w-full min-w-[740px] border-collapse text-left font-mono text-xs">
+            <thead>
+              <tr className="border-b border-[#263036] bg-[#0c0f10] text-[10px] uppercase tracking-widest text-[#7f8e95]">
+                <th className="px-4 py-3">Tướng</th>
+                <th className="px-4 py-3">Đường</th>
+                <th className="px-4 py-3 text-center">Bậc</th>
+                {(
+                  [
+                    ['winRate', 'Tỉ Lệ Thắng'],
+                    ['pickRate', 'Tỉ Lệ Chọn'],
+                    ['banRate', 'Tỉ Lệ Cấm'],
+                    ['trend', 'Xu Hướng'],
+                  ] as Array<[StatSortKey, string]>
+                ).map(([k, label]) => (
+                  <th key={k} className="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => toggleSort(k)}
+                      className={`inline-flex items-center gap-1 font-bold uppercase ${
+                        sortKey === k ? 'text-[#1cfb8c]' : 'text-[#7f8e95] hover:text-white'
+                      }`}
+                    >
+                      {label}
+                      <ArrowUpDown className="h-3 w-3" />
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#1b2227]">
+              {filtered.map((row, idx) => (
+                <tr key={`${row.championId}-${row.lane}-${idx}`} className="transition hover:bg-[#13191d]">
+                  <td className="px-4 py-2.5">
+                    <Link
+                      to={`/tuong/${row.championId}`}
+                      className="flex items-center gap-3 font-black text-white hover:text-[#1cfb8c]"
+                    >
+                      <ChampPortrait
+                        icon={row.icon}
+                        champion={championMap.get(row.championId)}
+                        name={row.name}
+                        size="md"
+                      />
+                      <span className="uppercase tracking-wide">{row.name}</span>
+                    </Link>
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <LaneBadgeInline lane={row.lane} />
+                  </td>
+                  <td className="px-4 py-2.5 text-center">
+                    <HexTierBadge tier={row.tier} size="sm" />
+                  </td>
+                  <td
+                    className={`px-4 py-2.5 text-right font-black ${
                       row.winRate >= 52 ? 'text-[#1cfb8c]' : row.winRate < 49 ? 'text-[#ff1c5c]' : 'text-white'
                     }`}
                   >
                     {row.winRate.toFixed(2)}%
-                  </div>
-                  <div className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded bg-[#1b2429]">
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${Math.max(5, Math.min(100, (row.winRate - 44) * 7.5))}%`,
-                        backgroundColor: row.winRate >= 52 ? '#1cfb8c' : row.winRate < 49 ? '#ff1c5c' : '#60b6ff',
-                      }}
-                    />
-                  </div>
-                </td>
-                <td className="px-3 py-2 text-right text-[#d7dfe3]">{row.pickRate.toFixed(2)}%</td>
-                <td className="px-3 py-2 text-right text-[#ffaa38]">{row.banRate.toFixed(2)}%</td>
-                <td
-                  className={`px-3 py-2 text-right font-bold ${
-                    row.trend > 0 ? 'text-[#1cfb8c]' : row.trend < 0 ? 'text-[#ff1c5c]' : 'text-[#7f8e95]'
-                  }`}
-                >
-                  {fmtTrend(row.trend)}
-                </td>
-                <td className="px-3 py-2 text-right font-black text-[#60f0ff]">
-                  {row.score.toFixed(2)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                  </td>
+                  <td className="px-4 py-2.5 text-right text-[#d7dfe3]">{row.pickRate.toFixed(2)}%</td>
+                  <td className="px-4 py-2.5 text-right text-[#d7dfe3]">{row.banRate.toFixed(2)}%</td>
+                  <td
+                    className={`px-4 py-2.5 text-right font-bold ${
+                      row.trend > 0 ? 'text-[#1cfb8c]' : row.trend < 0 ? 'text-[#ff1c5c]' : 'text-[#7f8e95]'
+                    }`}
+                  >
+                    {fmtTrend(row.trend)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 };
@@ -285,51 +320,60 @@ export const MetaTrendsView: React.FC<{
 
   const trendData = wrmetaRanked?.trendsByLane?.[effectiveLane]?.[days] ?? null;
 
-  // All champions available in this lane (for Search & Add up to 6/6)
-  const laneRoster = useMemo(() => {
-    const rows = (wrmetaRanked?.statistics?.diamond_plus ?? []).filter((r) => r.lane === effectiveLane);
-    return rows.sort((a, b) => a.name.localeCompare(b.name));
+  // All 187 champion-lane entries across ALL 5 lanes so user can search & add ANY champion regardless of active lane!
+  const allRoster = useMemo(() => {
+    const rows = wrmetaRanked?.statistics?.diamond_plus ?? [];
+    return [...rows].sort((a, b) => {
+      // Prioritize active lane first, then alphabetical
+      const aMatch = a.lane === effectiveLane ? 0 : 1;
+      const bMatch = b.lane === effectiveLane ? 0 : 1;
+      if (aMatch !== bMatch) return aMatch - bMatch;
+      return a.name.localeCompare(b.name);
+    });
   }, [wrmetaRanked, effectiveLane]);
 
-  // Selected champion IDs (defaults to WR-Meta's 6 defaults for this lane, user can remove ANY or add ANY up to 6)
-  const defaultIds = useMemo(
-    () => (trendData?.series ?? []).slice(0, 6).map((s) => s.championId),
-    [trendData],
+  // Selected keys as "championId::lane" so cross-lane champions (e.g. jinx::dragon while viewing mid) work seamlessly
+  const defaultKeys = useMemo(
+    () => (trendData?.series ?? []).slice(0, 6).map((s) => `${s.championId}::${effectiveLane}`),
+    [trendData, effectiveLane],
   );
-  const [selectedIds, setSelectedIds] = useState<string[]>(defaultIds);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>(defaultKeys);
 
   useEffect(() => {
-    setSelectedIds(defaultIds);
-  }, [effectiveLane, days, defaultIds]);
+    setSelectedKeys(defaultKeys);
+  }, [effectiveLane, days, defaultKeys]);
 
-  const removeChamp = (id: string) => {
-    setSelectedIds((prev) => prev.filter((x) => x !== id));
+  const removeChamp = (key: string) => {
+    setSelectedKeys((prev) => prev.filter((x) => x !== key));
   };
 
-  const addChamp = (id: string) => {
-    setSelectedIds((prev) => {
-      if (prev.includes(id) || prev.length >= 6) return prev;
-      return [...prev, id];
+  const addChamp = (key: string) => {
+    setSelectedKeys((prev) => {
+      if (prev.includes(key) || prev.length >= 6) return prev;
+      return [...prev, key];
     });
     setAddQuery('');
     setDropdownOpen(false);
   };
 
-  // Build real daily series for each selected champion (using trendsByLane or wrmetaHistory30d)
-  const activeSeries = useMemo<WrMetaTrendSeries[]>(() => {
-    const defaultMap = new Map((trendData?.series ?? []).map((s) => [s.championId, s]));
+  // Build real daily series for each selected "championId::lane"
+  const activeSeries = useMemo<Array<WrMetaTrendSeries & { key: string; seriesLane: LaneId }>>(() => {
+    const defaultMap = new Map(
+      (trendData?.series ?? []).map((s) => [`${s.championId}::${effectiveLane}`, s]),
+    );
     const histDates = wrmetaHistory30d?.dates ?? [];
-    const out: WrMetaTrendSeries[] = [];
+    const out: Array<WrMetaTrendSeries & { key: string; seriesLane: LaneId }> = [];
 
-    for (const cid of selectedIds) {
-      const fromDefault = defaultMap.get(cid);
+    for (const key of selectedKeys) {
+      const [cid, rawLane] = key.split('::');
+      const sLane = (rawLane as LaneId) || effectiveLane;
+      const fromDefault = defaultMap.get(key);
       if (fromDefault && fromDefault.points.length) {
-        out.push(fromDefault);
+        out.push({ ...fromDefault, key, seriesLane: sLane });
         continue;
       }
-      // Pull REAL 30d daily history from wrmetaHistory30d!
-      const rawArr = wrmetaHistory30d?.series?.[`${cid}::${effectiveLane}`];
-      const rosterItem = laneRoster.find((r) => r.championId === cid);
+      const rawArr = wrmetaHistory30d?.series?.[key];
+      const rosterItem = allRoster.find((r) => r.championId === cid && r.lane === sLane);
       const champ = championMap.get(cid);
       const name = rosterItem?.name ?? champ?.nameVi ?? cid;
       const icon = rosterItem?.icon ?? champ?.avatarUrl ?? '';
@@ -342,20 +386,26 @@ export const MetaTrendsView: React.FC<{
           })
           .filter((p): p is { day: string; win: number; pick: number; ban: number } => p !== null);
         if (points.length) {
-          out.push({ championId: cid, name, icon, isDefault: false, points });
+          out.push({ key, seriesLane: sLane, championId: cid, name, icon, isDefault: false, points });
         }
       }
     }
     return out;
-  }, [selectedIds, trendData, wrmetaHistory30d, effectiveLane, laneRoster, championMap]);
+  }, [selectedKeys, trendData, wrmetaHistory30d, effectiveLane, allRoster, championMap]);
 
   const searchCandidates = useMemo(() => {
     const q = addQuery.trim().toLowerCase();
-    return laneRoster
-      .filter((r) => !selectedIds.includes(r.championId))
-      .filter((r) => !q || r.name.toLowerCase().includes(q) || r.championId.includes(q))
-      .slice(0, 12);
-  }, [laneRoster, selectedIds, addQuery]);
+    return allRoster
+      .filter((r) => r.lane !== 'all' && !selectedKeys.includes(`${r.championId}::${r.lane}`))
+      .filter(
+        (r) =>
+          !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.championId.includes(q) ||
+          (r.lane !== 'all' && LANE_MAP_VI[r.lane].toLowerCase().includes(q)),
+      )
+      .slice(0, 15);
+  }, [allRoster, selectedKeys, addQuery]);
 
   // SVG Chart with circular dots, Patch markers & right-side end labels (matching WR-Meta Screenshot 3)
   const chart = useMemo(() => {
@@ -488,62 +538,68 @@ export const MetaTrendsView: React.FC<{
         </div>
       </div>
 
-      {/* ADD CHAMPION (Search + CLEAR ALL + Removable Chips with ×) chuẩn 1:1 WR-Meta */}
+      {/* ADD CHAMPION (Search ANY lane + CLEAR ALL + Removable Chips with ×) chuẩn 1:1 WR-Meta */}
       <div className="rounded border border-[#263036] bg-[#0e1214] p-3.5 font-mono">
         <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">
-          <span>THÊM TƯỚNG ({LANE_MAP_VI[effectiveLane]})</span>
-          <span className="text-white">{selectedIds.length}/6</span>
+          <span>THÊM TƯỚNG (MỌI ĐƯỜNG — GÕ TÊN BẤT KỲ TƯỚNG NÀO)</span>
+          <span className="text-white">{selectedKeys.length}/6</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Search & Add Dropdown */}
-          <div className="relative min-w-[200px] max-w-[240px] flex-1">
+          <div className="relative min-w-[210px] max-w-[260px] flex-1">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
             <input
               type="text"
               value={addQuery}
-              disabled={selectedIds.length >= 6}
+              disabled={selectedKeys.length >= 6}
               onFocus={() => setDropdownOpen(true)}
               onBlur={() => setTimeout(() => setDropdownOpen(false), 160)}
               onChange={(e) => {
                 setAddQuery(e.target.value);
                 setDropdownOpen(true);
               }}
-              placeholder={selectedIds.length >= 6 ? 'Đã đủ 6/6 tướng (xóa bớt để thêm)' : 'Tìm tướng để thêm...'}
+              placeholder={selectedKeys.length >= 6 ? 'Đã đủ 6/6 tướng (xóa bớt để thêm)' : 'Tìm bất kỳ tướng nào (VD: Jinx, Yasuo...)'}
               className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none disabled:opacity-50"
             />
-            {dropdownOpen && selectedIds.length < 6 && searchCandidates.length > 0 && (
-              <div className="absolute left-0 right-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded border border-[#34434d] bg-[#0c0f10] shadow-2xl">
-                {searchCandidates.map((cand) => (
-                  <button
-                    key={cand.championId}
-                    type="button"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      addChamp(cand.championId);
-                    }}
-                    className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs hover:bg-[#162026]"
-                  >
-                    <div className="flex items-center gap-2">
-                      <ChampPortrait
-                        icon={cand.icon}
-                        champion={championMap.get(cand.championId)}
-                        name={cand.name}
-                        size="xs"
-                      />
-                      <span className="font-bold uppercase text-white">{cand.name}</span>
-                    </div>
-                    <span className="text-[10px] text-[#1cfb8c]">{cand.winRate.toFixed(1)}%</span>
-                  </button>
-                ))}
+            {dropdownOpen && selectedKeys.length < 6 && searchCandidates.length > 0 && (
+              <div className="absolute left-0 right-0 top-full z-40 mt-1 max-h-60 overflow-y-auto rounded border border-[#34434d] bg-[#0c0f10] shadow-2xl">
+                {searchCandidates.map((cand) => {
+                  const candKey = `${cand.championId}::${cand.lane}`;
+                  return (
+                    <button
+                      key={candKey}
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        addChamp(candKey);
+                      }}
+                      className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs hover:bg-[#162026]"
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <ChampPortrait
+                          icon={cand.icon}
+                          champion={championMap.get(cand.championId)}
+                          name={cand.name}
+                          size="xs"
+                        />
+                        <span className="truncate font-bold uppercase text-white">{cand.name}</span>
+                        <span className="shrink-0 rounded border border-[#263036] bg-[#10161a] px-1.5 py-0.5 text-[9px] text-[#7f8e95]">
+                          {cand.lane !== 'all' ? LANE_MAP_VI[cand.lane].replace('Đường ', '') : 'Đa'}
+                        </span>
+                      </div>
+                      <span className="shrink-0 text-[10px] text-[#1cfb8c]">{cand.winRate.toFixed(1)}%</span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
           <button
             type="button"
-            disabled={selectedIds.length === 0}
-            onClick={() => setSelectedIds([])}
+            disabled={selectedKeys.length === 0}
+            onClick={() => setSelectedKeys([])}
             className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-[11px] font-bold uppercase text-[#c9c9c9] hover:border-[#ff1c5c] hover:text-[#ff1c5c] disabled:opacity-40"
           >
             XÓA TẤT CẢ
@@ -554,15 +610,20 @@ export const MetaTrendsView: React.FC<{
             const color = LINE_COLORS[idx % LINE_COLORS.length];
             return (
               <div
-                key={s.championId}
+                key={s.key}
                 style={{ borderColor: `${color}99` }}
                 className="inline-flex items-center gap-2 rounded border bg-[#0c0f10] px-2 py-1 text-[11px] font-black uppercase text-white"
               >
                 <ChampPortrait icon={s.icon} champion={championMap.get(s.championId)} name={s.name} size="xs" />
                 <span>{s.name}</span>
+                {s.seriesLane !== effectiveLane && (
+                  <span className="text-[9px] font-bold text-[#7f8e95]">
+                    ({LANE_MAP_VI[s.seriesLane].replace('Đường ', '')})
+                  </span>
+                )}
                 <button
                   type="button"
-                  onClick={() => removeChamp(s.championId)}
+                  onClick={() => removeChamp(s.key)}
                   aria-label={`Xóa ${s.name}`}
                   className="ml-0.5 rounded p-0.5 text-[#7f8e95] hover:bg-[#1e272d] hover:text-[#ff1c5c]"
                 >
