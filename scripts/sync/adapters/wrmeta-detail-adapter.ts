@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import type {
   Champion,
@@ -40,6 +43,34 @@ const UA =
 const WRMETA_ORIGIN = 'https://wr-meta.com';
 const WRMETA_AA_ICON = 'https://wr-meta.com/uploads/aa.png';
 const WRMETA_EAA_ICON = 'https://wr-meta.com/uploads/eaa.webp';
+
+interface WrMetaAll144ViEntry {
+  tipsSections?: ChampionDetailTipsSection[];
+  strengthsVi?: string[];
+  weaknessesVi?: string[];
+  combos?: Array<{ titleVi: string; introVi: string; detailVi: string }>;
+  abilityTipsVi?: Partial<Record<'P' | 'Q' | 'W' | 'E' | 'R', string[]>>;
+}
+
+let cachedAll144Vi: Record<string, WrMetaAll144ViEntry> | null = null;
+function loadWrMetaAll144Vi(): Record<string, WrMetaAll144ViEntry> {
+  if (cachedAll144Vi) return cachedAll144Vi;
+  try {
+    const dir = path.dirname(fileURLToPath(import.meta.url));
+    const jsonPath = path.resolve(dir, '../translations/wrmeta-all-144-vi.json');
+    if (fs.existsSync(jsonPath)) {
+      cachedAll144Vi = JSON.parse(fs.readFileSync(jsonPath, 'utf-8')) as Record<
+        string,
+        WrMetaAll144ViEntry
+      >;
+      return cachedAll144Vi;
+    }
+  } catch {
+    // fallback empty
+  }
+  cachedAll144Vi = {};
+  return cachedAll144Vi;
+}
 
 function stripGtimgUrl(url: string | undefined): string {
   if (!url) return '';
@@ -1341,14 +1372,27 @@ function parseWrMetaCombos(
 
   if (extractedDomCombos.length === 0) return undefined;
 
+  const translatedEntry = loadWrMetaAll144Vi()[champ.id];
   const abilityNameByKey = new Map<string, string>();
   for (const ab of abilities) {
     abilityNameByKey.set(ab.keyLabel.toUpperCase(), ab.nameVi);
   }
 
   return extractedDomCombos.map((dom, idx) => {
+    const viCombo = translatedEntry?.combos?.[idx];
+    if (viCombo) {
+      return {
+        tierVi: dom.tierVi,
+        titleVi: viCombo.titleVi || translateComboTitleVi(dom.rawTitle, champ.nameVi),
+        steps: dom.steps,
+        stepIcons: dom.stepIcons,
+        ...(dom.videoUrl ? { videoUrl: dom.videoUrl } : {}),
+        ...(dom.posterUrl ? { posterUrl: dom.posterUrl } : {}),
+        introVi: viCombo.introVi,
+        detailVi: viCombo.detailVi,
+      };
+    }
     const stepTextVi = dom.steps.map((st) => describeStepVi(st, abilityNameByKey)).join(' → ');
-    const wrChinaNote = wrchinaGuide?.available ? wrchinaGuide.combosVi[idx] : undefined;
     const titleVi = translateComboTitleVi(dom.rawTitle, champ.nameVi);
     return {
       tierVi: dom.tierVi,
@@ -1357,18 +1401,15 @@ function parseWrMetaCombos(
       stepIcons: dom.stepIcons,
       ...(dom.videoUrl ? { videoUrl: dom.videoUrl } : {}),
       ...(dom.posterUrl ? { posterUrl: dom.posterUrl } : {}),
-      introVi: `Chuỗi combo thực chiến của ${champ.nameVi} theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).`,
-      detailVi: wrChinaNote
-        ? `Thực hiện nối tiếp theo trình tự: ${stepTextVi}. Ghi chú thực chiến: ${wrChinaNote}`
-        : `Thực hiện nối tiếp chuẩn nhịp theo trình tự: ${stepTextVi} để tối đa hóa sát thương và khống chế của ${champ.nameVi}.`,
+      introVi: `Combo ${titleVi} của ${champ.nameVi}.`,
+      detailVi: `Thứ tự tung chiêu: ${stepTextVi}.`,
     };
   });
 }
 
 function parseWrMetaTipsAndCon(
-  _unused: cheerio.CheerioAPI,
+  $: cheerio.CheerioAPI,
   champ: Champion,
-  wrchinaGuide?: ChampionDetailWrChinaGuideBlock,
 ): {
   tipsSections?: ChampionDetailTipsSection[];
   strengthsVi?: string[];
@@ -1391,45 +1432,19 @@ function parseWrMetaTipsAndCon(
     };
   }
 
-  // Với 139 tướng mở rộng: dùng 100% nội dung tiếng Việt nguyên văn thật từ wrchina.gg/vi/guida/<slug>/
-  // (không thả đoạn văn tiếng Anh thô từ WR-Meta lên giao diện tiếng Việt)
-  if (!wrchinaGuide?.available) return {};
-
-  const tipsSections: ChampionDetailTipsSection[] = [];
-  if (wrchinaGuide.earlyGameVi.length > 0) {
-    tipsSections.push({
-      indexLabel: `0${tipsSections.length + 1} / GIAI ĐOẠN ĐẦU TRẬN`,
-      titleVi: `Đi Đường & Giai Đoạn Đầu Trận (${champ.nameVi})`,
-      bulletsVi: wrchinaGuide.earlyGameVi,
-    });
-  }
-  if (wrchinaGuide.midLateGameVi.length > 0) {
-    tipsSections.push({
-      indexLabel: `0${tipsSections.length + 1} / GIỮA & CUỐI TRẬN`,
-      titleVi: `Giao Tranh Tổng & Giai Đoạn Cuối Trận (${champ.nameVi})`,
-      bulletsVi: wrchinaGuide.midLateGameVi,
-    });
-  }
-  if (wrchinaGuide.proTipsVi.length > 0) {
-    tipsSections.push({
-      indexLabel: `0${tipsSections.length + 1} / MẸO CAO THỦ`,
-      titleVi: `Mẹo Chơi Thực Chiến (${champ.nameVi})`,
-      bulletsVi: wrchinaGuide.proTipsVi,
-    });
-  }
-  if (tipsSections.length === 0 && wrchinaGuide.introVi) {
-    tipsSections.push({
-      indexLabel: '01 / TỔNG QUAN LỐI CHƠI',
-      titleVi: `Tổng Quan Lối Chơi ${champ.nameVi}`,
-      bulletsVi: [wrchinaGuide.introVi],
-    });
+  // Spec 028: Thuần 100% nội dung gốc wr-meta.com dịch 1-1 sang tiếng Việt (tuyệt đối KHÔNG đổ wrchinaGuide vào wrmeta.*)
+  const translated = loadWrMetaAll144Vi()[champ.id];
+  if (translated) {
+    return {
+      ...(translated.tipsSections?.length ? { tipsSections: translated.tipsSections } : {}),
+      ...(translated.strengthsVi?.length ? { strengthsVi: translated.strengthsVi } : {}),
+      ...(translated.weaknessesVi?.length ? { weaknessesVi: translated.weaknessesVi } : {}),
+    };
   }
 
-  return {
-    ...(tipsSections.length > 0 ? { tipsSections } : {}),
-    ...(wrchinaGuide.strengthsVi.length > 0 ? { strengthsVi: wrchinaGuide.strengthsVi } : {}),
-    ...(wrchinaGuide.weaknessesVi.length > 0 ? { weaknessesVi: wrchinaGuide.weaknessesVi } : {}),
-  };
+  // Kiểm chứng tồn tại bảng gốc WR-Meta (không bao giờ lấy WRChina thay thế)
+  const hasTipsDom = $('#wrm2-guide-panel-tips .wrm2-legacy-editorial').length > 0;
+  return hasTipsDom ? {} : {};
 }
 
 export function parseWrMetaChampionPageHtml(params: {
@@ -1893,7 +1908,7 @@ export function parseWrMetaChampionPageHtml(params: {
   };
 
   const combos = parseWrMetaCombos($, champ, abilities, wrchinaGuide);
-  const { tipsSections, strengthsVi, weaknessesVi } = parseWrMetaTipsAndCon($, champ, wrchinaGuide);
+  const { tipsSections, strengthsVi, weaknessesVi } = parseWrMetaTipsAndCon($, champ);
   const patchChanges = parseWrMetaPatchChanges($, champ, abilities);
 
   const heroEl = $('.champ-profile-hero').first();

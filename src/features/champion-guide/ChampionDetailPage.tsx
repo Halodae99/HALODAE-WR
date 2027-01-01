@@ -869,8 +869,6 @@ export const ChampionDetailPage: React.FC = () => {
             <ChampionGameplayGuideSection
               champion={champion}
               detail={championDetail}
-              wrchinaGuide={championDetail.wrchinaGuide}
-              wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
               view="combo"
@@ -881,8 +879,6 @@ export const ChampionDetailPage: React.FC = () => {
             <ChampionGameplayGuideSection
               champion={champion}
               detail={championDetail}
-              wrchinaGuide={championDetail.wrchinaGuide}
-              wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
               view="tips"
@@ -893,8 +889,6 @@ export const ChampionDetailPage: React.FC = () => {
             <ChampionGameplayGuideSection
               champion={champion}
               detail={championDetail}
-              wrchinaGuide={championDetail.wrchinaGuide}
-              wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
               view="con"

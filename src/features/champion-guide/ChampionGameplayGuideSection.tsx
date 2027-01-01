@@ -451,37 +451,43 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
           </p>
         </div>
 
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-2">
           {wm.tipsSections && wm.tipsSections.length > 0 ? (
-            wm.tipsSections.map((sec, sIdx) => (
-              <article
-                key={sIdx}
-                className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]"
-              >
-                <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
-                  <div>
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
-                      {`0${sIdx + 1} / LỜI KHUYÊN CHIẾN THUẬT`}
+            wm.tipsSections.map((sec, sIdx) => {
+              const isFullWidthLast =
+                wm.tipsSections!.length % 2 === 1 && sIdx === wm.tipsSections!.length - 1;
+              return (
+                <article
+                  key={sIdx}
+                  className={`overflow-hidden rounded border border-[#263036] bg-[#0c0f10] ${
+                    isFullWidthLast ? 'lg:col-span-2' : ''
+                  }`}
+                >
+                  <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#263036] px-4 py-3.5 sm:px-5">
+                    <div>
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+                        {`0${sIdx + 1} / LỜI KHUYÊN CHIẾN THUẬT`}
+                      </div>
+                      <h3 className="mt-0.5 text-base font-black uppercase tracking-wide text-white sm:text-lg">
+                        {sec.titleVi}
+                      </h3>
                     </div>
-                    <h3 className="mt-0.5 text-base font-black uppercase tracking-wide text-white sm:text-lg">
-                      {sec.titleVi}
-                    </h3>
+                    <span className="rounded border border-[#263036] bg-[#12181b] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9ca8af]">
+                      HƯỚNG DẪN
+                    </span>
+                  </header>
+                  <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
+                    {sec.bulletsVi.map((b, bIdx) => (
+                      <p key={bIdx}>
+                        <RichSkillText text={b} skills={inlineSkills} entities={guideEntities} />
+                      </p>
+                    ))}
                   </div>
-                  <span className="rounded border border-[#263036] bg-[#12181b] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9ca8af]">
-                    HƯỚNG DẪN
-                  </span>
-                </header>
-                <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
-                  {sec.bulletsVi.map((b, bIdx) => (
-                    <p key={bIdx}>
-                      <RichSkillText text={b} skills={inlineSkills} entities={guideEntities} />
-                    </p>
-                  ))}
-                </div>
-              </article>
-            ))
+                </article>
+              );
+            })
           ) : (
-            <p className="font-mono text-xs text-[#7f8e95]">
+            <p className="font-mono text-xs text-[#7f8e95] lg:col-span-2">
               Trang gốc WR-Meta chưa bổ sung mục mẹo chi tiết cho {champion.nameVi}.
             </p>
           )}
