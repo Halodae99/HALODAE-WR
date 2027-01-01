@@ -122,35 +122,39 @@ export const LaneIconSvg: React.FC<{
 };
 
 /**
- * Huy hiệu Hạng Tier hình lục giác viền rỗng phát sáng chuẩn wr-meta.com (Ảnh 2 & 3).
+ * Huy hiệu Hạng Tier hình lục giác chính gốc 100% wr-meta.com (SP.svg, S.svg, A.svg, B.svg).
  */
 export const TierHexOutlineSvg: React.FC<{
   tier: string;
   size?: 'sm' | 'md' | 'lg';
 }> = ({ tier, size = 'md' }) => {
-  const isS = tier.startsWith('S');
-  const isA = tier === 'A';
-  const stroke = isS ? '#ff1c5c' : isA ? '#ffbc00' : '#60f0ff';
-  const textCls = isS ? 'text-[#ff1c5c]' : isA ? 'text-[#ffbc00]' : 'text-[#60f0ff]';
-  const dim =
-    size === 'sm' ? 'h-8 w-8 text-[11px]' : size === 'lg' ? 'h-12 w-12 text-lg' : 'h-10 w-10 text-base';
+  const t = String(tier || 'A').toUpperCase();
+  const px = size === 'sm' ? 32 : size === 'lg' ? 52 : 44;
+  const file =
+    t === 'S+' ? 'SP.svg' : t === 'S' ? 'S.svg' : t === 'A' ? 'A.svg' : t === 'B' ? 'B.svg' : null;
+
+  if (file) {
+    return (
+      <img
+        src={`${import.meta.env.BASE_URL}assets/tiers/${file}`}
+        alt={`Bậc ${t}`}
+        width={px}
+        height={px}
+        style={{ width: px, height: px }}
+        className="inline-block shrink-0 object-contain select-none"
+      />
+    );
+  }
 
   return (
-    <div className={`relative inline-flex items-center justify-center font-mono font-black ${dim}`}>
-      <svg
-        viewBox="0 0 44 44"
-        fill="none"
-        className="wrm2-hex-badge absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <polygon
-          points="22,2 40,12 40,32 22,42 4,32 4,12"
-          fill="rgba(12, 15, 16, 0.72)"
-          stroke={stroke}
-          strokeWidth="2.4"
-        />
+    <div
+      style={{ width: px, height: px }}
+      className="relative inline-flex items-center justify-center font-mono text-base font-black text-[#cbd6dd]"
+    >
+      <svg viewBox="0 0 44 44" fill="none" className="wrm2-hex-badge absolute inset-0 h-full w-full" aria-hidden="true">
+        <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="rgba(12, 15, 16, 0.72)" stroke="#8fa3b0" strokeWidth="2.4" />
       </svg>
-      <span className={`relative z-10 leading-none ${textCls}`}>{tier}</span>
+      <span className="relative z-10 leading-none">{t}</span>
     </div>
   );
 };

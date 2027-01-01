@@ -3,19 +3,16 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
-  BookMarked,
   ExternalLink,
   Flame,
   Play,
-  Trophy,
-  Users,
   X,
 } from 'lucide-react';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import { RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import { buildGuideInlineEntities } from '../../shared/guide-entities.ts';
-import { LaneIconSvg, RoleIconSvg, TierHexOutlineSvg } from '../../shared/WrMetaIcons.tsx';
+import { LaneIconSvg, RoleIconSvg, TierHexOutlineSvg, WrMetaUiIcon } from '../../shared/WrMetaIcons.tsx';
 import { ChampionWrMetaBuildSection } from './ChampionWrMetaBuildSection.tsx';
 import { ChampionGameplayGuideSection } from './ChampionGameplayGuideSection.tsx';
 import { ChampionCounterAndSynergySection } from './ChampionCounterAndSynergySection.tsx';
@@ -597,11 +594,11 @@ export const ChampionDetailPage: React.FC = () => {
       </header>
 
       {/* ================================================================= */}
-      {/* THANH CÔNG CỤ 5 ĐƯỜNG & PHÍM TẮT NGAY DƯỚI HERO (GIỐNG ẢNH 3)     */}
+      {/* THANH CÔNG CỤ 5 ĐƯỜNG & PHÍM TẮT NGAY DƯỚI HERO (1:1 WR-META)     */}
       {/* ================================================================= */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] px-3 py-2 font-mono">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* 5 Biểu tượng đường — đánh sáng đường chính của tướng */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded border border-[#263036] bg-[#0e1214] px-3.5 py-2.5 font-mono">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* 5 Biểu tượng đường chính gốc 100% WR-Meta — to rõ 48×48px */}
           <div className="flex items-center overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
             {LANES_VI.map((l) => {
               const isPrimary = l.id === activeLaneId;
@@ -610,51 +607,51 @@ export const ChampionDetailPage: React.FC = () => {
                   key={l.id}
                   to={`/tuong?lane=${l.id}`}
                   title={l.label}
-                  className={`flex h-9 w-10 items-center justify-center border-r border-[#263036] transition last:border-r-0 ${
+                  className={`flex h-12 w-12 items-center justify-center border-r border-[#263036] transition last:border-r-0 ${
                     isPrimary
-                      ? 'bg-[#1cfb8c]/15 text-[#1cfb8c] shadow-[inset_0_-2px_0_#1cfb8c]'
-                      : 'text-[#536168] hover:bg-[#12181b] hover:text-white'
+                      ? 'bg-[#10291e] text-[#1cfb8c] shadow-[inset_0_-3px_0_#1cfb8c]'
+                      : 'text-[#66b88e] hover:bg-[#131b20] hover:text-[#1cfb8c]'
                   }`}
                 >
-                  <LaneIconSvg lane={l.id} className="h-4 w-4" />
+                  <LaneIconSvg lane={l.id} className="h-6 w-6" />
                 </Link>
               );
             })}
           </div>
 
-          <span className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs font-bold text-white">
+          <span className="inline-flex h-12 min-w-[140px] items-center justify-center rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-white">
             {metaStats?.rankLabelVi ?? 'Kim Cương+'}
           </span>
 
           <Link
             to="/meta"
-            className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs font-bold text-[#c9c9c9] transition hover:border-[#ffbc00] hover:text-[#ffbc00]"
+            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#ffbc00] hover:text-[#ffbc00]"
           >
-            <Trophy className="h-3.5 w-3.5 text-[#ffbc00]" />
+            <WrMetaUiIcon name="fa-trophy-alt" className="h-5 w-5" />
             <span>Bảng Xếp Hạng</span>
           </Link>
 
           <Link
             to="/bach-khoa"
-            className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs font-bold text-[#c9c9c9] transition hover:border-[#60f0ff] hover:text-[#60f0ff]"
+            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#60f0ff] hover:text-[#60f0ff]"
           >
-            <BookMarked className="h-3.5 w-3.5 text-[#60f0ff]" />
+            <WrMetaUiIcon name="axe" className="h-5 w-5" />
             <span>Bách Khoa</span>
           </Link>
 
           <button
             type="button"
             onClick={scrollToCommunityBuilds}
-            className="inline-flex items-center gap-1.5 rounded border border-[#263036] bg-[#0c0f10] px-3 py-2 text-xs font-bold text-[#c9c9c9] transition hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
+            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
           >
-            <Users className="h-3.5 w-3.5 text-[#1cfb8c]" />
+            <WrMetaUiIcon name="community-builds" className="h-5 w-5" />
             <span>Build Cộng Đồng</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px]">
+        <div className="flex items-center gap-2.5 text-xs">
           {patchLabel && (
-            <span className="rounded border border-[#1cfb8c]/55 bg-[#1cfb8c]/10 px-2 py-1 font-black uppercase text-[#1cfb8c]">
+            <span className="rounded border border-[#1cfb8c]/55 bg-[#1cfb8c]/10 px-2.5 py-1.5 font-black uppercase text-[#1cfb8c]">
               BẢN {patchLabel}
             </span>
           )}
