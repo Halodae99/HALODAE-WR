@@ -14,6 +14,7 @@ import type {
 import { RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import type { InlineEntityRef } from '../../shared/InlineEntityText.tsx';
 import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
+import { resolveSelfHostedVideoUrl } from '../../shared/media-url.ts';
 
 interface ChampionGameplayGuideSectionProps {
   champion: Champion;
@@ -244,7 +245,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                           {isPlaying ? (
                             <video
                               key={cb.videoUrl}
-                              src={cb.videoUrl}
+                              src={resolveSelfHostedVideoUrl(cb.videoUrl)}
                               poster={cb.posterUrl}
                               controls
                               autoPlay

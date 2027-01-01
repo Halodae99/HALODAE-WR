@@ -32,6 +32,7 @@ import {
   getRuneVisualTheme,
   type RuneVisualTheme,
 } from '../../shared/WrMetaIcons.tsx';
+import { resolveSelfHostedVideoUrl } from '../../shared/media-url.ts';
 
 const BOOTS_OF_SPEED_ICON_URL =
   'https://wr-meta.com/uploads/posts/2025-07/1753390529_boots-of-speed.avif';
@@ -809,7 +810,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                     </span>
                     {activeSkill.videoUrl && (
                       <a
-                        href={activeSkill.videoUrl}
+                        href={resolveSelfHostedVideoUrl(activeSkill.videoUrl)}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-[10px] text-[#7f8e95] hover:text-[#1cfb8c]"
@@ -824,7 +825,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       {playingSkillVideoKey === activeSkill.videoUrl ? (
                         <video
                           key={activeSkill.videoUrl}
-                          src={activeSkill.videoUrl}
+                          src={resolveSelfHostedVideoUrl(activeSkill.videoUrl)}
                           poster={activeSkill.posterUrl}
                           controls
                           autoPlay
