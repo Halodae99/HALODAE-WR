@@ -235,6 +235,7 @@ interface ChampionWrMetaBuildSectionProps {
   itemMap: Map<string, Item>;
   runeMap: Map<string, Rune>;
   spellMap: Map<string, SummonerSpell>;
+  guideEntities?: InlineEntityRef[];
   view?: 'build' | 'dna';
   selectedSkillIdx?: number;
   onSelectSkillIdx?: (idx: number) => void;
@@ -316,6 +317,7 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
   itemMap,
   runeMap,
   spellMap,
+  guideEntities,
   view = 'build',
   selectedSkillIdx: controlledSkillIdx,
   onSelectSkillIdx,
@@ -406,6 +408,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
     }
     return list;
   }, [wm.runes, runeMap]);
+
+  const mergedGuideEntities = useMemo<InlineEntityRef[]>(
+    () => (guideEntities && guideEntities.length > 0 ? guideEntities : [...itemTipEntities, ...runeTipEntities]),
+    [guideEntities, itemTipEntities, runeTipEntities],
+  );
 
   const handleSelectItem = (item: ChampionDetailItemRef) => {
     setSelectedSpell(null);
@@ -752,7 +759,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                   {activeSkill.wrStatsLineVi && (
                     <div className="rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-3 py-2 font-mono text-xs font-bold text-[#ffbc00]">
                       Thông số kỹ năng:{' '}
-                      <RichSkillText text={activeSkill.wrStatsLineVi} skills={inlineSkills} />
+                      <RichSkillText
+                        text={activeSkill.wrStatsLineVi}
+                        skills={inlineSkills}
+                        entities={mergedGuideEntities}
+                      />
                     </div>
                   )}
 
@@ -763,7 +774,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                       .filter(Boolean)
                       .map((para, pIdx) => (
                         <p key={pIdx}>
-                          <RichSkillText text={para} skills={inlineSkills} />
+                          <RichSkillText
+                            text={para}
+                            skills={inlineSkills}
+                            entities={mergedGuideEntities}
+                          />
                         </p>
                       ))}
                   </div>
@@ -779,7 +794,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                             {tIdx === -1 ? (
                               <InlineSkillText text={tip} skills={inlineSkills} />
                             ) : (
-                              <RichSkillText text={tip} skills={inlineSkills} />
+                              <RichSkillText
+                                text={tip}
+                                skills={inlineSkills}
+                                entities={mergedGuideEntities}
+                              />
                             )}
                           </p>
                         ))}
@@ -942,12 +961,20 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
               </div>
               {rn.shortDescVi && (
                 <p className="font-mono text-[11px] leading-relaxed text-[#c9c9c9]">
-                  {rn.shortDescVi}
+                  <RichSkillText
+                    text={rn.shortDescVi}
+                    skills={inlineSkills}
+                    entities={mergedGuideEntities}
+                  />
                 </p>
               )}
               {expandedRuneIdx === globalIdx && rn.detailDescVi && rn.detailDescVi !== rn.shortDescVi && (
                 <p className="mt-1 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs leading-relaxed text-slate-200">
-                  {rn.detailDescVi}
+                  <RichSkillText
+                    text={rn.detailDescVi}
+                    skills={inlineSkills}
+                    entities={mergedGuideEntities}
+                  />
                 </p>
               )}
             </div>
@@ -1013,7 +1040,11 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                     </div>
                     {(alt.tipsVi || alt.detailDescVi || alt.shortDescVi) && (
                       <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">
-                        {alt.tipsVi || alt.detailDescVi || alt.shortDescVi}
+                        <RichSkillText
+                          text={alt.tipsVi || alt.detailDescVi || alt.shortDescVi || ''}
+                          skills={inlineSkills}
+                          entities={mergedGuideEntities}
+                        />
                       </p>
                     )}
                   </div>
@@ -1329,12 +1360,20 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                             )}
                             {alt.passiveVi && (
                               <p className="mt-2 text-[11px] leading-relaxed text-slate-200">
-                                {alt.passiveVi}
+                                <RichSkillText
+                                  text={alt.passiveVi}
+                                  skills={inlineSkills}
+                                  entities={mergedGuideEntities}
+                                />
                               </p>
                             )}
                             {alt.tipsVi && (
                               <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
-                                {alt.tipsVi}
+                                <RichSkillText
+                                  text={alt.tipsVi}
+                                  skills={inlineSkills}
+                                  entities={mergedGuideEntities}
+                                />
                               </p>
                             )}
                           </div>
@@ -1412,14 +1451,22 @@ export const ChampionWrMetaBuildSection: React.FC<ChampionWrMetaBuildSectionProp
                 {selectedItem.passiveVi && (
                   <p className="mt-2.5 rounded border border-[#263036] bg-[#0e1214] p-2.5 text-xs leading-relaxed text-slate-200">
                     <strong className="text-[#ffbc00]">Nội tại / Kích hoạt: </strong>
-                    {selectedItem.passiveVi}
+                    <RichSkillText
+                      text={selectedItem.passiveVi}
+                      skills={inlineSkills}
+                      entities={mergedGuideEntities}
+                    />
                   </p>
                 )}
 
                 {selectedItem.tipsVi && (
                   <p className="mt-2 text-xs leading-relaxed text-[#c9c9c9]">
                     <strong className="text-[#1cfb8c]">Công dụng: </strong>
-                    {selectedItem.tipsVi}
+                    <RichSkillText
+                      text={selectedItem.tipsVi}
+                      skills={inlineSkills}
+                      entities={mergedGuideEntities}
+                    />
                   </p>
                 )}
               </div>

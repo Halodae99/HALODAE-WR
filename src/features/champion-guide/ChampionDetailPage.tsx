@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
-import type { InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import { RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import { buildGuideInlineEntities } from '../../shared/guide-entities.ts';
 import { LaneIconSvg, RoleIconSvg, TierHexOutlineSvg } from '../../shared/WrMetaIcons.tsx';
 import { ChampionWrMetaBuildSection } from './ChampionWrMetaBuildSection.tsx';
 import { ChampionGameplayGuideSection } from './ChampionGameplayGuideSection.tsx';
@@ -99,6 +100,17 @@ export const ChampionDetailPage: React.FC = () => {
       iconUrl: ab.iconUrl,
     }));
   }, [championDetail]);
+
+  const guideEntities = useMemo(
+    () =>
+      buildGuideInlineEntities({
+        detail: championDetail,
+        itemMap,
+        runeMap,
+        spellMap,
+      }),
+    [championDetail, itemMap, runeMap, spellMap],
+  );
 
   if (!champion && upcomingChampion) {
     const activeUpcomingSkill = upcomingChampion.skills[selectedSkillIdx] ?? upcomingChampion.skills[0];
@@ -547,7 +559,11 @@ export const ChampionDetailPage: React.FC = () => {
                       )}
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#c9c9c9]">
-                      {quickHeroSkill.descriptionVi}
+                      <RichSkillText
+                        text={quickHeroSkill.descriptionVi}
+                        skills={inlineSkills}
+                        entities={guideEntities}
+                      />
                     </p>
                   </div>
                 </div>
@@ -708,6 +724,7 @@ export const ChampionDetailPage: React.FC = () => {
               itemMap={itemMap}
               runeMap={runeMap}
               spellMap={spellMap}
+              guideEntities={guideEntities}
               view="build"
             />
           )}
@@ -719,6 +736,7 @@ export const ChampionDetailPage: React.FC = () => {
               itemMap={itemMap}
               runeMap={runeMap}
               spellMap={spellMap}
+              guideEntities={guideEntities}
               view="dna"
               selectedSkillIdx={selectedSkillIdx}
               onSelectSkillIdx={setSelectedSkillIdx}
@@ -789,11 +807,22 @@ export const ChampionDetailPage: React.FC = () => {
                         {p.sections.map((sec, sIdx) => (
                           <div key={sIdx} className="border-t border-[#263036] pt-2">
                             <div className="font-mono text-[11px] font-bold uppercase text-[#ffbc00]">
-                              {sec.headingVi}
+                              <RichSkillText
+                                text={sec.headingVi}
+                                skills={inlineSkills}
+                                entities={guideEntities}
+                              />
                             </div>
                             <ul className="mt-1 space-y-1 text-[#c9c9c9]">
                               {sec.linesVi.map((line, lIdx) => (
-                                <li key={lIdx}>• {line}</li>
+                                <li key={lIdx}>
+                                  •{' '}
+                                  <RichSkillText
+                                    text={line}
+                                    skills={inlineSkills}
+                                    entities={guideEntities}
+                                  />
+                                </li>
                               ))}
                             </ul>
                           </div>
@@ -839,6 +868,7 @@ export const ChampionDetailPage: React.FC = () => {
               wrchinaGuide={championDetail.wrchinaGuide}
               wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
               view="combo"
             />
           )}
@@ -850,6 +880,7 @@ export const ChampionDetailPage: React.FC = () => {
               wrchinaGuide={championDetail.wrchinaGuide}
               wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
               view="tips"
             />
           )}
@@ -861,6 +892,7 @@ export const ChampionDetailPage: React.FC = () => {
               wrchinaGuide={championDetail.wrchinaGuide}
               wrchinaGuideUrl={championDetail.sources.wrchinaGuideUrl}
               inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
               view="con"
             />
           )}

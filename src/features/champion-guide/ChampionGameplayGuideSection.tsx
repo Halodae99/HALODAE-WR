@@ -12,6 +12,7 @@ import type {
   ChampionDetailWrChinaGuideBlock,
 } from '../../core/types/champion-detail-file.ts';
 import { InlineSkillText, RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import type { InlineEntityRef } from '../../shared/InlineEntityText.tsx';
 import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 interface ChampionGameplayGuideSectionProps {
@@ -20,6 +21,7 @@ interface ChampionGameplayGuideSectionProps {
   wrchinaGuide?: ChampionDetailWrChinaGuideBlock;
   wrchinaGuideUrl?: string;
   inlineSkills: InlineSkillRef[];
+  guideEntities?: InlineEntityRef[];
   view?: 'combo' | 'tips' | 'con';
 }
 
@@ -36,6 +38,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   wrchinaGuide,
   wrchinaGuideUrl,
   inlineSkills,
+  guideEntities,
   view = 'combo',
 }) => {
   const wm = detail?.wrmeta;
@@ -323,13 +326,15 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                     </div>
                   </div>
 
-                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng & nổi bật chỉ số */}
+                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng, trang bị & nổi bật hiệu ứng */}
                   <div className="mt-5 space-y-2.5 border-t border-[#263036]/80 pt-4 font-mono">
                     {cb.introVi && (
-                      <p className="text-xs leading-relaxed text-[#9ca8af]">{cb.introVi}</p>
+                      <p className="text-xs leading-relaxed text-[#9ca8af]">
+                        <RichSkillText text={cb.introVi} skills={inlineSkills} entities={guideEntities} />
+                      </p>
                     )}
                     <p className="text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
-                      <RichSkillText text={cb.detailVi} skills={inlineSkills} />
+                      <RichSkillText text={cb.detailVi} skills={inlineSkills} entities={guideEntities} />
                     </p>
                   </div>
                 </article>
@@ -385,7 +390,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               {wm.strengthsVi && wm.strengthsVi.length > 0 ? (
                 wm.strengthsVi.map((s, i) => (
                   <p key={i}>
-                    <RichSkillText text={s} skills={inlineSkills} />
+                    <RichSkillText text={s} skills={inlineSkills} entities={guideEntities} />
                   </p>
                 ))
               ) : (
@@ -413,7 +418,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               {wm.weaknessesVi && wm.weaknessesVi.length > 0 ? (
                 wm.weaknessesVi.map((w, i) => (
                   <p key={i}>
-                    <RichSkillText text={w} skills={inlineSkills} />
+                    <RichSkillText text={w} skills={inlineSkills} entities={guideEntities} />
                   </p>
                 ))
               ) : (
@@ -469,7 +474,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                 <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
                   {sec.bulletsVi.map((b, bIdx) => (
                     <p key={bIdx}>
-                      <RichSkillText text={b} skills={inlineSkills} />
+                      <RichSkillText text={b} skills={inlineSkills} entities={guideEntities} />
                     </p>
                   ))}
                 </div>

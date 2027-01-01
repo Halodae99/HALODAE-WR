@@ -824,6 +824,74 @@ function parseWrMetaDnaStats($: cheerio.CheerioAPI): ChampionDetailDnaStat[] {
   return stats;
 }
 
+export function extractVietnameseAbilityTipsFromGuide(
+  abilities: ChampionDetailAbilityWr[],
+  wrchinaGuide?: ChampionDetailWrChinaGuideBlock,
+): ChampionDetailAbilityWr[] {
+  if (!wrchinaGuide?.available) return abilities;
+
+  const pool = [
+    ...(wrchinaGuide.proTipsVi ?? []),
+    ...(wrchinaGuide.earlyGameVi ?? []),
+    ...(wrchinaGuide.midLateGameVi ?? []),
+    ...(wrchinaGuide.combosVi ?? []),
+    ...(wrchinaGuide.strengthsVi ?? []),
+    ...(wrchinaGuide.weaknessesVi ?? []),
+  ]
+    .map((s) => stripChineseCharsOnly(s).trim())
+    .filter((s) => s.length >= 20 && !s.endsWith('...'));
+
+  if (pool.length === 0) return abilities;
+
+  const slotHintRe: Record<'P' | 'Q' | 'W' | 'E' | 'R', RegExp> = {
+    P: /\bnội tại\b/i,
+    Q: /\bchiêu\s*(?:1|q)\b/i,
+    W: /\bchiêu\s*(?:2|w)\b/i,
+    E: /\bchiêu\s*(?:3|e)\b/i,
+    R: /\b(?:chiêu cuối|chiêu\s*(?:4|r)|tuyệt kỹ|ultimate)\b/i,
+  };
+
+  return abilities.map((ab) => {
+    if (ab.tipsVi && ab.tipsVi.length > 0) return ab;
+
+    const en = (ab.nameEn ?? '').trim().toLowerCase();
+    const vi = (ab.nameVi ?? '').trim().toLowerCase();
+    const key = ab.keyLabel;
+    const keyRe = new RegExp(`(?:\\(${key}[123]?\\)|(?<![\\p{L}\\p{N}])${key}[123]?(?![\\p{L}\\p{N}]))`, 'u');
+
+    const matched: string[] = [];
+    const seen = new Set<string>();
+    const addTip = (line: string) => {
+      const k = line.toLowerCase();
+      if (seen.has(k) || matched.length >= 2) return;
+      seen.add(k);
+      matched.push(line);
+    };
+
+    for (const line of pool) {
+      const low = line.toLowerCase();
+      if (
+        (en.length >= 4 && !/^(?:ability|passive)\b/.test(en) && low.includes(en)) ||
+        (vi.length >= 4 && low.includes(vi)) ||
+        keyRe.test(line)
+      ) {
+        addTip(line);
+      }
+    }
+
+    if (matched.length === 0) {
+      const hint = slotHintRe[key];
+      for (const line of pool) {
+        if (hint.test(line)) {
+          addTip(line);
+        }
+      }
+    }
+
+    return matched.length > 0 ? { ...ab, tipsVi: matched } : ab;
+  });
+}
+
 function parseWrMetaAbilities(
   $: cheerio.CheerioAPI,
   champ: Champion,
@@ -1762,7 +1830,10 @@ export function parseWrMetaChampionPageHtml(params: {
   };
   const dnaRatings = parseWrMetaDnaRatings($, wikiRatings);
   const dnaStats = parseWrMetaDnaStats($);
-  const abilities = parseWrMetaAbilities($, champ, mechanics, quickGuides);
+  const abilities = extractVietnameseAbilityTipsFromGuide(
+    parseWrMetaAbilities($, champ, mechanics, quickGuides),
+    wrchinaGuide,
+  );
 
   // Đồ khắc chế thật từ #wrm2-guide-panel-counter-items .wrm2-counter-row (kèm mô tả nhóm & công dụng từng món!)
   const counterItemGroups: ChampionDetailCounterItemGroup[] = [];
