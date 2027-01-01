@@ -17,7 +17,7 @@ import type {
   UpcomingChampionsData,
 } from '../core/types/index.ts';
 import type { GameEncyclopediaData } from '../core/types/encyclopedia.ts';
-import type { WrMetaRankedData } from '../core/ranked-tools/types.ts';
+import type { WrMetaHistory30dData, WrMetaRankedData } from '../core/ranked-tools/types.ts';
 import type { RuneSpellFingerprintsData } from '../core/types/tactics.ts';
 import type { MatchupsData } from '../core/types/matchups.ts';
 import type { DeepGuidesData } from '../core/types/deep-guide.ts';
@@ -68,6 +68,7 @@ export interface AppDataContextValue {
   runeSpellFingerprints: RuneSpellFingerprintsData | null;
   encyclopedia: GameEncyclopediaData | null;
   wrmetaRanked: WrMetaRankedData | null;
+  wrmetaHistory30d: WrMetaHistory30dData | null;
   matchups: MatchupsData | null;
   deepGuides: DeepGuidesData | null;
   upcomingChampions: UpcomingChampion[];
@@ -120,6 +121,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [runeSpellFingerprints, setRuneSpellFingerprints] = useState<RuneSpellFingerprintsData | null>(null);
   const [encyclopedia, setEncyclopedia] = useState<GameEncyclopediaData | null>(null);
   const [wrmetaRanked, setWrmetaRanked] = useState<WrMetaRankedData | null>(null);
+  const [wrmetaHistory30d, setWrmetaHistory30d] = useState<WrMetaHistory30dData | null>(null);
   const [matchups, setMatchups] = useState<MatchupsData | null>(null);
   const [deepGuides, setDeepGuides] = useState<DeepGuidesData | null>(null);
   const [upcomingChampions, setUpcomingChampions] = useState<UpcomingChampion[]>([]);
@@ -145,7 +147,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const cacheBust = `?t=${Date.now()}`;
     const noCache: RequestInit = { cache: 'no-store' };
     try {
-      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps, mch, deepG, upcoming, wrRanked] = await Promise.all([
+      const [dict, meta, blds, mech, guides, status, fps, itemFps, enc, rsFps, mch, deepG, upcoming, wrRanked, wrHist30d] = await Promise.all([
         fetch(`${base}data/dictionary.json${cacheBust}`, noCache).then((r) => r.json() as Promise<DictionaryData>),
         fetch(`${base}data/meta-cn.json${cacheBust}`, noCache).then((r) => r.json() as Promise<MetaCnData>),
         fetch(`${base}data/builds-wrmeta.json${cacheBust}`, noCache).then((r) => r.json() as Promise<BuildsWrMetaData>),
@@ -176,6 +178,9 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         fetch(`${base}data/wrmeta-ranked.json${cacheBust}`, noCache)
           .then((r) => (r.ok ? (r.json() as Promise<WrMetaRankedData>) : null))
           .catch(() => null),
+        fetch(`${base}data/wrmeta-history-30d.json${cacheBust}`, noCache)
+          .then((r) => (r.ok ? (r.json() as Promise<WrMetaHistory30dData>) : null))
+          .catch(() => null),
       ]);
       setDictionary(dict);
       setMetaCn(meta);
@@ -191,6 +196,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setDeepGuides(deepG);
       setUpcomingChampions(upcoming?.champions ?? []);
       setWrmetaRanked(wrRanked);
+      setWrmetaHistory30d(wrHist30d);
     } catch {
       setErrorVi(
         'Không thể tải dữ liệu hợp nhất. Hãy đảm bảo tệp dữ liệu trong public/data/ đã được đồng bộ.',
@@ -273,6 +279,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     runeSpellFingerprints,
     encyclopedia,
     wrmetaRanked,
+    wrmetaHistory30d,
     matchups,
     deepGuides,
     upcomingChampions,

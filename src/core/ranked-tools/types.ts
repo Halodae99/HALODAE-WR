@@ -126,6 +126,13 @@ export interface WrMetaRankedData {
   trendsByLane: Record<LaneId, Record<'30' | '60' | '90', WrMetaTrendPeriodData>>;
 }
 
+export interface WrMetaHistory30dData {
+  patch: string;
+  dates: string[];
+  markers: Array<{ date: string; code: string }>;
+  series: Record<string, Array<[number, number, number] | null>>;
+}
+
 export interface Draft5PillarItem {
   id: 'tier_strength' | 'role_coverage' | 'counters' | 'synergies' | 'draft_traits';
   labelVi: string;

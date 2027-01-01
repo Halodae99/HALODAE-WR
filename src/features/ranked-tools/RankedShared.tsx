@@ -2,43 +2,67 @@ import React from 'react';
 import type { Champion } from '../../core/types/index.ts';
 
 /**
- * Huy hiệu bậc lục giác chuẩn WR-Meta (S+ đỏ neon, S cam, A vàng, B xanh dương, C xám).
+ * Huy hiệu bậc lục giác chuẩn 1:1 WR-Meta:
+ * Nền tối #0d1317, viền lục giác phát sáng sắc nét, chữ màu nổi bật cực dễ đọc (S+ xanh neon, S xanh dương điện, A vàng hổ phách, B xám xanh).
  */
 export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }> = ({
   tier,
   size = 'sm',
 }) => {
   const t = String(tier || 'A').toUpperCase();
-  const colorCls =
+  const palette =
     t === 'S+'
-      ? 'bg-[#ff1c5c] text-white shadow-[0_0_12px_rgba(255,28,92,0.4)]'
+      ? { stroke: '#1cfb8c', text: '#1cfb8c', fill: '#0b1e16' }
       : t === 'S'
-        ? 'bg-[#ffaa38] text-[#0c0f10]'
+        ? { stroke: '#60b6ff', text: '#7ac7ff', fill: '#0c1824' }
         : t === 'A'
-          ? 'bg-[#ffbc00] text-[#0c0f10]'
+          ? { stroke: '#ffbc00', text: '#ffd147', fill: '#1f190b' }
           : t === 'B'
-            ? 'bg-[#60f0ff] text-[#0c0f10]'
-            : 'bg-[#2a343b] text-[#c9c9c9]';
+            ? { stroke: '#8fa3b0', text: '#c2d0d9', fill: '#13191e' }
+            : { stroke: '#5a6872', text: '#9aa8b2', fill: '#101417' };
 
-  const dimCls =
-    size === 'xs'
-      ? 'h-5 w-5 text-[9px]'
-      : size === 'md'
-        ? 'h-8 w-8 text-xs'
-        : 'h-6 w-6 text-[10px]';
+  const px = size === 'xs' ? 24 : size === 'md' ? 34 : 28;
+  const fontSize = size === 'xs' ? 9.5 : size === 'md' ? 12.5 : 10.5;
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center font-mono font-black leading-none ${colorCls} ${dimCls}`}
-      style={{ clipPath: 'polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)' }}
+      className="relative inline-flex shrink-0 items-center justify-center select-none"
+      style={{ width: px, height: px }}
+      aria-label={`Bậc ${t}`}
     >
-      {t}
+      <svg
+        viewBox="0 0 32 32"
+        width={px}
+        height={px}
+        className="block"
+        aria-hidden="true"
+      >
+        <polygon
+          points="16,2 28.5,9 28.5,23 16,30 3.5,23 3.5,9"
+          fill={palette.fill}
+          stroke={palette.stroke}
+          strokeWidth="2.1"
+          strokeLinejoin="round"
+        />
+        <text
+          x="16"
+          y="16.5"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill={palette.text}
+          fontSize={fontSize}
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          fontWeight="900"
+        >
+          {t}
+        </text>
+      </svg>
     </span>
   );
 };
 
 /**
- * Ảnh chân dung tướng chuẩn WR-Meta — luôn hiển thị <img> thật (không bao giờ rơi về ô chữ 2 ký tự).
+ * Ảnh chân dung tướng chuẩn WR-Meta — luôn hiển thị <img> thật.
  */
 export const ChampPortrait: React.FC<{
   icon?: string;

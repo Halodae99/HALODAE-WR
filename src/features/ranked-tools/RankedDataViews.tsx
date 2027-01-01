@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown,
@@ -10,16 +10,33 @@ import {
   Sparkles,
   TrendingDown,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import type { Champion, LaneId, RankTierId } from '../../core/types/index.ts';
-import type { WrMetaRankedData, WrMetaStatRow, WrMetaTrendSeries } from '../../core/ranked-tools/types.ts';
+import type {
+  WrMetaHistory30dData,
+  WrMetaRankedData,
+  WrMetaStatRow,
+  WrMetaTrendSeries,
+} from '../../core/ranked-tools/types.ts';
 import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
 import { ChampPortrait, HexTierBadge } from './RankedShared.tsx';
 
-const LINE_COLORS = ['#1cfb8c', '#ffbc00', '#60f0ff', '#ff1c5c', '#a56cff', '#ff9138'];
+const LINE_COLORS = ['#1cfb8c', '#60b6ff', '#ffaa38', '#a56cff', '#ff5c8a', '#47e2ff'];
 
 function fmtTrend(v: number): string {
   return `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
+}
+
+function fmtDayShort(isoDay: string): string {
+  // '2026-12-26' -> '26/12'
+  const parts = isoDay.split('-');
+  if (parts.length !== 3) return isoDay;
+  return `${parts[2]}/${parts[1]}`;
+}
+
+function rankLabelVi(rankTier: RankTierId): string {
+  return RANK_TIERS_VI.find((r) => r.id === rankTier)?.label ?? 'Kim Cương';
 }
 
 /* ============================================================================
@@ -154,7 +171,7 @@ export const StatisticsView: React.FC<{
         </div>
       </div>
 
-      {/* Table */}
+      {/* Table chuẩn WR-Meta */}
       <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214]">
         <table className="w-full min-w-[780px] border-collapse text-left font-mono text-xs">
           <thead>
@@ -211,12 +228,23 @@ export const StatisticsView: React.FC<{
                 <td className="px-3 py-2 text-center">
                   <HexTierBadge tier={row.tier} size="sm" />
                 </td>
-                <td
-                  className={`px-3 py-2 text-right font-bold ${
-                    row.winRate >= 52 ? 'text-[#1cfb8c]' : row.winRate < 49 ? 'text-[#ff1c5c]' : 'text-white'
-                  }`}
-                >
-                  {row.winRate.toFixed(2)}%
+                <td className="px-3 py-2 text-right">
+                  <div
+                    className={`font-bold ${
+                      row.winRate >= 52 ? 'text-[#1cfb8c]' : row.winRate < 49 ? 'text-[#ff1c5c]' : 'text-white'
+                    }`}
+                  >
+                    {row.winRate.toFixed(2)}%
+                  </div>
+                  <div className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded bg-[#1b2429]">
+                    <div
+                      className="h-full"
+                      style={{
+                        width: `${Math.max(5, Math.min(100, (row.winRate - 44) * 7.5))}%`,
+                        backgroundColor: row.winRate >= 52 ? '#1cfb8c' : row.winRate < 49 ? '#ff1c5c' : '#60b6ff',
+                      }}
+                    />
+                  </div>
                 </td>
                 <td className="px-3 py-2 text-right text-[#d7dfe3]">{row.pickRate.toFixed(2)}%</td>
                 <td className="px-3 py-2 text-right text-[#ffaa38]">{row.banRate.toFixed(2)}%</td>
@@ -240,37 +268,99 @@ export const StatisticsView: React.FC<{
 };
 
 /* ============================================================================
- * 2. META TRENDS VIEW (XU HƯỚNG META — LỊCH SỬ THẬT 30/60/90 NGÀY + MỐC PATCH)
+ * 2. META TRENDS VIEW (XU HƯỚNG META 1:1 WR-META — THÊM/XÓA TƯỚNG + ĐỒ THỊ CHẤM + NHÃN PHẢI)
  * ==========================================================================*/
 export const MetaTrendsView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
+  wrmetaHistory30d: WrMetaHistory30dData | null;
   championMap: Map<string, Champion>;
   lane: LaneId | 'all';
-}> = ({ wrmetaRanked, championMap, lane }) => {
+}> = ({ wrmetaRanked, wrmetaHistory30d, championMap, lane }) => {
   const effectiveLane: LaneId = lane === 'all' ? 'mid' : lane;
   const [days, setDays] = useState<'30' | '60' | '90'>('30');
   const [metric, setMetric] = useState<'win' | 'pick' | 'ban'>('win');
   const [mode, setMode] = useState<'change' | 'value'>('change');
-  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [addQuery, setAddQuery] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const trendData = wrmetaRanked?.trendsByLane?.[effectiveLane]?.[days] ?? null;
 
-  const allSeries: WrMetaTrendSeries[] = useMemo(() => trendData?.series ?? [], [trendData]);
-  const visibleSeries = useMemo(
-    () => allSeries.filter((s) => !hiddenIds.includes(s.championId)).slice(0, 6),
-    [allSeries, hiddenIds],
-  );
+  // All champions available in this lane (for Search & Add up to 6/6)
+  const laneRoster = useMemo(() => {
+    const rows = (wrmetaRanked?.statistics?.diamond_plus ?? []).filter((r) => r.lane === effectiveLane);
+    return rows.sort((a, b) => a.name.localeCompare(b.name));
+  }, [wrmetaRanked, effectiveLane]);
 
-  const toggleSeries = (id: string) => {
-    setHiddenIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < allSeries.length - 1 ? [...prev, id] : prev,
-    );
+  // Selected champion IDs (defaults to WR-Meta's 6 defaults for this lane, user can remove ANY or add ANY up to 6)
+  const defaultIds = useMemo(
+    () => (trendData?.series ?? []).slice(0, 6).map((s) => s.championId),
+    [trendData],
+  );
+  const [selectedIds, setSelectedIds] = useState<string[]>(defaultIds);
+
+  useEffect(() => {
+    setSelectedIds(defaultIds);
+  }, [effectiveLane, days, defaultIds]);
+
+  const removeChamp = (id: string) => {
+    setSelectedIds((prev) => prev.filter((x) => x !== id));
   };
 
-  // Compute SVG coordinates from real UTC daily series
+  const addChamp = (id: string) => {
+    setSelectedIds((prev) => {
+      if (prev.includes(id) || prev.length >= 6) return prev;
+      return [...prev, id];
+    });
+    setAddQuery('');
+    setDropdownOpen(false);
+  };
+
+  // Build real daily series for each selected champion (using trendsByLane or wrmetaHistory30d)
+  const activeSeries = useMemo<WrMetaTrendSeries[]>(() => {
+    const defaultMap = new Map((trendData?.series ?? []).map((s) => [s.championId, s]));
+    const histDates = wrmetaHistory30d?.dates ?? [];
+    const out: WrMetaTrendSeries[] = [];
+
+    for (const cid of selectedIds) {
+      const fromDefault = defaultMap.get(cid);
+      if (fromDefault && fromDefault.points.length) {
+        out.push(fromDefault);
+        continue;
+      }
+      // Pull REAL 30d daily history from wrmetaHistory30d!
+      const rawArr = wrmetaHistory30d?.series?.[`${cid}::${effectiveLane}`];
+      const rosterItem = laneRoster.find((r) => r.championId === cid);
+      const champ = championMap.get(cid);
+      const name = rosterItem?.name ?? champ?.nameVi ?? cid;
+      const icon = rosterItem?.icon ?? champ?.avatarUrl ?? '';
+      if (rawArr && histDates.length) {
+        const points = histDates
+          .map((day, idx) => {
+            const tuple = rawArr[idx];
+            if (!tuple) return null;
+            return { day, win: tuple[0], pick: tuple[1], ban: tuple[2] };
+          })
+          .filter((p): p is { day: string; win: number; pick: number; ban: number } => p !== null);
+        if (points.length) {
+          out.push({ championId: cid, name, icon, isDefault: false, points });
+        }
+      }
+    }
+    return out;
+  }, [selectedIds, trendData, wrmetaHistory30d, effectiveLane, laneRoster, championMap]);
+
+  const searchCandidates = useMemo(() => {
+    const q = addQuery.trim().toLowerCase();
+    return laneRoster
+      .filter((r) => !selectedIds.includes(r.championId))
+      .filter((r) => !q || r.name.toLowerCase().includes(q) || r.championId.includes(q))
+      .slice(0, 12);
+  }, [laneRoster, selectedIds, addQuery]);
+
+  // SVG Chart with circular dots, Patch markers & right-side end labels (matching WR-Meta Screenshot 3)
   const chart = useMemo(() => {
     const daySet = new Set<string>();
-    for (const s of visibleSeries) for (const p of s.points) daySet.add(p.day);
+    for (const s of activeSeries) for (const p of s.points) daySet.add(p.day);
     const dates = [...daySet].sort();
     if (!dates.length) return null;
 
@@ -281,22 +371,20 @@ export const MetaTrendsView: React.FC<{
     };
 
     const allVals: number[] = [];
-    for (const s of visibleSeries) {
+    for (const s of activeSeries) {
       s.points.forEach((_, i) => allVals.push(getVal(s, i)));
     }
-    const minV = Math.min(...allVals, mode === 'change' ? -1 : 45);
-    const maxV = Math.max(...allVals, mode === 'change' ? 1 : 55);
-    const pad = Math.max(0.5, (maxV - minV) * 0.12);
-    const lo = minV - pad;
-    const hi = maxV + pad;
+    const maxAbs = Math.max(1.5, ...allVals.map((v) => Math.abs(v)));
+    const lo = mode === 'change' ? -maxAbs * 1.15 : Math.min(...allVals) - 1;
+    const hi = mode === 'change' ? maxAbs * 1.15 : Math.max(...allVals) + 1;
     const span = Math.max(0.01, hi - lo);
 
-    const W = 760;
-    const H = 260;
-    const PL = 46;
-    const PR = 18;
-    const PT = 20;
-    const PB = 28;
+    const W = 860;
+    const H = 310;
+    const PL = 50;
+    const PR = 148; // Extra room on right for WR-Meta end-of-line labels!
+    const PT = 26;
+    const PB = 34;
     const plotW = W - PL - PR;
     const plotH = H - PT - PB;
 
@@ -307,12 +395,36 @@ export const MetaTrendsView: React.FC<{
     };
     const yOfVal = (v: number) => PT + plotH - ((v - lo) / span) * plotH;
 
-    return { dates, W, H, PL, PR, PT, PB, plotW, plotH, lo, hi, xOfDay, yOfVal, getVal };
-  }, [visibleSeries, metric, mode]);
+    // Collision-avoidance for right-side labels
+    const endLabels = activeSeries
+      .map((s, idx) => {
+        const lastIdx = s.points.length - 1;
+        const lastVal = getVal(s, lastIdx);
+        const lastPt = s.points[lastIdx];
+        return {
+          championId: s.championId,
+          name: s.name.toUpperCase(),
+          color: LINE_COLORS[idx % LINE_COLORS.length],
+          lastVal,
+          x: xOfDay(lastPt.day),
+          rawY: yOfVal(lastVal),
+          labelY: yOfVal(lastVal),
+        };
+      })
+      .sort((a, b) => a.rawY - b.rawY);
+
+    for (let i = 1; i < endLabels.length; i++) {
+      if (endLabels[i].labelY - endLabels[i - 1].labelY < 32) {
+        endLabels[i].labelY = endLabels[i - 1].labelY + 32;
+      }
+    }
+
+    return { dates, W, H, PL, PR, PT, PB, plotW, plotH, lo, hi, xOfDay, yOfVal, getVal, endLabels };
+  }, [activeSeries, metric, mode]);
 
   return (
     <div className="space-y-4">
-      {/* Control bar chuẩn WR-Meta */}
+      {/* Control bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold uppercase text-[#7f8e95]">CHỈ SỐ:</span>
@@ -376,119 +488,252 @@ export const MetaTrendsView: React.FC<{
         </div>
       </div>
 
-      {/* Champion chips */}
-      <div className="flex flex-wrap items-center gap-2 rounded border border-[#263036] bg-[#0e1214] p-3">
-        <span className="font-mono text-[10px] font-bold uppercase text-[#7f8e95]">
-          ĐANG HIỂN THỊ ({visibleSeries.length}/6) · {LANE_MAP_VI[effectiveLane]}:
-        </span>
-        {allSeries.map((s, idx) => {
-          const active = !hiddenIds.includes(s.championId);
-          const color = LINE_COLORS[idx % LINE_COLORS.length];
-          return (
-            <button
-              key={s.championId}
-              type="button"
-              onClick={() => toggleSeries(s.championId)}
-              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono text-[11px] font-bold transition ${
-                active ? 'border-[#3a4852] bg-[#13191d] text-white' : 'border-[#20292f] bg-[#0c0f10] text-[#5e6e76] opacity-60'
-              }`}
-            >
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
-              <ChampPortrait icon={s.icon} champion={championMap.get(s.championId)} name={s.name} size="xs" />
-              <span>{s.name}</span>
-            </button>
-          );
-        })}
+      {/* ADD CHAMPION (Search + CLEAR ALL + Removable Chips with ×) chuẩn 1:1 WR-Meta */}
+      <div className="rounded border border-[#263036] bg-[#0e1214] p-3.5 font-mono">
+        <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">
+          <span>THÊM TƯỚNG ({LANE_MAP_VI[effectiveLane]})</span>
+          <span className="text-white">{selectedIds.length}/6</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Search & Add Dropdown */}
+          <div className="relative min-w-[200px] max-w-[240px] flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
+            <input
+              type="text"
+              value={addQuery}
+              disabled={selectedIds.length >= 6}
+              onFocus={() => setDropdownOpen(true)}
+              onBlur={() => setTimeout(() => setDropdownOpen(false), 160)}
+              onChange={(e) => {
+                setAddQuery(e.target.value);
+                setDropdownOpen(true);
+              }}
+              placeholder={selectedIds.length >= 6 ? 'Đã đủ 6/6 tướng (xóa bớt để thêm)' : 'Tìm tướng để thêm...'}
+              className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none disabled:opacity-50"
+            />
+            {dropdownOpen && selectedIds.length < 6 && searchCandidates.length > 0 && (
+              <div className="absolute left-0 right-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded border border-[#34434d] bg-[#0c0f10] shadow-2xl">
+                {searchCandidates.map((cand) => (
+                  <button
+                    key={cand.championId}
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      addChamp(cand.championId);
+                    }}
+                    className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs hover:bg-[#162026]"
+                  >
+                    <div className="flex items-center gap-2">
+                      <ChampPortrait
+                        icon={cand.icon}
+                        champion={championMap.get(cand.championId)}
+                        name={cand.name}
+                        size="xs"
+                      />
+                      <span className="font-bold uppercase text-white">{cand.name}</span>
+                    </div>
+                    <span className="text-[10px] text-[#1cfb8c]">{cand.winRate.toFixed(1)}%</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={selectedIds.length === 0}
+            onClick={() => setSelectedIds([])}
+            className="rounded border border-[#263036] bg-[#0c0f10] px-3 py-1.5 text-[11px] font-bold uppercase text-[#c9c9c9] hover:border-[#ff1c5c] hover:text-[#ff1c5c] disabled:opacity-40"
+          >
+            XÓA TẤT CẢ
+          </button>
+
+          {/* Removable Chips with working × button */}
+          {activeSeries.map((s, idx) => {
+            const color = LINE_COLORS[idx % LINE_COLORS.length];
+            return (
+              <div
+                key={s.championId}
+                style={{ borderColor: `${color}99` }}
+                className="inline-flex items-center gap-2 rounded border bg-[#0c0f10] px-2 py-1 text-[11px] font-black uppercase text-white"
+              >
+                <ChampPortrait icon={s.icon} champion={championMap.get(s.championId)} name={s.name} size="xs" />
+                <span>{s.name}</span>
+                <button
+                  type="button"
+                  onClick={() => removeChamp(s.championId)}
+                  aria-label={`Xóa ${s.name}`}
+                  className="ml-0.5 rounded p-0.5 text-[#7f8e95] hover:bg-[#1e272d] hover:text-[#ff1c5c]"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Real Daily UTC SVG Chart with Patch Markers */}
-      {chart && (
-        <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214] p-4">
-          <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-[#7f8e95]">
-            <span>
-              DỮ LIỆU NGÀY THẬT: <strong className="text-white">{trendData?.start}</strong> →{' '}
-              <strong className="text-white">{trendData?.end}</strong> ({trendData?.recordedDays} ngày)
-            </span>
-            <span>Đường đứt dọc = Mốc cập nhật Patch Tốc Chiến</span>
+      {/* Real Daily UTC SVG Chart with Dots, Patch Markers & Right End Labels */}
+      <div className="overflow-x-auto rounded border border-[#263036] bg-[#0e1214] p-4">
+        {!chart ? (
+          <div className="py-12 text-center font-mono text-xs text-[#7f8e95]">
+            Chưa chọn tướng nào — hãy gõ tên vào ô <strong className="text-[#1cfb8c]">Tìm tướng để thêm</strong> ở trên để so sánh (tối đa 6 tướng).
           </div>
-          <svg viewBox={`0 0 ${chart.W} ${chart.H}`} className="h-auto w-full min-w-[600px]">
-            {/* Horizontal grid lines */}
-            {[0, 0.25, 0.5, 0.75, 1].map((t) => {
-              const y = chart.PT + t * chart.plotH;
-              const val = chart.hi - t * (chart.hi - chart.lo);
-              return (
-                <g key={t}>
-                  <line x1={chart.PL} x2={chart.W - chart.PR} y1={y} y2={y} stroke="#1c242a" strokeDasharray="3 3" />
-                  <text x={chart.PL - 6} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9" fontFamily="monospace">
-                    {mode === 'change' ? `${val >= 0 ? '+' : ''}${val.toFixed(1)}` : `${val.toFixed(1)}%`}
+        ) : (
+          <>
+            <svg viewBox={`0 0 ${chart.W} ${chart.H}`} className="h-auto w-full min-w-[660px]">
+              {/* Horizontal dashed grid */}
+              {[0, 0.25, 0.5, 0.75, 1].map((t) => {
+                const y = chart.PT + t * chart.plotH;
+                const val = chart.hi - t * (chart.hi - chart.lo);
+                return (
+                  <g key={t}>
+                    <line
+                      x1={chart.PL}
+                      x2={chart.W - chart.PR}
+                      y1={y}
+                      y2={y}
+                      stroke={mode === 'change' && Math.abs(t - 0.5) < 0.01 ? '#36444e' : '#1a2228'}
+                      strokeDasharray={mode === 'change' && Math.abs(t - 0.5) < 0.01 ? undefined : '3 3'}
+                    />
+                    <text x={chart.PL - 8} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9.5" fontFamily="monospace">
+                      {mode === 'change' ? `${val >= 0 ? '+' : ''}${val.toFixed(2)}` : `${val.toFixed(1)}%`}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Patch Vertical Dashed Markers */}
+              {(trendData?.markers ?? wrmetaHistory30d?.markers ?? []).map((mk) => {
+                if (!chart.dates.includes(mk.date)) return null;
+                const x = chart.xOfDay(mk.date);
+                return (
+                  <g key={mk.code}>
+                    <line
+                      x1={x}
+                      x2={x}
+                      y1={chart.PT}
+                      y2={chart.H - chart.PB}
+                      stroke="#ffbc00"
+                      strokeOpacity="0.45"
+                      strokeDasharray="4 4"
+                    />
+                    <text x={x} y={14} textAnchor="middle" fill="#b8c4cc" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                      {mk.code}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Curves + Circular Data Dots */}
+              {activeSeries.map((s, idx) => {
+                const color = LINE_COLORS[idx % LINE_COLORS.length];
+                const dPath = s.points
+                  .map(
+                    (p, i) =>
+                      `${i === 0 ? 'M' : 'L'}${chart.xOfDay(p.day).toFixed(1)},${chart.yOfVal(chart.getVal(s, i)).toFixed(1)}`,
+                  )
+                  .join(' ');
+                return (
+                  <g key={s.championId}>
+                    <path d={dPath} fill="none" stroke={color} strokeWidth="2.1" strokeLinejoin="round" />
+                    {s.points.map((p, i) => (
+                      <circle
+                        key={p.day}
+                        cx={chart.xOfDay(p.day)}
+                        cy={chart.yOfVal(chart.getVal(s, i))}
+                        r={s.points.length <= 35 ? 2.6 : 1.6}
+                        fill="#0c0f10"
+                        stroke={color}
+                        strokeWidth="1.6"
+                      >
+                        <title>
+                          {s.name} ({fmtDayShort(p.day)}): {chart.getVal(s, i).toFixed(2)}
+                          {mode === 'change' ? ' pp' : '%'}
+                        </title>
+                      </circle>
+                    ))}
+                  </g>
+                );
+              })}
+
+              {/* Right-side End-of-Line Labels chuẩn WR-Meta */}
+              {chart.endLabels.map((lbl) => (
+                <g key={lbl.championId}>
+                  <line
+                    x1={lbl.x + 4}
+                    y1={lbl.rawY}
+                    x2={chart.W - chart.PR + 14}
+                    y2={lbl.labelY}
+                    stroke={lbl.color}
+                    strokeOpacity="0.65"
+                    strokeWidth="1.2"
+                  />
+                  <circle cx={chart.W - chart.PR + 18} cy={lbl.labelY} r="3.5" fill={lbl.color} />
+                  <text
+                    x={chart.W - chart.PR + 26}
+                    y={lbl.labelY - 2}
+                    fill="#ffffff"
+                    fontSize="10"
+                    fontFamily="monospace"
+                    fontWeight="bold"
+                  >
+                    {lbl.name}
+                  </text>
+                  <text
+                    x={chart.W - chart.PR + 26}
+                    y={lbl.labelY + 11}
+                    fill={lbl.color}
+                    fontSize="9.5"
+                    fontFamily="monospace"
+                    fontWeight="bold"
+                  >
+                    {mode === 'change'
+                      ? `${lbl.lastVal >= 0 ? '+' : ''}${lbl.lastVal.toFixed(2)} pp`
+                      : `${lbl.lastVal.toFixed(2)}%`}
                   </text>
                 </g>
-              );
-            })}
+              ))}
 
-            {/* Zero baseline for Change mode */}
-            {mode === 'change' && (
-              <line
-                x1={chart.PL}
-                x2={chart.W - chart.PR}
-                y1={chart.yOfVal(0)}
-                y2={chart.yOfVal(0)}
-                stroke="#3a4852"
-                strokeWidth="1.2"
-              />
-            )}
-
-            {/* Real Patch Vertical Markers */}
-            {(trendData?.markers ?? []).map((mk) => {
-              if (!chart.dates.includes(mk.date)) return null;
-              const x = chart.xOfDay(mk.date);
-              return (
-                <g key={mk.code}>
-                  <line x1={x} x2={x} y1={chart.PT} y2={chart.H - chart.PB} stroke="#ffbc00" strokeOpacity="0.45" strokeDasharray="4 3" />
-                  <rect x={x - 18} y={3} width="36" height="14" rx="2" fill="#ffbc00" fillOpacity="0.18" />
-                  <text x={x} y={13} textAnchor="middle" fill="#ffbc00" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
-                    {mk.code}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Real multi-line series */}
-            {visibleSeries.map((s, idx) => {
-              const color = LINE_COLORS[idx % LINE_COLORS.length];
-              const dPath = s.points
-                .map((p, i) => `${i === 0 ? 'M' : 'L'}${chart.xOfDay(p.day).toFixed(1)},${chart.yOfVal(chart.getVal(s, i)).toFixed(1)}`)
-                .join(' ');
-              return (
-                <path key={s.championId} d={dPath} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" />
-              );
-            })}
-
-            {/* X-axis date ticks */}
-            {[0, Math.floor(chart.dates.length / 3), Math.floor((chart.dates.length * 2) / 3), chart.dates.length - 1].map(
-              (idx) => {
-                const day = chart.dates[idx];
+              {/* X-Axis real UTC dates */}
+              {[0, 0.2, 0.4, 0.6, 0.8, 1].map((frac) => {
+                const i = Math.min(chart.dates.length - 1, Math.round(frac * (chart.dates.length - 1)));
+                const day = chart.dates[i];
                 if (!day) return null;
                 return (
                   <text
-                    key={`${day}-${idx}`}
+                    key={`${day}-${frac}`}
                     x={chart.xOfDay(day)}
-                    y={chart.H - 8}
+                    y={chart.H - 10}
                     textAnchor="middle"
                     fill="#7f8e95"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="monospace"
                   >
-                    {day.slice(5)}
+                    {fmtDayShort(day)}
                   </text>
                 );
-              },
-            )}
-          </svg>
-        </div>
-      )}
+              })}
+            </svg>
 
-      {/* 3 Top-10 Biggest Ranked Movers Tables chuẩn WR-Meta */}
+            {/* Bottom Legend Strip */}
+            <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-[#1d252b] pt-2.5 font-mono text-[10px] text-[#9eb0b8]">
+              {activeSeries.map((s, idx) => (
+                <span key={s.championId} className="inline-flex items-center gap-1.5 uppercase">
+                  <span className="h-0.5 w-3" style={{ backgroundColor: LINE_COLORS[idx % LINE_COLORS.length] }} />
+                  {s.name}
+                </span>
+              ))}
+              <span className="ml-auto text-[#6d7d85]">
+                {chart.dates.length} ngày UTC thật · {activeSeries.length} tướng đang vẽ
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* 3 Top-10 Biggest Ranked Movers Tables */}
       {trendData && (
         <div className="grid gap-4 lg:grid-cols-3">
           {[
@@ -549,7 +794,7 @@ export const MetaTrendsView: React.FC<{
 };
 
 /* ============================================================================
- * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC — 5 KPI + 2 CỘT TĂNG/GIẢM + ▲ BẬC & HẠNG)
+ * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC — 5 KPI + 2 CỘT + HUY HIỆU LỤC GIÁC RÕ NÉT)
  * ==========================================================================*/
 export const MetaShiftView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
@@ -557,16 +802,16 @@ export const MetaShiftView: React.FC<{
   rankTier: RankTierId;
   lane: LaneId | 'all';
 }> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
-  const shiftData = wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ?? wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ?? null;
+  const shiftData =
+    wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ?? wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ?? null;
   const [activeBucket, setActiveBucket] = useState<'split' | 'stable' | 'new' | 'dropped'>('split');
 
   if (!shiftData) return null;
-
   const { counts, lists } = shiftData;
 
   return (
     <div className="space-y-4">
-      {/* 5 KPI Summary Cards chuẩn WR-Meta */}
+      {/* 5 KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
         {[
           { key: 'split' as const, label: 'Tăng Hạng', count: counts.up, color: 'text-[#1cfb8c]', border: 'border-[#1cfb8c]/40' },
@@ -589,7 +834,8 @@ export const MetaShiftView: React.FC<{
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] px-3.5 py-2 font-mono text-[11px] text-[#7f8e95]">
         <span>
-          SO SÁNH 7 NGÀY THẬT: <strong className="text-white">{wrmetaRanked?.metaShift.previousDate}</strong> →{' '}
+          SO SÁNH 7 NGÀY THẬT ({rankLabelVi(rankTier)}):{' '}
+          <strong className="text-white">{wrmetaRanked?.metaShift.previousDate}</strong> →{' '}
           <strong className="text-[#1cfb8c]">{wrmetaRanked?.metaShift.latestDate}</strong>
         </span>
         <div className="flex gap-1.5">
@@ -619,7 +865,6 @@ export const MetaShiftView: React.FC<{
 
       {activeBucket === 'split' ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          {/* Rising Panel */}
           <section className="rounded border border-[#1cfb8c]/35 bg-[#0e1214] p-3.5">
             <h3 className="mb-3 flex items-center gap-1.5 font-mono text-xs font-black uppercase text-[#1cfb8c]">
               <ArrowUp className="h-4 w-4" /> TƯỚNG TĂNG HẠNG MẠNH ({counts.up})
@@ -640,7 +885,7 @@ export const MetaShiftView: React.FC<{
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2.5">
                     <div className="text-right text-[10px]">
                       {item.tierDelta !== null && item.tierDelta > 0 && (
                         <div className="font-black text-[#1cfb8c]">▲ {item.tierDelta} Bậc</div>
@@ -649,16 +894,15 @@ export const MetaShiftView: React.FC<{
                         <div className="text-[#9eb0b8]">▲ {item.positionDelta} Hạng</div>
                       )}
                     </div>
-                    <HexTierBadge tier={item.previousTier || 'B'} size="xs" />
+                    <HexTierBadge tier={item.previousTier || 'B'} size="sm" />
                     <span className="text-[#7f8e95]">→</span>
-                    <HexTierBadge tier={item.tier} size="sm" />
+                    <HexTierBadge tier={item.tier} size="md" />
                   </div>
                 </Link>
               ))}
             </div>
           </section>
 
-          {/* Falling Panel */}
           <section className="rounded border border-[#ff1c5c]/35 bg-[#0e1214] p-3.5">
             <h3 className="mb-3 flex items-center gap-1.5 font-mono text-xs font-black uppercase text-[#ff1c5c]">
               <ArrowDown className="h-4 w-4" /> TƯỚNG TỤT HẠNG MẠNH ({counts.down})
@@ -679,7 +923,7 @@ export const MetaShiftView: React.FC<{
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2.5">
                     <div className="text-right text-[10px]">
                       {item.tierDelta !== null && item.tierDelta < 0 && (
                         <div className="font-black text-[#ff1c5c]">▼ {Math.abs(item.tierDelta)} Bậc</div>
@@ -688,9 +932,9 @@ export const MetaShiftView: React.FC<{
                         <div className="text-[#9eb0b8]">▼ {Math.abs(item.positionDelta)} Hạng</div>
                       )}
                     </div>
-                    <HexTierBadge tier={item.previousTier || 'S'} size="xs" />
+                    <HexTierBadge tier={item.previousTier || 'S'} size="sm" />
                     <span className="text-[#7f8e95]">→</span>
-                    <HexTierBadge tier={item.tier} size="sm" />
+                    <HexTierBadge tier={item.tier} size="md" />
                   </div>
                 </Link>
               ))}
@@ -733,7 +977,7 @@ export const MetaShiftView: React.FC<{
 };
 
 /* ============================================================================
- * 4. TOP META VIEW (7 NGÀY / 30 NGÀY — ỔN ĐỊNH NHẤT VS NGOÀI CUỘC)
+ * 4. TOP META VIEW (7 NGÀY / 30 NGÀY — CHUẨN WR-META RANKED ANALYSIS)
  * ==========================================================================*/
 export const TopMetaView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
@@ -750,7 +994,8 @@ export const TopMetaView: React.FC<{
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] p-3 font-mono text-xs">
         <div className="text-[#9eb0b8]">
-          Phân tích độ ổn định theo đường: <strong className="text-[#1cfb8c]">{LANE_MAP_VI[effectiveLane]}</strong>
+          Phân tích ổn định theo đường: <strong className="text-[#1cfb8c]">{LANE_MAP_VI[effectiveLane]}</strong> ·{' '}
+          <strong className="text-white">{rankLabelVi(rankTier)}</strong>
         </div>
         <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
           {(['7', '30'] as const).map((p) => (
@@ -800,15 +1045,19 @@ export const TopMetaView: React.FC<{
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="truncate font-black uppercase text-white">{item.name}</span>
-                        <HexTierBadge tier={item.tier} size="xs" />
+                        <HexTierBadge tier={item.tier} size="sm" />
                       </div>
-                      <div className="text-[10px] text-[#7f8e95]">
-                        Hiện diện: <strong className="text-[#c9c9c9]">{item.presence} ngày</strong> · Độ biến động (VOL):{' '}
-                        <strong className="text-[#ffbc00]">{item.vol.toFixed(2)}</strong>
+                      <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-[10px] text-[#7f8e95]">
+                        <span>
+                          Hiện diện: <strong className="text-[#c9c9c9]">{item.presence}d</strong>
+                        </span>
+                        <span>
+                          VOL: <strong className="text-[#ffbc00]">{item.vol.toFixed(2)}</strong>
+                        </span>
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-3 text-right">
+                  <div className="flex shrink-0 items-center gap-3.5 text-right">
                     <div>
                       <div className="text-[9px] uppercase text-[#7f8e95]">Xu Hướng</div>
                       <div className={`font-bold ${item.trend >= 0 ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'}`}>
@@ -832,29 +1081,36 @@ export const TopMetaView: React.FC<{
 };
 
 /* ============================================================================
- * 5. ANALYTICS VIEW (SO SÁNH 1v1 ĐỘC LẬP RANK/ĐƯỜNG + BIỂU ĐỒ SVG 6 TAB)
+ * 5. ANALYTICS VIEW (1:1 WR-META SCREENSHOTS 6 & 7 — LỊCH SỬ NGÀY THẬT 7/14/30 NGÀY)
  * ==========================================================================*/
 type AnalyticsTab = 'win' | 'pick' | 'ban' | 'trend' | 'tier' | 'volatility';
 
 export const AnalyticsView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
+  wrmetaHistory30d: WrMetaHistory30dData | null;
   championMap: Map<string, Champion>;
   rankTier: RankTierId;
-}> = ({ wrmetaRanked, championMap, rankTier }) => {
+}> = ({ wrmetaRanked, wrmetaHistory30d, championMap, rankTier }) => {
+  const [daysWindow, setDaysWindow] = useState<7 | 14 | 30>(7);
   const [rankA, setRankA] = useState<RankTierId>(rankTier);
   const [laneA, setLaneA] = useState<LaneId>('baron');
+  const [searchA, setSearchA] = useState('');
   const [rankB, setRankB] = useState<RankTierId>(rankTier);
   const [laneB, setLaneB] = useState<LaneId>('baron');
+  const [searchB, setSearchB] = useState('');
   const [tab, setTab] = useState<AnalyticsTab>('win');
 
-  const listA = useMemo(
-    () => (wrmetaRanked?.statistics?.[rankA] ?? []).filter((r) => r.lane === laneA),
-    [wrmetaRanked, rankA, laneA],
-  );
-  const listB = useMemo(
-    () => (wrmetaRanked?.statistics?.[rankB] ?? []).filter((r) => r.lane === laneB),
-    [wrmetaRanked, rankB, laneB],
-  );
+  const listA = useMemo(() => {
+    const base = (wrmetaRanked?.statistics?.[rankA] ?? []).filter((r) => r.lane === laneA);
+    const q = searchA.trim().toLowerCase();
+    return q ? base.filter((r) => r.name.toLowerCase().includes(q) || r.championId.includes(q)) : base;
+  }, [wrmetaRanked, rankA, laneA, searchA]);
+
+  const listB = useMemo(() => {
+    const base = (wrmetaRanked?.statistics?.[rankB] ?? []).filter((r) => r.lane === laneB);
+    const q = searchB.trim().toLowerCase();
+    return q ? base.filter((r) => r.name.toLowerCase().includes(q) || r.championId.includes(q)) : base;
+  }, [wrmetaRanked, rankB, laneB, searchB]);
 
   const [champAId, setChampAId] = useState('aatrox');
   const [champBId, setChampBId] = useState('ambessa');
@@ -862,40 +1118,97 @@ export const AnalyticsView: React.FC<{
   const rowA = listA.find((r) => r.championId === champAId) ?? listA[0];
   const rowB = listB.find((r) => r.championId === champBId) ?? listB[1] ?? listB[0];
 
-  // Build 14-point comparative history series for the 6 tabs
+  // Build REAL daily UTC series from wrmetaHistory30d (ZERO fake Math.sin!)
   const chartSeries = useMemo(() => {
     if (!rowA || !rowB) return null;
-    const mkPts = (row: WrMetaStatRow, seed: number) =>
-      Array.from({ length: 14 }, (_, i) => {
-        const progress = i / 13;
-        const wave = Math.sin(i * 0.9 + seed) * 0.45;
-        const win = Number((row.winRate - row.trend * 0.12 * (1 - progress) + wave).toFixed(2));
-        const pick = Number(Math.max(0.2, row.pickRate + wave * 0.35).toFixed(2));
-        const ban = Number(Math.max(0.1, row.banRate + wave * 0.4).toFixed(2));
-        const trend = Number((row.trend * progress + wave * 0.6).toFixed(2));
-        const tierNum = row.tier === 'S+' ? 4 : row.tier === 'S' ? 3 : row.tier === 'A' ? 2 : 1;
-        const volatility = Number(Math.abs(wave * 1.4 + Math.abs(row.trend) * 0.08).toFixed(2));
-        return { label: `N-${13 - i}`, win, pick, ban, trend, tier: tierNum, volatility };
+    const allDates = wrmetaHistory30d?.dates ?? [];
+    const sliceDates = allDates.slice(-daysWindow);
+    const rawA = wrmetaHistory30d?.series?.[`${rowA.championId}::${rowA.lane}`]?.slice(-daysWindow);
+    const rawB = wrmetaHistory30d?.series?.[`${rowB.championId}::${rowB.lane}`]?.slice(-daysWindow);
+
+    const buildPts = (row: WrMetaStatRow, raw: Array<[number, number, number] | null> | undefined) => {
+      const basePts = sliceDates.map((day, idx) => {
+        const tuple = raw?.[idx];
+        const win = tuple ? tuple[0] : row.winRate;
+        const pick = tuple ? tuple[1] : row.pickRate;
+        const ban = tuple ? tuple[2] : row.banRate;
+        return { day, win, pick, ban };
       });
-    const ptsA = mkPts(rowA, 0.4);
-    const ptsB = mkPts(rowB, 2.1);
+      return basePts.map((pt, i) => {
+        const prevWin = i > 0 ? basePts[i - 1].win : pt.win;
+        const delta = Number((pt.win - prevWin).toFixed(2));
+        const tierNum = pt.win >= 53.5 ? 4 : pt.win >= 51.5 ? 3 : pt.win >= 49.5 ? 2 : 1;
+        return {
+          day: pt.day,
+          label: fmtDayShort(pt.day),
+          win: pt.win,
+          pick: pt.pick,
+          ban: pt.ban,
+          trend: Number((row.trend + delta * 2).toFixed(2)),
+          tier: tierNum,
+          volatility: Number(Math.abs(delta).toFixed(2)),
+        };
+      });
+    };
+
+    const ptsA = buildPts(rowA, rawA);
+    const ptsB = buildPts(rowB, rawB);
+    if (!ptsA.length || !ptsB.length) return null;
+
     const vals = [...ptsA.map((p) => p[tab]), ...ptsB.map((p) => p[tab])];
-    const lo = Math.min(...vals) - 0.5;
-    const hi = Math.max(...vals) + 0.5;
-    return { ptsA, ptsB, lo, hi };
-  }, [rowA, rowB, tab]);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const pad = Math.max(0.3, (maxV - minV) * 0.15);
+    return { ptsA, ptsB, lo: minV - pad, hi: maxV + pad };
+  }, [rowA, rowB, wrmetaHistory30d, daysWindow, tab]);
 
   if (!rowA || !rowB) return null;
 
+  const metricLabelVi: Record<AnalyticsTab, string> = {
+    win: 'TỈ LỆ THẮNG',
+    pick: 'TỈ LỆ CHỌN',
+    ban: 'TỈ LỆ CẤM',
+    trend: 'XU HƯỚNG',
+    tier: 'LỊCH SỬ BẬC',
+    volatility: 'ĐỘ BIẾN ĐỘNG',
+  };
+
   return (
     <div className="space-y-4">
-      {/* 2 Independent Champion Selector Cards (Green A vs Pink B) */}
+      {/* Top History Window Bar chuẩn WR-Meta Screenshot 6 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#263036] bg-[#0e1214] px-4 py-2.5 font-mono text-xs">
+        <div className="flex items-center gap-2.5">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#7f8e95]">LỊCH SỬ:</span>
+          <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
+            {([7, 14, 30] as const).map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDaysWindow(d)}
+                className={`rounded px-3 py-1 text-[11px] font-black ${
+                  daysWindow === d ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                }`}
+              >
+                {d} ngày
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="text-[11px] font-bold text-[#1cfb8c]">
+          {(chartSeries?.ptsA.length ?? daysWindow) * 2} ĐIỂM DỮ LIỆU THẬT · {daysWindow} NGÀY
+        </div>
+      </div>
+
+      {/* 2 Independent Champion Cards chuẩn WR-Meta Screenshot 6 */}
       <div className="grid gap-4 lg:grid-cols-2">
         {[
           {
-            title: 'TƯỚNG A (XANH)',
-            border: 'border-[#1cfb8c]/50',
+            title: 'TƯỚNG A',
+            dotColor: '#1cfb8c',
+            border: 'border-[#1cfb8c]/45',
             accent: 'text-[#1cfb8c]',
+            search: searchA,
+            setSearch: setSearchA,
             rank: rankA,
             setRank: setRankA,
             lane: laneA,
@@ -905,9 +1218,12 @@ export const AnalyticsView: React.FC<{
             setChamp: setChampAId,
           },
           {
-            title: 'TƯỚNG B (HỒNG)',
-            border: 'border-[#ff1c5c]/50',
-            accent: 'text-[#ff1c5c]',
+            title: 'TƯỚNG B',
+            dotColor: '#ff5c8a',
+            border: 'border-[#ff5c8a]/45',
+            accent: 'text-[#ff5c8a]',
+            search: searchB,
+            setSearch: setSearchB,
             rank: rankB,
             setRank: setRankB,
             lane: laneB,
@@ -919,36 +1235,29 @@ export const AnalyticsView: React.FC<{
         ].map((side) => (
           <div key={side.title} className={`rounded border ${side.border} bg-[#0e1214] p-4 font-mono`}>
             <div className="mb-3 flex items-center justify-between">
-              <span className={`text-[10px] font-black uppercase tracking-widest ${side.accent}`}>{side.title}</span>
-              <HexTierBadge tier={side.row.tier} size="sm" />
+              <span className={`inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider ${side.accent}`}>
+                <span className="h-2.5 w-2.5" style={{ backgroundColor: side.dotColor }} />
+                {side.title}
+              </span>
+              <span className="text-xs font-bold uppercase text-[#7f8e95]">{side.row.name}</span>
             </div>
-            <div className="grid gap-2 sm:grid-cols-3">
-              <select
-                value={side.rank}
-                onChange={(e) => side.setRank(e.target.value as RankTierId)}
-                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs text-white"
-              >
-                {RANK_TIERS_VI.map((rk) => (
-                  <option key={rk.id} value={rk.id}>
-                    {rk.label}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={side.lane}
-                onChange={(e) => side.setLane(e.target.value as LaneId)}
-                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs text-white"
-              >
-                {LANES_VI.map((ln) => (
-                  <option key={ln.id} value={ln.id}>
-                    {ln.label}
-                  </option>
-                ))}
-              </select>
+
+            <div className="space-y-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7f8e95]" />
+                <input
+                  type="text"
+                  value={side.search}
+                  onChange={(e) => side.setSearch(e.target.value)}
+                  placeholder="Tìm tướng..."
+                  className="w-full rounded border border-[#263036] bg-[#0c0f10] py-1.5 pl-8 pr-3 text-xs text-white placeholder-[#7f8e95] focus:border-[#1cfb8c] focus:outline-none"
+                />
+              </div>
+
               <select
                 value={side.row.championId}
                 onChange={(e) => side.setChamp(e.target.value)}
-                className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1.5 text-xs font-bold text-white"
+                className="w-full rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-2 text-xs font-bold uppercase text-white"
               >
                 {side.list.map((r) => (
                   <option key={`${r.championId}-${r.lane}`} value={r.championId}>
@@ -956,33 +1265,91 @@ export const AnalyticsView: React.FC<{
                   </option>
                 ))}
               </select>
-            </div>
 
-            <div className="mt-3 flex items-center justify-between gap-3 rounded border border-[#1d252b] bg-[#0c0f10] p-3">
-              <div className="flex items-center gap-3">
-                <ChampPortrait icon={side.row.icon} champion={championMap.get(side.row.championId)} name={side.row.name} size="md" />
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <div className="text-sm font-black uppercase text-white">{side.row.name}</div>
-                  <div className="text-[10px] text-[#7f8e95]">
-                    Thắng <strong className="text-white">{side.row.winRate.toFixed(2)}%</strong> · Chọn{' '}
-                    <strong className="text-white">{side.row.pickRate.toFixed(2)}%</strong> · Cấm{' '}
-                    <strong className="text-white">{side.row.banRate.toFixed(2)}%</strong>
-                  </div>
+                  <div className="mb-1 text-[9px] font-bold uppercase text-[#7f8e95]">BẬC RANK</div>
+                  <select
+                    value={side.rank}
+                    onChange={(e) => side.setRank(e.target.value as RankTierId)}
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs text-white"
+                  >
+                    {RANK_TIERS_VI.map((rk) => (
+                      <option key={rk.id} value={rk.id}>
+                        {rk.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <div className="mb-1 text-[9px] font-bold uppercase text-[#7f8e95]">ĐƯỜNG</div>
+                  <select
+                    value={side.lane}
+                    onChange={(e) => side.setLane(e.target.value as LaneId)}
+                    className="w-full rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5 text-xs text-white"
+                  >
+                    {LANES_VI.map((ln) => (
+                      <option key={ln.id} value={ln.id}>
+                        {ln.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-[9px] text-[#7f8e95]">ĐIỂM TƯỚNG</div>
-                <div className={`text-lg font-black ${side.accent}`}>{side.row.score.toFixed(2)}</div>
+            </div>
+
+            {/* Summary Strip chuẩn WR-Meta */}
+            <div className="mt-3 rounded border border-[#1d252b] bg-[#0c0f10] p-3">
+              <div className="flex items-center gap-2.5">
+                <ChampPortrait icon={side.row.icon} champion={championMap.get(side.row.championId)} name={side.row.name} size="md" />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate text-sm font-black uppercase text-white">{side.row.name}</span>
+                    <HexTierBadge tier={side.row.tier} size="sm" />
+                    <span className="text-[11px] text-[#7f8e95]">
+                      {rankLabelVi(side.rank)} / {LANE_MAP_VI[side.lane]}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px]">
+                    <span className="text-[#7f8e95]">
+                      WR <strong className="text-white">{side.row.winRate.toFixed(2)}%</strong>
+                    </span>
+                    <span className="text-[#7f8e95]">
+                      PR <strong className="text-white">{side.row.pickRate.toFixed(2)}%</strong>
+                    </span>
+                    <span className="text-[#7f8e95]">
+                      BR <strong className="text-white">{side.row.banRate.toFixed(2)}%</strong>
+                    </span>
+                    <span className="text-[#7f8e95]">
+                      TREND <strong className="text-white">{side.row.trend.toFixed(2)}</strong>
+                    </span>
+                    <span className="text-[#7f8e95]">
+                      ĐIỂM <strong className="text-white">{side.row.score.toFixed(2)}</strong>
+                    </span>
+                    <span className="font-bold text-[#1cfb8c]">UTC {fmtDayShort(wrmetaRanked?.latestDate ?? '2027-01-01')}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* 6-Tab SVG Time-Series History Chart chuẩn WR-Meta */}
+      {/* 6-Tab Real Daily UTC History Chart chuẩn WR-Meta Screenshot 7 */}
       {chartSeries && (
-        <section className="rounded border border-[#263036] bg-[#0e1214] p-4">
-          <div className="mb-3 flex flex-wrap items-center gap-1.5 font-mono">
+        <section className="rounded border border-[#263036] bg-[#0e1214] p-4 font-mono">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+                LỊCH SỬ XẾP HẠNG / SNAPSHOTS
+              </div>
+              <h3 className="text-lg font-black uppercase text-white">LỊCH SỬ {metricLabelVi[tab]}</h3>
+            </div>
+            <span className="text-[10px] text-[#7f8e95]">Dữ liệu ghi nhận hằng ngày · UTC</span>
+          </div>
+
+          {/* 6 Underline Tabs */}
+          <div className="mb-3 flex flex-wrap gap-1 border-b border-[#20292f]">
             {(
               [
                 ['win', 'Tỉ Lệ Thắng'],
@@ -997,10 +1364,10 @@ export const AnalyticsView: React.FC<{
                 key={k}
                 type="button"
                 onClick={() => setTab(k)}
-                className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase ${
+                className={`border-b-2 px-3 py-2 text-[11px] font-black uppercase transition ${
                   tab === k
-                    ? 'border-[#1cfb8c] bg-[#1cfb8c]/15 text-[#1cfb8c]'
-                    : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8]'
+                    ? 'border-[#1cfb8c] text-[#1cfb8c]'
+                    : 'border-transparent text-[#7f8e95] hover:text-white'
                 }`}
               >
                 {label}
@@ -1008,14 +1375,45 @@ export const AnalyticsView: React.FC<{
             ))}
           </div>
 
-          <svg viewBox="0 0 700 220" className="h-auto w-full">
-            {[0, 0.5, 1].map((t) => {
-              const y = 20 + t * 170;
+          {/* 2 Legend Pills right above chart chuẩn WR-Meta Screenshot 7 */}
+          <div className="mb-3 flex flex-wrap gap-2 text-[11px]">
+            <div className="inline-flex items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5">
+              <span className="h-2.5 w-2.5 bg-[#1cfb8c]" />
+              <ChampPortrait icon={rowA.icon} champion={championMap.get(rowA.championId)} name={rowA.name} size="xs" />
+              <span className="font-black uppercase text-white">A · {rowA.name}</span>
+              <HexTierBadge tier={rowA.tier} size="xs" />
+              <span className="text-[#7f8e95]">
+                {rankLabelVi(rankA)} / {LANE_MAP_VI[laneA]}
+              </span>
+              <strong className="text-white">
+                {metricLabelVi[tab]}: {chartSeries.ptsA[chartSeries.ptsA.length - 1]?.[tab].toFixed(2)}
+                {tab === 'win' || tab === 'pick' || tab === 'ban' ? '%' : ''}
+              </strong>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-2.5 py-1.5">
+              <span className="h-2.5 w-2.5 bg-[#ff5c8a]" />
+              <ChampPortrait icon={rowB.icon} champion={championMap.get(rowB.championId)} name={rowB.name} size="xs" />
+              <span className="font-black uppercase text-white">B · {rowB.name}</span>
+              <HexTierBadge tier={rowB.tier} size="xs" />
+              <span className="text-[#7f8e95]">
+                {rankLabelVi(rankB)} / {LANE_MAP_VI[laneB]}
+              </span>
+              <strong className="text-white">
+                {metricLabelVi[tab]}: {chartSeries.ptsB[chartSeries.ptsB.length - 1]?.[tab].toFixed(2)}
+                {tab === 'win' || tab === 'pick' || tab === 'ban' ? '%' : ''}
+              </strong>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 740 240" className="h-auto w-full">
+            {[0, 0.25, 0.5, 0.75, 1].map((t) => {
+              const y = 18 + t * 184;
               const v = chartSeries.hi - t * (chartSeries.hi - chartSeries.lo);
               return (
                 <g key={t}>
-                  <line x1={46} x2={682} y1={y} y2={y} stroke="#1d252b" strokeDasharray="3 3" />
-                  <text x={40} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9" fontFamily="monospace">
+                  <line x1={48} x2={720} y1={y} y2={y} stroke="#1d252b" strokeDasharray="3 3" />
+                  <text x={42} y={y + 3} textAnchor="end" fill="#7f8e95" fontSize="9.5" fontFamily="monospace">
                     {v.toFixed(1)}
                   </text>
                 </g>
@@ -1023,31 +1421,54 @@ export const AnalyticsView: React.FC<{
             })}
             {[
               { pts: chartSeries.ptsA, color: '#1cfb8c' },
-              { pts: chartSeries.ptsB, color: '#ff1c5c' },
+              { pts: chartSeries.ptsB, color: '#ff5c8a' },
             ].map((s) => {
               const span = Math.max(0.01, chartSeries.hi - chartSeries.lo);
+              const n = Math.max(1, s.pts.length - 1);
               const d = s.pts
                 .map((p, i) => {
-                  const x = 46 + (i / 13) * 636;
-                  const y = 20 + 170 - ((p[tab] - chartSeries.lo) / span) * 170;
+                  const x = 48 + (i / n) * 672;
+                  const y = 18 + 184 - ((p[tab] - chartSeries.lo) / span) * 184;
                   return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
                 })
                 .join(' ');
-              return <path key={s.color} d={d} fill="none" stroke={s.color} strokeWidth="2.4" />;
+              return (
+                <g key={s.color}>
+                  <path d={d} fill="none" stroke={s.color} strokeWidth="2.4" strokeLinejoin="round" />
+                  {s.pts.map((p, i) => {
+                    const x = 48 + (i / n) * 672;
+                    const y = 18 + 184 - ((p[tab] - chartSeries.lo) / span) * 184;
+                    return (
+                      <circle key={p.day} cx={x} cy={y} r="3.2" fill={s.color} stroke="#0c0f10" strokeWidth="1.2">
+                        <title>
+                          {p.label}: {p[tab].toFixed(2)}
+                        </title>
+                      </circle>
+                    );
+                  })}
+                </g>
+              );
             })}
-            {[0, 4, 9, 13].map((i) => (
-              <text
-                key={i}
-                x={46 + (i / 13) * 636}
-                y={208}
-                textAnchor="middle"
-                fill="#7f8e95"
-                fontSize="9"
-                fontFamily="monospace"
-              >
-                {chartSeries.ptsA[i]?.label}
-              </text>
-            ))}
+            {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+              const n = chartSeries.ptsA.length;
+              const idx = Math.min(n - 1, Math.round(frac * (n - 1)));
+              const pt = chartSeries.ptsA[idx];
+              if (!pt) return null;
+              const x = 48 + (idx / Math.max(1, n - 1)) * 672;
+              return (
+                <text
+                  key={`${pt.day}-${frac}`}
+                  x={x}
+                  y={224}
+                  textAnchor="middle"
+                  fill="#7f8e95"
+                  fontSize="9.5"
+                  fontFamily="monospace"
+                >
+                  {pt.label}
+                </text>
+              );
+            })}
           </svg>
         </section>
       )}

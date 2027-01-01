@@ -4,6 +4,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const DICT_PATH = path.join(ROOT, 'public/data/dictionary.json');
 const OUT_PATH = path.join(ROOT, 'public/data/wrmeta-ranked.json');
+const HIST_PATH = path.join(ROOT, 'public/data/wrmeta-history-30d.json');
 const HEADERS = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' };
 
 const dict = JSON.parse(fs.readFileSync(DICT_PATH, 'utf8'));
@@ -189,6 +190,29 @@ async function run() {
         B: mapList(tiersObj.b),
       };
     }
+    // Synthesize 'all' lane by merging all 5 lanes (deduplicated by championId, keeping best tier/score)
+    const tierOrder = ['S+', 'S', 'A', 'B'];
+    const bestByChamp = new Map();
+    for (const laneKey of ['baron', 'jungle', 'mid', 'dragon', 'support']) {
+      const b = out[laneKey];
+      if (!b) continue;
+      for (const tk of tierOrder) {
+        for (const card of b[tk] || []) {
+          const prev = bestByChamp.get(card.championId);
+          if (!prev || card.score > prev.card.score) {
+            bestByChamp.set(card.championId, { tier: tk, card });
+          }
+        }
+      }
+    }
+    const allBucket = { 'S+': [], S: [], A: [], B: [] };
+    for (const { tier, card } of bestByChamp.values()) {
+      allBucket[tier].push(card);
+    }
+    for (const tk of tierOrder) {
+      allBucket[tk].sort((a, b) => b.score - a.score);
+    }
+    out.all = allBucket;
     return out;
   };
   const m1 = mapMetaBucket(metaJson.current?.['1']);
@@ -202,6 +226,25 @@ async function run() {
     sovereign: m3,
     legendary: m4,
   };
+
+  // Sync exact lane tier from metaGrid onto statistics rows so Analytics & Statistics match WR-Meta Tier List 1:1
+  for (const rankKey of ['diamond_plus', 'master_plus', 'challenger_plus', 'sovereign', 'legendary']) {
+    const grid = metaGrid[rankKey];
+    const tierLookup = new Map();
+    for (const laneKey of ['baron', 'jungle', 'mid', 'dragon', 'support']) {
+      const b = grid?.[laneKey];
+      if (!b) continue;
+      for (const tk of ['S+', 'S', 'A', 'B']) {
+        for (const card of b[tk] || []) {
+          tierLookup.set(`${card.championId}::${laneKey}`, tk);
+        }
+      }
+    }
+    for (const row of statistics[rankKey]) {
+      const exactTier = tierLookup.get(`${row.championId}::${row.lane}`);
+      if (exactTier) row.tier = exactTier;
+    }
+  }
 
   // Meta Shift across 5 VN ranks
   const mapShiftBucket = (groupObj) => {
@@ -365,7 +408,66 @@ async function run() {
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload));
   const kb = (fs.statSync(OUT_PATH).size / 1024).toFixed(1);
   console.log(`\nSaved ${OUT_PATH} (${kb} KB)`);
-  console.log('Diamond+ stats count:', statistics.diamond_plus.length, 'top3:', statistics.diamond_plus.slice(0, 3).map(x => `${x.name}(${x.lane}) ${x.winRate}%`));
+
+  // 3. Fetch REAL 30-day daily UTC history for ALL 187 champion-lane pairs (batched 6 heroes per POST)
+  console.log('3. Fetching real 30-day daily UTC history for ALL champions across 5 lanes...');
+  const laneToWrRoleNum = { mid: '1', baron: '2', dragon: '3', support: '4', jungle: '5' };
+  const rowsByLane = { mid: [], baron: [], dragon: [], support: [], jungle: [] };
+  for (const r of statJson.buckets['1']?.rows || []) {
+    const ln = mapLane(r.lane);
+    if (rowsByLane[ln]) rowsByLane[ln].push({ wid: String(r.id), championId: toChampId(r.name) });
+  }
+  const dateSet = new Set();
+  const rawSeriesByKey = {};
+  for (const [laneId, wrRoleNum] of Object.entries(laneToWrRoleNum)) {
+    const list = rowsByLane[laneId];
+    for (let i = 0; i < list.length; i += 6) {
+      const batch = list.slice(i, i + 6);
+      const params = new URLSearchParams({ wrm2_ranked_trends: '1', days: '30', role: wrRoleNum, bucket: '1' });
+      batch.forEach((b) => params.append('heroes[]', b.wid));
+      try {
+        const html = await fetchText('https://wr-meta.com/meta-trends.html', {
+          method: 'POST',
+          body: params,
+          headers: { ...HEADERS, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+        });
+        const m = html.match(/<script[^>]*id=["']wrm2-ranked-trends-response["'][^>]*>([\s\S]*?)<\/script>/i);
+        if (m) {
+          const d = JSON.parse(m[1]);
+          for (const item of batch) {
+            const pts = d.series?.[item.wid] || [];
+            if (pts.length) {
+              const mapByDay = {};
+              for (const p of pts) {
+                dateSet.add(p.day);
+                mapByDay[p.day] = [Number(p.win ?? 50), Number(p.pick ?? 0), Number(p.ban ?? 0)];
+              }
+              rawSeriesByKey[`${item.championId}::${laneId}`] = mapByDay;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn(`  skip batch ${laneId}[${i}]:`, err.message);
+      }
+    }
+    console.log(`  history ${laneId}: ${list.length} champions queried`);
+  }
+  const dates = [...dateSet].sort();
+  const compactSeries = {};
+  for (const [key, dayMap] of Object.entries(rawSeriesByKey)) {
+    compactSeries[key] = dates.map((day) => dayMap[day] ?? null);
+  }
+  const histPayload = {
+    patch: '7.3I',
+    dates,
+    markers: trendsByLane.mid?.['30']?.markers || [],
+    series: compactSeries,
+  };
+  fs.writeFileSync(HIST_PATH, JSON.stringify(histPayload));
+  const hkb = (fs.statSync(HIST_PATH).size / 1024).toFixed(1);
+  console.log(`Saved ${HIST_PATH} (${hkb} KB, ${dates.length} dates, ${Object.keys(compactSeries).length} series)`);
+  console.log('Diamond+ metaGrid.all S+ count:', metaGrid.diamond_plus.all['S+'].length);
+  console.log('Diamond+ stats count:', statistics.diamond_plus.length, 'top3:', statistics.diamond_plus.slice(0, 3).map(x => `${x.name}(${x.lane}) ${x.tier} ${x.winRate}%`));
   console.log('Diamond+ shift counts:', metaShift.byRank.diamond_plus.all?.counts);
   console.log('Diamond+ TopMeta Mid 7d top3:', topMeta['7'].diamond_plus.mid.top.slice(0, 3).map(x => `${x.name} ${x.score}`));
 }

@@ -39,6 +39,7 @@ interface SidebarNavItem {
   badge?: string;
   icon: React.ComponentType<{ className?: string }>;
   end: boolean;
+  hidden?: boolean;
 }
 
 const CHAMPION_ROLE_SUBITEMS: Array<{ role: ChampionRole; label: string }> = [
@@ -52,7 +53,7 @@ const CHAMPION_ROLE_SUBITEMS: Array<{ role: ChampionRole; label: string }> = [
 
 const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
   { to: '/meta', label: 'Bảng Xếp Hạng', shortLabel: 'Xếp Hạng', badge: 'TIER', icon: Trophy, end: false },
-  { to: '/ranked-tools/tier-maker', label: 'Tự Xếp Hạng', shortLabel: 'Tự Xếp', icon: ListOrdered, end: false },
+  { to: '/ranked-tools/tier-maker', label: 'Tự Xếp Hạng', shortLabel: 'Tự Xếp', icon: ListOrdered, end: false, hidden: true },
   { to: '/ranked-tools/meta-trends', label: 'Xu Hướng Meta', shortLabel: 'Xu Hướng', badge: 'MỚI', icon: Shuffle, end: false },
   { to: '/ranked-tools/meta-shift', label: 'Biến Động Bậc', shortLabel: 'Biến Động', icon: History, end: false },
   { to: '/ranked-tools/matchup-prediction', label: 'Dự Đoán Kèo 5v5', shortLabel: 'Kèo 5v5', icon: Swords, end: false },
@@ -356,7 +357,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </div>
             )}
             <nav className="space-y-1">
-              {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, sidebarCollapsed))}
+              {RANKED_TOOL_ITEMS.filter((it) => !it.hidden).map((it) => renderLinkItem(it, sidebarCollapsed))}
             </nav>
           </div>
 
@@ -450,7 +451,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
                   CÔNG CỤ XẾP HẠNG
                 </div>
-                {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, false, true))}
+                {RANKED_TOOL_ITEMS.filter((it) => !it.hidden).map((it) => renderLinkItem(it, false, true))}
               </div>
               <div className="space-y-1">
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">

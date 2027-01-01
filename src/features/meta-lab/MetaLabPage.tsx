@@ -25,6 +25,7 @@ import {
 } from '../../core/meta-engine/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
+import { HexTierBadge } from '../ranked-tools/RankedShared.tsx';
 import {
   LANE_MAP_VI,
   LANES_VI,
@@ -154,7 +155,7 @@ export const MetaLabPage: React.FC = () => {
               Bảng Xếp Hạng <span className="text-[#1cfb8c]">Chuẩn Meta</span> &amp; Hay Nhưng Độc Lạ
             </h1>
             <p className="mt-0.5 font-mono text-xs text-[#7f8e95]">
-              Thống kê rank máy chủ Trung Quốc ngày {metaCn.latestDate} — tách bạch 2 nhánh lối chơi &amp; sổ tay cá nhân.
+              Dữ liệu xếp hạng chuẩn WR-Meta Patch {wrmetaRanked?.patch ?? '7.3I'} ({wrmetaRanked?.latestDate ?? metaCn.latestDate}) — tách bạch 2 nhánh lối chơi &amp; sổ tay cá nhân.
             </p>
           </div>
 
@@ -313,14 +314,7 @@ export const MetaLabPage: React.FC = () => {
               >
                 <div className="flex items-center justify-between border-b border-[#20292f] bg-[#0c0f10] px-4 py-2.5 font-mono">
                   <div className="flex items-center gap-2.5">
-                    <span
-                      className={`inline-flex h-7 w-7 items-center justify-center text-xs font-black ${tierHexClass(tierKey)}`}
-                      style={{
-                        clipPath: 'polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)',
-                      }}
-                    >
-                      {tierKey}
-                    </span>
+                    <HexTierBadge tier={tierKey} size="md" />
                     <span className="text-xs font-black uppercase tracking-wider text-white">
                       BẬC {tierKey}
                     </span>

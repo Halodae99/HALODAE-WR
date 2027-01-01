@@ -77,7 +77,6 @@ const TOOL_META: Record<
 
 const QUICK_TOOL_TABS: Array<{ id: RankedToolId | 'meta'; label: string; to: string }> = [
   { id: 'meta', label: 'Bảng Xếp Hạng', to: '/meta' },
-  { id: 'tier-maker', label: 'Tự Xếp Hạng', to: '/ranked-tools/tier-maker' },
   { id: 'meta-trends', label: 'Xu Hướng Meta', to: '/ranked-tools/meta-trends' },
   { id: 'meta-shift', label: 'Biến Động Bậc', to: '/ranked-tools/meta-shift' },
   { id: 'matchup-prediction', label: 'Dự Đoán 5v5', to: '/ranked-tools/matchup-prediction' },
@@ -95,7 +94,7 @@ function resolveToolId(raw?: string): RankedToolId {
 export const RankedToolsPage: React.FC = () => {
   const { tool } = useParams<{ tool?: string }>();
   const navigate = useNavigate();
-  const { dictionary, championMap, matchups, wrmetaRanked } = useAppData();
+  const { dictionary, championMap, matchups, wrmetaRanked, wrmetaHistory30d } = useAppData();
 
   const activeTool = resolveToolId(tool);
   const [lane, setLane] = useState<LaneId | 'all'>('all');
@@ -219,7 +218,12 @@ export const RankedToolsPage: React.FC = () => {
         <StatisticsView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
       )}
       {activeTool === 'meta-trends' && (
-        <MetaTrendsView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} />
+        <MetaTrendsView
+          wrmetaRanked={wrmetaRanked}
+          wrmetaHistory30d={wrmetaHistory30d}
+          championMap={championMap}
+          lane={lane}
+        />
       )}
       {activeTool === 'meta-shift' && (
         <MetaShiftView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
@@ -228,7 +232,12 @@ export const RankedToolsPage: React.FC = () => {
         <TopMetaView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
       )}
       {activeTool === 'analytics' && (
-        <AnalyticsView wrmetaRanked={wrmetaRanked} championMap={championMap} rankTier={rankTier} />
+        <AnalyticsView
+          wrmetaRanked={wrmetaRanked}
+          wrmetaHistory30d={wrmetaHistory30d}
+          championMap={championMap}
+          rankTier={rankTier}
+        />
       )}
       {activeTool === 'matchup-prediction' && (
         <MatchupPredictionView
