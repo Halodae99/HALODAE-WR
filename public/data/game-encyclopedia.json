@@ -1,7 +1,7 @@
 {
   "version": 1,
   "patch": "7.0c",
-  "updatedAt": "2027-01-01T14:26:50.485Z",
+  "updatedAt": "2027-01-01T14:36:18.166Z",
   "items": [
     {
       "itemId": "drill-lance-aram",
@@ -22,8 +22,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Trang bị xuyên phá đặc biệt giúp đục giáp và dồn sát thương xuyên tuyến đầu địch."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "hubris-aram",
@@ -49,8 +48,7 @@
       "passivesVi": [
         "Tham gia hạ gục tướng địch cộng dồn tượng chiến công tăng vĩnh viễn lượng lớn SMCK trong giao tranh."
       ],
-      "combineCost": 688,
-      "wrmetaCategory": "assassin"
+      "combineCost": 688
     },
     {
       "itemId": "divine-sunderer",
@@ -80,8 +78,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Divine Sunderer",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "rabadon-deathcap",
@@ -108,8 +109,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Rabadon's Deathcap",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "infinity-edge",
@@ -137,8 +141,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Infinity Edge",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "trinity-force",
@@ -164,8 +171,12 @@
       ],
       "combineCost": 333,
       "nameEn": "Trinity Force",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "bloodthirster",
@@ -193,8 +204,12 @@
       ],
       "combineCost": 600,
       "nameEn": "Bloodthirster",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "lord-dominik-s-regards",
@@ -221,8 +236,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Dominik’s Regards",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "amaranths-twinguard",
@@ -252,8 +270,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Amaranth's Twinguard",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "blade-of-the-ruined-king",
@@ -283,8 +304,12 @@
       ],
       "combineCost": 300,
       "nameEn": "Blade of the Ruined King",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "overlord-s-bloodmail",
@@ -312,8 +337,12 @@
       ],
       "combineCost": 800,
       "nameEn": "Overlord's Bloodmail",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "defense"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "axiom-arc-aram",
@@ -338,8 +367,7 @@
       "passivesVi": [
         "Tham gia hạ gục tướng địch hoàn trả ngay một phần lớn thời gian hồi Chiêu cuối."
       ],
-      "combineCost": 1000,
-      "wrmetaCategory": "assassin"
+      "combineCost": 1000
     },
     {
       "itemId": "immortal-shieldbow",
@@ -370,8 +398,11 @@
       ],
       "combineCost": 900,
       "nameEn": "Immortal Shieldbow",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "riftmaker",
@@ -401,8 +432,11 @@
       ],
       "combineCost": 1000,
       "nameEn": "Riftmaker",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "ravenous-hydra",
@@ -427,8 +461,7 @@
       "passivesVi": [
         "Đòn đánh và kỹ năng lan sát thương diện rộng xung quanh mục tiêu kèm khả năng hút máu mạnh."
       ],
-      "combineCost": 500,
-      "wrmetaCategory": "fighter"
+      "combineCost": 500
     },
     {
       "itemId": "dusk-and-dawn",
@@ -454,8 +487,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Dusk and Dawn",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "hullbreaker",
@@ -483,8 +519,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Hullbreaker",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "goredrinker",
@@ -513,8 +552,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Goredrinker",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "stridebreaker",
@@ -543,8 +585,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Stridebreaker",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "galeforce",
@@ -572,8 +617,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Galeforce",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "mercurial-scimitar",
@@ -601,8 +649,13 @@
       ],
       "combineCost": 600,
       "nameEn": "Mercurial Scimitar",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "guardian-angel",
@@ -630,8 +683,14 @@
       ],
       "combineCost": 700,
       "nameEn": "Guardian Angel",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin",
+        "marksman",
+        "defense"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "spear-of-shojin",
@@ -659,8 +718,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Spear of Shojin",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "serylda-grudge",
@@ -686,8 +748,12 @@
       ],
       "combineCost": 700,
       "nameEn": "Serylda’s Grudge",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "malignance",
@@ -715,8 +781,11 @@
       ],
       "combineCost": 1000,
       "nameEn": "Malignance",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "edge-of-night",
@@ -746,8 +815,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Edge of Night",
-      "wrmetaCategory": "assassin",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "assassin"
+      ],
+      "wrmetaCategory": "assassin"
     },
     {
       "itemId": "reality-bender-aram",
@@ -772,8 +844,7 @@
       "passivesVi": [
         "Tăng cường SMPT và hiệu ứng khuếch đại kỹ năng diện rộng trong giao tranh tổng ARAM."
       ],
-      "combineCost": 1000,
-      "wrmetaCategory": "magic"
+      "combineCost": 1000
     },
     {
       "itemId": "maw-of-malmortius",
@@ -801,8 +872,13 @@
       ],
       "combineCost": 600,
       "nameEn": "Maw of Malmortius",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "terminus",
@@ -828,8 +904,11 @@
       ],
       "combineCost": 900,
       "nameEn": "Terminus",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "guinsoo-s-rageblade",
@@ -855,8 +934,12 @@
       ],
       "combineCost": 800,
       "nameEn": "Guinsoo's Rageblade",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "marksman",
+        "magic"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "duskblade-of-draktharr",
@@ -883,8 +966,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Duskblade of Draktharr",
-      "wrmetaCategory": "assassin",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "assassin"
+      ],
+      "wrmetaCategory": "assassin"
     },
     {
       "itemId": "banshee-s-veil",
@@ -913,8 +999,12 @@
       ],
       "combineCost": 600,
       "nameEn": "Banshee's Veil",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "defense"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "rapid-firecannon",
@@ -942,8 +1032,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Rapid Firecannon",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "spectral-cutlass",
@@ -969,8 +1062,7 @@
       "passivesVi": [
         "Đánh dấu vị trí đứng hiện tại và tự động dịch chuyển ngược về sau vài giây giúp Sát thủ lao vào an toàn."
       ],
-      "combineCost": 1000,
-      "wrmetaCategory": "assassin"
+      "combineCost": 1000
     },
     {
       "itemId": "cosmic-drive",
@@ -996,8 +1088,11 @@
       ],
       "combineCost": 150,
       "nameEn": "Cosmic Drive",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "iceborn-gauntlet",
@@ -1025,8 +1120,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Iceborn Gauntlet",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "sundered-sky",
@@ -1055,8 +1153,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Sundered Sky",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "experimental-hexplate-aram",
@@ -1066,9 +1167,9 @@
       "tier": "completed",
       "group": "physical",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+35 SMCK, +400 Máu, +20% Tốc đánh",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -1085,8 +1186,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Experimental Hexplate",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "cryptbloom",
@@ -1114,8 +1218,12 @@
       ],
       "combineCost": 600,
       "nameEn": "Cryptbloom",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "perplexity-aram",
@@ -1140,8 +1248,7 @@
       "passivesVi": [
         "Tăng SMPT và xuyên kháng phép theo phần trăm, gây thêm sát thương lên mục tiêu nhiều máu hơn bạn."
       ],
-      "combineCost": 1250,
-      "wrmetaCategory": "magic"
+      "combineCost": 1250
     },
     {
       "itemId": "youmuus-ghostblade",
@@ -1168,8 +1275,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Youmuu's Ghostblade",
-      "wrmetaCategory": "assassin",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "assassin"
+      ],
+      "wrmetaCategory": "assassin"
     },
     {
       "itemId": "hysteria-blade",
@@ -1194,8 +1304,7 @@
       "passivesVi": [
         "Cường hóa tốc độ đánh và sát thương duy trì liên tục trong các pha giao tranh kéo dài ở ARAM."
       ],
-      "combineCost": 500,
-      "wrmetaCategory": "marksman"
+      "combineCost": 500
     },
     {
       "itemId": "mortal-reminder",
@@ -1226,8 +1335,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Mortal Reminder",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "solari-chargeblade",
@@ -1253,8 +1365,7 @@
       "passivesVi": [
         "Nội tại — Quang Năng: Dùng kỹ năng tích cộng dồn Ánh Sáng (tối đa 3), tăng mạnh tỉ lệ chí mạng; đòn đánh chí mạng tiêu thụ cộng dồn gây thêm sát thương phép."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "marksman"
+      "combineCost": 800
     },
     {
       "itemId": "essence-reaver",
@@ -1282,8 +1393,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Essence Reaver",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "phantom-dancer",
@@ -1311,8 +1425,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Phantom Dancer",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "liandrys-torment",
@@ -1338,8 +1455,11 @@
       ],
       "combineCost": 900,
       "nameEn": "Liandry's Torment",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "steraks-gage",
@@ -1368,8 +1488,12 @@
       ],
       "combineCost": 300,
       "nameEn": "Sterak's Gage",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "defense"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "yun-tal-wildarrows",
@@ -1395,8 +1519,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Yun Tal Wildarrows",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "nashors-tooth",
@@ -1424,8 +1551,12 @@
       ],
       "combineCost": 400,
       "nameEn": "Nashor's Tooth",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "marksman",
+        "magic"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "rite-of-ruin",
@@ -1453,8 +1584,7 @@
       "passivesVi": [
         "Tung kỹ năng tăng tỉ lệ chí mạng kỹ năng và có khả năng tạo lá chắn bảo vệ bản thân hoặc đồng minh."
       ],
-      "combineCost": 700,
-      "wrmetaCategory": "magic"
+      "combineCost": 700
     },
     {
       "itemId": "stormrazor",
@@ -1484,8 +1614,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Stormrazor",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "seraph-s-embrace",
@@ -1509,8 +1642,11 @@
       ],
       "combineCost": 0,
       "nameEn": "Seraph's Embrace",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "archangels-staff",
@@ -1538,8 +1674,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Archangel's Staff",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "titanic-hydra",
@@ -1570,8 +1709,12 @@
       ],
       "combineCost": 500,
       "nameEn": "Titanic Hydra",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "defense"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "black-cleaver",
@@ -1600,8 +1743,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Black Cleaver",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "hellfire-hatchet-aram",
@@ -1627,8 +1773,7 @@
       "passivesVi": [
         "Đánh trúng tướng thiêu đốt theo phần trăm máu hiện tại và hồi phục máu cho chủ sở hữu."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "fighter"
+      "combineCost": 800
     },
     {
       "itemId": "profane-hydra",
@@ -1653,8 +1798,7 @@
       "passivesVi": [
         "Chém lan sát lực gây sát thương kết liễu cực lớn lên mục tiêu dưới 50% máu."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "fighter"
+      "combineCost": 800
     },
     {
       "itemId": "void-staff",
@@ -1681,8 +1825,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Void Staff",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "unending-despair-aram",
@@ -1692,9 +1839,9 @@
       "tier": "completed",
       "group": "defense",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+300 Máu, +40 Giáp, +40 Kháng phép",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -1712,8 +1859,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Unending Despair",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "ludens-echo",
@@ -1740,8 +1890,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Luden's Echo",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "deaths-dance",
@@ -1773,8 +1926,12 @@
       ],
       "combineCost": 100,
       "nameEn": "Death's Dance",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "defense"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "lich-bane",
@@ -1802,8 +1959,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Lich Bane",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "statikk-shiv",
@@ -1829,8 +1989,12 @@
       ],
       "combineCost": 350,
       "nameEn": "Statikk Shiv",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "marksman",
+        "magic"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "sunfire-aegis",
@@ -1858,8 +2022,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Sunfire Aegis",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "bloodletters-curse-aram",
@@ -1869,9 +2036,9 @@
       "tier": "completed",
       "group": "magic",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+65 SMPT, +350 Máu",
       "enemyThreatSignals": [
         "heavy_hp",
@@ -1887,8 +2054,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Bloodletter's Curse",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "kraken-slayer",
@@ -1914,8 +2084,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Kraken Slayer",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "infinity-orb",
@@ -1942,8 +2115,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Infinity Orb",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "eclipse",
@@ -1971,8 +2147,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Eclipse",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "crystalline-reflector",
@@ -1997,8 +2176,7 @@
       "passivesVi": [
         "Nội tại — Mảnh Gương: Tung kỹ năng tạo mảnh gương (tối đa 3). Mỗi mảnh chặn sát thương vật lý từ tướng địch và phản lại sát thương phép theo SMPT."
       ],
-      "combineCost": 600,
-      "wrmetaCategory": "magic"
+      "combineCost": 600
     },
     {
       "itemId": "hexoptics-c44",
@@ -2027,8 +2205,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Hexoptics C44",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "stormsurge-aram",
@@ -2038,9 +2219,9 @@
       "tier": "completed",
       "group": "magic",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+90 SMPT, +15 Xuyên kháng phép, +6% Tốc chạy",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2055,8 +2236,11 @@
       ],
       "combineCost": 850,
       "nameEn": "Stormsurge",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "the-collector",
@@ -2085,8 +2269,12 @@
       ],
       "combineCost": 600,
       "nameEn": "The Collector",
-      "wrmetaCategory": "assassin",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "assassin",
+        "marksman"
+      ],
+      "wrmetaCategory": "assassin"
     },
     {
       "itemId": "warmogs-armor",
@@ -2114,8 +2302,11 @@
       ],
       "combineCost": 850,
       "nameEn": "Warmog's Armor",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "force-of-nature",
@@ -2145,8 +2336,11 @@
       ],
       "combineCost": 550,
       "nameEn": "Force of Nature",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "hollow-radiance",
@@ -2176,8 +2370,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Hollow Radiance",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "chempunk-chainsword",
@@ -2207,8 +2404,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Chempunk Chainsword",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "blackfire-torch-aram",
@@ -2218,9 +2418,9 @@
       "tier": "completed",
       "group": "magic",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+80 SMPT, +500 Năng lượng",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2235,8 +2435,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Blackfire Torch",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "dead-man-s-plate",
@@ -2266,8 +2469,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Dead Man's Plate",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "randuins-omen",
@@ -2296,8 +2502,11 @@
       ],
       "combineCost": 750,
       "nameEn": "Randuin's Omen",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "serpents-fang",
@@ -2326,8 +2535,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Serpent's Fang",
-      "wrmetaCategory": "assassin",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "assassin"
+      ],
+      "wrmetaCategory": "assassin"
     },
     {
       "itemId": "muramana",
@@ -2353,8 +2565,13 @@
       ],
       "combineCost": 700,
       "nameEn": "Muramana",
-      "wrmetaCategory": "fighter",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin",
+        "marksman"
+      ],
+      "wrmetaCategory": "fighter"
     },
     {
       "itemId": "heartsteel",
@@ -2383,8 +2600,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Heartsteel",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "kaenic-rookern",
@@ -2413,13 +2633,16 @@
       ],
       "combineCost": 800,
       "nameEn": "Kaenic Rookern",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "searing-crown",
       "nameVi": "Áo Choàng Nhật Thực",
-      "iconUrl": "https://wiki.leagueoflegends.com/en-us/images/Searing_Crown_WR_item.png",
+      "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389211_dawnshroud.avif",
       "cost": 2700,
       "tier": "completed",
       "group": "defense",
@@ -2443,6 +2666,12 @@
         "Nội tại — Thiêu Cháy: Đòn đánh hoặc kỹ năng thiêu đốt mục tiêu gây sát thương phép theo % máu tối đa mỗi giây trong 3 giây."
       ],
       "combineCost": 700,
+      "nameEn": "Dawnshroud",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
       "wrmetaCategory": "defense"
     },
     {
@@ -2472,8 +2701,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Wit's End",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "thornmail",
@@ -2501,8 +2733,12 @@
       ],
       "combineCost": 800,
       "nameEn": "Thornmail",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "horizon-focus",
@@ -2532,8 +2768,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Horizon Focus",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "dawncore-aram",
@@ -2559,8 +2798,7 @@
       "passivesVi": [
         "Chuyển hóa tốc độ hồi năng lượng thành thêm SMPT và sức mạnh hồi máu, tạo lá chắn."
       ],
-      "combineCost": 300,
-      "wrmetaCategory": "support"
+      "combineCost": 300
     },
     {
       "itemId": "protectors-vow",
@@ -2588,7 +2826,13 @@
         "Kích hoạt — Thệ Ước: (0 giây) Chỉ định một đồng minh Xứng Đáng."
       ],
       "combineCost": 800,
-      "wrmetaCategory": "support"
+      "nameEn": "Knight's Vow",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "frozen-heart",
@@ -2616,8 +2860,12 @@
       ],
       "combineCost": 650,
       "nameEn": "Frozen Heart",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "rylais-crystal-scepter",
@@ -2645,8 +2893,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Rylai's Crystal Scepter",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "harmonic-echo",
@@ -2673,8 +2924,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Harmonic Echo",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "fiendhunter-bolts",
@@ -2702,8 +2956,11 @@
       ],
       "combineCost": 450,
       "nameEn": "Fiendhunter Bolts",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "runaan-s-hurricane",
@@ -2730,8 +2987,11 @@
       ],
       "combineCost": 450,
       "nameEn": "Runaan's Hurricane",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "navori-quickblades",
@@ -2759,8 +3019,11 @@
       ],
       "combineCost": 450,
       "nameEn": "Navori Quickblades",
-      "wrmetaCategory": "marksman",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "marksman"
+      ],
+      "wrmetaCategory": "marksman"
     },
     {
       "itemId": "radiant-virtue",
@@ -2790,8 +3053,12 @@
       ],
       "combineCost": 650,
       "nameEn": "Radiant Virtue",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "winters-approach",
@@ -2823,8 +3090,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Winter's Approach",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "redemption",
@@ -2851,8 +3121,12 @@
       ],
       "combineCost": 500,
       "nameEn": "Redemption",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "oceanids-trident",
@@ -2881,8 +3155,12 @@
       ],
       "combineCost": 400,
       "nameEn": "Oceanid's Trident",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "fimbulwinter",
@@ -2909,8 +3187,11 @@
       ],
       "combineCost": 0,
       "nameEn": "Fimbulwinter",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "ardent-censer",
@@ -2937,8 +3218,11 @@
       ],
       "combineCost": 950,
       "nameEn": "Ardent Censer",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "imperial-mandate",
@@ -2964,8 +3248,12 @@
       ],
       "combineCost": 900,
       "nameEn": "Imperial Mandate",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "rod-of-ages",
@@ -2992,8 +3280,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Rod of Ages",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "mantle-twelfth-hour",
@@ -3022,6 +3313,12 @@
         "Nội tại — Bảo Hiểm Hoàng Hôn: Khi nhận sát thương khiến máu tụt dưới 35%, hồi mạnh máu theo Máu cộng thêm và tăng tốc chạy cùng kháng làm chậm trong 3 giây."
       ],
       "combineCost": 550,
+      "nameEn": "Mantle of the Twelfth Hour",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
       "wrmetaCategory": "defense"
     },
     {
@@ -3047,8 +3344,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Mikael's Blessing",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "tycoons-plate",
@@ -3074,8 +3374,7 @@
       "passivesVi": [
         "Cộng lượng máu và giáp lớn kèm hiệu ứng chống chịu đặc thù trong chế độ giải trí."
       ],
-      "combineCost": 600,
-      "wrmetaCategory": "defense"
+      "combineCost": 600
     },
     {
       "itemId": "morellonomicon",
@@ -3105,8 +3404,12 @@
       ],
       "combineCost": 100,
       "nameEn": "Morellonomicon",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "shurelya-s-battlesong",
@@ -3131,8 +3434,11 @@
       ],
       "combineCost": 650,
       "nameEn": "Shurelya's Battlesong",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "yordle-trap",
@@ -3161,8 +3467,12 @@
       ],
       "combineCost": 400,
       "nameEn": "Yordle Trap",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "abyssal-mask-aram",
@@ -3172,9 +3482,9 @@
       "tier": "completed",
       "group": "defense",
       "gameModes": [
+        "ranked",
         "aram"
       ],
-      "aramExclusive": true,
       "statsSummaryVi": "+350 Máu, +45 Kháng phép",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -3190,8 +3500,12 @@
       ],
       "combineCost": 500,
       "nameEn": "Abyssal Mask",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "staff-of-flowing-water",
@@ -3216,8 +3530,11 @@
       ],
       "combineCost": 800,
       "nameEn": "Staff of Flowing Waters",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "zeke-s-convergence",
@@ -3243,8 +3560,12 @@
       ],
       "combineCost": 400,
       "nameEn": "Zeke's Convergence",
-      "wrmetaCategory": "defense",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "echoes-of-helia",
@@ -3269,8 +3590,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Echoes of Helia",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "whispering-circlet",
@@ -3299,8 +3623,12 @@
       ],
       "combineCost": 800,
       "nameEn": "Whispering Circlet",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "diadem-of-songs",
@@ -3325,8 +3653,12 @@
       ],
       "combineCost": 0,
       "nameEn": "Diadem of Songs",
-      "wrmetaCategory": "magic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "support"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "cloak-of-starry-night",
@@ -3348,8 +3680,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cộng lượng Kháng phép cực lớn, giảm mạnh sát thương từ kỹ năng phép và sát thương diện rộng."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "pyromancers-cloak",
@@ -3370,8 +3701,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tạo vùng lửa cháy dưới chân kẻ địch bị thiêu đốt, tăng mạnh tốc chạy và hút máu toàn phần theo số vùng cháy."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "everfrost-prismatic",
@@ -3393,8 +3723,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Bắn luồng băng hình nón làm chậm diện rộng và trói chân toàn bộ kẻ địch ở chính giữa luồng băng."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "deathfire-grasp",
@@ -3415,8 +3744,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Kích hoạt gây ngay 15% máu tối đa thành sát thương phép và khuếch đại toàn bộ sát thương phép lên mục tiêu đó."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "innervating-locket",
@@ -3438,8 +3766,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mỗi khi tung kỹ năng tự hồi lại lượng lớn Máu và Năng lượng theo giây."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "decapitator",
@@ -3460,8 +3787,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tăng mạnh sát thương Chiêu cuối và tự động hồi lại thời gian chờ Chiêu cuối cực nhanh."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "hamstringer",
@@ -3482,8 +3808,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Đòn đánh chí mạng làm kẻ địch chảy máu gây sát thương vật lý theo giây cộng dồn liên tục."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "regicide",
@@ -3504,8 +3829,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Gây thêm sát thương lớn lên kẻ địch có lượng hạ gục cao nhất bên địch và cộng vĩnh viễn SMCK khi hạ gục chúng."
-      ],
-      "wrmetaCategory": "assassin"
+      ]
     },
     {
       "itemId": "black-hole-gauntlet",
@@ -3527,8 +3851,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tạo hố đen hút dần kẻ địch vào tâm gây sát thương phép theo giây và làm chậm cực mạnh."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "turbo-chemtank",
@@ -3550,8 +3873,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Kích hoạt tăng tốc độ chạy cực lớn lao thẳng vào địch rồi tỏa sóng xung kích làm chậm diện rộng."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "gargoyle-stoneplate-prismatic",
@@ -3574,8 +3896,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cộng cả Giáp và Kháng phép cực cao; kích hoạt tạo lớp lá chắn khổng lồ tỉ lệ theo máu cộng thêm."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "puppeteer",
@@ -3596,8 +3917,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Đánh đủ cộng dồn khiến kẻ địch hóa điên tự tấn công chính đồng đội của chúng trong thoáng chốc."
-      ],
-      "wrmetaCategory": "support"
+      ]
     },
     {
       "itemId": "runecarver",
@@ -3618,8 +3938,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Kỹ năng tích năng lượng phóng ra sóng cổ ngữ gây sát thương thích ứng diện rộng liên tục."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "molten-stone-shield",
@@ -3641,8 +3960,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cộng lượng Giáp cực lớn, giảm sát thương vật lý và đốt sát thương kẻ địch đứng gần."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "sword-of-the-divine",
@@ -3664,8 +3982,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cho phép đòn đánh và kỹ năng chí mạng với sát thương chí mạng ngẫu nhiên bùng nổ cực lớn."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "sword-of-blossoming-dawn",
@@ -3687,8 +4004,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tăng tốc đánh dựa trên sức mạnh hồi máu/lá chắn; mỗi đòn đánh tay sẽ tự hồi máu cho đồng minh thấp máu nhất."
-      ],
-      "wrmetaCategory": "support"
+      ]
     },
     {
       "itemId": "moonflair-spellblade",
@@ -3710,8 +4026,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Đòn đánh thường giảm thời gian hồi các kỹ năng cơ bản, giúp tung combo phép liên hoàn không ngừng."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "eleisas-miracle",
@@ -3733,8 +4048,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tăng mạnh sức mạnh hồi máu, lá chắn và cộng dồn máu tối đa cùng điểm hồi kỹ năng qua thời gian."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "reapers-toll",
@@ -3755,8 +4069,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tăng tốc đánh vượt giới hạn; mỗi đòn đánh giảm vĩnh viễn máu tối đa của mục tiêu trong pha giao tranh đó."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "sanguine-gift",
@@ -3778,8 +4091,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Chuyển hóa sát thương gây ra thành lượng hồi máu hoặc lá chắn lớn cho đồng minh đứng gần nhất."
-      ],
-      "wrmetaCategory": "support"
+      ]
     },
     {
       "itemId": "fulmination",
@@ -3800,8 +4112,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tích năng lượng cực nhanh khi di chuyển, bắn tia sét gây sát thương lớn theo % máu tối đa mục tiêu."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "empyrean-promise",
@@ -3822,8 +4133,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Lướt ngay tới bên đồng minh chỉ định và tạo lớp lá chắn lớn bảo vệ cả hai trong giao tranh."
-      ],
-      "wrmetaCategory": "support"
+      ]
     },
     {
       "itemId": "twilights-edge",
@@ -3844,8 +4154,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cộng đồng thời SMCK và SMPT rất lớn; tự động khuếch đại thêm chỉ số trội hơn của chủ sở hữu."
-      ],
-      "wrmetaCategory": "fighter"
+      ]
     },
     {
       "itemId": "night-harvester-prismatic",
@@ -3866,8 +4175,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Gây sát thương lên mỗi tướng địch lần đầu nổ thêm sát thương phép và tăng tốc chạy tức thì."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "mirage-blade",
@@ -3888,8 +4196,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mỗi đòn đánh giảm mạnh hồi chiêu các kỹ năng lướt và cơ động, giúp liên tục áp sát hoặc thả diều."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "reverberation",
@@ -3912,8 +4219,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Khi khống chế cứng kẻ địch sẽ kích hoạt toàn bộ hiệu ứng đòn đánh nhiều lần liên tiếp."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "twin-mask",
@@ -3932,8 +4238,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Chia sẻ một phần chỉ số chiến đấu (SMCK, SMPT, Giáp, Kháng phép, Máu) giữa bạn và đồng minh mạnh nhất."
-      ],
-      "wrmetaCategory": "support"
+      ]
     },
     {
       "itemId": "prowlers-claw",
@@ -3954,8 +4259,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Sau khi lướt hoặc tàng hình, đòn đánh kế tiếp gây thêm sát thương vật lý cực lớn và làm chậm nặng mục tiêu."
-      ],
-      "wrmetaCategory": "assassin"
+      ]
     },
     {
       "itemId": "darksteel-talons",
@@ -3977,8 +4281,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Đòn đánh thường gây thêm sát thương chuẩn tỉ lệ theo tổng lượng Giáp bạn đang sở hữu."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "hemomancers-helm",
@@ -3999,8 +4302,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Hút máu toàn phần cực cao và liên tục rút máu kẻ địch đứng gần để hồi phục cho bản thân."
-      ],
-      "wrmetaCategory": "fighter"
+      ]
     },
     {
       "itemId": "demonic-embrace-prismatic",
@@ -4021,8 +4323,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Kỹ năng đốt % máu tối đa của kẻ địch và chuyển hóa một phần Máu cộng thêm của bạn thành SMPT."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "detonation-orb",
@@ -4043,8 +4344,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Lưu trữ một phần sát thương bạn gây ra lên mục tiêu rồi kích nổ gây sát thương phép kết liễu."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "typhoon-force",
@@ -4066,8 +4366,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Lướt nhanh về hướng chỉ định và bắn 3 luồng đạn kết liễu kẻ địch thấp máu gần nhất."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "force-of-entropy",
@@ -4090,8 +4389,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Kéo dài thời gian khống chế cứng bạn gây ra và cho phép hiệu ứng khống chế gây sát thương chí mạng."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "flesheater",
@@ -4113,8 +4411,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Đánh trúng kẻ địch trừ Giáp & Kháng phép cộng dồn và hồi máu mạnh khi tham gia hạ gục."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "hextech-bolt-pistol",
@@ -4136,8 +4433,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Bắn loạt đạn năng lượng Hextech gây thêm sát thương hỗn hợp và làm chậm mục tiêu."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "cruelty",
@@ -4161,8 +4457,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mỗi khi làm bất động kẻ địch sẽ triệu hồi thiên thạch rơi xuống gây sát thương phép lớn diện rộng."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "atmas-reckoning",
@@ -4189,8 +4484,7 @@
       "passivesVi": [
         "Cộng lượng máu rất lớn và chuyển hóa tổng Máu cộng thêm thành tỉ lệ Chí mạng cực cao."
       ],
-      "combineCost": 0,
-      "wrmetaCategory": "defense"
+      "combineCost": 0
     },
     {
       "itemId": "kinkou-jitte",
@@ -4212,8 +4506,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Tạo điểm yếu quanh kẻ địch; đánh trúng điểm yếu gây thêm sát thương chuẩn theo % máu tối đa và tăng tốc chạy."
-      ],
-      "wrmetaCategory": "fighter"
+      ]
     },
     {
       "itemId": "hextech-summoner",
@@ -4235,8 +4528,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Cộng SMPT & Máu, triệu hồi luồng năng lượng Hextech tự động tấn công kẻ địch lân cận."
-      ],
-      "wrmetaCategory": "magic"
+      ]
     },
     {
       "itemId": "dragonheart",
@@ -4258,8 +4550,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nhận dần các Bùa Lợi Linh Hồn Rồng nguyên tố và tăng % toàn bộ chỉ số sức mạnh theo thời gian trận đấu."
-      ],
-      "wrmetaCategory": "fighter"
+      ]
     },
     {
       "itemId": "lightning-rod",
@@ -4282,8 +4573,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Định kỳ giật sét xung quanh và tự tạo lá chắn chống chịu lớn cho tướng đỡ đòn giữa giao tranh."
-      ],
-      "wrmetaCategory": "defense"
+      ]
     },
     {
       "itemId": "demon-kings-crown",
@@ -4304,8 +4594,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Khuếch đại phần trăm toàn bộ chỉ số cơ bản và cộng dồn sức mạnh mạnh mẽ sau mỗi lần thắng giao tranh."
-      ],
-      "wrmetaCategory": "fighter"
+      ]
     },
     {
       "itemId": "golden-spatula-aram",
@@ -4328,8 +4617,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Trang bị thưởng đặc biệt cộng toàn diện mọi chỉ số chiến đấu (SMCK, SMPT, Máu, Giáp, Kháng phép, Tốc đánh)."
-      ],
-      "wrmetaCategory": "marksman"
+      ]
     },
     {
       "itemId": "black-mist-scythe",
@@ -4355,8 +4643,11 @@
       ],
       "combineCost": 0,
       "nameEn": "Black Mist Scythe",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "bulwark-of-the-mountain",
@@ -4382,8 +4673,11 @@
       ],
       "combineCost": 0,
       "nameEn": "Bulwark of the Mountain",
-      "wrmetaCategory": "support",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "support"
+      ],
+      "wrmetaCategory": "support"
     },
     {
       "itemId": "boots-armored-advance",
@@ -4407,8 +4701,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: cộng máu, giáp cao và giảm mạnh sát thương đòn đánh thường."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 800
     },
     {
       "itemId": "boots-gunmetal",
@@ -4432,8 +4725,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: tăng mạnh tốc độ đánh và cường hóa đòn đánh tay liên tiếp."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 800
     },
     {
       "itemId": "boots-armor-breaker",
@@ -4457,8 +4749,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: cộng SMCK và xuyên giáp cao cho Sát thủ và Đấu sĩ vật lý."
       ],
-      "combineCost": 1000,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 1000
     },
     {
       "itemId": "boots-spellslinger",
@@ -4482,8 +4773,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: cộng thêm SMPT và xuyên kháng phép lớn giúp dồn sát thương phép cực mạnh."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 800
     },
     {
       "itemId": "boots-chainlaced",
@@ -4507,8 +4797,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: cộng máu, kháng phép cao và tạo lá chắn chống sát thương phép."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 800
     },
     {
       "itemId": "boots-immortal",
@@ -4532,8 +4821,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: tăng mạnh hút máu toàn phần và khả năng trụ giao tranh liên tục."
       ],
-      "combineCost": 600,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 600
     },
     {
       "itemId": "boots-crimson-lucidity",
@@ -4555,8 +4843,7 @@
       "passivesVi": [
         "Giày nâng cấp chế độ đặc biệt: giảm sâu hồi chiêu kỹ năng và phép bổ trợ, tăng tốc chạy khi tung chiêu."
       ],
-      "combineCost": 600,
-      "wrmetaCategory": "boots_t2"
+      "combineCost": 600
     },
     {
       "itemId": "boots-berserkers",
@@ -4585,8 +4872,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Berserker's Greaves",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-lucidity",
@@ -4613,8 +4903,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Ionian Boots of Lucidity",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-white"
+      "tone": "img-bg2-white",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-of-mana",
@@ -4643,8 +4936,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Boots of Mana",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-gluttonous",
@@ -4672,8 +4968,11 @@
       ],
       "combineCost": 1000,
       "nameEn": "Gluttonous Greaves",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-plated-steelcaps",
@@ -4702,8 +5001,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Plated Steelcaps",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-mercury-treads",
@@ -4732,8 +5034,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Mercury's Treads",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-of-dynamism",
@@ -4762,8 +5067,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Boots of Dynamism",
-      "wrmetaCategory": "boots_t2",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "boots_t2"
+      ],
+      "wrmetaCategory": "boots_t2"
     },
     {
       "itemId": "boots-of-speed",
@@ -4793,8 +5101,11 @@
         "Cường Hóa Di Chuyển: 25 Tốc Độ Di Chuyển"
       ],
       "nameEn": "Boots of Speed",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-white"
+      "tone": "img-bg2-white",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "arena-boots",
@@ -4813,8 +5124,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Giày cơ động đặc biệt dành riêng cho chế độ giải trí, cộng máu, giáp, kháng phép và tốc chạy."
-      ],
-      "wrmetaCategory": "boots_t2"
+      ]
     },
     {
       "itemId": "enchant-stasis",
@@ -4842,7 +5152,13 @@
         "Kích hoạt — Ngưng Đọng: Hóa vàng bất tử không thể bị chọn làm mục tiêu trong 2.5 giây nhưng không thể di chuyển hay hành động."
       ],
       "combineCost": 0,
-      "wrmetaCategory": "boots_t3"
+      "nameEn": "Zhonya's Hourglass",
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic",
+        "defense"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "enchant-quicksilver",
@@ -4870,7 +5186,12 @@
         "Kích hoạt — Khăn Giải Thuật: Hóa giải ngay lập tức mọi hiệu ứng khống chế cứng đang dính trên người và nhận thêm tốc chạy + kháng hiệu ứng thoáng chốc."
       ],
       "combineCost": 300,
-      "wrmetaCategory": "boots_t3"
+      "nameEn": "Quicksilver Sash",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "enchant-locket",
@@ -4900,12 +5221,18 @@
         "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
       ],
       "combineCost": 0,
-      "wrmetaCategory": "boots_t3"
+      "nameEn": "Locket of the Iron Solari",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense",
+        "support"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "enchant-protobelt",
       "nameVi": "Phù Phép: Đai Lưng Hextech",
-      "iconUrl": "https://wiki.leagueoflegends.com/en-us/images/Protobelt_Enchant_WR_item.png",
+      "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389704_protobelt-enchant.avif",
       "cost": 500,
       "tier": "enchant",
       "group": "boots_enchant",
@@ -4927,7 +5254,12 @@
         "Kích hoạt — Đai Lưng Hextech: Lướt nhanh một đoạn về phía trước và bắn chùm tên lửa phép gây sát thương."
       ],
       "combineCost": 0,
-      "wrmetaCategory": "boots_t3"
+      "nameEn": "Hextech Rocketbelt",
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "magic"
+      ],
+      "wrmetaCategory": "magic"
     },
     {
       "itemId": "enchant-gargoyle",
@@ -4957,7 +5289,12 @@
         "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
       ],
       "combineCost": 0,
-      "wrmetaCategory": "boots_t3"
+      "nameEn": "Gargoyle Stoneplate",
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "defense"
+      ],
+      "wrmetaCategory": "defense"
     },
     {
       "itemId": "mejai-s-soulstealer",
@@ -4981,8 +5318,11 @@
       ],
       "combineCost": 1300,
       "nameEn": "Mejai's Soulstealer",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "verdant-barrier",
@@ -5009,8 +5349,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Verdant Barrier",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "b-f-sword",
@@ -5043,8 +5386,11 @@
       ],
       "combineCost": 500,
       "nameEn": "B. F. Sword",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "needlessly-large-rod",
@@ -5073,8 +5419,11 @@
       ],
       "combineCost": 900,
       "nameEn": "Needlessly Large Rod",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "seeker-s-armguard",
@@ -5102,8 +5451,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Seeker's Armguard",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "zeal",
@@ -5134,8 +5486,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Zeal",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "noonquiver",
@@ -5167,8 +5522,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Noonquiver",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "haunting-guise",
@@ -5197,8 +5555,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Haunting Guise",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "lost-chapter",
@@ -5230,8 +5591,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Lost Chapter",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "caulfield-s-warhammer",
@@ -5271,8 +5635,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Caulfield's Warhammer",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "last-whisper",
@@ -5300,8 +5667,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Last Whisper",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "vampiric-scepter",
@@ -5332,8 +5702,11 @@
       ],
       "combineCost": 700,
       "nameEn": "Vampiric Scepter",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "stinger",
@@ -5359,8 +5732,7 @@
       "passivesVi": [
         "Mảnh trung cấp cộng mạnh Tốc Độ Đánh và Điểm Hồi Kỹ Năng, dùng để ghép lên Tam Hợp Kiếm hoặc Lưỡi Gươm Solari."
       ],
-      "combineCost": 800,
-      "wrmetaCategory": "mid_tier"
+      "combineCost": 800
     },
     {
       "itemId": "hexdrinker",
@@ -5387,8 +5759,11 @@
       ],
       "combineCost": 200,
       "nameEn": "Hexdrinker",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "jaurims-fist",
@@ -5427,13 +5802,16 @@
       ],
       "combineCost": 200,
       "nameEn": "Jaurim's Fist",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "hearthbound-axe",
       "nameVi": "Rìu Nhanh Nhẹn",
-      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3051.png",
+      "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789127000_heartbound-axe.avif",
       "cost": 1200,
       "tier": "component",
       "group": "physical",
@@ -5457,6 +5835,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "combineCost": 300,
+      "nameEn": "Heartbound Axe",
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
       "wrmetaCategory": "mid_tier"
     },
     {
@@ -5485,8 +5868,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Bami's Cinder",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "spectre-s-cowl",
@@ -5513,8 +5899,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Spectre's Cowl",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "catalyst-of-aeons",
@@ -5541,8 +5930,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Catalyst of Aeons",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "hextech-alternator",
@@ -5571,8 +5963,11 @@
       ],
       "combineCost": 600,
       "nameEn": "Hextech Alternator",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "warden-s-mail",
@@ -5601,8 +5996,11 @@
       ],
       "combineCost": 550,
       "nameEn": "Warden's Mail",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "bramble-vest",
@@ -5630,8 +6028,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Bramble Vest",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "cloak-of-agility",
@@ -5654,8 +6055,7 @@
       ],
       "passivesVi": [
         "Mảnh chí mạng (+15% Tỉ lệ chí mạng), dùng để ghép lên các trang bị chủ lực như Vô Cực Kiếm, Lời Nhắc Tử Vong, Súng Hải Tặc."
-      ],
-      "wrmetaCategory": "mid_tier"
+      ]
     },
     {
       "itemId": "phage",
@@ -5685,8 +6085,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Phage",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "serrated-dirk",
@@ -5721,8 +6124,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Serrated Dirk",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "giant-s-belt",
@@ -5757,8 +6163,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Giant's Belt",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "kindlegem",
@@ -5804,8 +6213,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Kindlegem",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "glacial-shroud",
@@ -5832,8 +6244,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Glacial Shroud",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "void-amethyst",
@@ -5862,8 +6277,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Void Amethyst",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "aether-wisp",
@@ -5895,8 +6313,11 @@
       ],
       "combineCost": 450,
       "nameEn": "Aether Wisp",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "negatron-cloak",
@@ -5931,8 +6352,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Negatron Cloak",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "recurve-bow",
@@ -5963,8 +6387,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Recurve Bow",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "winged-moonplate",
@@ -5991,8 +6418,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Winged Moonplate",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "chain-vest",
@@ -6030,8 +6460,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Chain Vest",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "bandleglass-mirror",
@@ -6061,8 +6494,11 @@
       ],
       "combineCost": 100,
       "nameEn": "Bandleglass Mirror",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "oblivion-orb",
@@ -6088,8 +6524,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Oblivion Orb",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "fiendish-codex",
@@ -6125,8 +6564,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Fiendish Codex",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "pickaxe",
@@ -6159,8 +6601,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Pickaxe",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "blasting-wand",
@@ -6195,8 +6640,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Blasting Wand",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "executioners-calling",
@@ -6224,8 +6672,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Executioner's Calling",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "kircheis-shard",
@@ -6258,8 +6709,11 @@
       ],
       "combineCost": 400,
       "nameEn": "Kircheis Shard",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "nashors-talon",
@@ -6278,8 +6732,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
-      ],
-      "wrmetaCategory": "mid_tier"
+      ]
     },
     {
       "itemId": "sheen",
@@ -6310,8 +6763,11 @@
       ],
       "combineCost": 500,
       "nameEn": "Sheen",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "fated-ashes",
@@ -6338,8 +6794,11 @@
       ],
       "combineCost": 300,
       "nameEn": "Fated Ashes",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "forbidden-idol",
@@ -6365,8 +6824,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Forbidden Idol",
-      "wrmetaCategory": "mid_tier",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "mid_tier"
+      ],
+      "wrmetaCategory": "mid_tier"
     },
     {
       "itemId": "null-magic-mantle",
@@ -6397,8 +6859,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Null-Magic Mantle",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "ancient-coin",
@@ -6417,8 +6882,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
-      ],
-      "wrmetaCategory": "basic"
+      ]
     },
     {
       "itemId": "brawler-s-gloves",
@@ -6449,8 +6913,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Brawler's Gloves",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "cloth-armor",
@@ -6481,8 +6948,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Cloth Armor",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "ruby-crystal",
@@ -6520,8 +6990,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Ruby Crystal",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-green"
+      "tone": "img-bg2-green",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "relic-shield",
@@ -6547,8 +7020,11 @@
         "{{ Item_Support_Minion_Warning }}"
       ],
       "nameEn": "Relic Shield",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "long-sword",
@@ -6592,8 +7068,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Long Sword",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "sapphire-crystal",
@@ -6612,8 +7091,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
-      ],
-      "wrmetaCategory": "basic"
+      ]
     },
     {
       "itemId": "spectral-sickle",
@@ -6639,8 +7117,11 @@
         "Kích hoạt — Cắm Mắt: ."
       ],
       "nameEn": "Spectral Sickle",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-red"
+      "tone": "img-bg2-red",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "amplifying-tome",
@@ -6684,8 +7165,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Amplifying Tome",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "shimmering-spark",
@@ -6704,8 +7188,7 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
-      ],
-      "wrmetaCategory": "basic"
+      ]
     },
     {
       "itemId": "dagger",
@@ -6738,8 +7221,11 @@
         "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
       ],
       "nameEn": "Dagger",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-orage"
+      "tone": "img-bg2-orage",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "tear-of-the-goddess",
@@ -6765,8 +7251,11 @@
         "Cộng Dồn Năng Lượng: Nhận 4 Năng Lượng tối đa (tối đa 750 Năng Lượng) mỗi khi thi triển kỹ năng và tiêu hao Năng Lượng (kích hoạt tối đa 2 lần mỗi 4 giây)."
       ],
       "nameEn": "Tear of the Goddess",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-blue"
+      "tone": "img-bg2-blue",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "ring-of-revelation",
@@ -6794,18 +7283,20 @@
         "Mảnh khởi đầu đặc trưng Tốc Chiến (+10 Điểm hồi kỹ năng), dùng để ghép lên Thủy Kiếm và các trang bị phép."
       ],
       "nameEn": "Ring of Revelation",
-      "wrmetaCategory": "basic",
-      "tone": "img-bg2-white"
+      "tone": "img-bg2-white",
+      "wrmetaCategories": [
+        "basic"
+      ],
+      "wrmetaCategory": "basic"
     },
     {
       "itemId": "immortal-treds-t3",
-      "nameVi": "Giày Phàm Ăn T3 (Immortal Treds)",
+      "nameVi": "Giày Phàm Ăn T3",
       "nameEn": "Immortal Treds",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-orage",
       "gameModes": [
         "ranked",
@@ -6817,17 +7308,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Phàm Ăn, tăng mạnh sát thương và khả năng hồi phục trong giao tranh kéo dài."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "gunmetal-greaves-t3",
-      "nameVi": "Giày Cuồng Nộ T3 (Gunmetal Greaves)",
+      "nameVi": "Giày Cuồng Nộ T3",
       "nameEn": "Gunmetal Greaves",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-orage",
       "gameModes": [
         "ranked",
@@ -6839,17 +7333,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Cuồng Nộ, tối đa hóa tốc độ đánh và thả diều cho Xạ Thủ."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "chainlaced-crushers-t3",
-      "nameVi": "Giày Thủy Ngân T3 (Chainlaced Crushers)",
+      "nameVi": "Giày Thủy Ngân T3",
       "nameEn": "Chainlaced Crushers",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-green",
       "gameModes": [
         "ranked",
@@ -6861,17 +7358,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Thủy Ngân, giảm mạnh sát thương phép và thời gian chịu khống chế cứng."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "armored-advance-t3",
-      "nameVi": "Giày Thép Gai T3 (Armored Advance)",
+      "nameVi": "Giày Thép Gai T3",
       "nameEn": "Armored Advance",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-green",
       "gameModes": [
         "ranked",
@@ -6883,17 +7383,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Thép Gai, giảm mạnh sát thương vật lý và đòn đánh thường từ tướng địch."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "crimson-lucidity-t3",
-      "nameVi": "Giày Khai Sáng T3 (Crimson Lucidity)",
+      "nameVi": "Giày Khai Sáng T3",
       "nameEn": "Crimson Lucidity",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-white",
       "gameModes": [
         "ranked",
@@ -6905,17 +7408,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Khai Sáng Ionia, rút ngắn tối đa thời gian hồi chiêu kỹ năng và phép bổ trợ."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "spellslingers-shoes-t3",
-      "nameVi": "Giày Pháp Sư T3 (Spellslinger's Shoes)",
+      "nameVi": "Giày Pháp Sư T3",
       "nameEn": "Spellslinger's Shoes",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-blue",
       "gameModes": [
         "ranked",
@@ -6927,17 +7433,20 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 từ Giày Năng Lượng, tăng mạnh lượng SMPT và xuyên kháng phép cho Pháp Sư dồn sát thương."
-      ]
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
     },
     {
       "itemId": "armorcrusher-boots-t3",
-      "nameVi": "Giày Xuyên Giáp T3 (Armorcrusher Boots)",
+      "nameVi": "Giày Xuyên Giáp T3",
       "nameEn": "Armorcrusher Boots",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
       "cost": 2100,
       "tier": "boots",
       "group": "boots_enchant",
-      "wrmetaCategory": "boots_t3",
       "tone": "img-bg2-orage",
       "gameModes": [
         "ranked",
@@ -6949,6 +7458,41 @@
       "buildsIntoIds": [],
       "passivesVi": [
         "Nâng cấp Giày Bậc 3 tăng xuyên giáp trực tiếp giúp Sát Thủ và Đấu Sĩ sốc sát thương mục tiêu máu giấy."
+      ],
+      "wrmetaCategories": [
+        "boots_t3"
+      ],
+      "wrmetaCategory": "boots_t3"
+    },
+    {
+      "itemId": "manamune",
+      "nameVi": "Kiếm Manamune",
+      "nameEn": "Manamune",
+      "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301442_manamune.avif",
+      "cost": 2800,
+      "tier": "completed",
+      "group": "physical",
+      "wrmetaCategory": "fighter",
+      "wrmetaCategories": [
+        "fighter",
+        "assassin",
+        "marksman"
+      ],
+      "tone": "img-bg2-orage",
+      "gameModes": [
+        "ranked",
+        "aram"
+      ],
+      "statsSummaryVi": "+40 SMCK, +500 Năng Lượng Tối Đa, +20 Điểm Hồi Kỹ Năng",
+      "enemyThreatSignals": [],
+      "buildFromIds": [
+        "tear-of-the-goddess",
+        "caulfield-s-warhammer"
+      ],
+      "buildsIntoIds": [],
+      "passivesVi": [
+        "Nội tại — Kinh Ngạc: Chuyển hóa Năng Lượng tối đa thành SMCK cộng thêm và hoàn trả một phần Năng Lượng đã tiêu hao.",
+        "Nội tại — Tích Trữ Năng Lượng: Khi tích đủ cộng dồn Năng Lượng, tự động tiến hóa thành Thần Kiếm Muramana gây thêm sát thương vật lý trên đòn đánh và kỹ năng."
       ]
     }
   ],

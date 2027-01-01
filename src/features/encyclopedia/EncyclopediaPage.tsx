@@ -400,7 +400,11 @@ export const EncyclopediaPage: React.FC = () => {
           {itemMode === 'ranked' && itemTier === 'all' && itemGroup === 'all' && !itemQuery.trim() ? (
             <div className="space-y-4">
               {WRMETA_ITEM_SECTIONS.map((sec) => {
-                const secItems = filteredItems.filter((it) => it.wrmetaCategory === sec.id);
+                const secItems = filteredItems.filter((it) =>
+                  it.wrmetaCategories && it.wrmetaCategories.length > 0
+                    ? it.wrmetaCategories.includes(sec.id)
+                    : it.wrmetaCategory === sec.id,
+                );
                 if (secItems.length === 0) return null;
                 return (
                   <section

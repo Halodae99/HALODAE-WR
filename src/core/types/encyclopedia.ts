@@ -31,6 +31,7 @@ export interface EncyclopediaItem {
   tier: ItemFingerprintTier;
   group: EncyclopediaItemGroup;
   wrmetaCategory?: WrMetaItemCategory;
+  wrmetaCategories?: WrMetaItemCategory[];
   tone?: string;
   gameModes: ItemGameMode[];
   aramExclusive?: boolean;
@@ -53,6 +54,7 @@ export interface EncyclopediaItemEntry {
   tier?: ItemFingerprintTier | string;
   group?: EncyclopediaItemGroup | string;
   wrmetaCategory?: WrMetaItemCategory;
+  wrmetaCategories?: WrMetaItemCategory[];
   tone?: string;
   gameModes?: ItemGameMode[];
   aramExclusive?: boolean;
