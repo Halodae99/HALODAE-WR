@@ -121,6 +121,59 @@ export const SHARED_ITEM_DETAIL_VI: Record<string, SharedItemDetailVi> = {
     tipsVi:
       'Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận.',
   },
+  immortaltreds: {
+    shortEffectVi: 'Giày T3: Hút Máu Toàn Phần & Chống Chịu Cân Bằng',
+    statsVi: ['+45 Tốc Độ Di Chuyển', '+10% Hút Máu Toàn Phần', '+30 SMCK / SMPT thích ứng'],
+    passiveVi: 'Giày nâng cấp Bậc 3 giúp tăng mạnh độ cơ động và khả năng hồi phục bền bỉ xuyên suốt giao tranh.',
+  },
+  unendingdespair: {
+    cost: 2800,
+    shortEffectVi: 'Hút Máu Diện Rộng Theo % Máu Tối Đa',
+    statsVi: ['+400 Máu Tối Đa', '+55 Giáp', '+15 Điểm Hồi Kỹ Năng'],
+    passiveVi: 'Khi giao tranh với tướng địch, định kỳ gây sát thương phép diện rộng xung quanh và hồi máu bằng phần lớn lượng sát thương gây ra.',
+  },
+  staffofflowingwaters: {
+    cost: 2500,
+    shortEffectVi: 'Buff SMPT & Hồi Kỹ Năng Khi Hồi Máu/Lá Chắn',
+    statsVi: ['+65 Sức Mạnh Phép Thuật', '+350 Năng Lượng', '+20 Điểm Hồi Kỹ Năng'],
+    passiveVi: 'Hồi máu hoặc tạo lá chắn cho đồng minh giúp cả hai nhận thêm Sức Mạnh Phép Thuật và Điểm Hồi Kỹ Năng.',
+  },
+  bloodletterscurse: {
+    cost: 3000,
+    shortEffectVi: 'Giảm Kháng Phép Địch Cộng Dồn Theo Kỹ Năng',
+    statsVi: ['+70 Sức Mạnh Phép Thuật', '+350 Máu Tối Đa', '+15 Điểm Hồi Kỹ Năng'],
+    passiveVi: 'Gây sát thương phép lên tướng địch làm giảm dần Kháng Phép của chúng, cực mạnh cho Pháp Sư Đấu Sĩ giao tranh kéo dài.',
+  },
+  experimentalhexplate: {
+    cost: 3000,
+    shortEffectVi: 'Giảm Hồi Chiêu Cuối & Bùng Nổ Tốc Đánh Sau Khi Dùng R',
+    statsVi: ['+45 SMCK', '+400 Máu Tối Đa', '+25% Tốc Độ Đánh'],
+    passiveVi: 'Tăng mạnh Điểm Hồi Chiêu Cuối; ngay sau khi tung Chiêu Cuối nhận lượng lớn Tốc Độ Đánh và Tốc Độ Di Chuyển.',
+  },
+  mantleofthetwelfthhour: {
+    cost: 2900,
+    shortEffectVi: 'Hồi Máu Khẩn Cấp & Tăng Kháng Hiệu Ứng Khi Thấp Máu',
+    statsVi: ['+200 Máu Tối Đa', '+50 Giáp', '+50 Kháng Phép'],
+    passiveVi: 'Khi tụt xuống dưới 35% Máu tối đa, lập tức hồi lượng máu lớn theo Máu cộng thêm, tăng Tốc Độ Di Chuyển và Kháng Hiệu Ứng.',
+  },
+  dawnshroud: {
+    cost: 2700,
+    shortEffectVi: 'Gây Sát Thương Phép & Soi Tầm Nhìn Khi Khống Chế Địch',
+    statsVi: ['+250 Máu Tối Đa', '+50 Giáp', '+30 Kháng Phép'],
+    passiveVi: 'Khống chế cứng tướng địch hoặc bị khống chế kích hoạt vụ nổ sát thương phép xung quanh và làm lộ diện khu vực gần đó.',
+  },
+  knightsvow: {
+    cost: 2400,
+    shortEffectVi: 'Gắn Kết Bảo Kê & Gánh Đỡ Sát Thương Cho Chủ Lực',
+    statsVi: ['+400 Máu Tối Đa', '+30 Giáp', '+15 Điểm Hồi Kỹ Năng'],
+    passiveVi: 'Liên kết với đồng minh chủ lực để chuyển bớt sát thương họ phải chịu sang bạn đồng thời hồi máu từ sát thương họ gây ra.',
+  },
+  magneticblaster: {
+    cost: 2900,
+    shortEffectVi: 'Tăng Tầm Đánh & Sét Lan Dọn Lính Từ Đòn Tích Điện',
+    statsVi: ['+25% Tỷ Lệ Chí Mạng', '+35% Tốc Độ Đánh', '+5% Tốc Độ Di Chuyển'],
+    passiveVi: 'Tích điện nhanh hơn khi di chuyển và đánh thường; đòn đánh tích điện tăng tầm đánh và phóng tia sét nảy sang nhiều mục tiêu xung quanh.',
+  },
   lichbane: {
     cost: 2800,
     shortEffectVi: 'Đòn đánh thường sau tung chiêu gây thêm sát thương phép',
@@ -677,6 +730,174 @@ export const SHARED_RUNE_DETAIL_VI: Record<string, SharedRuneDetailVi> = {
     tipsVi:
       'Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa.',
   },
+  graspofundying: {
+    shortTagVi: 'Hồi Máu & Cộng Máu Vĩnh Viễn',
+    shortDescVi: 'Trong giao tranh mỗi 3 giây, đòn đánh kế tiếp gây thêm sát thương phép, hồi máu và tăng vĩnh viễn Máu tối đa.',
+    detailDescVi:
+      'Ngọc trụ đường siêu khỏe cho Đấu Sĩ và Đỡ Đòn, vừa cấu máu theo % Máu tối đa vừa tích lũy máu vĩnh viễn suốt trận.',
+  },
+  aery: {
+    shortTagVi: 'Cấu Rỉa & Tạo Lá Chắn Đồng Minh',
+    shortDescVi: 'Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.',
+    detailDescVi:
+      'Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn.',
+  },
+  botanist: {
+    shortTagVi: 'Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng',
+    shortDescVi: 'Ăn Quả Hồi Phục giúp hồi thêm lượng máu lớn hơn và nhận thêm vàng thưởng khi trụ đường.',
+    detailDescVi:
+      'Cực kỳ hữu ích cho các kèo đi đường cần trụ lane lâu và tích lũy thêm vàng đầu trận.',
+  },
+  absolutefocus: {
+    shortTagVi: 'Tăng SMCK/SMPT Khi Đầy Máu',
+    shortDescVi: 'Khi giữ trên 70% Máu tối đa, nhận thêm lượng SMCK hoặc SMPT thích ứng tăng dần theo cấp.',
+    detailDescVi:
+      'Phù hợp với pháp sư tầm xa và xạ thủ giữ vị trí an toàn để tối đa hóa sát thương cấu rỉa mở đầu giao tranh.',
+  },
+  axiomarcanist: {
+    shortTagVi: 'Tăng Sức Mạnh & Hoàn Hồi Chiêu Cuối',
+    shortDescVi: 'Khuếch đại sát thương, hồi máu hoặc lá chắn của Chiêu Cuối và giảm thời gian hồi Chiêu Cuối khi tham gia hạ gục.',
+    detailDescVi:
+      'Lựa chọn chủ lực mới nhánh Pháp Thuật dành cho các tướng phụ thuộc lớn vào Chiêu Cuối mở giao tranh hoặc dồn sát thương.',
+  },
+  empoweredattack: {
+    shortTagVi: 'Cường Hóa Đòn Đánh Định Kỳ',
+    shortDescVi: 'Mỗi vài giây, đòn đánh thường tiếp theo lên tướng địch gây thêm sát thương thích ứng.',
+    detailDescVi:
+      'Tăng mạnh khả năng trao đổi chiêu ngắn đầu trận cho các tướng tay dài hoặc đấu sĩ đánh thường nhiều.',
+  },
+  psychicwave: {
+    shortTagVi: 'Sóng Nổ Sát Thương Diện Rộng',
+    shortDescVi: 'Đòn đánh hoặc kỹ năng trúng tướng kích hoạt sóng năng lượng nổ sát thương thích ứng lên kẻ địch xung quanh.',
+    detailDescVi:
+      'Hỗ trợ đẩy đường, cấu rỉa nhiều mục tiêu và bổ sung sát thương trong giao tranh tổng.',
+  },
+  futuresmarket: {
+    shortTagVi: 'Mua Chịu Trang Bị Sớm',
+    shortDescVi: 'Cho phép mua trước trang bị khi còn thiếu một phần vàng để đạt ngưỡng sức mạnh sớm hơn đối thủ.',
+    detailDescVi:
+      'Rút ngắn thời gian hoàn thành món trang bị cốt lõi đầu tiên để tạo đột biến giao tranh sớm.',
+  },
+  itemcrafting: {
+    shortTagVi: 'Mua Đồ Ngoài Tế Đàn',
+    shortDescVi: 'Cho phép đặt mua trang bị trực tiếp ngay ngoài đường theo chu kỳ mà không cần biến về.',
+    detailDescVi:
+      'Duy trì áp lực đẩy đường và kiểm soát bản đồ liên tục mà không bị mất nhịp lính.',
+  },
+  demolition: {
+    shortTagVi: 'Phá Trụ Nhanh Hơn',
+    shortDescVi: 'Đòn đánh tích tụ lên trụ địch gây thêm sát thương công phá cực lớn theo Máu tối đa.',
+    detailDescVi:
+      'Phá hủy trụ cực nhanh trong các pha đẩy lẻ hoặc trừng phạt đối thủ đảo đường.',
+  },
+  onslaught: {
+    shortTagVi: 'Tăng Kháng Hiệu Ứng Trong Giao Tranh',
+    shortDescVi: 'Nhận thêm Kháng Hiệu Ứng dựa theo số tướng địch xung quanh, giảm mạnh thời gian chịu khống chế.',
+    detailDescVi:
+      'Tối ưu cho Đấu Sĩ và Đỡ Đòn lao sâu vào tuyến sau đối phương nhiều khống chế cứng.',
+  },
+  unflinching: {
+    shortTagVi: 'Tăng Giáp & Kháng Phép Khi Bị Khống Chế',
+    shortDescVi: 'Nhận thêm Giáp và Kháng Phép cộng thêm khi bị làm chậm hoặc dính khống chế cứng.',
+    detailDescVi:
+      'Giúp chống chịu bền bỉ hơn khi mở giao tranh và hứng trọn chuỗi kỹ năng khống chế.',
+  },
+  alacrity: {
+    shortTagVi: 'Tăng Dần Tốc Độ Đánh',
+    shortDescVi: 'Tích cộng dồn khi hạ gục tướng, quái và lính để nhận thêm Tốc Độ Đánh vĩnh viễn.',
+    detailDescVi:
+      'Tối ưu lượng sát thương duy trì theo thời gian cho Xạ Thủ và Đấu Sĩ đánh tay.',
+  },
+  bloodline: {
+    shortTagVi: 'Tăng Dần Hút Máu Toàn Phần',
+    shortDescVi: 'Tích cộng dồn để nhận vĩnh viễn Hút Máu Toàn Phần giúp trụ giao tranh lâu hơn.',
+    detailDescVi:
+      'Gia tăng mạnh độ bền bỉ về giữa và cuối trận cho chủ lực.',
+  },
+  tenacity: {
+    shortTagVi: 'Tăng Kháng Hiệu Ứng & Kháng Làm Chậm',
+    shortDescVi: 'Tích cộng dồn nhận thêm Kháng Hiệu Ứng và Kháng Làm Chậm giúp thoát khống chế nhanh.',
+    detailDescVi:
+      'Giảm đáng kể nguy cơ bị khóa chết bởi đội hình nhiều choáng, trói và làm chậm.',
+  },
+  hexflash: {
+    shortTagVi: 'Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi',
+    shortDescVi: 'Khi Tốc Biến đang hồi chiêu, vận sức dịch chuyển qua tường mở góc bất ngờ.',
+    detailDescVi:
+      'Cực kỳ lợi hại cho tướng mở giao tranh vượt địa hình từ bụi cỏ.',
+  },
+  celerity: {
+    shortTagVi: 'Khuếch Đại Tốc Độ Di Chuyển',
+    shortDescVi: 'Tăng thêm hiệu quả từ mọi nguồn tăng Tốc Độ Di Chuyển và cộng tốc chạy cơ bản.',
+    detailDescVi:
+      'Phù hợp tướng cơ động cao, thả diều hoặc đảo đường liên tục.',
+  },
+  conditioning: {
+    shortTagVi: 'Tăng Giáp & Kháng Phép Về Giữa Trận',
+    shortDescVi: 'Sau giai đoạn đầu trận, nhận thêm Giáp và Kháng Phép tăng dần theo thời gian.',
+    detailDescVi:
+      'Cung cấp lượng chống chịu ổn định miễn phí cho Đỡ Đòn và Đấu Sĩ.',
+  },
+  shieldbash: {
+    shortTagVi: 'Cường Hóa Đòn Đánh Khi Có Lá Chắn',
+    shortDescVi: 'Khi nhận lá chắn hoặc hồi máu, đòn đánh kế tiếp lên tướng địch gây thêm sát thương thích ứng.',
+    detailDescVi:
+      'Tối ưu hóa trao đổi chiêu cho các tướng tự tạo lá chắn liên tục.',
+  },
+  hailofblades: {
+    shortTagVi: 'Bùng Nổ Tốc Độ Đánh 3 Đòn Đầu',
+    shortDescVi: 'Tăng cực mạnh Tốc Độ Đánh cho 3 đòn đánh thường đầu tiên lên tướng địch.',
+    detailDescVi:
+      'Tạo áp lực trao đổi chiêu và dồn sát thương chớp nhoáng đầu trận.',
+  },
+  presstheattack: {
+    shortTagVi: '3 Đòn Đánh Tăng Sát Thương Gánh Chịu',
+    shortDescVi: 'Đánh trúng 3 đòn liên tiếp lên cùng tướng địch gây thêm sát thương thích ứng và khiến chúng chịu thêm sát thương.',
+    detailDescVi:
+      'Rất mạnh trong các pha trao đổi kéo dài và tiêu diệt tuyến trước.',
+  },
+  glacial: {
+    shortTagVi: 'Tạo Vùng Băng Làm Chậm & Giảm Sát Thương',
+    shortDescVi: 'Khống chế cứng tướng địch tạo ra các vùng băng làm chậm diện rộng và giảm sát thương chúng gây ra.',
+    detailDescVi:
+      'Tăng mạnh khả năng khống chế giao tranh và bảo kê đồng đội.',
+  },
+  legendhaste: {
+    shortTagVi: 'Tăng Dần Điểm Hồi Kỹ Năng',
+    shortDescVi: 'Tích cộng dồn khi tham gia hạ gục tướng, quái và lính để nhận thêm Điểm Hồi Kỹ Năng vĩnh viễn.',
+    detailDescVi:
+      'Giúp các Đấu Sĩ, Sát Thủ và Pháp Sư sử dụng kỹ năng liên tục hơn ở giữa và cuối trận.',
+  },
+  unshakeable: {
+    shortTagVi: 'Tăng Giáp & Kháng Phép Khi Chịu Sát Thương',
+    shortDescVi: 'Nhận thêm Giáp và Kháng Phép cộng thêm giúp trụ vững trước các pha lao vào và giao tranh kéo dài.',
+    detailDescVi:
+      'Gia tăng khả năng chống chịu ổn định cho Đỡ Đòn, Đấu Sĩ và Hỗ Trợ tuyến trước.',
+  },
+  hubris: {
+    shortTagVi: 'Tích Sát Thương Thích Ứng Khi Hạ Gục',
+    shortDescVi: 'Tham gia hạ gục tướng địch giúp cộng dồn thêm SMCK hoặc SMPT thích ứng để lăn cầu tuyết mạnh mẽ.',
+    detailDescVi:
+      'Cực kỳ hiệu quả cho Sát Thủ và Chủ Lực hay giao tranh liên tục muốn bứt phá lượng sát thương giữa trận.',
+  },
+  guardian: {
+    shortTagVi: 'Tạo Lá Chắn Bảo Vệ Đồng Minh',
+    shortDescVi: 'Tự động tạo lá chắn bảo vệ bản thân và đồng minh gần nhất khi một trong hai chịu sát thương từ kẻ địch.',
+    detailDescVi:
+      'Ngọc bảo kê chủ lực tuyệt vời cho các Hỗ Trợ đứng sát Xạ Thủ chống sốc sát thương.',
+  },
+  tyrant: {
+    shortTagVi: 'Tăng Sát Thương Lên Địch Thấp Máu',
+    shortDescVi: 'Gây thêm sát thương thích ứng lên tướng địch thấp máu để kết liễu mục tiêu dứt điểm nhanh hơn.',
+    detailDescVi:
+      'Tăng mạnh tỷ lệ hạ gục trong các pha solo đường và dọn dẹp giao tranh tổng.',
+  },
+  relentlesshunter: {
+    shortTagVi: 'Tăng Tốc Độ Di Chuyển Ngoài Giao Tranh',
+    shortDescVi: 'Tham gia hạ gục các tướng địch khác nhau giúp tăng vĩnh viễn Tốc Độ Di Chuyển ngoài giao tranh.',
+    detailDescVi:
+      'Hỗ trợ đảo đường, di chuyển kiểm soát bản đồ và áp sát mục tiêu cực nhanh cho tướng Đi Rừng và Hỗ Trợ đảo gank.',
+  },
 };
 
 export const COUNTER_GROUP_DESC_VI: Record<string, string> = {
@@ -685,11 +906,15 @@ export const COUNTER_GROUP_DESC_VI: Record<string, string> = {
   'REDUCE MOBILITY': 'Các trang bị và phép giúp làm chậm, kìm hãm độ cơ động của vị tướng này.',
   ARMOR: 'Giáp giúp giảm mạnh lượng sát thương vật lý và đòn đánh thường phải gánh chịu.',
   'REDUCE HEALING': 'Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.',
+  'ANTI-HEAL': 'Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.',
   'REDUCE SHIELDS': 'Phá hủy nhanh các lớp lá chắn bảo kê của đối phương.',
   'REDUCE ATTACK SPEED': 'Giảm tốc độ đánh của các tướng chủ lực dựa vào đòn đánh thường.',
   PENETRATION: 'Xuyên Giáp và Xuyên Phép giúp đục xuyên dàn chống chịu dày.',
   'HEALTH DAMAGE': 'Sát thương theo % Máu tối đa giúp hạ gục nhanh các tướng nhiều máu.',
   'GAIN A SHIELD': 'Tạo lớp lá chắn hấp thụ sát thương khi bị dồn combo.',
+  'ANTI-BURST': 'Các trang bị sinh tồn giúp trụ vững trước pha dồn sát thương chớp nhoáng.',
+  'ANTI-CRIT': 'Giảm mạnh lượng sát thương chí mạng từ các chủ lực đánh tay.',
+  VISION: 'Trang bị và phụ kiện kiểm soát tầm nhìn, phát hiện tướng tàng hình hoặc bẫy.',
 };
 
 export interface CuratedWrMetaChampionVi {

@@ -1,0 +1,1078 @@
+{
+  "championId": "ksante",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:55:00.751Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/419-ksante.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/ksante/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Baron",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2022-11/1668359593_ksante_01_11zon.webp",
+    "heroRolesVi": [
+      "Đấu Sĩ",
+      "Đỡ Đòn"
+    ],
+    "heroMetaStats": {
+      "tier": "S+",
+      "winRateText": "53.36%",
+      "pickRateText": "7.22%",
+      "banRateText": "21.98%",
+      "trendText": "-1.00%",
+      "championScoreText": "74",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "itemStartTipVi": "Khởi đầu trận đấu với Hồng Ngọc. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Găng Tay Băng Giá (Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng) làm món lớn đầu tiên, kế đến là Giày Thép Gai hoặc Giày Thủy Ngân tùy tình huống (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Tuyệt Vọng Vô Tận (Hút Máu Diện Rộng Theo % Máu Tối Đa). Sau đó hãy cân nhắc nâng cấp giày lên Giày Thép Gai T3 hoặc Giày Thủy Ngân T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Quyền Năng Bất Diệt (Hồi Máu & Cộng Máu Vĩnh Viễn) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Kiên Định Bất Khuất (Tăng Giáp & Kháng Phép Khi Chịu Sát Thương), Ngọn Gió Thứ Hai (Tăng Khả Năng Hồi Phục), Lan Tràn (Tăng Máu Tối Đa); nhánh phụ Chuẩn Xác lấy Huyền Thoại: Gia Tốc (Tăng Dần Điểm Hồi Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "teleport",
+        "nameVi": "Dịch Chuyển",
+        "nameEn": "Teleport",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2021-01/1611110740_teleport-enchant.jpg"
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "ruby-crystal",
+        "nameVi": "Hồng Ngọc",
+        "nameEn": "Ruby Crystal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390626_ruby-crystal.avif",
+        "cost": 500,
+        "shortEffectVi": "+150 Máu",
+        "statsVi": [
+          "+150 Máu"
+        ],
+        "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif",
+        "shortEffectVi": "Cắm mắt tàng hình kiểm soát tầm nhìn",
+        "passiveVi": "Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).",
+        "tipsVi": "Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường."
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "iceborn-gauntlet",
+        "nameVi": "Găng Tay Băng Giá",
+        "nameEn": "Iceborn Gauntlet",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389028_iceborn-gauntlet.avif",
+        "cost": 2900,
+        "shortEffectVi": "Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng",
+        "statsVi": [
+          "+300 Máu Tối Đa",
+          "+50 Giáp",
+          "+250 Năng Lượng Tối Đa",
+          "+30 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Kiếm Phép: Sau khi tung chiêu, đòn đánh kế tiếp gây sát thương vật lý diện rộng bằng 100% SMCK cơ bản + 25% Giáp cộng thêm và tạo vùng băng làm chậm.",
+        "tipsVi": "Khóa chân mục tiêu cơ động cực tốt cho Đấu Sĩ/Chống Chịu."
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+35 Giáp",
+          "Giảm mạnh sát thương đòn đánh thường & vật lý"
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+      },
+      {
+        "nameVi": "Tuyệt Vọng Vô Tận",
+        "nameEn": "Unending Despair",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1772630350_unending-despair.avif",
+        "shortEffectVi": "Hút Máu Diện Rộng Theo % Máu Tối Đa",
+        "cost": 2800,
+        "statsVi": [
+          "+400 Máu Tối Đa",
+          "+55 Giáp",
+          "+15 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Khi giao tranh với tướng địch, định kỳ gây sát thương phép diện rộng xung quanh và hồi máu bằng phần lớn lượng sát thương gây ra."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+35 Giáp",
+          "Giảm mạnh sát thương đòn đánh thường & vật lý"
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+      },
+      {
+        "itemId": "boots-mercury-treads",
+        "nameVi": "Giày Thủy Ngân",
+        "nameEn": "Mercury's Treads",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+        "statsVi": [
+          "+150 Máu Tối Đa",
+          "+25 Kháng Phép",
+          "+30% Kháng Hiệu Ứng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+      },
+      {
+        "nameVi": "Giày Thép Gai T3",
+        "nameEn": "Armored Advance",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
+        "tierTag": "T3"
+      },
+      {
+        "nameVi": "Giày Thủy Ngân T3",
+        "nameEn": "Chainlaced Crushers",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "iceborn-gauntlet",
+        "nameVi": "Găng Tay Băng Giá",
+        "nameEn": "Iceborn Gauntlet",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389028_iceborn-gauntlet.avif",
+        "cost": 2900,
+        "shortEffectVi": "Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng",
+        "statsVi": [
+          "+300 Máu Tối Đa",
+          "+50 Giáp",
+          "+250 Năng Lượng Tối Đa",
+          "+30 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Kiếm Phép: Sau khi tung chiêu, đòn đánh kế tiếp gây sát thương vật lý diện rộng bằng 100% SMCK cơ bản + 25% Giáp cộng thêm và tạo vùng băng làm chậm.",
+        "tipsVi": "Khóa chân mục tiêu cơ động cực tốt cho Đấu Sĩ/Chống Chịu."
+      },
+      {
+        "itemId": "boots-plated-steelcaps",
+        "nameVi": "Giày Thép Gai",
+        "nameEn": "Plated Steelcaps",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+35 Giáp",
+          "Giảm mạnh sát thương đòn đánh thường & vật lý"
+        ],
+        "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+      },
+      {
+        "nameVi": "Tuyệt Vọng Vô Tận",
+        "nameEn": "Unending Despair",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1772630350_unending-despair.avif",
+        "shortEffectVi": "Hút Máu Diện Rộng Theo % Máu Tối Đa",
+        "cost": 2800,
+        "statsVi": [
+          "+400 Máu Tối Đa",
+          "+55 Giáp",
+          "+15 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Khi giao tranh với tướng địch, định kỳ gây sát thương phép diện rộng xung quanh và hồi máu bằng phần lớn lượng sát thương gây ra."
+      },
+      {
+        "itemId": "amaranths-twinguard",
+        "nameVi": "Giáp Bảo Hộ Bình Minh",
+        "nameEn": "Amaranth's Twinguard",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389236_amaranths-twinguard.avif",
+        "cost": 3200,
+        "shortEffectVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+        "statsVi": [
+          "+55 Giáp",
+          "+55 Kháng phép",
+          "Tăng mạnh kích cỡ",
+          "Giáp",
+          "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
+        ],
+        "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh."
+      },
+      {
+        "itemId": "thornmail",
+        "nameVi": "Giáp Gai",
+        "nameEn": "Thornmail",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+        "statsVi": [
+          "+75 Giáp",
+          "+200 Máu",
+          "Phản sát thương đòn đánh & áp Vết Thương Sâu"
+        ],
+        "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép.",
+        "alternatives": [
+          {
+            "itemId": "enchant-gargoyle",
+            "nameVi": "Thú Tượng Thạch Giáp",
+            "nameEn": "Gargoyle Stoneplate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+            "statsVi": [
+              "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch"
+            ],
+            "passiveVi": "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
+          }
+        ]
+      },
+      {
+        "itemId": "kaenic-rookern",
+        "nameVi": "Vòng Sắt Cổ Tự",
+        "nameEn": "Kaenic Rookern",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+        "cost": 2800,
+        "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+        "statsVi": [
+          "+350 Máu Tối Đa",
+          "+100% Hồi Máu",
+          "+85 Kháng Phép"
+        ],
+        "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+        "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi.",
+        "alternatives": [
+          {
+            "itemId": "warmogs-armor",
+            "nameVi": "Giáp Máu Warmog",
+            "nameEn": "Warmog's Armor",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389074_warmogs-armor.avif",
+            "cost": 2850,
+            "shortEffectVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
+            "statsVi": [
+              "+700 Máu",
+              "Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng"
+            ],
+            "passiveVi": "Nội Tại: Vĩnh viễn nhận 3.5 Máu và 0.1 Hồi Máu mỗi 5 giây với mỗi cộng dồn. Nhận 1 cộng dồn mỗi khi tiêu diệt lính hoặc quái và nhận 10 cộng dồn mỗi khi Tham Gia Hạ Gục. Thưởng tối đa: 0 Máu và 0 Hồi Máu mỗi 5 giây."
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+          },
+          {
+            "itemId": "randuins-omen",
+            "nameVi": "Khiên Băng Randuin",
+            "nameEn": "Randuin's Omen",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389031_randuins-omen.avif",
+            "cost": 2800,
+            "shortEffectVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+            "statsVi": [
+              "+65 Giáp",
+              "+400 Máu",
+              "Hấp thụ & giảm mạnh sát thương chí mạng"
+            ],
+            "passiveVi": "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "grasp",
+        "nameVi": "Quyền Năng Bất Diệt",
+        "nameEn": "Grasp of Undying",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729699_8437.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Hồi Máu & Cộng Máu Vĩnh Viễn",
+        "shortDescVi": "Trong giao tranh mỗi 3 giây, đòn đánh kế tiếp gây thêm sát thương phép, hồi máu và tăng vĩnh viễn Máu tối đa.",
+        "detailDescVi": "Ngọc trụ đường siêu khỏe cho Đấu Sĩ và Đỡ Đòn, vừa cấu máu theo % Máu tối đa vừa tích lũy máu vĩnh viễn suốt trận.",
+        "alternatives": [
+          {
+            "runeId": "glacial-augment",
+            "nameVi": "Nâng Cấp Băng Giá",
+            "nameEn": "Ice Overlord",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774949508_frost-sovereign.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch",
+            "shortDescVi": "Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.",
+            "detailDescVi": "Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn."
+          }
+        ]
+      },
+      {
+        "nameVi": "Kiên Định Bất Khuất",
+        "nameEn": "Unshakeable",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761195304_unshakeable.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Giáp & Kháng Phép Khi Chịu Sát Thương",
+        "shortDescVi": "Nhận thêm Giáp và Kháng Phép cộng thêm giúp trụ vững trước các pha lao vào và giao tranh kéo dài.",
+        "detailDescVi": "Gia tăng khả năng chống chịu ổn định cho Đỡ Đòn, Đấu Sĩ và Hỗ Trợ tuyến trước.",
+        "alternatives": [
+          {
+            "runeId": "demolish",
+            "nameVi": "Tàn Phá Hủy Diệt",
+            "nameEn": "Demolish",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951923_demolish.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Phá Trụ Nhanh Hơn",
+            "shortDescVi": "Đòn đánh tích tụ lên trụ địch gây thêm sát thương công phá cực lớn theo Máu tối đa.",
+            "detailDescVi": "Đứng trong tầm trụ địch để tích tụ ấn ký; đòn đánh kế tiếp vào trụ giáng sát thương vật lý cực lớn tỉ lệ theo Máu tối đa giúp ăn nhanh lớp giáp trụ và đẩy lẻ."
+          }
+        ]
+      },
+      {
+        "runeId": "second-wind",
+        "nameVi": "Ngọn Gió Thứ Hai",
+        "nameEn": "Second Wind",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Khả Năng Hồi Phục",
+        "shortDescVi": "Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa."
+      },
+      {
+        "runeId": "overgrowth",
+        "nameVi": "Lan Tràn",
+        "nameEn": "Overgrowth",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Máu Tối Đa",
+        "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+        "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.",
+        "alternatives": [
+          {
+            "runeId": "perseverance",
+            "nameVi": "Kiên Cường",
+            "nameEn": "Perseverance",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+            "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+            "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+          }
+        ]
+      },
+      {
+        "runeId": "legend-haste",
+        "nameVi": "Huyền Thoại: Gia Tốc",
+        "nameEn": "Legend: Haste",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790113533_9105.avif",
+        "slotKind": "secondary",
+        "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Dần Điểm Hồi Kỹ Năng",
+        "shortDescVi": "Tích cộng dồn khi tham gia hạ gục tướng, quái và lính để nhận thêm Điểm Hồi Kỹ Năng vĩnh viễn.",
+        "detailDescVi": "Giúp các Đấu Sĩ, Sát Thủ và Pháp Sư sử dụng kỹ năng liên tục hơn ở giữa và cuối trận.",
+        "alternatives": [
+          {
+            "runeId": "last-stand",
+            "nameVi": "Chốt Chặn Cuối Cùng",
+            "nameEn": "Last Stand",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392114_last-stand.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Gây Thêm Sát Thương Khi Thấp Máu",
+            "shortDescVi": "Khi bản thân tụt dưới 60% Máu, gây thêm sát thương thích ứng lên tướng địch (mạnh nhất ở dưới 30% Máu).",
+            "detailDescVi": "Cực kỳ hợp với Đấu Sĩ cận chiến thích khô máu lật kèo khi còn ít máu."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 2,
+      "toughness": 3,
+      "utility": 2,
+      "difficulty": 3
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 62,
+        "perLvl": 4
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 690,
+        "perLvl": 128
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 8,
+        "perLvl": 0.86
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.013
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 380,
+        "perLvl": 50
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 12,
+        "perLvl": 0.86
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 358,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 46,
+        "perLvl": 4.5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 40,
+        "perLvl": 2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Bản Năng Chiến Binh",
+        "nameEn": "DAUNTLESS INSTINCT",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-04/1775684101_11520001_icons_k_sante_passive.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "1%–2% /cấp · 1% + 0.01% bonus Giáp + 0.01% bonus Kháng phép",
+        "descriptionVi": "Kỹ Năng của K'Sante đánh dấu kẻ địch, khiến chúng nhận thêm sát thương từ Đòn Đánh tiếp theo của anh. Khi đang Khô Máu, K'Sante gây thêm sát thương trên tất cả Đòn Đánh và Kỹ Năng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/K%27SANTE-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/K%27SANTE-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Thần Khí Ntofo",
+        "nameEn": "NTOFO STRIKES",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-04/1775684178_11520201_icons_k_sante_q1.avif",
+        "tagsVi": [
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "3.5 giây",
+        "costText": "20 Năng lượng",
+        "wrStatsLineVi": "80/120/160/200 + 35% bonus Giáp + 35% bonus Kháng phép",
+        "descriptionVi": "K'Sante dậm vũ khí, gây sát thương và làm chậm kẻ địch trong một khoảng ngắn. Nếu trúng mục tiêu, nhận 1 cộng dồn Thần Khí Ntofo. Ở 2 cộng dồn, K'Sante bắn ra một sóng năng lượng kéo kẻ địch lại gần. Khi đang Khô Máu, hồi chiêu được giảm bớt.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/K%27SANTE-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/K%27SANTE-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Mở Đường",
+        "nameEn": "PATH MAKER",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-04/1775684118_11520301_icons_k_sante_w.avif",
+        "tagsVi": [
+          "Khống chế",
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "13/12/11/10 giây",
+        "costText": "40/45/50/55 Năng lượng",
+        "wrStatsLineVi": "8% + 0.02% bonus Giáp + 0.02% bonus Kháng phép",
+        "descriptionVi": "K'Sante thủ thế, giảm sát thương nhận vào và sau đó lướt tới, đẩy lùi và làm choáng kẻ địch. Khi đang Khô Máu, gây thêm sát thương nhưng không còn đẩy lùi hoặc làm choáng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/K%27SANTE-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/K%27SANTE-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Bước Chân Dũng Mãnh",
+        "nameEn": "FOOTWORK",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-04/1775684207_11520401_icons_k_sante_e.avif",
+        "tagsVi": [],
+        "cooldownText": "11/10/9/8 giây",
+        "costText": "40/45/50/55 Năng lượng",
+        "wrStatsLineVi": "75/120/165/210 + 15% bonus Heal",
+        "descriptionVi": "K'Sante lướt đi và nhận một Lá Chắn. Nếu mục tiêu là đồng minh, K'Sante lướt tới đồng minh với tầm đánh xa gia tăng và cả hai cùng nhận Lá Chắn. Khi đang Khô Máu, hồi chiêu được giảm bớt và tốc độ được gia tăng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/K%27SANTE-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/K%27SANTE-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Chơi Khô Máu",
+        "nameEn": "ALL OUT",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-04/1775684227_11520501_icons_k_sante_r1.avif",
+        "tagsVi": [
+          "Cường hóa",
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "80/70/60 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "80 + 5% bonus Heal",
+        "descriptionVi": "K'Sante đẩy lùi một kẻ địch, hất chúng xuyên qua tường trên đường bay. Sau đó K'Sante tiến vào trạng thái Khô Máu và lướt đi theo chúng, được tăng sát thương, hồi máu và mở khóa kỹ năng mới tuy nhiên bị giảm sức phòng thủ.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/K%27SANTE-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/K%27SANTE-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Thiêu đốt tướng địch gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu giảm mạnh hồi máu.",
+            "tipsVi": "Khắc chế khả năng hồi máu từ nội tại Trộm Tinh Hoa và các tướng hồi phục mạnh."
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985718_3123.avif",
+            "cost": 800,
+            "shortEffectVi": "+15 SMCK",
+            "statsVi": [
+              "+15 SMCK"
+            ],
+            "passiveVi": "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985971_3916.avif",
+            "cost": 900,
+            "shortEffectVi": "+35 SMPT",
+            "statsVi": [
+              "+35 SMPT"
+            ],
+            "passiveVi": "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304959_chempunk-chainsword.avif",
+            "cost": 2800,
+            "shortEffectVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+250 Máu",
+              "+15 Điểm hồi kỹ năng",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "PENETRATION",
+        "groupTitleVi": "Xuyên Giáp & Xuyên Phép",
+        "groupDescVi": "Xuyên Giáp và Xuyên Phép giúp đục xuyên dàn chống chịu dày.",
+        "items": [
+          {
+            "nameVi": "Giày Pháp Sư T3",
+            "nameEn": "Spellslinger's Shoes",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+            "tierTag": "T3",
+            "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+            "statsVi": [
+              "+35 Sức Mạnh Phép Thuật",
+              "+18 Xuyên Kháng Phép",
+              "+8% Xuyên Kháng Phép",
+              "+100% Hồi Năng Lượng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+            "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+          },
+          {
+            "nameVi": "Giày Phá Giáp T3",
+            "nameEn": "Armorcrusher Boots",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
+            "tierTag": "T3"
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+            "cost": 3100,
+            "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+            "statsVi": [
+              "+50 SMCK",
+              "+35% Xuyên Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+            "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp."
+          },
+          {
+            "itemId": "terminus",
+            "nameVi": "Cung Chạng Vạng",
+            "nameEn": "Terminus",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305038_terminus.avif",
+            "cost": 3000,
+            "shortEffectVi": "+35 SMCK, +35% Tốc đánh",
+            "statsVi": [
+              "+35 SMCK",
+              "+35% Tốc đánh"
+            ],
+            "passiveVi": "Nội tại — Bóng Tối: Đòn đánh gây 0 sát thương phép cộng thêm Khi Đánh Trúng. • Nội tại — Đối Nghịch: Chuyển đổi qua lại giữa Ánh Sáng và Bóng Tối trên đòn đánh khi tấn công tướng địch: • Đòn đánh Ánh Sáng cho Giáp và Kháng Phép trong 5 giây. • Đòn đánh Bóng Tối cho 8% Xuyên Giáp và Xuyên Kháng Phép trong 5 giây."
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900,
+            "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+            "statsVi": [
+              "+85 Sức Mạnh Phép Thuật",
+              "+15 Xuyên Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+            "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+          },
+          {
+            "itemId": "lord-dominik-s-regards",
+            "nameVi": "Nỏ Thần Dominik",
+            "nameEn": "Dominik’s Regards",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774953440_lord-dominiks-regards.avif",
+            "cost": 3300,
+            "shortEffectVi": "+35 SMCK, +25% Chí mạng, +35% Xuyên giáp",
+            "statsVi": [
+              "+35 SMCK",
+              "+25% Chí mạng",
+              "+35% Xuyên giáp"
+            ],
+            "passiveVi": "Trang bị Nỏ Thần Dominik giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMCK, +25% Chí mạng, +35% Xuyên giáp."
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+            "statsVi": [
+              "+95 Sức Mạnh Phép Thuật",
+              "+40% Xuyên Kháng Phép"
+            ],
+            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+            "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
+          },
+          {
+            "itemId": "cryptbloom",
+            "nameVi": "Hoa Độc Hư Không",
+            "nameEn": "Cryptbloom",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép & tạo vòng hồi máu khi hạ gục tướng",
+            "statsVi": [
+              "+70 Sức Mạnh Phép Thuật",
+              "+30% Xuyên Kháng Phép",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.",
+            "tipsVi": "Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "HEALTH DAMAGE",
+        "groupTitleVi": "Đốt % Máu Tối Đa",
+        "groupDescVi": "Sát thương theo % Máu tối đa giúp hạ gục nhanh các tướng nhiều máu.",
+        "items": [
+          {
+            "itemId": "divine-sunderer",
+            "nameVi": "Búa Rìu Sát Thần",
+            "nameEn": "Divine Sunderer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303444_divine-sunderer.avif",
+            "cost": 3400,
+            "shortEffectVi": "+25 SMCK, +400 Máu, +20 Điểm hồi kỹ năng, Kiếm Phép % Máu & Hồi phục",
+            "statsVi": [
+              "+25 SMCK",
+              "+400 Máu",
+              "+20 Điểm hồi kỹ năng",
+              "Kiếm Phép % Máu & Hồi phục"
+            ],
+            "passiveVi": "Nội tại — Kiếm Phép: Sau khi sử dụng một Kỹ Năng, cường hóa Đòn Đánh tiếp theo, gây thêm sát thương. Nếu mục tiêu là tướng, đồng thời hồi lại máu."
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000,
+            "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+            "statsVi": [
+              "+70 SMPT",
+              "+250 Máu",
+              "Thiêu đốt theo % Máu tối đa của mục tiêu"
+            ],
+            "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+          },
+          {
+            "itemId": "blade-of-the-ruined-king",
+            "nameVi": "Gươm Của Vua Vô Danh",
+            "nameEn": "Blade of the Ruined King",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300221_blade-of-the-ruined-king.avif",
+            "cost": 3200,
+            "shortEffectVi": "+25 SMCK, +35% Tốc đánh, +10% Hút máu, Sát thương theo % máu hiện tại",
+            "statsVi": [
+              "+25 SMCK",
+              "+35% Tốc đánh",
+              "+10% Hút máu",
+              "Sát thương theo % máu hiện tại"
+            ],
+            "passiveVi": "Đại Suy Vong: Đòn Đánh Thường gây thêm sát thương vật lý bằng 5% Máu hiện tại của mục tiêu khi đánh trúng. (Tối đa 60 lên Lính và Quái)Kích Hoạt 90 giây Gây sát thương bằng 15% Máu tối đa lên tướng chỉ định (Tối thiểu 100 Sát Thương) và đánh cắp 30% Tốc Độ Di Chuyển của tướng đó trong 3 giây."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [],
+      "evenMatchups": [],
+      "synergiesLow": [],
+      "synergiesOk": [],
+      "counts": {
+        "minor": 0,
+        "even": 0,
+        "major": 0,
+        "extreme": 0,
+        "low": 0,
+        "ok": 0,
+        "strong": 0,
+        "ideal": 0
+      }
+    },
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (K'Sante)",
+        "bulletsVi": [
+          "Khi đi đường, poke bằng Ntofo Strikes và xen kẽ đánh thường để ăn dấu ấn Dauntless Instinct lấy sát thương vật lý cộng thêm, nhưng đừng vội trao đổi toàn diện cho đến khi đã tích đủ hai đòn trúng, vì lần tung thứ ba biến Q thành một đòn kéo khóa chặt đối thủ tại chỗ. Coi Path Maker như một lớp bảo hiểm khi đi đường hơn là một công cụ poke: kênh không thể ngăn cản, giảm sát thương này có thể chống chịu một pha gank của jungler hay một pha dive trụ, nên hãy để dành cho lúc bạn thực sự cần sống sót. Farm lên Iceborn Gauntlet và ưu tiên đạt cấp 5 càng sớm càng tốt; All Out là power spike thực sự đầu tiên của bạn, vì ngay cả lần tung cơ bản cũng đã là một đòn đẩy lùi, một đòn trói chắc chắn, và một cú dash miễn phí ra ngay sau lưng mục tiêu. Trước cấp 5, tránh những pha trao đổi kéo dài với các bruiser và duelist thực thụ như Darius hay Jax, vì nhiệm vụ của bạn ở giai đoạn đầu game là pick và disengage, không phải thắng một cuộc đua sát thương thuần túy."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (K'Sante)",
+        "bulletsVi": [
+          "Khi All Out đã sẵn sàng, hãy nhắm vào hàng sau của địch: đòn đẩy lùi, trói chắc chắn, và cú dash ra sau lưng đưa bạn thẳng vào một xạ thủ hoặc pháp sư, còn tốc độ đánh cộng thêm, xuyên giáp, và omnivamp của Prime Form giúp bạn thực sự giết được mục tiêu bắt được thay vì chỉ gãi ngứa họ. Trước khi chiêu cuối sẵn sàng, hãy chơi ở tiền tuyến, hứng chịu các đòn kỹ năng nhờ giảm sát thương của Path Maker và khả năng hồi máu của Unending Despair, đồng thời dash tới carry đang bị đe dọa bằng Footwork để chia sẻ khiên. Nhử các công cụ vô hiệu hóa mạnh như Riposte của Fiora hay Counter Strike của Jax bằng một đòn Q hay đánh thường trước khi tung All Out, vì một pha engage bị đỡ sẽ đốt mất cơ hội pick đáng tin cậy duy nhất của bạn trong trận đó. Hãy tôn trọng cái giá của Prime Form khi đã kích hoạt: bạn mất phần lớn giáp cộng thêm và kháng phép cộng thêm, nên hãy dấn thân trọn vẹn để kết liễu mục tiêu đã bắt được thay vì cố gắng gánh thêm một đợt sát thương thứ hai."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (K'Sante)",
+        "bulletsVi": [
+          "Luôn xen một đòn đánh thường ngay sau khi Q trúng. Dấu ấn của Dauntless Instinct chỉ phát huy ở đòn đánh tiếp theo, nên một đòn Q không được nối theo bằng đánh thường là sát thương miễn phí bị bỏ lỡ.",
+          "Để dành cú dash của Footwork cho đồng đội sắp chết, đừng chỉ dùng để tái định vị bản thân; tấm khiên chia sẻ có thể ngăn chặn hoàn toàn một mạng lên carry của đội bạn.",
+          "Đừng tung All Out một cách tùy hứng. Mười lăm giây giảm giáp và kháng phép là một cái giá thực sự, nên chỉ kích hoạt Prime Form khi bạn có thể dấn thân trọn vẹn để kết liễu mục tiêu, chứ không chỉ để trông hầm hố."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Bản chất lưỡng tính cho phép anh chơi như một tank tiền tuyến an toàn trong phần lớn giao tranh, rồi biến thành một duelist thực thụ trong 15 giây ở Prime Form: +40% tốc độ đánh, xuyên 50% giáp cộng thêm, và 20% omnivamp biến anh thành nguồn DPS thực sự, không chỉ là một sự phân tán chú ý.",
+      "Dauntless Instinct thưởng cho việc xen kẽ đánh thường giữa các kỹ năng: mỗi chiêu gây sát thương đánh dấu mục tiêu để nhận thêm 12 (+1% máu tối đa) sát thương vật lý cộng thêm ở đòn tiếp theo, và Prime Form còn cộng thêm 1% máu tối đa nữa vào mỗi đòn đánh và kỹ năng.",
+      "Ntofo Strikes vừa là công cụ poke vừa là công cụ setup: trúng hai đòn rồi lần tung chiêu thứ ba sẽ biến thành một sóng xung kích kéo mục tiêu kèm choáng 0.75 giây, đủ để tự mình mở màn một trận giao tranh.",
+      "Footwork vừa là công cụ peel đỉnh cao vừa là công cụ di chuyển: dash tới đồng đội sẽ kéo dài tầm hoạt động của chính nó và trao cho đồng minh đó một tấm khiên tương ứng, có thể cứu sống một carry ngay giữa trận."
+    ],
+    "weaknessesVi": [
+      "Prime Form là một sự đánh đổi, không phải buff miễn phí: khi kích hoạt, anh mất 30% máu tối đa và 75% cả giáp cộng thêm lẫn kháng phép cộng thêm, nên một lần kích hoạt sai thời điểm vào một trận đang thua có thể khiến anh bị xóa sổ nhanh chóng.",
+      "Sát thương theo phần trăm máu tối đa xóa sạch lợi thế lớn nhất của anh: những tướng như Gwen (sát thương phép) hay Vayne (sát thương chuẩn trên đòn đánh) trừng phạt việc anh tích máu thay vì giải quyết vấn đề đó.",
+      "Khả năng engage của anh sống chết nhờ việc trúng một hiệu ứng đơn mục tiêu, nên các đòn né/đỡ như Riposte của Fiora, Counter Strike của Jax, hay Mist của Gwen có thể vô hiệu hóa hoàn toàn đòn choáng hoặc trói của anh, khiến anh dấn thân mà không thu được gì.",
+      "Ntofo Strikes cần tích đủ hai đòn trúng trước khi lần tung thứ ba biến thành đòn kéo, và những duelist cộng dồn chảy máu bền bỉ như Darius trừng phạt anh rất nặng trong một pha trao đổi kéo dài nếu quá trình setup đó bị cản trở hoặc trì hoãn."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.28.",
+              "Tốc độ đánh mỗi cấp: 0.021."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2",
+        "dateText": "09/07/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(R) Chơi Khô Máu",
+            "linesVi": [
+              "Bonus: 50% Giáp Penetration percentage → 50% Bonus Giáp Penetration percentage."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1F",
+        "dateText": "28/05/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(R) Chơi Khô Máu",
+            "linesVi": [
+              "Máu tối đa lost: 25% → 30%.",
+              "Bonus Giáp lost: 70% → 80%.",
+              "Bonus Magic Resist lost: 70% → 80%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "K'Sante là một Đấu Sĩ trâu bò với trần kỹ năng cao, dành phần lớn thời gian giao tranh để gánh chịu sát thương và đe dọa pick, rồi biến thành một duelist thực thụ trong một khoảng thời gian ngắn khi chiêu cuối All Out kích hoạt Prime Form. Được chơi ở đường Baron (đường trên) của Tốc Chiến, anh gây sát thương vật lý thông qua các dấu ấn Dauntless Instinct cộng dồn và khả năng ép buộc vị trí từ Ntofo Strikes cùng Path Maker, cho phép anh cô lập một mục tiêu duy nhất trong khi đội mình áp sát xung quanh. Anh không phải tướng gây sát thương hào nhoáng nhất trò chơi, nhưng ít tướng nào sánh được với sự kết hợp giữa khả năng trụ và khả năng engage xoay chuyển trận đấu của anh.",
+    "strengthsVi": [
+      "Bản chất lưỡng tính cho phép anh chơi như một tank tiền tuyến an toàn trong phần lớn giao tranh, rồi biến thành một duelist thực thụ trong 15 giây ở Prime Form: +40% tốc độ đánh, xuyên 50% giáp cộng thêm, và 20% omnivamp biến anh thành nguồn DPS thực sự, không chỉ là một sự phân tán chú ý.",
+      "Dauntless Instinct thưởng cho việc xen kẽ đánh thường giữa các kỹ năng: mỗi chiêu gây sát thương đánh dấu mục tiêu để nhận thêm 12 (+1% máu tối đa) sát thương vật lý cộng thêm ở đòn tiếp theo, và Prime Form còn cộng thêm 1% máu tối đa nữa vào mỗi đòn đánh và kỹ năng.",
+      "Ntofo Strikes vừa là công cụ poke vừa là công cụ setup: trúng hai đòn rồi lần tung chiêu thứ ba sẽ biến thành một sóng xung kích kéo mục tiêu kèm choáng 0.75 giây, đủ để tự mình mở màn một trận giao tranh.",
+      "Footwork vừa là công cụ peel đỉnh cao vừa là công cụ di chuyển: dash tới đồng đội sẽ kéo dài tầm hoạt động của chính nó và trao cho đồng minh đó một tấm khiên tương ứng, có thể cứu sống một carry ngay giữa trận."
+    ],
+    "weaknessesVi": [
+      "Prime Form là một sự đánh đổi, không phải buff miễn phí: khi kích hoạt, anh mất 30% máu tối đa và 75% cả giáp cộng thêm lẫn kháng phép cộng thêm, nên một lần kích hoạt sai thời điểm vào một trận đang thua có thể khiến anh bị xóa sổ nhanh chóng.",
+      "Sát thương theo phần trăm máu tối đa xóa sạch lợi thế lớn nhất của anh: những tướng như Gwen (sát thương phép) hay Vayne (sát thương chuẩn trên đòn đánh) trừng phạt việc anh tích máu thay vì giải quyết vấn đề đó.",
+      "Khả năng engage của anh sống chết nhờ việc trúng một hiệu ứng đơn mục tiêu, nên các đòn né/đỡ như Riposte của Fiora, Counter Strike của Jax, hay Mist của Gwen có thể vô hiệu hóa hoàn toàn đòn choáng hoặc trói của anh, khiến anh dấn thân mà không thu được gì.",
+      "Ntofo Strikes cần tích đủ hai đòn trúng trước khi lần tung thứ ba biến thành đòn kéo, và những duelist cộng dồn chảy máu bền bỉ như Darius trừng phạt anh rất nặng trong một pha trao đổi kéo dài nếu quá trình setup đó bị cản trở hoặc trì hoãn."
+    ],
+    "combosVi": [
+      "Q -> đánh thường -> Q -> đánh thường -> Q (lần tung thứ 3 kéo mục tiêu): tích đủ hai đòn trúng Ntofo Strikes, xen kẽ đánh thường ở giữa để ăn trọn dấu ấn Dauntless Instinct, rồi để lần Q thứ ba bắn ra như một sóng xung kích kéo và choáng mục tiêu, mở màn trận đánh thực sự.",
+      "All Out (R) -> W -> Q -> đánh thường: đòn đẩy lùi và trói chắc chắn sẽ đưa bạn ra sau lưng mục tiêu trong Prime Form; tiếp theo dùng cú dash Path Maker gây sát thương chuẩn, tiếp tục tích Q, và đánh thường thoải mái trong khi tốc độ đánh cộng thêm và omnivamp giúp bạn thắng đấu tay đôi.",
+      "All Out (R) vào tường -> đánh thường/Q: nhắm đòn đẩy lùi vào địa hình gần đó để kích hoạt Wall Shatter cho một đòn 80 sát thương thứ hai, đồng thời hất mục tiêu ra xa đội của họ hơn nữa trước khi bạn kết liễu họ trong Prime Form.",
+      "E -> W (tích lực): dash tới đồng minh đang bị đe dọa bằng Footwork để chia sẻ khiên, rồi giữ channel Path Maker giữa đồng minh và kẻ dive để chống chịu đợt burst tiếp theo và câu giờ cho đội đến hỗ trợ."
+    ],
+    "skillOrderNoteVi": "Q > E > W - nâng All Out (R) mỗi khi có thể (5/9/13)",
+    "earlyGameVi": [
+      "Khi đi đường, poke bằng Ntofo Strikes và xen kẽ đánh thường để ăn dấu ấn Dauntless Instinct lấy sát thương vật lý cộng thêm, nhưng đừng vội trao đổi toàn diện cho đến khi đã tích đủ hai đòn trúng, vì lần tung thứ ba biến Q thành một đòn kéo khóa chặt đối thủ tại chỗ. Coi Path Maker như một lớp bảo hiểm khi đi đường hơn là một công cụ poke: kênh không thể ngăn cản, giảm sát thương này có thể chống chịu một pha gank của jungler hay một pha dive trụ, nên hãy để dành cho lúc bạn thực sự cần sống sót. Farm lên Iceborn Gauntlet và ưu tiên đạt cấp 5 càng sớm càng tốt; All Out là power spike thực sự đầu tiên của bạn, vì ngay cả lần tung cơ bản cũng đã là một đòn đẩy lùi, một đòn trói chắc chắn, và một cú dash miễn phí ra ngay sau lưng mục tiêu. Trước cấp 5, tránh những pha trao đổi kéo dài với các bruiser và duelist thực thụ như Darius hay Jax, vì nhiệm vụ của bạn ở giai đoạn đầu game là pick và disengage, không phải thắng một cuộc đua sát thương thuần túy."
+    ],
+    "midLateGameVi": [
+      "Khi All Out đã sẵn sàng, hãy nhắm vào hàng sau của địch: đòn đẩy lùi, trói chắc chắn, và cú dash ra sau lưng đưa bạn thẳng vào một xạ thủ hoặc pháp sư, còn tốc độ đánh cộng thêm, xuyên giáp, và omnivamp của Prime Form giúp bạn thực sự giết được mục tiêu bắt được thay vì chỉ gãi ngứa họ. Trước khi chiêu cuối sẵn sàng, hãy chơi ở tiền tuyến, hứng chịu các đòn kỹ năng nhờ giảm sát thương của Path Maker và khả năng hồi máu của Unending Despair, đồng thời dash tới carry đang bị đe dọa bằng Footwork để chia sẻ khiên. Nhử các công cụ vô hiệu hóa mạnh như Riposte của Fiora hay Counter Strike của Jax bằng một đòn Q hay đánh thường trước khi tung All Out, vì một pha engage bị đỡ sẽ đốt mất cơ hội pick đáng tin cậy duy nhất của bạn trong trận đó. Hãy tôn trọng cái giá của Prime Form khi đã kích hoạt: bạn mất phần lớn giáp cộng thêm và kháng phép cộng thêm, nên hãy dấn thân trọn vẹn để kết liễu mục tiêu đã bắt được thay vì cố gắng gánh thêm một đợt sát thương thứ hai."
+    ],
+    "proTipsVi": [
+      "Luôn xen một đòn đánh thường ngay sau khi Q trúng. Dấu ấn của Dauntless Instinct chỉ phát huy ở đòn đánh tiếp theo, nên một đòn Q không được nối theo bằng đánh thường là sát thương miễn phí bị bỏ lỡ.",
+      "Để dành cú dash của Footwork cho đồng đội sắp chết, đừng chỉ dùng để tái định vị bản thân; tấm khiên chia sẻ có thể ngăn chặn hoàn toàn một mạng lên carry của đội bạn.",
+      "Đừng tung All Out một cách tùy hứng. Mười lăm giây giảm giáp và kháng phép là một cái giá thực sự, nên chỉ kích hoạt Prime Form khi bạn có thể dấn thân trọn vẹn để kết liễu mục tiêu, chứ không chỉ để trông hầm hố."
+    ]
+  }
+}

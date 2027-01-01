@@ -1,0 +1,1041 @@
+{
+  "championId": "taliyah",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:56:37.278Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/400-taliyah.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/taliyah/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Giữa",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254708_taliyah_10_16_11zon.webp",
+    "heroRolesVi": [
+      "Pháp Sư"
+    ],
+    "heroMetaStats": {
+      "tier": "S+",
+      "winRateText": "53.56%",
+      "pickRateText": "2.19%",
+      "banRateText": "0.91%",
+      "trendText": "+4.00%",
+      "championScoreText": "69",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Vọng Âm Luden (+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Ngọc Vô Cực (Kỹ năng chí mạng lên mục tiêu thấp máu). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Tăng Tốc Pha (Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Dải Băng Năng Lượng (Tăng Năng Lượng Tối Đa), Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng), Thiêu Rụi (Kỹ Năng Gây Thêm Sát Thương Đốt); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "ghost",
+        "nameVi": "Tốc Hành",
+        "nameEn": "Ghost",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694862_ghost.avif",
+        "cooldownText": "100 giây",
+        "descriptionVi": "Tăng mạnh tốc độ di chuyển và cho phép đi xuyên vật thể trong 8 giây, hỗ trợ thả diều hoặc truy đuổi cực tốt."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "amplifying-tome",
+        "nameVi": "Sách Cũ",
+        "nameEn": "Amplifying Tome",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+        "cost": 500,
+        "shortEffectVi": "Tăng Sức Mạnh Phép Thuật khởi đầu",
+        "statsVi": [
+          "+20 Sức Mạnh Phép Thuật"
+        ],
+        "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif",
+        "shortEffectVi": "Cắm mắt tàng hình kiểm soát tầm nhìn",
+        "passiveVi": "Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).",
+        "tipsVi": "Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường."
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "ludens-echo",
+        "nameVi": "Vọng Âm Luden",
+        "nameEn": "Luden's Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388218_ludens-echo.avif",
+        "cost": 3000,
+        "shortEffectVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+        "statsVi": [
+          "+85 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Nổ sát thương lan khi tung chiêu"
+        ],
+        "passiveVi": "Nội tại — Vọng Âm: Các Kỹ Năng gây sát thương sẽ tiêu hao tất cả tích trữ để gây thêm sát thương phép lên mục tiêu và 1 mục tiêu khác gần đó với mỗi tích trữ. Nếu không có đủ mục tiêu ở gần đó, với mỗi tích trữ đạn còn lại, gây sát thương lặp lại trên mục tiêu chính."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "ludens-echo",
+        "nameVi": "Vọng Âm Luden",
+        "nameEn": "Luden's Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388218_ludens-echo.avif",
+        "cost": 3000,
+        "shortEffectVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+        "statsVi": [
+          "+85 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Nổ sát thương lan khi tung chiêu"
+        ],
+        "passiveVi": "Nội tại — Vọng Âm: Các Kỹ Năng gây sát thương sẽ tiêu hao tất cả tích trữ để gây thêm sát thương phép lên mục tiêu và 1 mục tiêu khác gần đó với mỗi tích trữ. Nếu không có đủ mục tiêu ở gần đó, với mỗi tích trữ đạn còn lại, gây sát thương lặp lại trên mục tiêu chính."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      },
+      {
+        "itemId": "rabadon-deathcap",
+        "nameVi": "Mũ Phù Thủy Rabadon",
+        "nameEn": "Rabadon's Deathcap",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+        "cost": 3400,
+        "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+        "statsVi": [
+          "+130 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+        "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT.",
+        "alternatives": [
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+65 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+            "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động."
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000,
+            "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+            "statsVi": [
+              "+70 SMPT",
+              "+250 Máu",
+              "Thiêu đốt theo % Máu tối đa của mục tiêu"
+            ],
+            "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+          },
+          {
+            "itemId": "cryptbloom",
+            "nameVi": "Hoa Độc Hư Không",
+            "nameEn": "Cryptbloom",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép & tạo vòng hồi máu khi hạ gục tướng",
+            "statsVi": [
+              "+70 Sức Mạnh Phép Thuật",
+              "+30% Xuyên Kháng Phép",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.",
+            "tipsVi": "Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh."
+          }
+        ]
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+        "cost": 3300,
+        "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+        "statsVi": [
+          "+40 Giáp",
+          "+110 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+        "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+        "alternatives": [
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          },
+          {
+            "itemId": "cosmic-drive",
+            "nameVi": "Động Cơ Vũ Trụ",
+            "nameEn": "Cosmic Drive",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388596_cosmic-drive.avif",
+            "cost": 2900,
+            "shortEffectVi": "Gây sát thương kỹ năng giúp tăng Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+250 Máu",
+              "+75 Sức Mạnh Phép Thuật",
+              "+30 Điểm Hồi Kỹ Năng",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng địch giúp tăng mạnh Tốc Độ Di Chuyển tạm thời, hỗ trợ thả diều, đảo góc và tung kỹ năng liên tục.",
+            "tipsVi": "Cung cấp Máu, Điểm Hồi Kỹ Năng và độ cơ động vượt trội. Gây sát thương phép/chuẩn lên tướng địch giúp tăng tốc chạy tạm thời, dễ dàng thả diều, giữ vị trí và tung chiêu liên tục."
+          }
+        ]
+      },
+      {
+        "itemId": "void-staff",
+        "nameVi": "Trượng Hư Vô",
+        "nameEn": "Void Staff",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+        "cost": 3000,
+        "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+        "statsVi": [
+          "+95 Sức Mạnh Phép Thuật",
+          "+40% Xuyên Kháng Phép"
+        ],
+        "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+        "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất.",
+        "alternatives": [
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "phase-rush",
+        "nameVi": "Tăng Tốc Pha",
+        "nameEn": "Phase Rush",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729570_8230.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu",
+        "shortDescVi": "Đánh trúng 3 đòn/kỹ năng riêng biệt tăng mạnh Tốc Độ Di Chuyển, Kháng Làm Chậm và giảm hồi chiêu kỹ năng cơ bản.",
+        "detailDescVi": "Cực hợp cho tướng cần thả diều, đảo góc và né khống chế làm chậm sau khi tung chuỗi chiêu.",
+        "alternatives": [
+          {
+            "runeId": "electrocute",
+            "nameVi": "Sốc Điện",
+            "nameEn": "Electrocute",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729550_8112.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Dồn Sát Thương",
+            "shortDescVi": "Đánh trúng tướng địch 3 đòn/kỹ năng liên tiếp sẽ kích nổ thêm sát thương thích ứng.",
+            "detailDescVi": "Trong vòng 3 giây, đánh trúng cùng một tướng địch bằng 3 đòn đánh thường hoặc kỹ năng sẽ giáng thêm 60–210 + 10% SMCK cộng thêm + 5% SMPT sát thương thích ứng (Hồi chiêu: 20–13 giây)."
+          },
+          {
+            "runeId": "arcane-comet",
+            "nameVi": "Thiên Thạch Bí Ẩn",
+            "nameEn": "Arcane Comet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Triệu Hồi Thiên Thạch Cấu Rỉa",
+            "shortDescVi": "Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.",
+            "detailDescVi": "Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát."
+          }
+        ]
+      },
+      {
+        "runeId": "manaflow-band",
+        "nameVi": "Dải Băng Năng Lượng",
+        "nameEn": "Manaflow Band",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Tăng Năng Lượng Tối Đa",
+        "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+        "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng).",
+        "alternatives": [
+          {
+            "nameVi": "Thảo Dược Học",
+            "nameEn": "Botanist",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952316_botanist.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng",
+            "shortDescVi": "Ăn Quả Hồi Phục giúp hồi thêm lượng máu lớn hơn và nhận thêm vàng thưởng khi trụ đường.",
+            "detailDescVi": "Cực kỳ hữu ích cho các kèo đi đường cần trụ lane lâu và tích lũy thêm vàng đầu trận."
+          }
+        ]
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+      },
+      {
+        "runeId": "scorch",
+        "nameVi": "Thiêu Rụi",
+        "nameEn": "Scorch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+        "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây)."
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+        "alternatives": [
+          {
+            "runeId": "perseverance",
+            "nameVi": "Kiên Cường",
+            "nameEn": "Perseverance",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+            "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+            "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 2,
+      "toughness": 1,
+      "utility": 2,
+      "difficulty": 3
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 54,
+        "perLvl": 3.5
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 120
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 8,
+        "perLvl": 0.58
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.006
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 460,
+        "perLvl": 50
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 12,
+        "perLvl": 1
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 350,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 34,
+        "perLvl": 4.5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 36,
+        "perLvl": 1.36
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Lướt Tường",
+        "nameEn": "ROCK SURFING",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254756_rock_surfing.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Taliyah nhận thêm tốc độ di chuyển gần tường.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/TALIYAH-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/TALIYAH-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Phi Thạch",
+        "nameEn": "THREADED VOLLEY",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254852_threaded_volley.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "6/5/4/3 giây",
+        "costText": "60 Năng lượng",
+        "wrStatsLineVi": "40/60/80/100 + 50% SMPT · 100/140/180/220 + 80% SMPT",
+        "descriptionVi": "Taliyah ném một loạt đá về hướng chỉ định, được di chuyển tự do trong khi tung kỹ năng. Kỹ năng này khiến biến mặt đất dưới chân cô thành Đất Bất Ổn. Nếu Taliyah sử dụng Phi Thạch trên Đất Bất Ổn, cô sẽ tiêu thụ nó để ném ra một tảng đá to làm chậm kẻ địch.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/TALIYAH-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/TALIYAH-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Quăng Địa Chấn",
+        "nameEn": "SEISMIC SHOVE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254824_seismic_shove.avif",
+        "tagsVi": [
+          "Khống chế"
+        ],
+        "cooldownText": "14/12/10/8 giây",
+        "costText": "30 Năng lượng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Taliyah khiến một vùng đất trồi lên và ném kẻ địch đứng trên nó theo hướng cô chỉ định.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/TALIYAH-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/TALIYAH-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Tấm Thảm Bất Ổn",
+        "nameEn": "UNRAVELED EARTH",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254813_unraveled_earth.webp",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "13 giây",
+        "costText": "90 Năng lượng",
+        "wrStatsLineVi": "65/120/175/230 + 55% SMPT · 20/35/50/65 + 30% SMPT",
+        "descriptionVi": "Taliyah tạo ra một bãi mìn đá gây làm chậm. Nếu kẻ địch lướt qua hoặc bị kéo/hất qua chúng, bãi mìn sẽ phát nổ và làm choáng chúng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/TALIYAH-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/TALIYAH-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Mặt Đất Dậy Sóng",
+        "nameEn": "WEAVER'S WALL",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665254916_weaver27s_wall.avif",
+        "tagsVi": [
+          "Cơ động"
+        ],
+        "cooldownText": "100/90/80 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Taliyah tạo ra một bức tường siêu dài và lướt trên nó.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/TALIYAH-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/TALIYAH-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE MOBILITY",
+        "groupTitleVi": "Giảm Cơ Động & Làm Chậm",
+        "groupDescVi": "Các trang bị và phép giúp làm chậm, kìm hãm độ cơ động của vị tướng này.",
+        "items": [
+          {
+            "nameVi": "Kiệt Sức (Phép bổ trợ)",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif",
+            "shortEffectVi": "Phép bổ trợ giảm 35% tốc chạy & 40% sát thương địch",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Làm kiệt sức tướng địch mục tiêu trong 2.5 giây, giảm 35% tốc độ di chuyển và giảm 40% tổng sát thương chúng gây ra.",
+            "tipsVi": "Chặn đứng pha lao vào bằng Phi Hồ (R) dồn sát thương của sát thủ/pháp sư cơ động, làm chậm nhịp rút lui của đối phương."
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+            "cost": 3100,
+            "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+            "statsVi": [
+              "+50 SMCK",
+              "+35% Xuyên Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+            "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp."
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+65 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+            "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động."
+          },
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389028_iceborn-gauntlet.avif",
+            "cost": 2900,
+            "shortEffectVi": "Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng",
+            "statsVi": [
+              "+300 Máu Tối Đa",
+              "+50 Giáp",
+              "+250 Năng Lượng Tối Đa",
+              "+30 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Kiếm Phép: Sau khi tung chiêu, đòn đánh kế tiếp gây sát thương vật lý diện rộng bằng 100% SMCK cơ bản + 25% Giáp cộng thêm và tạo vùng băng làm chậm.",
+            "tipsVi": "Khóa chân mục tiêu cơ động cực tốt cho Đấu Sĩ/Chống Chịu."
+          },
+          {
+            "itemId": "stridebreaker",
+            "nameVi": "Chùy Phản Kích",
+            "nameEn": "Stridebreaker",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389842_stridebreaker.avif",
+            "shortEffectVi": "Lướt ngắn chém vòng làm chậm 40% kẻ địch xung quanh",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+40 SMCK",
+              "+25% Tốc Độ Đánh"
+            ],
+            "passiveVi": "Sóng Xung Kích (Kích hoạt): Lướt một đoạn ngắn gây 100% SMCK sát thương vật lý xung quanh và làm chậm 40% trong 3 giây.",
+            "tipsVi": "Giúp Đấu Sĩ cận chiến áp sát và bám dính các tướng cơ động cao."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [],
+      "evenMatchups": [],
+      "synergiesLow": [],
+      "synergiesOk": [],
+      "counts": {
+        "minor": 0,
+        "even": 0,
+        "major": 0,
+        "extreme": 0,
+        "low": 0,
+        "ok": 0,
+        "strong": 0,
+        "ideal": 0
+      }
+    },
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Taliyah)",
+        "bulletsVi": [
+          "Chơi Taliyah như một tay poke tầm xa trong đường: đứng ở tầm bắn tối đa của Threaded Volley, trải các mảnh đá ra khắp đợt lính thay vì dồn cả năm mảnh vào một lính, và chỉ kích hoạt lại trên vùng đất đã xử lý khi đối thủ đường bị bắt lỗi vị trí, vì đó mới là nơi sát thương thực sự của cô nằm ở đó. Khi Unraveled Earth có thể dùng được, hãy bắt đầu trải nó lên đợt lính hoặc lên những đường lao tới khả dĩ để một pha áp sát hung hăng biến thành một cú choáng thay vì một đòn đánh miễn phí vào cô. Mốc sức mạnh rõ ràng nhất của cô là thời điểm Q và lần kích hoạt lại của nó đều sẵn sàng - hãy tìm những pha trao đổi ngắn lúc đó - nhưng hãy dè chừng những cặp đấu cận chiến và nhiều cú lao trước thời điểm đó, vì cô có rất ít phương án dự phòng trong một trận cận chiến sát nút."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Taliyah)",
+        "bulletsVi": [
+          "Từ giữa trận trở đi, Taliyah nên chiến đấu từ đường vòng hoặc phía sau đội hình của chính mình, poke vào đội hình địch đang tụ lại bằng Threaded Volley để sát thương được làm mới trên nhiều mục tiêu thay vì giảm dần trên một mục tiêu. Thả Unraveled Earth lên con đường mà đội hình engage của địch có khả năng đi qua, để pha dive của họ biến thành một cú choáng dài ngay khi có ai đó lao vào. Giữ Weaver's Wall để chia cắt giao tranh - dựng tường ngăn hàng đầu địch khỏi các carry của bạn, chặn một pha dive nhắm vào bạn, hoặc cưỡi lên nó để tiếp cận một đường vòng hở - nhưng đừng tung nó ra ở phía engage trừ khi bạn chắc chắn sẽ không nhận sát thương trong ba giây tới, nếu không bạn sẽ mất phương án cưỡi tường rút lui đúng lúc cần nó nhất."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Taliyah)",
+        "bulletsVi": [
+          "Hãy nghĩ về đòn tiếp theo trước cả khi bạn ném Threaded Volley đầu tiên - nhắm nó vào nơi bạn có thể kích hoạt lại ngay lập tức, lý tưởng nhất là một vị trí mục tiêu khó thể bước ra khỏi, vì lần kích hoạt thứ hai mới là nơi sát thương thực sự của cô đến từ đó.",
+          "Sử dụng Weaver's Wall một cách chủ động ngay cả ngoài giao tranh, để chặn tầm nhìn và cắt đường lao hoặc đường gank trong đường - nó tốn rất ít khi hồi chiêu dài, chỉ cần nhớ nó sẽ bị khóa ngay khi bạn nhận sát thương trong ba giây gần nhất.",
+          "Trước những đường đấu có nhiều cú lao, hãy trải Unraveled Earth lên chính đường rút lui của bạn hoặc ngay nơi họ có khả năng đáp xuống - một sát thủ bị choáng giữa cú lao dễ trừng phạt hơn nhiều so với việc bạn cố poke áp đảo họ chỉ bằng các mảnh đá."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Threaded Volley (Q) thưởng cho việc trải sát thương ra nhiều mục tiêu thay vì tập trung vào một - mỗi viên đá gây sát thương đầy đủ lên một kẻ địch mới mà nó trúng, nên cô poke và dọn lính hiệu quả hơn nhiều so với các pháp sư chỉ đe dọa được một mục tiêu duy nhất.",
+      "Kích hoạt lại Threaded Volley (Q) lên vùng đất đã được xử lý mà đợt bắn đầu tiên để lại là một nút burst đơn mục tiêu thực thụ - nó tốn mana thay vì hồi chiêu thêm, hồi lại nhanh hơn, và bắn ra một tảng đá lớn gây sát thương và làm chậm mạnh hơn nhiều so với những mảnh đá ban đầu.",
+      "Unraveled Earth (E) trừng phạt trực tiếp khả năng cơ động - bất kỳ cú lao hay hiệu ứng đẩy lùi cưỡng ép nào đi qua vùng đất này đều bị cắt ngắn và choáng, khiến các sát thủ dive và tank hard-engage phải suy nghĩ kỹ trước khi lao vào cô hoặc đồng đội cô.",
+      "Weaver's Wall (R) là công cụ kiểm soát bản đồ đỉnh cao - nó đẩy lùi kẻ địch ngay khi tạo ra, có thể chặn đứng các cú lao hoặc skillshot đang bay tới, và cho phép cô cưỡi lên đó để đe dọa đường vòng hoặc biến mất khỏi giao tranh."
+    ],
+    "weaknessesVi": [
+      "Rất mỏng manh và không có công cụ phòng thủ nào trong bộ kỹ năng - một khi kẻ dive thực sự tiếp cận được cô, cô phải thắng bằng vị trí hoặc CC tốt hơn, vì không có gì trong bộ kỹ năng cho phép cô đơn giản là chịu đòn.",
+      "Sát thương của Threaded Volley giảm 60% khi trúng lặp lại cùng một mục tiêu, nên nếu không kích hoạt lại được trên vùng đất đã xử lý, cô gần như không có burst đơn mục tiêu đáng kể để nhắm vào một kẻ địch bị cô lập.",
+      "Weaver's Wall (R) bị khóa trong ba giây sau khi cô nhận bất kỳ sát thương nào từ tướng địch hoặc công trình, nên đúng vào lúc cô bị dive thường cũng là lúc công cụ đổi vị trí tốt nhất của cô biến mất.",
+      "Bị khắc chế mạnh bởi khiên phép, tường gió, và các chiêu dịch chuyển hoặc lao không thể nhắm mục tiêu - những tướng như Kassadin và Yasuo có thể phớt lờ hoặc né hoàn toàn miễn phí toàn bộ kế hoạch poke và địa hình của cô."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.01."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1H",
+        "dateText": "25/06/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 355 → 350."
+            ]
+          },
+          {
+            "headingVi": "(P) Lướt Tường",
+            "linesVi": [
+              "Tốc độ di chuyển: 10/15/25/40% → 5/10/20/35%."
+            ]
+          },
+          {
+            "headingVi": "(Q) Phi Thạch",
+            "linesVi": [
+              "Cooldown reduction on Worked Ground: 50% → 30%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1F",
+        "dateText": "28/05/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Phi Thạch",
+            "linesVi": [
+              "Base damage from the first hit of 5 rocks 50/70/90/110 → 40/60/80/100."
+            ]
+          },
+          {
+            "headingVi": "(W) Quăng Địa Chấn",
+            "linesVi": [
+              "Cast Radius: 9 → 8."
+            ]
+          },
+          {
+            "headingVi": "(E) Tấm Thảm Bất Ổn",
+            "linesVi": [
+              "First stone’s detonation Damage: 30/45/60/75 → 20/35/50/65."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Taliyah, Thợ Dệt Đá, là một pháp sư đường giữa đánh xa trong Wild Rift, chiến đấu bằng đá ném và địa hình biến đổi thay vì một combo burst chớp nhoáng duy nhất. Threaded Volley poke và dọn lính từ khoảng cách xa, Unraveled Earth biến các cú lao và hiệu ứng đẩy lùi cưỡng ép của địch thành choáng, còn Weaver's Wall mang lại cho cô một trong những khả năng khống chế bản đồ tốt nhất trong số các pháp sư - cô có thể chia cắt giao tranh, chặn engage, hoặc cưỡi lên tường để đổi vị trí trong tích tắc. Taliyah không thiên về việc xóa sổ một mục tiêu trong nửa giây, mà thiên về việc kiểm soát nơi giao tranh diễn ra và ai được phép di chuyển qua đó.",
+    "strengthsVi": [
+      "Threaded Volley (Q) thưởng cho việc trải sát thương ra nhiều mục tiêu thay vì tập trung vào một - mỗi viên đá gây sát thương đầy đủ lên một kẻ địch mới mà nó trúng, nên cô poke và dọn lính hiệu quả hơn nhiều so với các pháp sư chỉ đe dọa được một mục tiêu duy nhất.",
+      "Kích hoạt lại Threaded Volley (Q) lên vùng đất đã được xử lý mà đợt bắn đầu tiên để lại là một nút burst đơn mục tiêu thực thụ - nó tốn mana thay vì hồi chiêu thêm, hồi lại nhanh hơn, và bắn ra một tảng đá lớn gây sát thương và làm chậm mạnh hơn nhiều so với những mảnh đá ban đầu.",
+      "Unraveled Earth (E) trừng phạt trực tiếp khả năng cơ động - bất kỳ cú lao hay hiệu ứng đẩy lùi cưỡng ép nào đi qua vùng đất này đều bị cắt ngắn và choáng, khiến các sát thủ dive và tank hard-engage phải suy nghĩ kỹ trước khi lao vào cô hoặc đồng đội cô.",
+      "Weaver's Wall (R) là công cụ kiểm soát bản đồ đỉnh cao - nó đẩy lùi kẻ địch ngay khi tạo ra, có thể chặn đứng các cú lao hoặc skillshot đang bay tới, và cho phép cô cưỡi lên đó để đe dọa đường vòng hoặc biến mất khỏi giao tranh."
+    ],
+    "weaknessesVi": [
+      "Rất mỏng manh và không có công cụ phòng thủ nào trong bộ kỹ năng - một khi kẻ dive thực sự tiếp cận được cô, cô phải thắng bằng vị trí hoặc CC tốt hơn, vì không có gì trong bộ kỹ năng cho phép cô đơn giản là chịu đòn.",
+      "Sát thương của Threaded Volley giảm 60% khi trúng lặp lại cùng một mục tiêu, nên nếu không kích hoạt lại được trên vùng đất đã xử lý, cô gần như không có burst đơn mục tiêu đáng kể để nhắm vào một kẻ địch bị cô lập.",
+      "Weaver's Wall (R) bị khóa trong ba giây sau khi cô nhận bất kỳ sát thương nào từ tướng địch hoặc công trình, nên đúng vào lúc cô bị dive thường cũng là lúc công cụ đổi vị trí tốt nhất của cô biến mất.",
+      "Bị khắc chế mạnh bởi khiên phép, tường gió, và các chiêu dịch chuyển hoặc lao không thể nhắm mục tiêu - những tướng như Kassadin và Yasuo có thể phớt lờ hoặc né hoàn toàn miễn phí toàn bộ kế hoạch poke và địa hình của cô."
+    ],
+    "combosVi": [
+      "Threaded Volley nối chính nó (Q vào Q) - trúng đợt bắn đầu tiên, sau đó bắn Q lần nữa lên vùng đất đã xử lý mà nó để lại; lần kích hoạt lại tốn mana thay vì hồi chiêu thêm và phóng ra một tảng đá làm chậm và gây sát thương mạnh hơn nhiều so với những mảnh đá ban đầu - đây mới là khung burst đơn mục tiêu thực sự của cô.",
+      "Unraveled Earth nối Seismic Shove (E vào W) - trải vùng đất đá vụn lên một điểm nghẽn hoặc đường thoát, rồi đẩy kẻ địch qua đó; việc bị đẩy cưỡng ép qua vùng đất sẽ kích nổ nó gây choáng dài, vì vụ nổ cần một cú lao hoặc hiệu ứng đẩy lùi để kích hoạt chứ không chỉ đơn thuần đứng lên đó.",
+      "Weaver's Wall nối tiếp theo (R vào Q hoặc E) - đập bức tường xuyên qua đội hình địch đang tụ lại để đẩy họ tách ra ngay khi tạo ra, rồi trừng phạt bất kỳ ai bị cô lập bằng Threaded Volley hoặc một vùng Unraveled Earth mới trước khi họ kịp tập hợp lại.",
+      "Khống chế toàn phần (E vào W vào Q, rồi đánh thường) - trải vùng đất, đẩy mục tiêu qua đó để gây choáng, xả Threaded Volley và kích hoạt lại nếu trúng vùng đất đã xử lý, rồi áp sát bằng đánh thường trong lúc họ đang choáng."
+    ],
+    "skillOrderNoteVi": "Q > E > W (nâng R mỗi khi có thể, ở cấp 5/9/13). Nâng tối đa Threaded Volley trước vì đây là chiêu poke và dọn lính chính, rồi Unraveled Earth để thêm sát thương và tạo pha choáng trong giao tranh nhỏ, và giữ Seismic Shove ở cấp đầu càng lâu càng tốt vì giá trị của chiêu gần như chỉ nằm ở việc ép mục tiêu dịch chuyển, không phải sát thương.",
+    "earlyGameVi": [
+      "Chơi Taliyah như một tay poke tầm xa trong đường: đứng ở tầm bắn tối đa của Threaded Volley, trải các mảnh đá ra khắp đợt lính thay vì dồn cả năm mảnh vào một lính, và chỉ kích hoạt lại trên vùng đất đã xử lý khi đối thủ đường bị bắt lỗi vị trí, vì đó mới là nơi sát thương thực sự của cô nằm ở đó. Khi Unraveled Earth có thể dùng được, hãy bắt đầu trải nó lên đợt lính hoặc lên những đường lao tới khả dĩ để một pha áp sát hung hăng biến thành một cú choáng thay vì một đòn đánh miễn phí vào cô. Mốc sức mạnh rõ ràng nhất của cô là thời điểm Q và lần kích hoạt lại của nó đều sẵn sàng - hãy tìm những pha trao đổi ngắn lúc đó - nhưng hãy dè chừng những cặp đấu cận chiến và nhiều cú lao trước thời điểm đó, vì cô có rất ít phương án dự phòng trong một trận cận chiến sát nút."
+    ],
+    "midLateGameVi": [
+      "Từ giữa trận trở đi, Taliyah nên chiến đấu từ đường vòng hoặc phía sau đội hình của chính mình, poke vào đội hình địch đang tụ lại bằng Threaded Volley để sát thương được làm mới trên nhiều mục tiêu thay vì giảm dần trên một mục tiêu. Thả Unraveled Earth lên con đường mà đội hình engage của địch có khả năng đi qua, để pha dive của họ biến thành một cú choáng dài ngay khi có ai đó lao vào. Giữ Weaver's Wall để chia cắt giao tranh - dựng tường ngăn hàng đầu địch khỏi các carry của bạn, chặn một pha dive nhắm vào bạn, hoặc cưỡi lên nó để tiếp cận một đường vòng hở - nhưng đừng tung nó ra ở phía engage trừ khi bạn chắc chắn sẽ không nhận sát thương trong ba giây tới, nếu không bạn sẽ mất phương án cưỡi tường rút lui đúng lúc cần nó nhất."
+    ],
+    "proTipsVi": [
+      "Hãy nghĩ về đòn tiếp theo trước cả khi bạn ném Threaded Volley đầu tiên - nhắm nó vào nơi bạn có thể kích hoạt lại ngay lập tức, lý tưởng nhất là một vị trí mục tiêu khó thể bước ra khỏi, vì lần kích hoạt thứ hai mới là nơi sát thương thực sự của cô đến từ đó.",
+      "Sử dụng Weaver's Wall một cách chủ động ngay cả ngoài giao tranh, để chặn tầm nhìn và cắt đường lao hoặc đường gank trong đường - nó tốn rất ít khi hồi chiêu dài, chỉ cần nhớ nó sẽ bị khóa ngay khi bạn nhận sát thương trong ba giây gần nhất.",
+      "Trước những đường đấu có nhiều cú lao, hãy trải Unraveled Earth lên chính đường rút lui của bạn hoặc ngay nơi họ có khả năng đáp xuống - một sát thủ bị choáng giữa cú lao dễ trừng phạt hơn nhiều so với việc bạn cố poke áp đảo họ chỉ bằng các mảnh đá."
+    ]
+  }
+}

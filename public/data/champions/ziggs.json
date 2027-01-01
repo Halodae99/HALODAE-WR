@@ -1,0 +1,1069 @@
+{
+  "championId": "ziggs",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:57:20.700Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/29-ziggs.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/ziggs/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Giữa",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675036780_1644096955_ziggs_11zon.webp",
+    "heroRolesVi": [
+      "Pháp Sư"
+    ],
+    "heroMetaStats": {
+      "tier": "A",
+      "winRateText": "48.40%",
+      "pickRateText": "8.45%",
+      "banRateText": "4.06%",
+      "trendText": "0.00%",
+      "championScoreText": "37",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "23 DEC 2026",
+    "matchupAvatarMap": {
+      "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Vọng Âm Luden (+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Ngọc Vô Cực (Kỹ năng chí mạng lên mục tiêu thấp máu). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Thiên Thạch Bí Ẩn (Triệu Hồi Thiên Thạch Cấu Rỉa) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Thảo Dược Học (Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng), Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng), Thiêu Rụi (Kỹ Năng Gây Thêm Sát Thương Đốt); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "ghost",
+        "nameVi": "Tốc Hành",
+        "nameEn": "Ghost",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694862_ghost.avif",
+        "cooldownText": "100 giây",
+        "descriptionVi": "Tăng mạnh tốc độ di chuyển và cho phép đi xuyên vật thể trong 8 giây, hỗ trợ thả diều hoặc truy đuổi cực tốt."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "amplifying-tome",
+        "nameVi": "Sách Cũ",
+        "nameEn": "Amplifying Tome",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+        "cost": 500,
+        "shortEffectVi": "Tăng Sức Mạnh Phép Thuật khởi đầu",
+        "statsVi": [
+          "+20 Sức Mạnh Phép Thuật"
+        ],
+        "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif",
+        "shortEffectVi": "Cắm mắt tàng hình kiểm soát tầm nhìn",
+        "passiveVi": "Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).",
+        "tipsVi": "Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường."
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "ludens-echo",
+        "nameVi": "Vọng Âm Luden",
+        "nameEn": "Luden's Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388218_ludens-echo.avif",
+        "cost": 3000,
+        "shortEffectVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+        "statsVi": [
+          "+85 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Nổ sát thương lan khi tung chiêu"
+        ],
+        "passiveVi": "Nội tại — Vọng Âm: Các Kỹ Năng gây sát thương sẽ tiêu hao tất cả tích trữ để gây thêm sát thương phép lên mục tiêu và 1 mục tiêu khác gần đó với mỗi tích trữ. Nếu không có đủ mục tiêu ở gần đó, với mỗi tích trữ đạn còn lại, gây sát thương lặp lại trên mục tiêu chính."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "ludens-echo",
+        "nameVi": "Vọng Âm Luden",
+        "nameEn": "Luden's Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388218_ludens-echo.avif",
+        "cost": 3000,
+        "shortEffectVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+        "statsVi": [
+          "+85 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Nổ sát thương lan khi tung chiêu"
+        ],
+        "passiveVi": "Nội tại — Vọng Âm: Các Kỹ Năng gây sát thương sẽ tiêu hao tất cả tích trữ để gây thêm sát thương phép lên mục tiêu và 1 mục tiêu khác gần đó với mỗi tích trữ. Nếu không có đủ mục tiêu ở gần đó, với mỗi tích trữ đạn còn lại, gây sát thương lặp lại trên mục tiêu chính."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      },
+      {
+        "itemId": "rabadon-deathcap",
+        "nameVi": "Mũ Phù Thủy Rabadon",
+        "nameEn": "Rabadon's Deathcap",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+        "cost": 3400,
+        "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+        "statsVi": [
+          "+130 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+        "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT.",
+        "alternatives": [
+          {
+            "itemId": "cryptbloom",
+            "nameVi": "Hoa Độc Hư Không",
+            "nameEn": "Cryptbloom",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép & tạo vòng hồi máu khi hạ gục tướng",
+            "statsVi": [
+              "+70 Sức Mạnh Phép Thuật",
+              "+30% Xuyên Kháng Phép",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Trở Lại Từ Cõi Chết: Khi tham gia hạ gục tướng địch trong vòng 3 giây sau khi gây sát thương, một vòng hào quang hồi máu nổ ra tại vị trí mục tiêu chữa lành cho bản thân và đồng minh xung quanh.",
+            "tipsVi": "Kết hợp Xuyên Kháng Phép với khả năng hỗ trợ giao tranh tổng: mỗi khi kẻ địch bạn vừa gây sát thương bị hạ gục, một vòng hồi máu nổ ra chữa lành cho đồng minh xung quanh."
+          }
+        ]
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+        "cost": 3300,
+        "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+        "statsVi": [
+          "+40 Giáp",
+          "+110 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+        "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+        "alternatives": [
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      },
+      {
+        "itemId": "void-staff",
+        "nameVi": "Trượng Hư Vô",
+        "nameEn": "Void Staff",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+        "cost": 3000,
+        "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+        "statsVi": [
+          "+95 Sức Mạnh Phép Thuật",
+          "+40% Xuyên Kháng Phép"
+        ],
+        "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+        "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất.",
+        "alternatives": [
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          },
+          {
+            "nameVi": "Bão Tố Sấm Sét",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900,
+            "shortEffectVi": "Dồn sát thương phép kích nổ tia sét diện rộng",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+15 Xuyên Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Cuồng Phong Tụ Hội: Gây lượng sát thương lớn lên tướng địch trong thời gian ngắn sẽ đánh dấu và kích nổ tia sét gây sát thương phép diện rộng kèm tăng tốc chạy.",
+            "tipsVi": "Trang bị bùng nổ cực mạnh cho pháp sư sát thủ dồn một nhịp combo, giúp kết liễu chủ lực máu giấy và lan sát thương trong giao tranh."
+          },
+          {
+            "itemId": "horizon-focus",
+            "nameVi": "Kính Nhắm Ma Pháp",
+            "nameEn": "Horizon Focus",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388673_horizon-focus.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 SMPT",
+            "statsVi": [
+              "+80 SMPT"
+            ],
+            "passiveVi": "Nội tại — Bộc Phát: Gây sát thương Kỹ Năng lên tướng ở khoảng cách 600 hoặc xa hơn sẽ làm Lộ Diện chúng trong 6 giây. • Nội tại — Tập Trung: Khi • Nội tại — Bộc Phát: được kích hoạt, làm Lộ Diện tất cả tướng địch khác trong phạm vi 1400 xung quanh chúng trong 3 giây."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "arcane-comet",
+        "nameVi": "Thiên Thạch Bí Ẩn",
+        "nameEn": "Arcane Comet",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Triệu Hồi Thiên Thạch Cấu Rỉa",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.",
+        "detailDescVi": "Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát.",
+        "alternatives": [
+          {
+            "runeId": "first-strike",
+            "nameVi": "Đòn Phủ Đầu",
+            "nameEn": "First Strike",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729700_8369.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Sát Thương Chuẩn Cộng Thêm & Nhận Vàng",
+            "shortDescVi": "Ra đòn trước tướng địch sẽ gây thêm sát thương chuẩn trong vài giây và nhận lượng vàng thưởng tương ứng.",
+            "detailDescVi": "Tối ưu cho pháp sư/sát thủ cấu rỉa hoặc dồn sát thương mở đầu giao tranh, vừa tăng sức sốc sát thương vừa đẩy nhanh ngưỡng trang bị."
+          }
+        ]
+      },
+      {
+        "nameVi": "Thảo Dược Học",
+        "nameEn": "Botanist",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952316_botanist.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng",
+        "shortDescVi": "Ăn Quả Hồi Phục giúp hồi thêm lượng máu lớn hơn và nhận thêm vàng thưởng khi trụ đường.",
+        "detailDescVi": "Cực kỳ hữu ích cho các kèo đi đường cần trụ lane lâu và tích lũy thêm vàng đầu trận.",
+        "alternatives": [
+          {
+            "runeId": "manaflow-band",
+            "nameVi": "Dải Băng Năng Lượng",
+            "nameEn": "Manaflow Band",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Năng Lượng Tối Đa",
+            "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+            "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+          }
+        ]
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+      },
+      {
+        "runeId": "scorch",
+        "nameVi": "Thiêu Rụi",
+        "nameEn": "Scorch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+        "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "nimbus-cloak",
+            "nameVi": "Áo Choàng Mây",
+            "nameEn": "Nimbus Cloak",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392930_nimbus-cloak.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Tốc Chạy Sau Khi Dùng Phép Bổ Trợ",
+            "shortDescVi": "Sau khi dùng Phép Bổ Trợ, tăng mạnh Tốc Độ Di Chuyển và đi xuyên vật thể trong thoáng chốc.",
+            "detailDescVi": "Giúp truy đuổi kết liễu hoặc rút lui an toàn ngay sau khi dùng Tốc Biến, Thiêu Đốt hay Trừng Phạt."
+          }
+        ]
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 1,
+      "utility": 1,
+      "difficulty": 2
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 52,
+        "perLvl": 3.6
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 120
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 8,
+        "perLvl": 0.7
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.7,
+        "perLvl": 0.009
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 460,
+        "perLvl": 73
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 16,
+        "perLvl": 0.9
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 355,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 34,
+        "perLvl": 5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 36,
+        "perLvl": 1.2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Dễ Nổi Điên",
+        "nameEn": "SHORT FUSE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606425187_ziggs_0.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "17 + 3 /cấp + 15% SMPT",
+        "descriptionVi": "Theo chu kỳ, đòn đánh kế tiếp của Ziggs gây thêm sát thương phép. Hồi chiêu giảm mỗi khi Ziggs dùng một kỹ năng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZIGGS-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZIGGS-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Bom Nảy",
+        "nameEn": "BOUNCING BOMB",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606425226_ziggs_1.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "5.5/5/4.5/4 giây",
+        "costText": "55/60/65/70 Năng lượng",
+        "wrStatsLineVi": "70/135/200/265 + 65% SMPT",
+        "descriptionVi": "Ziggs quẳng ra một trái bom nảy gây sát thương phép.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZIGGS-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZIGGS-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Gói Chất Nổ",
+        "nameEn": "SATCHEL CHARGE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606425149_ziggs_2.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "18/16/14/12 giây",
+        "costText": "65 Năng lượng",
+        "wrStatsLineVi": "70/115/160/205 + 50% SMPT",
+        "descriptionVi": "Ziggs quẳng ra một khối chất nổ sẽ tự nổ sau một khoảng thời gian, hoặc khi kĩ năng được tái kích hoạt. Vụ nổ gây sát thương phép lên kẻ địch và hất văng chúng đi. Ziggs cũng bị hất văng, nhưng không chịu sát thương. Ziggs có thể dùng Gói Chất Nổ để phá hủy trụ địch.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZIGGS-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZIGGS-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Bãi Mìn",
+        "nameEn": "HEXPLOSIVE MINEFIELD",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606425187_ziggs_3.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "15 giây",
+        "costText": "70/80/90/100 Năng lượng",
+        "wrStatsLineVi": "50/105/160/215 + 35% SMPT",
+        "descriptionVi": "Ziggs rải ra những quả mìn sẽ phát nổ khi tiếp xúc với kẻ địch, gây sát thương phép và làm chậm nạn nhân. Nếu mục tiêu giẫm nhiều quả mìn, những quả từ thứ hai trở đi gây ít sát thương hơn.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZIGGS-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZIGGS-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Siêu Bom Địa Ngục",
+        "nameEn": "MEGA INFERNO BOMB",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606425243_ziggs_4.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "85/75/65 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "270/375/480 + 85% SMPT",
+        "descriptionVi": "Ziggs triển khai vũ khí tối thượng của mình, Siêu Bom Địa Ngục, rồi ném đi một khoảng cách cực xa. Những kẻ địch trong phạm vi vụ nổ chịu sát thương nhiều hơn những kẻ ở ngoài tầm tác động.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZIGGS-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZIGGS-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "GAIN A SHIELD",
+        "groupTitleVi": "Tạo Lá Chắn Sinh Tồn",
+        "groupDescVi": "Tạo lớp lá chắn hấp thụ sát thương khi bị dồn combo.",
+        "items": [
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "enchant-locket",
+            "nameVi": "Dây Chuyền Iron Solari",
+            "nameEn": "Locket of the Iron Solari",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389710_locket-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+            "statsVi": [
+              "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
+            ],
+            "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
+          },
+          {
+            "itemId": "enchant-gargoyle",
+            "nameVi": "Thú Tượng Thạch Giáp",
+            "nameEn": "Gargoyle Stoneplate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+            "statsVi": [
+              "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch"
+            ],
+            "passiveVi": "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "aurora"
+      ],
+      "evenMatchups": [],
+      "synergiesLow": [],
+      "synergiesOk": [],
+      "counts": {
+        "minor": 1,
+        "even": 0,
+        "major": 0,
+        "extreme": 0,
+        "low": 0,
+        "ok": 0,
+        "strong": 0,
+        "ideal": 0
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Ziggs Surprise All-In",
+        "steps": [
+          "W1",
+          "F",
+          "W2",
+          "R",
+          "E",
+          "Q",
+          "eAA"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2020-11/1606425149_ziggs_2.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606425149_ziggs_2.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606425243_ziggs_4.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606425187_ziggs_3.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606425226_ziggs_1.avif",
+          "https://wr-meta.com/uploads/eaa.webp"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/ZIGGS/Ziggs%20Surprise%20All-In.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Ziggs%20Surprise%20All-In.avif",
+        "introVi": "Chuỗi combo thực chiến của Ziggs theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (W1) Gói Chất Nổ → Tốc Biến (F) → (W2) Gói Chất Nổ → (R) Siêu Bom Địa Ngục → (E) Bãi Mìn → (Q) Bom Nảy → đòn đánh cường hóa (eAA). Ghi chú thực chiến: Q → Đánh thường → W: Nảy một quả Bouncing Bomb vào mục tiêu, xen vào một đòn đánh thường trong lúc họ phản ứng, rồi dùng cú đẩy lùi của Satchel Charge để trừng phạt việc họ áp sát hoặc tạo khoảng trống để rút lui."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Ziggs)",
+        "bulletsVi": [
+          "Chơi đường như một trận đấu pháo binh: poke bằng Bouncing Bomb từ tầm xa tối đa, chỉ đánh thường khi an toàn, và lùi lại trước khi địch có thể rút ngắn khoảng cách. Ziggs dọn lính nhanh, nên hãy tận dụng điều đó để giữ lính khi gặp đối thủ mạnh hơn hoặc đẩy mạnh và roam khi đang có lợi thế. Giữ lại Hexplosive Minefield thay vì phí phạm vào lính - đặt nó ngay khoảnh khắc một jungler hoặc một người đi đường all-in dấn thân, vì hiệu ứng làm chậm và sát thương lặp lại trừng phạt các pha lao vào rất nặng. Cũng cần tiết kiệm mana; poke mỗi đợt lính cộng dồn lại rất nhanh, nên hãy dành năng lượng cho những pha đổi máu thực sự và cơ hội hạ gục thay vì gây sát thương vặt lên lính."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Ziggs)",
+        "bulletsVi": [
+          "Từ giữa trận trở đi, hãy giao tranh từ tận cùng phía sau trận đánh, bào mòn đội địch bằng Bouncing Bomb và rải Hexplosive Minefield khắp các điểm nút hẹp và hố mục tiêu để không ai có thể bước vào miễn phí. Mega Inferno Bomb vừa là đòn kết liễu vừa là công cụ kiểm soát khu vực của bạn — hãy smart-cast để nó tự động tìm và bắn vào một tướng địch trong tầm, dù đó là sập xuống một đội hình đang tập trung, kết liễu một mục tiêu máu thấp đang cố chạy trốn, hay snipe một mối đe dọa từ rất xa ngoài trận đánh chính. Vị trí đứng quyết định việc bạn sống hay chết: hãy đứng ngoài tầm lướt và nhảy, và coi cú tự đẩy lùi của Satchel Charge như một nút thoát hiểm ngay khoảnh khắc ai đó tiếp cận bạn, dùng để lập lại khoảng cách thay vì trao đổi đòn đánh. Vì bạn gần như không mang lại khả năng bảo kê nào, vai trò của bạn trong một trận đánh là sát thương thuần túy và kiểm soát không gian - hãy tin tưởng tuyến đầu của mình giữ vững chiến tuyến trong khi bạn giành chiến thắng từ xa."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Ziggs)",
+        "bulletsVi": [
+          "Trước những mối đe dọa lao vào mà cả bộ kỹ năng phụ thuộc vào một cách duy nhất để vào tầm - một chiêu mê hoặc, một Tốc Biến, một cú nhảy qua tường - việc đứng lùi thêm đúng một bước so với bản năng mách bảo thường là đủ để thắng tuyệt đối cuộc đối đầu đó.",
+          "Kiểm tra máu trụ trước mỗi lần về nhà: Satchel Charge phá sập ngay một trụ đang dưới ngưỡng (20% ở cấp 1, tối đa 27,5%), nên một cú kích nổ đúng lúc có thể cướp giáp trụ hoặc kết thúc đợt công thành. Nhà lính và nhà chính miễn nhiễm với nó.",
+          "Tung bất kỳ chiêu thức nào cũng giảm 4 giây hồi chiêu của Mega Inferno Bomb, nên hãy xen thêm Q và E trong lúc công trụ chỉ để lấy lại chiêu cuối nhanh hơn, không chỉ vì sát thương."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Sức mạnh công trụ thuộc hàng đỉnh cao: Short Fuse cộng thêm sát thương công trình lên mọi chiêu thức, và đặc biệt tăng cường Bouncing Bomb để có thêm sát thương phép và sát thương công trình, cho phép Ziggs solo những mục tiêu mà phần lớn pháp sư khác không thể chạm tới.",
+      "Tầm poke an toàn dài nhất so với gần như mọi pháp sư khác trong Wild Rift, nên anh thắng các pha đổi máu và bào mòn thanh máu mà không bao giờ phải bước vào tầm đánh thường.",
+      "Một chiêu cuối với tầm bắn cực xa có thể snipe những mục tiêu dấn quá sâu, trừng phạt vị trí đứng sai, hoặc mở giao tranh từ rất lâu trước khi địch kịp phản ứng.",
+      "Khả năng dọn lính và kiểm soát khu vực mạnh mẽ — Bouncing Bomb càn quét xuyên qua các đợt lính trong khi Hexplosive Minefield khóa chặt các điểm nút hẹp, cho phép anh giữ lính, đẩy lính, hoặc roam theo ý muốn của mình."
+    ],
+    "weaknessesVi": [
+      "Gần như không có khả năng cơ động hay công cụ thoát thân — ngoài hiệu ứng tự đẩy lùi của Satchel Charge, Ziggs không có gì để né một pha lướt, nhảy, hay Tốc Biến một khi ai đó đã quyết tâm áp sát.",
+      "Mọi sát thương đều là chiêu thức có hướng ngắm, nên những đối thủ cơ động hoặc cẩn thận có thể bước ra khỏi Bouncing Bomb hoặc nhảy gọn qua Hexplosive Minefield, chỉ để lại cho anh những đòn đánh thường yếu ớt.",
+      "Các hiệu ứng chặn đạn kiểu Wind Wall vô hiệu hóa anh hoàn toàn, vì Bouncing Bomb, Satchel Charge, và Mega Inferno Bomb đều là các loại đạn có thể bị chặn đứng.",
+      "Gần như không mang lại khả năng bảo kê hay hỗ trợ nào cho đồng minh — không khiên, không hồi máu, không khống chế cứng ngoài một hiệu ứng làm chậm và một cú đẩy lùi, nên đồng đội không thể trông cậy vào anh khi trận đánh diễn biến xấu."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3I",
+        "dateText": "24/12/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Giáp mỗi cấp: 4 → 5."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.656.",
+              "Tốc độ đánh cơ bản: 0.656.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.14.",
+              "Tốc độ đánh mỗi cấp: 0.014."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1",
+        "dateText": "09/04/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(P) Dễ Nổi Điên",
+            "linesVi": [
+              "SMPT ratio of the empowered damage: 25% → 15%."
+            ]
+          },
+          {
+            "headingVi": "(Q) Bom Nảy",
+            "linesVi": [
+              "Hồi chiêu: 6/5.5/5/4.5s → 5.5/5/4.5/4s."
+            ]
+          },
+          {
+            "headingVi": "(E) Bãi Mìn",
+            "linesVi": [
+              "Hồi chiêu: 16s → 15s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1",
+        "dateText": "17/04/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Tốc độ di chuyển: 345 → 355."
+            ]
+          },
+          {
+            "headingVi": "(P) Dễ Nổi Điên",
+            "linesVi": [
+              "Empowered Bouncing Bomb bonus damage: 17 + (Champion Level × 3) + 20% SMPT → 17 + (Champion Level × 3) + 25% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Gói Chất Nổ",
+            "linesVi": [
+              "Turret destruction threshold: 10/15/20/25% of turret's Máu tối đa → 20/22.5/25/27.5% of turret's Máu tối đa."
+            ]
+          },
+          {
+            "headingVi": "(E) Bãi Mìn",
+            "linesVi": [
+              "Hồi chiêu: 18s at all levels → 16s at all levels."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 630.",
+              "Máu mỗi cấp: 105 → 120.",
+              "Giáp cơ bản: 30 → 34.",
+              "Giáp mỗi cấp: 3.5 → 4.",
+              "Kháng phép cơ bản: 30 → 36.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.0A",
+        "dateText": "01/02/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Dễ Nổi Điên",
+            "linesVi": [
+              "Damage to turret: 15% → 24%.",
+              "Empowered damage of Bouncing Bomb to turret: 20% → 32%."
+            ]
+          },
+          {
+            "headingVi": "(Q) Bom Nảy",
+            "linesVi": [
+              "Sát thương: 65/130/195/260 + 65% SMPT → 70/135/200/265 + 65% SMPT.",
+              "Hồi chiêu: 7.5/6.5/5.5/4.5s → 6/5.5/5/4.5s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4D",
+        "dateText": "04/01/2024",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(P) Dễ Nổi Điên",
+            "linesVi": [
+              "[Removed] Enhances Ziggs’ next attack to deal an additional 30 + 30% SMPT ~ 170 + 50% SMPT magic damage. The enhanced attack deals 150% damage to turrets.",
+              "[New] Passive: all of Ziggs’ abilities can deal 15% damage to turrets.",
+              "[New] Enhanced Bouncing Bomb, deal 17+ 3 per level + 20% SMPT additional magic damage, 20% to turrets."
+            ]
+          },
+          {
+            "headingVi": "(W) Gói Chất Nổ",
+            "linesVi": [
+              "[New] The icon indicator to demolish turrets will be visible on the whole map, as well as in the Fog of War.",
+              "[New] Will now display an execution line on turrets when they can be demolished.",
+              "[New] The charge can be detonated while in the air."
+            ]
+          },
+          {
+            "headingVi": "(R) Siêu Bom Địa Ngục",
+            "linesVi": [
+              "[Removed] Mega Inferno Bomb will deal (300/450/600 + 105% SMPT) magic damage to enemies in the center blast zone, while enemies outside of the center take 66.7% damage.",
+              "[New] Mega Inferno Bomb will deal (270/375/480 + 85% SMPT) magic damage to enemies in the blast zone.",
+              "[New] Smart cast expands the range of searching targets to the full range of the ability."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 340 → 345."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Ziggs, Chuyên Gia Thuốc Nổ, là một pháp sư sát thương dồn tầm xa trong Wild Rift, giành chiến thắng bằng cách không bao giờ để ai đến gần. Mọi sát thương anh gây ra đều là sát thương phép, được truyền qua các quả bom và mìn dạng chiêu thức có hướng ngắm, ném từ khoảng cách cả màn hình, và nội tại của anh ban thêm sát thương lên trụ trên mọi chiêu thức, khiến anh trở thành một trong những pháp sư công trụ tốt nhất trò chơi. Anh đòi hỏi sự kiên nhẫn và giữ khoảng cách hơn là các thao tác hào nhoáng - tung trúng bom, giữ khoảng cách, và áp đảo sát thương đội địch trước khi họ có thể tiếp cận tầm đánh thường.",
+    "strengthsVi": [
+      "Sức mạnh công trụ thuộc hàng đỉnh cao: Short Fuse cộng thêm sát thương công trình lên mọi chiêu thức, và đặc biệt tăng cường Bouncing Bomb để có thêm sát thương phép và sát thương công trình, cho phép Ziggs solo những mục tiêu mà phần lớn pháp sư khác không thể chạm tới.",
+      "Tầm poke an toàn dài nhất so với gần như mọi pháp sư khác trong Wild Rift, nên anh thắng các pha đổi máu và bào mòn thanh máu mà không bao giờ phải bước vào tầm đánh thường.",
+      "Một chiêu cuối với tầm bắn cực xa có thể snipe những mục tiêu dấn quá sâu, trừng phạt vị trí đứng sai, hoặc mở giao tranh từ rất lâu trước khi địch kịp phản ứng.",
+      "Khả năng dọn lính và kiểm soát khu vực mạnh mẽ — Bouncing Bomb càn quét xuyên qua các đợt lính trong khi Hexplosive Minefield khóa chặt các điểm nút hẹp, cho phép anh giữ lính, đẩy lính, hoặc roam theo ý muốn của mình."
+    ],
+    "weaknessesVi": [
+      "Gần như không có khả năng cơ động hay công cụ thoát thân — ngoài hiệu ứng tự đẩy lùi của Satchel Charge, Ziggs không có gì để né một pha lướt, nhảy, hay Tốc Biến một khi ai đó đã quyết tâm áp sát.",
+      "Mọi sát thương đều là chiêu thức có hướng ngắm, nên những đối thủ cơ động hoặc cẩn thận có thể bước ra khỏi Bouncing Bomb hoặc nhảy gọn qua Hexplosive Minefield, chỉ để lại cho anh những đòn đánh thường yếu ớt.",
+      "Các hiệu ứng chặn đạn kiểu Wind Wall vô hiệu hóa anh hoàn toàn, vì Bouncing Bomb, Satchel Charge, và Mega Inferno Bomb đều là các loại đạn có thể bị chặn đứng.",
+      "Gần như không mang lại khả năng bảo kê hay hỗ trợ nào cho đồng minh — không khiên, không hồi máu, không khống chế cứng ngoài một hiệu ứng làm chậm và một cú đẩy lùi, nên đồng đội không thể trông cậy vào anh khi trận đánh diễn biến xấu."
+    ],
+    "combosVi": [
+      "Q → Đánh thường → W: Nảy một quả Bouncing Bomb vào mục tiêu, xen vào một đòn đánh thường trong lúc họ phản ứng, rồi dùng cú đẩy lùi của Satchel Charge để trừng phạt việc họ áp sát hoặc tạo khoảng trống để rút lui.",
+      "E → W: Đặt sẵn Hexplosive Minefield ngang qua một điểm nút hẹp hoặc trên đường thoát thân của chính bạn, rồi đẩy một kẻ địch đang lao vào thẳng trở lại đó bằng Satchel Charge để chúng hứng trọn sát thương và hiệu ứng làm chậm khi lao vào.",
+      "R → Q: Mở một pha bắt lẻ hoặc một giao tranh tổng bằng Mega Inferno Bomb từ ngoài xa hẳn tầm engage thông thường — smart-cast sẽ tự động tìm và bắn vào một mục tiêu địch trong tầm — rồi theo sau bằng Bouncing Bomb lên bất kỳ ai vẫn còn đủ gần.",
+      "W (kết liễu): kích nổ Satchel Charge lên một trụ đang dưới ngưỡng phá hủy (20% ở cấp 1, lên tới 27,5% ở cấp tối đa) để hạ nó ngay lập tức — chiêu tủ của Ziggs để cướp giáp trụ hoặc kết thúc một đợt công thành. Chỉ áp dụng cho trụ, không dùng được với nhà lính hay nhà chính."
+    ],
+    "skillOrderNoteVi": "Q > E > W",
+    "earlyGameVi": [
+      "Chơi đường như một trận đấu pháo binh: poke bằng Bouncing Bomb từ tầm xa tối đa, chỉ đánh thường khi an toàn, và lùi lại trước khi địch có thể rút ngắn khoảng cách. Ziggs dọn lính nhanh, nên hãy tận dụng điều đó để giữ lính khi gặp đối thủ mạnh hơn hoặc đẩy mạnh và roam khi đang có lợi thế. Giữ lại Hexplosive Minefield thay vì phí phạm vào lính - đặt nó ngay khoảnh khắc một jungler hoặc một người đi đường all-in dấn thân, vì hiệu ứng làm chậm và sát thương lặp lại trừng phạt các pha lao vào rất nặng. Cũng cần tiết kiệm mana; poke mỗi đợt lính cộng dồn lại rất nhanh, nên hãy dành năng lượng cho những pha đổi máu thực sự và cơ hội hạ gục thay vì gây sát thương vặt lên lính."
+    ],
+    "midLateGameVi": [
+      "Từ giữa trận trở đi, hãy giao tranh từ tận cùng phía sau trận đánh, bào mòn đội địch bằng Bouncing Bomb và rải Hexplosive Minefield khắp các điểm nút hẹp và hố mục tiêu để không ai có thể bước vào miễn phí. Mega Inferno Bomb vừa là đòn kết liễu vừa là công cụ kiểm soát khu vực của bạn — hãy smart-cast để nó tự động tìm và bắn vào một tướng địch trong tầm, dù đó là sập xuống một đội hình đang tập trung, kết liễu một mục tiêu máu thấp đang cố chạy trốn, hay snipe một mối đe dọa từ rất xa ngoài trận đánh chính. Vị trí đứng quyết định việc bạn sống hay chết: hãy đứng ngoài tầm lướt và nhảy, và coi cú tự đẩy lùi của Satchel Charge như một nút thoát hiểm ngay khoảnh khắc ai đó tiếp cận bạn, dùng để lập lại khoảng cách thay vì trao đổi đòn đánh. Vì bạn gần như không mang lại khả năng bảo kê nào, vai trò của bạn trong một trận đánh là sát thương thuần túy và kiểm soát không gian - hãy tin tưởng tuyến đầu của mình giữ vững chiến tuyến trong khi bạn giành chiến thắng từ xa."
+    ],
+    "proTipsVi": [
+      "Trước những mối đe dọa lao vào mà cả bộ kỹ năng phụ thuộc vào một cách duy nhất để vào tầm - một chiêu mê hoặc, một Tốc Biến, một cú nhảy qua tường - việc đứng lùi thêm đúng một bước so với bản năng mách bảo thường là đủ để thắng tuyệt đối cuộc đối đầu đó.",
+      "Kiểm tra máu trụ trước mỗi lần về nhà: Satchel Charge phá sập ngay một trụ đang dưới ngưỡng (20% ở cấp 1, tối đa 27,5%), nên một cú kích nổ đúng lúc có thể cướp giáp trụ hoặc kết thúc đợt công thành. Nhà lính và nhà chính miễn nhiễm với nó.",
+      "Tung bất kỳ chiêu thức nào cũng giảm 4 giây hồi chiêu của Mega Inferno Bomb, nên hãy xen thêm Q và E trong lúc công trụ chỉ để lấy lại chiêu cuối nhanh hơn, không chỉ vì sát thương."
+    ]
+  }
+}

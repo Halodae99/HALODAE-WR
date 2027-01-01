@@ -1,7 +1,7 @@
 {
   "championId": "fiora",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-31T04:08:19.213Z",
+  "fetchedAt": "2027-01-01T02:53:44.442Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/9-fiora.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/fiora/"
@@ -15,11 +15,11 @@
     ],
     "heroMetaStats": {
       "tier": "A",
-      "winRateText": "50.25%",
+      "winRateText": "50.61%",
       "pickRateText": "3.50%",
-      "banRateText": "0.77%",
-      "trendText": "-1.00%",
-      "championScoreText": "43",
+      "banRateText": "0.76%",
+      "trendText": "+1.00%",
+      "championScoreText": "48",
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
@@ -389,10 +389,14 @@
         "detailDescVi": "Mỗi đòn đánh hoặc kỹ năng riêng biệt trúng tướng địch tích 1 cộng dồn SMCK/SMPT thích ứng (tối đa 6 tầng). Khi đủ 6 tầng, nhận thêm Hút Máu Toàn Phần (thích ứng) giúp thắng vượt trội trong giao tranh kéo dài.",
         "alternatives": [
           {
-            "nameVi": "Grasp of Undying",
+            "runeId": "grasp",
+            "nameVi": "Quyền Năng Bất Diệt",
             "nameEn": "Grasp of Undying",
             "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729699_8437.avif",
-            "slotKind": "keystone"
+            "slotKind": "keystone",
+            "shortTagVi": "Hồi Máu & Cộng Máu Vĩnh Viễn",
+            "shortDescVi": "Trong giao tranh mỗi 3 giây, đòn đánh kế tiếp gây thêm sát thương phép, hồi máu và tăng vĩnh viễn Máu tối đa.",
+            "detailDescVi": "Ngọc trụ đường siêu khỏe cho Đấu Sĩ và Đỡ Đòn, vừa cấu máu theo % Máu tối đa vừa tích lũy máu vĩnh viễn suốt trận."
           }
         ]
       },
@@ -1131,7 +1135,17 @@
         "videoUrl": "https://wr-meta.com/uploads/combo/FIORA/Fiora%20Standard%20All-In.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Fiora%20Standard%20All-In.avif",
         "introVi": "Chuỗi All-In tiêu chuẩn giúp Fiora ngắt hoạt ảnh đánh thường, chặn khống chế và kích nhanh 4 Điểm Yếu của Chiêu Cuối.",
-        "detailVi": "Mở bằng đòn đánh thường (AA) rồi lập tức bật (E) Nhất Kiếm Nhị Dụng để hủy động tác đánh và chém tiếp đòn cường hóa (eAA) làm chậm địch. Kích hoạt (R) Đại Thử Thách lên mục tiêu, căn chuẩn (W) Phản Đòn chặn sát thương/khống chế phản công của đối phương, sau đó đánh thường (AA) kết hợp lướt (Q) Lao Tới sang góc đối diện và đánh thường (AA) phá sạch 4 Điểm Yếu."
+        "detailVi": "Mở bằng đòn đánh thường (AA) rồi lập tức bật (E) Nhất Kiếm Nhị Dụng để hủy động tác đánh và chém tiếp đòn cường hóa (eAA) làm chậm địch. Kích hoạt (R) Đại Thử Thách lên mục tiêu, căn chuẩn (W) Phản Đòn chặn sát thương/khống chế phản công của đối phương, sau đó đánh thường (AA) kết hợp lướt (Q) Lao Tới sang góc đối diện và đánh thường (AA) phá sạch 4 Điểm Yếu.",
+        "stepIcons": [
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/posts/2020-11/1606363223_fiora_3.avif",
+          "https://wr-meta.com/uploads/eaa.webp",
+          "https://wr-meta.com/uploads/posts/2020-11/1606363153_fiora_4.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606363179_fiora_2.avif",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/posts/2020-11/1606363126_fiora_1.avif",
+          "https://wr-meta.com/uploads/aa.png"
+        ]
       }
     ],
     "tipsSections": [
@@ -1361,6 +1375,5 @@
       "Coi Riposte như một nguồn lực dành cho khống chế cứng, không phải để đổi sát thương - dùng nó quá sớm trước một tướng như Jax hay Renekton thường có nghĩa là phải hứng trọn combo thực sự của họ mà không còn gì để đáp trả.",
       "Chọn mục tiêu chiêu cuối mà bạn thực sự có thể bám sát trong trọn vẹn 8 giây và phá được cả bốn Vital - dùng Grand Challenge vội vàng lên sai mục tiêu sẽ lãng phí cả đòn sát thương thực lẫn khả năng hồi máu cho đội."
     ]
-  },
-  "updatedAt": "2026-12-31T18:35:57.984Z"
+  }
 }

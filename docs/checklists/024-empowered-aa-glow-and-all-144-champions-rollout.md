@@ -1,0 +1,9 @@
+# Checklist 024 — Icon Kiếm Phát Sáng `eAA` & Phủ Chuẩn Toàn Bộ 144/144 Tướng
+
+| Mã | Hạng mục kiểm định | Tiêu chí PASS | Trạng thái |
+|---|---|---|---|
+| **C24.1** | Icon kiếm phát sáng `eAA` & ảnh từng bước combo (`stepIcons`) | `ChampionGameplayGuideSection.tsx` dùng đúng `https://wr-meta.com/uploads/eaa.webp` cho `eAA` kèm viền phát sáng `#60f0ff` và khung `64×64px` (`h-16 w-16`), tách khỏi `AA` (`aa.png`), hỗ trợ `stepIcons` cho `Q3`/`W1-W2`/`R1-R2`/`F`/`HR` trên mọi tướng. | `[ ]` |
+| **C24.2** | Phủ đủ 144/144 tệp `public/data/champions/<id>.json` + `index.json` | `index.json` báo `totalCompleted === 144`; tồn tại đủ 144 tệp khớp `dictionary.json`; **0 ký tự Trung Quốc**, **0 URL `game.gtimg.cn`**, **0 rác `GET PRO`/`UNLOCK`**. | `[ ]` |
+| **C24.3** | Chuẩn hóa Specs 018–023 cho đủ 144/144 tướng | 100% tướng đủ 2 Phép bổ trợ, 5+ món Full Build, 5 Ngọc có đủ `shortTagVi` & `shortDescVi` tiếng Việt (gồm các ngọc mới 7.3i như `Grasp of Undying`, `Aery`, `Botanist`, `Absolute Focus`, `Axiom Arcanist`...), ma trận nâng chiêu 1..15 hợp lệ, đủ 5 kỹ năng tiếng Việt không cắt cụt `...`, DNA Stats cơ bản (>=8 dòng) để vẽ Radar 5 vòng + 14 icon, đủ 3 đoạn intro tiếng Việt (`itemStartTipVi`, `itemCoreTipVi`, `runeIntroVi`). | `[ ]` |
+| **C24.4** | Sạch 100% tiếng Việt ở Combo, Mẹo Chơi, Mạnh/Yếu & Mẹo Kỹ Năng trên 144 tướng | Không sót đoạn văn tiếng Anh thô ở `tipsSections`, `strengthsVi`, `weaknessesVi`, `combos[].detailVi`, `abilities[].tipsVi`; 5 tướng mẫu (`ahri, fiora, jinx, leesin, thresh`) giữ nguyên chất lượng tinh chuẩn. | `[ ]` |
+| **C24.5** | Kiểm định toàn bộ hệ thống & Live Deploy | `tsc --noEmit` 0 lỗi, **38/38 bộ test Vitest PASS** (34/34 file test lock nguyên vẹn, 0 sửa `tests/`), `npm run build` xanh, GitHub Actions `conclusion=success`, live `build-version.json` HTTP 200. | `[ ]` |

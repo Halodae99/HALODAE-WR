@@ -1,0 +1,1275 @@
+{
+  "championId": "janna",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:54:11.229Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/28-janna.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/janna/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Hỗ Trợ",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675026310_1644096907_janna_27_11zon.webp",
+    "heroRolesVi": [
+      "Pháp Sư",
+      "Hỗ Trợ"
+    ],
+    "heroMetaStats": {
+      "tier": "S+",
+      "winRateText": "52.95%",
+      "pickRateText": "1.56%",
+      "banRateText": "0.17%",
+      "trendText": "+12.00%",
+      "championScoreText": "63",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "matchupAvatarMap": {
+      "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
+      "swain": "https://wr-meta.com/uploads/posts/2022-10/1665253648_swain_10_6_11zon.webp",
+      "seraphine": "https://wr-meta.com/uploads/posts/2023-01/1675035981_1644097248_seraphine_32_11zon.webp",
+      "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
+      "alistar": "https://wr-meta.com/uploads/posts/2023-01/1675025085_1644097668_alistar_37_11zon.webp",
+      "lux": "https://wr-meta.com/uploads/posts/2023-01/1675035226_1644097052_lux_28_11zon.webp",
+      "thresh": "https://wr-meta.com/uploads/posts/2022-02/1644098944_thresh.avif",
+      "rell": "https://wr-meta.com/uploads/posts/2022-10/1665251379_rell_10_2_11zon.webp",
+      "morgana": "https://wr-meta.com/uploads/posts/2024-01/1705767322_blade-mistress-morgana-splash-art-new-update-lol-8k-uhdpaper_com-18_11zon.avif",
+      "sona": "https://wr-meta.com/uploads/posts/2023-01/1675036211_1644097486_sona_34_11zon.webp",
+      "bard": "https://wr-meta.com/uploads/posts/2022-07/1656624734_bard1_0-min.avif",
+      "senna": "https://wr-meta.com/uploads/posts/2023-01/1675035911_1644098958_senna_68_11zon.webp",
+      "soraka": "https://wr-meta.com/uploads/posts/2022-02/1644097474_soraka.avif",
+      "rakan": "https://wr-meta.com/uploads/posts/2023-01/1675035749_1644098405_rakan_53_11zon.webp",
+      "nautilus": "https://wr-meta.com/uploads/posts/2024-01/1706053890_1675035519_1652125924_05092022_wrnewcontentpatch3_1article_naut-spwash-min_80_11zon.webp",
+      "karma": "https://wr-meta.com/uploads/posts/2023-01/1675026581_1646578015_karma-liga-legend-lol-oboi-3840x2160_54_78_11zon.webp",
+      "leona": "https://wr-meta.com/uploads/posts/2023-01/1675035133_1644098551_leona_57_11zon.webp",
+      "lulu": "https://wr-meta.com/uploads/posts/2023-01/1675035220_1644098216_lulu_50_11zon.webp",
+      "braum": "https://wr-meta.com/uploads/posts/2023-01/1675025429_1644097809_braum_42_11zon.webp",
+      "milio": "https://wr-meta.com/uploads/posts/2023-04/1680822721_milio_10_11zon.webp",
+      "kalista": "https://wr-meta.com/uploads/posts/2022-07/1657049452_riotx_championlist_kalista1-min.avif",
+      "kaisa": "https://wr-meta.com/uploads/posts/2023-01/1675026561_1644095161_kaisa_5_11zon.webp",
+      "samira": "https://wr-meta.com/uploads/posts/2023-01/1675035947_1656270620_samira.webp",
+      "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
+      "nilah": "https://wr-meta.com/uploads/posts/2022-09/1662401945_nilah_10_11zon.webp",
+      "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
+      "tristana": "https://wr-meta.com/uploads/posts/2023-01/1675036242_1644098102_tristana_47_11zon.webp",
+      "varus": "https://wr-meta.com/uploads/posts/2023-01/1675036340_1644096638_varus_23_11zon.webp",
+      "sivir": "https://wr-meta.com/uploads/posts/2023-08/1692113336_sivir_11zon.avif",
+      "vayne": "https://wr-meta.com/uploads/posts/2025-01/1737556346_vayne-lol-splash-art-uhdpaper_com-4k-609.avif",
+      "lucian": "https://wr-meta.com/uploads/posts/2023-01/1675035126_1644098915_lucian_67_11zon.webp",
+      "xayah": "https://wr-meta.com/uploads/posts/2023-01/1675036571_1644098432_xayah_54_11zon.webp"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Khiên Cổ Vật. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Pháo Đài Sơn Thạch (+175 Máu) làm món lớn đầu tiên, kế đến là Giày Khai Sáng Ionia hoặc Giày Năng Lượng tùy tình huống (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Vọng Âm Hòa Điệu (+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh). Sau đó hãy cân nhắc nâng cấp giày lên Giày Khai Sáng T3 hoặc Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Triệu Hồi Aery (Cấu Rỉa & Tạo Lá Chắn Đồng Minh) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Suối Nguồn Sinh Mệnh (Hồi Máu Cho Bản Thân & Đồng Minh), Giáp Cốt (Chống Dồn Sát Thương), Tiếp Sức (Tăng Hiệu Quả Hồi Máu & Lá Chắn); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "heal",
+        "nameVi": "Hồi Máu",
+        "nameEn": "Heal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+        "cooldownText": "130 giây",
+        "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "relic-shield",
+        "nameVi": "Khiên Cổ Vật",
+        "nameEn": "Relic Shield",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390612_relic-shield.avif",
+        "cost": 500,
+        "shortEffectVi": "+125 Máu",
+        "statsVi": [
+          "+125 Máu"
+        ],
+        "passiveVi": "{{ Item_Support_Spoils_Of_War_01 }} • • Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lá Chắn Targon, nhận được {{ Item_Active_Named_NoBullet }} • Kích hoạt — Cắm Mắt: . • {{ Item_Support_Minion_Warning }}"
+      },
+      {
+        "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+        "nameEn": "Trinket: Control Ward",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+        "cost": 500,
+        "shortEffectVi": "+175 Máu",
+        "statsVi": [
+          "+175 Máu"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Khai Sáng T3",
+        "nameEn": "Crimson Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+        "tierTag": "T3"
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+        "cost": 500,
+        "shortEffectVi": "+175 Máu",
+        "statsVi": [
+          "+175 Máu"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      },
+      {
+        "itemId": "redemption",
+        "nameVi": "Dây Chuyền Chuộc Tội",
+        "nameEn": "Redemption",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+        "cost": 2600,
+        "shortEffectVi": "+400 Máu, +300 Năng lượng",
+        "statsVi": [
+          "+400 Máu",
+          "+300 Năng lượng"
+        ],
+        "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây.",
+        "alternatives": [
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+            "statsVi": [
+              "+130 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+            "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+          },
+          {
+            "itemId": "shurelya-s-battlesong",
+            "nameVi": "Vương Miện Shurelya",
+            "nameEn": "Shurelya's Battlesong",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783187148_shurelyas-battlesong.avif",
+            "cost": 2500,
+            "shortEffectVi": "+55 SMPT, +4% Tốc chạy",
+            "statsVi": [
+              "+55 SMPT",
+              "+4% Tốc chạy"
+            ],
+            "passiveVi": "Kích hoạt — Lời Nói Truyền Lửa: Tăng cho các đồng minh ở gần 30% Tốc Độ Di Chuyển trong 4 giây."
+          },
+          {
+            "itemId": "mikael-s-blessing",
+            "nameVi": "Chuông Bảo Hộ Mikael",
+            "nameEn": "Mikael's Blessing",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+            "cost": 2500,
+            "shortEffectVi": "+300 Máu",
+            "statsVi": [
+              "+300 Máu"
+            ],
+            "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+          }
+        ]
+      },
+      {
+        "itemId": "ardent-censer",
+        "nameVi": "Lư Hương Sôi Sục",
+        "nameEn": "Ardent Censer",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+        "cost": 2600,
+        "shortEffectVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+        "statsVi": [
+          "+60 SMPT",
+          "+250 Máu",
+          "Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên"
+        ],
+        "passiveVi": "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn.",
+        "alternatives": [
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+          },
+          {
+            "itemId": "zeke-s-convergence",
+            "nameVi": "Tụ Bão Zeke",
+            "nameEn": "Zeke's Convergence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389063_zekes-convergence.avif",
+            "cost": 2400,
+            "shortEffectVi": "+300 Máu, +25 Giáp, +25 Kháng phép",
+            "statsVi": [
+              "+300 Máu",
+              "+25 Giáp",
+              "+25 Kháng phép"
+            ],
+            "passiveVi": "Nội tại — Băng Hỏa Cuồng Nộ: Sử dụng Chiêu Cuối sẽ triệu hồi một cơn bão quanh bạn trong 5 giây. Cơn bão này gây 30 sát thương phép mỗi giây lên tướng địch và Làm Chậm chúng đi 30%."
+          }
+        ]
+      },
+      {
+        "itemId": "echoes-of-helia",
+        "nameVi": "Vọng Âm Helia",
+        "nameEn": "Echoes of Helia",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790000547_6620.avif",
+        "cost": 2400,
+        "shortEffectVi": "+40 SMPT, +200 Máu",
+        "statsVi": [
+          "+40 SMPT",
+          "+200 Máu"
+        ],
+        "passiveVi": "Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất.",
+        "alternatives": [
+          {
+            "itemId": "imperial-mandate",
+            "nameVi": "Trát Lệnh Đế Vương",
+            "nameEn": "Imperial Mandate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT",
+            "statsVi": [
+              "+60 SMPT"
+            ],
+            "passiveVi": "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động. • Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "aery",
+        "nameVi": "Triệu Hồi Aery",
+        "nameEn": "Aery",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+        "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+        "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+      },
+      {
+        "runeId": "font-of-life",
+        "nameVi": "Suối Nguồn Sinh Mệnh",
+        "nameEn": "Font of Life",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Hồi Máu Cho Bản Thân & Đồng Minh",
+        "shortDescVi": "Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.",
+        "detailDescVi": "Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế."
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+        "alternatives": [
+          {
+            "runeId": "second-wind",
+            "nameVi": "Ngọn Gió Thứ Hai",
+            "nameEn": "Second Wind",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Khả Năng Hồi Phục",
+            "shortDescVi": "Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa."
+          }
+        ]
+      },
+      {
+        "runeId": "revitalize",
+        "nameVi": "Tiếp Sức",
+        "nameEn": "Revitalize",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Hiệu Quả Hồi Máu & Lá Chắn",
+        "shortDescVi": "Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.",
+        "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn."
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "manaflow-band",
+            "nameVi": "Dải Băng Năng Lượng",
+            "nameEn": "Manaflow Band",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Năng Lượng Tối Đa",
+            "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+            "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "2",
+      "3",
+      "1"
+    ],
+    "levelGrid": {
+      "1": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "2": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "3": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 1,
+      "toughness": 1,
+      "utility": 3,
+      "difficulty": 1
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 52,
+        "perLvl": 2.71
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 104
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 6,
+        "perLvl": 0.57
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.014
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 435,
+        "perLvl": 57
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 21,
+        "perLvl": 0.71
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 340,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 45,
+        "perLvl": 4.36
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 35,
+        "perLvl": 1.2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Thuận Gió",
+        "nameEn": "TAILWIND",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606424827_janna_0.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Đồng minh của Janna được tăng Tốc Độ Di Chuyển khi tiến về phía cô. Janna chuyển hóa một phần Tốc Độ Di Chuyển cộng thêm thành sát thương phép cộng thêm trên đòn đánh và cho Gió Tây.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JANNA-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/JANNA-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Gió Lốc",
+        "nameEn": "HOWLING GALE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606424888_janna_1.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "1 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "50/90/130/170 + 50% SMPT",
+        "descriptionVi": "Bằng cách tạo ra một vùng sức ép nhiệt độ, Janna có thể gọi ra một cơn bão ngày càng lớn theo thời gian. Cô có thể kích hoạt phép lần nữa để phóng thích cơn bão. Khi phóng thích cơn bão sẽ bay về hướng nó được tung ra, gây sát thương và hất văng kẻ địch trúng phải.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JANNA-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/JANNA-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Gió Tây",
+        "nameEn": "ZEPHYR",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606424833_janna_2.avif",
+        "tagsVi": [
+          "Cường hóa",
+          "Sát thương phép"
+        ],
+        "cooldownText": "9/8/7/6 giây",
+        "costText": "50/55/60/65 Năng lượng",
+        "wrStatsLineVi": "50/90/130/170 + 50% SMPT + 20% bonus Movement Speed",
+        "descriptionVi": "Janna triệu hồi một tinh linh gió có nội tại tăng Tốc Độ Di Chuyển cho cô và giúp cô đi xuyên qua các đơn vị. Cô cũng có thể kích hoạt kỹ năng này để gây sát thương và làm chậm Tốc Độ Di Chuyển của một kẻ địch.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JANNA-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/JANNA-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Mắt Bão",
+        "nameEn": "EYE OF THE STORM",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606424895_janna_3.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "16/14/12/10 giây",
+        "costText": "70/80/90/100 Năng lượng",
+        "wrStatsLineVi": "80/120/160/200 + 50% SMPT · 10/20/30/40 + 10% SMPT",
+        "descriptionVi": "Janna tạo ra một luồng gió bao phủ một tướng hoặc trụ đồng minh, giúp chặn sát thương nhận vào và tăng sát thương vật lí cho mục tiêu.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JANNA-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/JANNA-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Gió Mùa",
+        "nameEn": "MONSOON",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606424854_janna_4.avif",
+        "tagsVi": [
+          "Hồi máu",
+          "Khống chế"
+        ],
+        "cooldownText": "80/75/70 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "50/100/150 + 30% SMPT",
+        "descriptionVi": "Janna bao phủ lấy bản thân bằng một cơn bão ma thuật, hất văng kẻ địch ra xa. Sau khi cơn bão xuất hiện, những cơn gió nhẹ sẽ hồi máu cho đồng minh xung quanh khi kỹ năng còn đang trong thời gian hiệu lực.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/JANNA-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/JANNA-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Thiêu đốt tướng địch gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu giảm mạnh hồi máu.",
+            "tipsVi": "Khắc chế khả năng hồi máu từ nội tại Trộm Tinh Hoa và các tướng hồi phục mạnh."
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985718_3123.avif",
+            "cost": 800,
+            "shortEffectVi": "+15 SMCK",
+            "statsVi": [
+              "+15 SMCK"
+            ],
+            "passiveVi": "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985971_3916.avif",
+            "cost": 900,
+            "shortEffectVi": "+35 SMPT",
+            "statsVi": [
+              "+35 SMPT"
+            ],
+            "passiveVi": "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304959_chempunk-chainsword.avif",
+            "cost": 2800,
+            "shortEffectVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+250 Máu",
+              "+15 Điểm hồi kỹ năng",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE SHIELDS",
+        "groupTitleVi": "Phá Lá Chắn",
+        "groupDescVi": "Phá hủy nhanh các lớp lá chắn bảo kê của đối phương.",
+        "items": [
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+            "cost": 2800,
+            "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+50 SMCK",
+              "+15 Xuyên giáp phẳng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "hwei",
+        "swain",
+        "seraphine",
+        "yuumi",
+        "alistar",
+        "lux",
+        "thresh",
+        "rell",
+        "morgana"
+      ],
+      "evenMatchups": [
+        "sona",
+        "bard",
+        "senna",
+        "soraka",
+        "rakan",
+        "nautilus",
+        "karma",
+        "leona",
+        "lulu",
+        "braum",
+        "milio"
+      ],
+      "synergiesLow": [
+        "kalista",
+        "kaisa",
+        "samira",
+        "smolder",
+        "nilah",
+        "zeri",
+        "tristana"
+      ],
+      "synergiesOk": [
+        "tristana",
+        "varus",
+        "sivir",
+        "vayne",
+        "lucian",
+        "xayah"
+      ],
+      "counts": {
+        "minor": 9,
+        "even": 11,
+        "major": 5,
+        "extreme": 5,
+        "low": 7,
+        "ok": 6,
+        "strong": 7,
+        "ideal": 4
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Janna Tốc Biến Mở Giao Tranh",
+        "steps": [
+          "F",
+          "Q1",
+          "Q2",
+          "E",
+          "AA",
+          "W",
+          "AA"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606424888_janna_1.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606424888_janna_1.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606424895_janna_3.avif",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/posts/2020-11/1606424833_janna_2.avif",
+          "https://wr-meta.com/uploads/aa.png"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/JANNA/Janna%20Flash%20Engage.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Janna%20Flash%20Engage.avif",
+        "introVi": "Chuỗi combo thực chiến của Janna theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: Tốc Biến (F) → (Q1) Gió Lốc → (Q2) Gió Lốc → (E) Mắt Bão → đánh thường (AA) → (W) Gió Tây → đánh thường (AA). Ghi chú thực chiến: Q (Howling Gale) -> E (Eye of the Storm): hất văng kẻ địch đang dive ra khỏi đường đi trước, sau đó tạo khiên cho đồng đội mà họ đang nhắm tới để pha đổi máu xoay chuyển có lợi cho bạn."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Janna)",
+        "bulletsVi": [
+          "Janna không dọn lính, nên hãy để xạ thủ của bạn lấy CS trong khi bạn lượn ở tầm poke với W (Zephyr) và giữ lại một lượt tích Q (Howling Gale) phòng khi có pha engage mạnh. Tích trữ cả hai lượt Q thay vì dùng để gây sát thương lặt vặt - với hai lượt dự trữ, bạn có thể hất tung kẻ dive đầu tiên và bất kỳ ai theo sau. Tung E (Eye of the Storm) ngay khi một pha đổi máu bắt đầu thay vì sau khi đồng minh đã ít máu, vì khiên sẽ tự động khóa vào người có ít máu nhất tại thời điểm bạn tung chiêu. Cấp 5 là cột mốc sức mạnh thực sự đầu tiên: một khi R (Monsoon) sẵn sàng, hầu hết các pha all-in 2 đấu 2 đều trở nên an toàn để giao tranh."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Janna)",
+        "bulletsVi": [
+          "Từ giữa trận trở đi, hãy đứng gần carry của bạn thay vì hàng đầu - khả năng sống sót của bản thân Janna khá thấp, và giá trị của cô biến mất ngay khi cô chết trước tiên. Giữ R (Monsoon) cho đúng khoảnh khắc đối thủ dốc toàn lực, để đòn đẩy lùi phá tan toàn bộ pha engage của họ trong khi hồi máu theo thời gian chữa lành cho người họ đang nhắm tới. Tiếp tục tung lại E (Eye of the Storm) ngay khi hết hồi chiêu để bảo vệ đồng minh ít máu nhất, và dùng Q (Howling Gale) lên những kẻ đánh vòng hoặc mối đe dọa bên sườn đang cố đi vòng qua giao tranh thay vì chỉ nhắm mục tiêu gần nhất. Coi sát thương của W (Zephyr) là phần thưởng thêm, không phải nhiệm vụ chính - đó là poke, không phải công cụ giao tranh tổng cốt lõi."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Janna)",
+        "bulletsVi": [
+          "Giữ cả hai lượt tích Q (Howling Gale) cho các giao tranh mục tiêu lớn - hai lần hất tung liên tiếp có thể phá tan toàn bộ pha engage trước khi nó chạm đến hàng sau của bạn.",
+          "Đừng tung R (Monsoon) ngay khi bạn cảm thấy bị đe dọa; thời gian hồi chiêu của nó khá dài, và canh đúng lúc đối thủ all-in toàn lực mang lại giá trị lớn hơn nhiều so với dùng sớm nửa giây vì hoảng loạn.",
+          "Trước các hỗ trợ có móc câu như Thresh, hãy giữ E (Eye of the Storm) sẵn sàng ngay khi móc câu trúng đích - một khiên nhanh lên đồng minh bị móc thường giúp sống sót qua tình huống mà nếu không sẽ snowball thành một pha hạ gục."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Khả năng chống engage hàng đầu: hiệu ứng hất tung của Q (Howling Gale) và đẩy lùi của R (Monsoon) hất văng các hỗ trợ chuyên dive như Leona trở lại đúng nơi họ xuất phát.",
+      "E (Eye of the Storm) tự động tạo khiên cho Janna và đồng đội nào có ít máu nhất đồng thời cộng thêm sát thương vật lý, giúp carry của cô sống sót và tiếp tục gây sát thương xuyên qua áp lực từ đối thủ.",
+      "R (Monsoon) là một chiêu thực sự quyết định giao tranh tổng - hiệu ứng đẩy lùi diện rộng cộng với hồi máu theo thời gian mạnh mẽ có thể lật ngược một giao tranh đang thua chỉ trong ba giây.",
+      "Nội tại và W (Zephyr) của cô mang lại tốc độ di chuyển miễn phí cho cả đội, cực kỳ hữu ích khi di chuyển đến các mục tiêu, truy đuổi hạ gục, hoặc đơn giản là thoát khỏi một giao tranh bất lợi mà vẫn sống."
+    ],
+    "weaknessesVi": [
+      "Sát thương cá nhân gần như không đáng kể, nên Janna không thể trừng phạt sai lầm hay tự mình thắng một pha đổi máu - sát thương thực sự phải đến từ carry của cô.",
+      "Q (Howling Gale) cần tích lực 0,75 giây trước khi phóng ra, điều này báo trước hiệu ứng hất tung đủ lâu để người chơi giỏi đơn giản là bước ra khỏi đường đi của nó.",
+      "Poke liên tục và khống chế khu vực từ các tướng như Zyra là một cặp đấu ác mộng: cô không có cách nào để phá khống chế cây hay vượt tầm poke sát thương liên tục.",
+      "Một khi cả E và R đều đang hồi chiêu, cô gần như không còn gì để ngăn một pha engage mạnh hay một pha hạ gục kiểu xử tử từ ai đó như Pyke."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.022."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2E",
+        "dateText": "10/09/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(E) Mắt Bão",
+            "linesVi": [
+              "Shield Value: 65/90/115/140 + 45% SMPT → 80/120/160/200 + 50% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 630.",
+              "Máu mỗi cấp: 95 → 104.",
+              "Giáp cơ bản: 40 → 45.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.3B",
+        "dateText": "14/11/2024",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Gió Lốc",
+            "linesVi": [
+              "Charging time: full level 12s → full level 14s.",
+              "Sát thương: 60/100/140/180 + 50% SMPT → 50/90/130/170 + 50% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(E) Mắt Bão",
+            "linesVi": [
+              "Hồi chiêu: 13/12/11/10s → 16/14/12/10s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4A",
+        "dateText": "09/11/2023",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(W) Gió Tây",
+            "linesVi": [
+              "Bonus Tốc độ di chuyển: 15%/20%/25%/30% → 10%/15%/20%/25%."
+            ]
+          },
+          {
+            "headingVi": "(E) Mắt Bão",
+            "linesVi": [
+              "Shield value: 65/90/115/140 + 60% SMPT → 65/90/115/140 + 45% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 335 → 340."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.3D",
+        "dateText": "11/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(P) Thuận Gió",
+            "linesVi": [
+              "Bonus Tốc độ di chuyển gained: 8% → 5%.",
+              "[REMOVED] Ally champions gain 8% Tốc độ di chuyển bonus when moving towards Janna.",
+              "[NEW] Nearby ally champions gain 5% Tốc độ di chuyển bonus."
+            ]
+          },
+          {
+            "headingVi": "(Q) Gió Lốc",
+            "linesVi": [
+              "Magic damage: 60/90/120/150+40% SMPT → 60/100/140/180 + 50% SMPT.",
+              "Time it takes for the storm to reach its destination: 1s → 0.5s.",
+              "[REMOVED] Damage from the storm, knockup effect and range depend on its charging time, reaching maximum potency at 3s.",
+              "[NEW] Charging time for the storm is fixed as 0.75s. Howling Gale gains 1 charge every 12s to cast, with maximum 2 charging stacks."
+            ]
+          },
+          {
+            "headingVi": "(W) Gió Tây",
+            "linesVi": [
+              "Magic damage: 55/105/155/205 + 60% SMPT +25% Bonus Tốc độ di chuyển → 50/90/130/170+50% SMPT + 20% Bonus Tốc độ di chuyển.",
+              "Hồi chiêu: 7.5/7/6.5/6s → 9/8.5/8/7.5s",
+              "[REMOVED] Passive: After ability cooldown, Janna gains 6% bonus Tốc độ di chuyển, dealing bonus magic damage when attacking the enemies.",
+              "[REMOVED] Dealing damage and slowing down the chosen target for 2s.",
+              "[NEW] Increasing Janna’s Tốc độ di chuyển by 15%/20%/25%/30% for 2s.",
+              "[NEW] Automatically searching 3 nearby allies or enemies. Janna will increase her ally champions Tốc độ di chuyển by 15%/20%/25%/30%, or deal magic damage to the enemies."
+            ]
+          },
+          {
+            "headingVi": "(E) Mắt Bão",
+            "linesVi": [
+              "Shield value: 90/140/190/240 + 80% SMPT → 65/90/115/140 + 60% SMPT.",
+              "[REMOVED] Janna provides a shield to an ally champion or turret that absorbs damage, the shield decays over 5s.",
+              "[NEW] Janna now provides a shield that absorbs damage to herself and an ally champion with lowest health, if there is a turret nearby, the same shield will also be provided to the turret. The shield lasts for 3s without any decay."
+            ]
+          },
+          {
+            "headingVi": "(R) Gió Mùa",
+            "linesVi": [
+              "Health regeneration per giây: 100/150/200 + 50% SMPT → 50/75/100 + 30% SMPT.",
+              "[REMOVED] During the Monsoon, Janna needs to continuously channel it.",
+              "[NEW] Janna can now move freely after casting the Monsoon."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.2",
+        "dateText": "25/05/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Tốc độ di chuyển +10.",
+              "Crit damage rate 200% → 175%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Janna, Cơn Thịnh Nộ Của Bão Tố (Storm's Fury), là một Hỗ Trợ (Support) dạng enchanter trong Wild Rift được xây dựng để giữ cho đồng đội sống sót hơn là tự mình gây sát thương - lượng sát thương ít ỏi của cô đến từ những đợt burst phép thuật nhỏ ở Q và W. Bản chất thực sự của cô là khiên chắn, hồi máu, tăng tốc độ di chuyển, và hiệu ứng khống chế hất tung/đẩy lùi ở Q và R giúp phá tan các pha engage của địch trước khi chúng chạm đến carry của bạn. Cô cũng là lựa chọn dễ chịu cho những người chơi hỗ trợ mới, vì việc đọc tình huống giao tranh và canh thời điểm bảo vệ quan trọng hơn là thực hiện các combo cơ động.",
+    "strengthsVi": [
+      "Khả năng chống engage hàng đầu: hiệu ứng hất tung của Q (Howling Gale) và đẩy lùi của R (Monsoon) hất văng các hỗ trợ chuyên dive như Leona trở lại đúng nơi họ xuất phát.",
+      "E (Eye of the Storm) tự động tạo khiên cho Janna và đồng đội nào có ít máu nhất đồng thời cộng thêm sát thương vật lý, giúp carry của cô sống sót và tiếp tục gây sát thương xuyên qua áp lực từ đối thủ.",
+      "R (Monsoon) là một chiêu thực sự quyết định giao tranh tổng - hiệu ứng đẩy lùi diện rộng cộng với hồi máu theo thời gian mạnh mẽ có thể lật ngược một giao tranh đang thua chỉ trong ba giây.",
+      "Nội tại và W (Zephyr) của cô mang lại tốc độ di chuyển miễn phí cho cả đội, cực kỳ hữu ích khi di chuyển đến các mục tiêu, truy đuổi hạ gục, hoặc đơn giản là thoát khỏi một giao tranh bất lợi mà vẫn sống."
+    ],
+    "weaknessesVi": [
+      "Sát thương cá nhân gần như không đáng kể, nên Janna không thể trừng phạt sai lầm hay tự mình thắng một pha đổi máu - sát thương thực sự phải đến từ carry của cô.",
+      "Q (Howling Gale) cần tích lực 0,75 giây trước khi phóng ra, điều này báo trước hiệu ứng hất tung đủ lâu để người chơi giỏi đơn giản là bước ra khỏi đường đi của nó.",
+      "Poke liên tục và khống chế khu vực từ các tướng như Zyra là một cặp đấu ác mộng: cô không có cách nào để phá khống chế cây hay vượt tầm poke sát thương liên tục.",
+      "Một khi cả E và R đều đang hồi chiêu, cô gần như không còn gì để ngăn một pha engage mạnh hay một pha hạ gục kiểu xử tử từ ai đó như Pyke."
+    ],
+    "combosVi": [
+      "Q (Howling Gale) -> E (Eye of the Storm): hất văng kẻ địch đang dive ra khỏi đường đi trước, sau đó tạo khiên cho đồng đội mà họ đang nhắm tới để pha đổi máu xoay chuyển có lợi cho bạn.",
+      "W (Zephyr) -> Đánh thường: kích hoạt xung động của linh hồn gió để gây 50 sát thương phép và tăng tốc độ cho đồng minh xung quanh, sau đó tận dụng lợi thế tốc độ đó để bám theo hạ gục hoặc rút lui gọn gàng.",
+      "R (Monsoon) khi đối thủ dốc lực: ngay khi đội địch lao vào, hất thẳng họ ra ngoài và để hồi máu theo thời gian chữa lành cho bất kỳ ai họ đang nhắm mục tiêu.",
+      "Q (Howling Gale) -> R (Monsoon): nối hiệu ứng hất tung vào đòn đẩy lùi của chiêu cuối để ngay cả khi họ dùng Flash hay lao vào lại cũng bị đẩy ra lần thứ hai trong khi đồng đội bạn hồi máu."
+    ],
+    "skillOrderNoteVi": "E > W > Q - nâng Monsoon (R) mỗi khi có thể (5/9/13)",
+    "earlyGameVi": [
+      "Janna không dọn lính, nên hãy để xạ thủ của bạn lấy CS trong khi bạn lượn ở tầm poke với W (Zephyr) và giữ lại một lượt tích Q (Howling Gale) phòng khi có pha engage mạnh. Tích trữ cả hai lượt Q thay vì dùng để gây sát thương lặt vặt - với hai lượt dự trữ, bạn có thể hất tung kẻ dive đầu tiên và bất kỳ ai theo sau. Tung E (Eye of the Storm) ngay khi một pha đổi máu bắt đầu thay vì sau khi đồng minh đã ít máu, vì khiên sẽ tự động khóa vào người có ít máu nhất tại thời điểm bạn tung chiêu. Cấp 5 là cột mốc sức mạnh thực sự đầu tiên: một khi R (Monsoon) sẵn sàng, hầu hết các pha all-in 2 đấu 2 đều trở nên an toàn để giao tranh."
+    ],
+    "midLateGameVi": [
+      "Từ giữa trận trở đi, hãy đứng gần carry của bạn thay vì hàng đầu - khả năng sống sót của bản thân Janna khá thấp, và giá trị của cô biến mất ngay khi cô chết trước tiên. Giữ R (Monsoon) cho đúng khoảnh khắc đối thủ dốc toàn lực, để đòn đẩy lùi phá tan toàn bộ pha engage của họ trong khi hồi máu theo thời gian chữa lành cho người họ đang nhắm tới. Tiếp tục tung lại E (Eye of the Storm) ngay khi hết hồi chiêu để bảo vệ đồng minh ít máu nhất, và dùng Q (Howling Gale) lên những kẻ đánh vòng hoặc mối đe dọa bên sườn đang cố đi vòng qua giao tranh thay vì chỉ nhắm mục tiêu gần nhất. Coi sát thương của W (Zephyr) là phần thưởng thêm, không phải nhiệm vụ chính - đó là poke, không phải công cụ giao tranh tổng cốt lõi."
+    ],
+    "proTipsVi": [
+      "Giữ cả hai lượt tích Q (Howling Gale) cho các giao tranh mục tiêu lớn - hai lần hất tung liên tiếp có thể phá tan toàn bộ pha engage trước khi nó chạm đến hàng sau của bạn.",
+      "Đừng tung R (Monsoon) ngay khi bạn cảm thấy bị đe dọa; thời gian hồi chiêu của nó khá dài, và canh đúng lúc đối thủ all-in toàn lực mang lại giá trị lớn hơn nhiều so với dùng sớm nửa giây vì hoảng loạn.",
+      "Trước các hỗ trợ có móc câu như Thresh, hãy giữ E (Eye of the Storm) sẵn sàng ngay khi móc câu trúng đích - một khiên nhanh lên đồng minh bị móc thường giúp sống sót qua tình huống mà nếu không sẽ snowball thành một pha hạ gục."
+    ]
+  }
+}

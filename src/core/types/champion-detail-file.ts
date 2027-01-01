@@ -80,6 +80,7 @@ export interface ChampionDetailComboEntry {
   tierVi: string;
   titleVi: string;
   steps: string[];
+  stepIcons?: string[];
   introVi: string;
   detailVi: string;
   videoUrl?: string;

@@ -11,7 +11,7 @@ import type {
   ChampionDetailFile,
   ChampionDetailWrChinaGuideBlock,
 } from '../../core/types/champion-detail-file.ts';
-import { InlineSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
+import { InlineSkillText, RichSkillText, type InlineSkillRef } from '../../shared/InlineSkillText.tsx';
 import { LaneIconSvg } from '../../shared/WrMetaIcons.tsx';
 
 interface ChampionGameplayGuideSectionProps {
@@ -24,7 +24,10 @@ interface ChampionGameplayGuideSectionProps {
 }
 
 const AA_SWORD_ICON_URL = 'https://wr-meta.com/uploads/aa.png';
-const FLASH_ICON_URL = 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/SummonerFlash.png';
+const EAA_SWORD_ICON_URL = 'https://wr-meta.com/uploads/eaa.webp';
+const FLASH_ICON_URL = 'https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif';
+const IGNITE_ICON_URL = 'https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp';
+const STASIS_ICON_URL = 'https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif';
 const PROTOBELT_ICON_URL = 'https://wiki.leagueoflegends.com/en-us/images/Protobelt_Enchant_WR_item.png';
 
 export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSectionProps> = ({
@@ -69,23 +72,37 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   // TAB 6: COMBO KỸ NĂNG — 2 CỘT VIDEO MP4 + Ô ẢNH KỸ NĂNG 56px & KIẾM AA (Y HỆT WR-META)
   // =========================================================================
   if (view === 'combo') {
-    const resolveStepVisual = (rawStep: string) => {
+    const resolveStepVisual = (rawStep: string, explicitStepIconUrl?: string) => {
       const up = rawStep.trim().toUpperCase();
-      if (up === 'AA' || up === 'EAA') {
+      const safeExplicit =
+        explicitStepIconUrl && !explicitStepIconUrl.includes('game.gtimg.cn')
+          ? explicitStepIconUrl
+          : undefined;
+
+      if (up === 'EAA') {
         return {
-          label: up === 'EAA' ? 'eAA' : 'AA',
-          title: up === 'EAA' ? 'Đòn đánh cường hóa (eAA)' : 'Đánh thường (AA)',
-          iconUrl: AA_SWORD_ICON_URL,
-          frameBorder: 'border-[#ffbc00]/65',
-          badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
+          label: 'eAA',
+          title: 'Đòn đánh cường hóa (eAA)',
+          iconUrl: safeExplicit && /eaa/i.test(safeExplicit) ? safeExplicit : EAA_SWORD_ICON_URL,
+          frameBorder: 'border-[#60f0ff]/85 shadow-[0_0_16px_rgba(96,240,255,0.35)]',
+          badgeBorder: 'border-[#60f0ff] text-[#60f0ff]',
+        };
+      }
+      if (up === 'AA') {
+        return {
+          label: 'AA',
+          title: 'Đánh thường (AA)',
+          iconUrl: safeExplicit ?? AA_SWORD_ICON_URL,
+          frameBorder: 'border-[#d7dfe3]/75',
+          badgeBorder: 'border-[#d7dfe3] text-[#e5e7eb]',
         };
       }
       if (up === 'HR' || up === 'PROTOBELT') {
         return {
           label: 'HR',
           title: 'Đai Lưng Hextech (Protobelt)',
-          iconUrl: PROTOBELT_ICON_URL,
-          frameBorder: 'border-[#60f0ff]/70',
+          iconUrl: safeExplicit ?? PROTOBELT_ICON_URL,
+          frameBorder: 'border-[#60f0ff]/75',
           badgeBorder: 'border-[#60f0ff] text-[#60f0ff]',
         };
       }
@@ -93,37 +110,63 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
         return {
           label: 'F',
           title: 'Tốc Biến (Flash)',
-          iconUrl: FLASH_ICON_URL,
-          frameBorder: 'border-[#ffbc00]/75',
+          iconUrl: safeExplicit ?? FLASH_ICON_URL,
+          frameBorder: 'border-[#ffbc00]/80',
           badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
         };
       }
-      const baseKey = up.startsWith('R') ? 'R' : up.charAt(0);
+      if (up === 'IGNITE' || up === 'IG') {
+        return {
+          label: 'IG',
+          title: 'Thiêu Đốt (Ignite)',
+          iconUrl: safeExplicit ?? IGNITE_ICON_URL,
+          frameBorder: 'border-[#ff6b3d]/80',
+          badgeBorder: 'border-[#ff6b3d] text-[#ff6b3d]',
+        };
+      }
+      if (up === 'STASIS' || up === 'ZHONYA') {
+        return {
+          label: 'ST',
+          title: 'Đồng Hồ Cát Zhonya (Stasis)',
+          iconUrl: safeExplicit ?? STASIS_ICON_URL,
+          frameBorder: 'border-[#ffbc00]/80',
+          badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
+        };
+      }
+      const baseKey = up.startsWith('R')
+        ? 'R'
+        : up.startsWith('Q')
+          ? 'Q'
+          : up.startsWith('W')
+            ? 'W'
+            : up.startsWith('E')
+              ? 'E'
+              : 'P';
       const ab = abilityByKey.get(baseKey);
       if (baseKey === 'Q') {
         return {
           label: up,
-          title: ab ? `(Q) ${ab.nameVi}` : up,
-          iconUrl: ab?.iconUrl ?? '',
-          frameBorder: 'border-[#1cfb8c]/60',
+          title: ab ? `(${up}) ${ab.nameVi}` : up,
+          iconUrl: safeExplicit ?? ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/70',
           badgeBorder: 'border-[#ffbc00] text-[#ffbc00]',
         };
       }
       if (baseKey === 'W') {
         return {
           label: up,
-          title: ab ? `(W) ${ab.nameVi}` : up,
-          iconUrl: ab?.iconUrl ?? '',
-          frameBorder: 'border-[#1cfb8c]/60',
+          title: ab ? `(${up}) ${ab.nameVi}` : up,
+          iconUrl: safeExplicit ?? ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/70',
           badgeBorder: 'border-[#2bff65] text-[#2bff65]',
         };
       }
       if (baseKey === 'E') {
         return {
           label: up,
-          title: ab ? `(E) ${ab.nameVi}` : up,
-          iconUrl: ab?.iconUrl ?? '',
-          frameBorder: 'border-[#1cfb8c]/60',
+          title: ab ? `(${up}) ${ab.nameVi}` : up,
+          iconUrl: safeExplicit ?? ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/70',
           badgeBorder: 'border-[#60f0ff] text-[#60f0ff]',
         };
       }
@@ -131,16 +174,16 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
         return {
           label: up,
           title: ab ? `(${up}) ${ab.nameVi}` : up,
-          iconUrl: ab?.iconUrl ?? '',
-          frameBorder: 'border-[#1cfb8c]/60',
+          iconUrl: safeExplicit ?? ab?.iconUrl ?? '',
+          frameBorder: 'border-[#1cfb8c]/70',
           badgeBorder: 'border-[#ff1c5c] text-[#ff1c5c]',
         };
       }
       return {
         label: up,
         title: ab ? `(P) ${ab.nameVi}` : up,
-        iconUrl: ab?.iconUrl ?? '',
-        frameBorder: 'border-[#a56cff]/65',
+        iconUrl: safeExplicit ?? ab?.iconUrl ?? '',
+        frameBorder: 'border-[#a56cff]/75',
         badgeBorder: 'border-[#a56cff] text-[#a56cff]',
       };
     };
@@ -238,19 +281,19 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                       )}
                     </div>
 
-                    {/* Chuỗi ô ảnh kỹ năng 56x56px + kiếm AA + nhãn phím màu cạnh dưới */}
+                    {/* Chuỗi ô ảnh kỹ năng 64x64px + kiếm AA & kiếm phát sáng eAA + nhãn phím màu cạnh dưới */}
                     <div className="lg:col-span-7">
-                      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-5 lg:justify-start">
+                      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-6 lg:justify-start">
                         {cb.steps.map((step, sIdx) => {
-                          const vis = resolveStepVisual(step);
+                          const vis = resolveStepVisual(step, cb.stepIcons?.[sIdx]);
                           return (
                             <React.Fragment key={`${step}-${sIdx}`}>
                               <div
                                 title={vis.title}
-                                className="relative flex flex-col items-center pb-2.5"
+                                className="relative flex flex-col items-center pb-3"
                               >
                                 <div
-                                  className={`h-14 w-14 overflow-hidden rounded-sm border bg-[#12181b] shadow-md ${vis.frameBorder}`}
+                                  className={`h-16 w-16 overflow-hidden rounded-[2px] border-[1.5px] bg-[#0b0f11] shadow-md ${vis.frameBorder}`}
                                 >
                                   {vis.iconUrl ? (
                                     <img
@@ -265,13 +308,13 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                                   )}
                                 </div>
                                 <span
-                                  className={`absolute bottom-0 rounded-sm border bg-[#0c0f10] px-1.5 py-0.5 font-mono text-[10px] font-black leading-none ${vis.badgeBorder}`}
+                                  className={`absolute bottom-0 rounded-[2px] border bg-[#0c0f10] px-2 py-0.5 font-mono text-[10px] font-black leading-none ${vis.badgeBorder}`}
                                 >
                                   {vis.label}
                                 </span>
                               </div>
                               {sIdx < cb.steps.length - 1 && (
-                                <ChevronRight className="mb-2.5 h-4 w-4 shrink-0 text-[#536168]" />
+                                <ChevronRight className="mb-3 h-4 w-4 shrink-0 text-[#1cfb8c]/60" />
                               )}
                             </React.Fragment>
                           );
@@ -280,13 +323,13 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                     </div>
                   </div>
 
-                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng trong dòng */}
+                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng & nổi bật chỉ số */}
                   <div className="mt-5 space-y-2.5 border-t border-[#263036]/80 pt-4 font-mono">
                     {cb.introVi && (
                       <p className="text-xs leading-relaxed text-[#9ca8af]">{cb.introVi}</p>
                     )}
                     <p className="text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
-                      <InlineSkillText text={cb.detailVi} skills={inlineSkills} />
+                      <RichSkillText text={cb.detailVi} skills={inlineSkills} />
                     </p>
                   </div>
                 </article>
@@ -342,7 +385,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               {wm.strengthsVi && wm.strengthsVi.length > 0 ? (
                 wm.strengthsVi.map((s, i) => (
                   <p key={i}>
-                    <InlineSkillText text={s} skills={inlineSkills} />
+                    <RichSkillText text={s} skills={inlineSkills} />
                   </p>
                 ))
               ) : (
@@ -370,7 +413,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
               {wm.weaknessesVi && wm.weaknessesVi.length > 0 ? (
                 wm.weaknessesVi.map((w, i) => (
                   <p key={i}>
-                    <InlineSkillText text={w} skills={inlineSkills} />
+                    <RichSkillText text={w} skills={inlineSkills} />
                   </p>
                 ))
               ) : (
@@ -426,7 +469,7 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                 <div className="space-y-3 p-4 font-mono text-xs leading-relaxed text-[#d7dfe3] sm:p-5 sm:text-[13px]">
                   {sec.bulletsVi.map((b, bIdx) => (
                     <p key={bIdx}>
-                      <InlineSkillText text={b} skills={inlineSkills} />
+                      <RichSkillText text={b} skills={inlineSkills} />
                     </p>
                   ))}
                 </div>

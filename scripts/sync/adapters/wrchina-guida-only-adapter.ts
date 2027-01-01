@@ -179,20 +179,21 @@ export async function fetchWrChinaGuidaOnly(champ: Champion): Promise<{
   guide: ChampionDetailWrChinaGuideBlock;
 }> {
   const url = getWrChinaGuidaUrl(champ);
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { 'User-Agent': UA },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(12000),
       });
       if (res.ok) {
         const html = await res.text();
         return { url, guide: parseWrChinaGuidaHtml(html) };
       }
+      if (res.status === 404) break;
     } catch {
-      // retry once
+      // retry
     }
-    if (attempt === 0) await new Promise((r) => setTimeout(r, 350));
+    if (attempt < 2) await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
   }
 
   return {

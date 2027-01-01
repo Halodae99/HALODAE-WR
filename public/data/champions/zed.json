@@ -1,0 +1,1010 @@
+{
+  "championId": "zed",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:57:18.286Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/4-zed.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/zed/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Giữa",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675036691_1644095119_zed_4_11zon.webp",
+    "heroRolesVi": [
+      "Sát Thủ"
+    ],
+    "heroMetaStats": {
+      "tier": "A",
+      "winRateText": "51.41%",
+      "pickRateText": "4.04%",
+      "banRateText": "2.89%",
+      "trendText": "-1.00%",
+      "championScoreText": "53",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "matchupAvatarMap": {
+      "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif",
+      "ambessa": "https://wr-meta.com/uploads/posts/2024-10/1729619132_gacsdslw8a11au11q0i_11zon.avif"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Kiếm Ma Youmuu (+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường) làm món lớn đầu tiên, kế đến là Giày Khai Sáng Ionia (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Nguyệt Đao (+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu). Sau đó hãy cân nhắc nâng cấp giày lên Giày Khai Sáng T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Chinh Phục (Cộng Dồn Sát Thương, Hút Máu) làm Ngọc Siêu Cấp; nhánh chính Áp Đảo gồm Tác Động Bất Chợt (Kích Hoạt Khi Tàng Hình Hoặc Lướt), Liên Hoàn Kích (Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng), Thu Thập Nhãn Cầu (Cộng Dồn Sát Thương Khi Hạ Gục Tướng); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "ignite",
+        "nameVi": "Thiêu Đốt",
+        "nameEn": "Ignite",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+        "cooldownText": "100 giây",
+        "descriptionVi": "Thiêu đốt tướng địch mục tiêu, gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu làm giảm mạnh hồi máu và hồi phục."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "long-sword",
+        "nameVi": "Kiếm Dài",
+        "nameEn": "Long Sword",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390561_long-sword.avif",
+        "cost": 500,
+        "shortEffectVi": "+12 SMCK",
+        "statsVi": [
+          "+12 SMCK"
+        ],
+        "passiveVi": "Mảnh trang bị cơ bản cộng chỉ số trực tiếp, dùng để ghép lên các trang bị lớn hơn bên dưới."
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif",
+        "shortEffectVi": "Cắm mắt tàng hình kiểm soát tầm nhìn",
+        "passiveVi": "Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).",
+        "tipsVi": "Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường."
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "youmuus-ghostblade",
+        "nameVi": "Kiếm Ma Youmuu",
+        "nameEn": "Youmuu's Ghostblade",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300869_youmuus-ghostblade.avif",
+        "cost": 3000,
+        "shortEffectVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+        "statsVi": [
+          "+55 SMCK",
+          "+15 Điểm hồi kỹ năng",
+          "Xuyên giáp phẳng",
+          "Tăng tốc chạy đảo đường"
+        ],
+        "passiveVi": "Lưỡi Dao Linh Hồn: 20 Sát LựcKích Hoạt 45 giây Nhận 20% Tốc Độ Di Chuyển và 40% Tốc Độ Đánh (kéo dài 6 giây đối với tướng cận chiến, 4 giây đối với tướng đánh xa)."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "eclipse",
+        "nameVi": "Nguyệt Đao",
+        "nameEn": "Eclipse",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305145_eclipse.avif",
+        "cost": 2900,
+        "shortEffectVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
+        "statsVi": [
+          "+55 SMCK",
+          "+20 Điểm hồi kỹ năng",
+          "Gây % máu & tạo khiên khi trúng 2 đòn/chiêu"
+        ],
+        "passiveVi": "Nội tại — Ánh Trăng Công Kích: Tấn công tướng địch bằng 2 Đòn Đánh hoặc Kỹ Năng riêng biệt trong 2 giây sẽ cho bạn Lá Chắn trong 2 giây."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "nameVi": "Giày Khai Sáng T3",
+        "nameEn": "Crimson Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "youmuus-ghostblade",
+        "nameVi": "Kiếm Ma Youmuu",
+        "nameEn": "Youmuu's Ghostblade",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300869_youmuus-ghostblade.avif",
+        "cost": 3000,
+        "shortEffectVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+        "statsVi": [
+          "+55 SMCK",
+          "+15 Điểm hồi kỹ năng",
+          "Xuyên giáp phẳng",
+          "Tăng tốc chạy đảo đường"
+        ],
+        "passiveVi": "Lưỡi Dao Linh Hồn: 20 Sát LựcKích Hoạt 45 giây Nhận 20% Tốc Độ Di Chuyển và 40% Tốc Độ Đánh (kéo dài 6 giây đối với tướng cận chiến, 4 giây đối với tướng đánh xa)."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "eclipse",
+        "nameVi": "Nguyệt Đao",
+        "nameEn": "Eclipse",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305145_eclipse.avif",
+        "cost": 2900,
+        "shortEffectVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
+        "statsVi": [
+          "+55 SMCK",
+          "+20 Điểm hồi kỹ năng",
+          "Gây % máu & tạo khiên khi trúng 2 đòn/chiêu"
+        ],
+        "passiveVi": "Nội tại — Ánh Trăng Công Kích: Tấn công tướng địch bằng 2 Đòn Đánh hoặc Kỹ Năng riêng biệt trong 2 giây sẽ cho bạn Lá Chắn trong 2 giây."
+      },
+      {
+        "itemId": "serylda-grudge",
+        "nameVi": "Thương Phục Hận Serylda",
+        "nameEn": "Serylda’s Grudge",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+        "cost": 3100,
+        "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+        "statsVi": [
+          "+50 SMCK",
+          "+35% Xuyên Giáp",
+          "+15 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+        "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp.",
+        "alternatives": [
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          }
+        ]
+      },
+      {
+        "itemId": "serpents-fang",
+        "nameVi": "Kiếm Ác Xà",
+        "nameEn": "Serpent's Fang",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+        "cost": 2800,
+        "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+        "statsVi": [
+          "+50 SMCK",
+          "+15 Xuyên giáp phẳng",
+          "Phá tới 50% lá chắn địch"
+        ],
+        "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+      },
+      {
+        "itemId": "edge-of-night",
+        "nameVi": "Áo Choàng Bóng Tối",
+        "nameEn": "Edge of Night",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+        "cost": 3000,
+        "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+        "statsVi": [
+          "+250 Máu Tối Đa",
+          "+50 SMCK",
+          "+12 Xuyên Giáp"
+        ],
+        "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+        "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E).",
+        "alternatives": [
+          {
+            "itemId": "guardian-angel",
+            "nameVi": "Giáp Thiên Thần",
+            "nameEn": "Guardian Angel",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+            "cost": 3100,
+            "shortEffectVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+            "statsVi": [
+              "+40 SMCK",
+              "+40 Giáp",
+              "Hồi sinh sau 4 giây khi bị hạ gục"
+            ],
+            "passiveVi": "Bất Tử Hộ Thân: Khi nhận sát thương chí tử, hồi lại 30% Máu và Năng Lượng tối đa sau 4 giây ngưng đọng (hồi chiêu 5 phút)."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "duskblade-of-draktharr",
+            "nameVi": "Dạ Kiếm Draktharr",
+            "nameEn": "Duskblade of Draktharr",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300931_yordle-duskblade-of-draktharr.avif",
+            "cost": 3000,
+            "shortEffectVi": "+55 SMCK, +18 Xuyên giáp",
+            "statsVi": [
+              "+55 SMCK",
+              "+18 Xuyên giáp"
+            ],
+            "passiveVi": "Nội tại — Thợ Săn Đêm: Kỹ Năng của bạn sẽ gây thêm phần trăm sát thương dựa trên lượng máu đã mất của mục tiêu. Khi một tướng bạn đã gây sát thương trong vòng 3 giây bị hạ gục, bạn trở nên Không Thể Bị Chỉ Định bởi các đơn vị không phải công trình trong 1,5 giây (0 giây)."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "conqueror",
+        "nameVi": "Chinh Phục",
+        "nameEn": "Conqueror",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Cộng Dồn Sát Thương, Hút Máu",
+        "shortDescVi": "Nhận cộng dồn SMCK hoặc SMPT mỗi khi trúng tướng bằng đòn đánh/kỹ năng riêng biệt (tối đa 6 tầng). Đủ tầng nhận thêm Hút Máu Toàn Phần.",
+        "detailDescVi": "Mỗi đòn đánh hoặc kỹ năng riêng biệt trúng tướng địch tích 1 cộng dồn SMCK/SMPT thích ứng (tối đa 6 tầng). Khi đủ 6 tầng, nhận thêm Hút Máu Toàn Phần (thích ứng) giúp thắng vượt trội trong giao tranh kéo dài.",
+        "alternatives": [
+          {
+            "runeId": "first-strike",
+            "nameVi": "Đòn Phủ Đầu",
+            "nameEn": "First Strike",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729700_8369.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Sát Thương Chuẩn Cộng Thêm & Nhận Vàng",
+            "shortDescVi": "Ra đòn trước tướng địch sẽ gây thêm sát thương chuẩn trong vài giây và nhận lượng vàng thưởng tương ứng.",
+            "detailDescVi": "Tối ưu cho pháp sư/sát thủ cấu rỉa hoặc dồn sát thương mở đầu giao tranh, vừa tăng sức sốc sát thương vừa đẩy nhanh ngưỡng trang bị."
+          }
+        ]
+      },
+      {
+        "runeId": "sudden-impact",
+        "nameVi": "Tác Động Bất Chợt",
+        "nameEn": "Sudden Impact",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+        "slotKind": "primary",
+        "treeVi": "Áp Đảo",
+        "shortTagVi": "Kích Hoạt Khi Tàng Hình Hoặc Lướt",
+        "shortDescVi": "Sau khi lướt hoặc thoát tàng hình, đòn đánh hoặc kỹ năng gây sát thương tiếp theo gây thêm sát thương chuẩn trúng đích. Nhận thêm hiệu ứng ở cấp cao hơn.",
+        "detailDescVi": "Sau khi lướt, dịch chuyển hoặc thoát tàng hình, đòn đánh thường hoặc kỹ năng kế tiếp trúng tướng địch sẽ gây thêm sát thương chuẩn tức thì (hiệu ứng được cường hóa thêm ở các mốc cấp cao).",
+        "tipsVi": "Cực kỳ hợp với tướng có nhiều nhịp lướt hoặc áp sát như Fiora, Ahri, Lee Sin để bổ sung sát thương chuẩn tức thì ngay đầu pha trao đổi."
+      },
+      {
+        "runeId": "chain-assault",
+        "nameVi": "Liên Hoàn Kích",
+        "nameEn": "Chain Assault",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761194718_chain-assault.avif",
+        "slotKind": "primary",
+        "treeVi": "Áp Đảo",
+        "shortTagVi": "Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng",
+        "shortDescVi": "Khuếch đại sát thương cộng thêm cho các kỹ năng và đòn đánh nối tiếp liên hoàn.",
+        "detailDescVi": "Tăng mạnh lượng sát thương dồn trong các chuỗi combo liên hoàn nhanh."
+      },
+      {
+        "runeId": "eyeball-collector",
+        "nameVi": "Thu Thập Nhãn Cầu",
+        "nameEn": "Eyeball Collection",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391605_eyeball-collector.avif",
+        "slotKind": "primary",
+        "treeVi": "Áp Đảo",
+        "shortTagVi": "Cộng Dồn Sát Thương Khi Hạ Gục Tướng",
+        "shortDescVi": "Tham gia hạ gục tướng địch cộng vĩnh viễn SMCK hoặc SMPT thích ứng (tối đa 10 tầng).",
+        "detailDescVi": "Lăn cầu tuyết sức mạnh nhanh khi liên tục tham gia giao tranh nhỏ lẻ."
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 1,
+      "utility": 1,
+      "difficulty": 3
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 64,
+        "perLvl": 4.75
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 690,
+        "perLvl": 120
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 9,
+        "perLvl": 0.71
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.016
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 355,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 40,
+        "perLvl": 5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 40,
+        "perLvl": 2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      },
+      {
+        "keyEn": "Energy",
+        "labelVi": "Energy",
+        "baseVal": 175,
+        "perLvl": 0
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Khinh Thường Kẻ Yếu",
+        "nameEn": "CONTEMPT FOR THE WEAK",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-02/1677324498_contempt_for_the_weak.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "+1% per 3-4 lvl max 11%",
+        "descriptionVi": "Đòn đánh cơ bản của Zed gây thêm Sát thương Phép lên kẻ địch thấp máu. Hiệu ứng này chỉ có thể xảy ra một lần mỗi vài giây lên tướng địch.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZED-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZED-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Phi Tiêu Sắc Lẻm",
+        "nameEn": "RAZOR SHURIKEN",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-02/1677324502_razor_shuriken.avif",
+        "tagsVi": [
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "6 giây",
+        "costText": "60/55/50/45 Nội năng",
+        "wrStatsLineVi": "70/120/170/220 + 110% SMCK cộng thêm · 49/84/119/154 + 77% SMCK cộng thêm",
+        "descriptionVi": "Zed cùng phân thân bóng tối xoáy kiếm về phía trước, gây sát thương lên các đơn vị bị kĩ năng bay xuyên qua.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZED-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZED-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Phân Thân Bóng Tối",
+        "nameEn": "LIVING SHADOW",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-02/1677324614_living_shadow.avif",
+        "tagsVi": [
+          "Cơ động"
+        ],
+        "cooldownText": "17/16/15/14 giây",
+        "costText": "35/30/25/20 Nội năng",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Phân thân của Zed lướt tới trước rồi yên vị trong 5 giây, nó thể bắt chước các kĩ năng hắn tung ra. Zed có thể tái kích hoạt kĩ năng để đổi chỗ với phân thân.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZED-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZED-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Đường Kiếm Bóng Tối",
+        "nameEn": "SHADOW SLASH",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-02/1677324537_shadow_slash.avif",
+        "tagsVi": [
+          "Sát thương vật lý"
+        ],
+        "cooldownText": "4.9/4.4/3.9/3.4 giây",
+        "costText": "40 Nội năng",
+        "wrStatsLineVi": "65/95/125/155 + 70% SMCK cộng thêm",
+        "descriptionVi": "Zed cùng Phân Thân xoáy lưỡi kiếm, bắn ra một luồng sóng năng lượng hắc ám. Sóng kiếm xoáy của phân thân gây hiệu ứng làm chậm. Những nạn nhân trúng phải Đường Kiếm Bóng Tối của phân thân sẽ bị làm chậm.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZED-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZED-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Dấu Ấn Tử Thần",
+        "nameEn": "DEATH MARK",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-02/1677324611_death_mark.avif",
+        "tagsVi": [
+          "Sát thương vật lý",
+          "Cơ động"
+        ],
+        "cooldownText": "85/70/55 giây",
+        "wrStatsLineVi": "100% SMCK",
+        "descriptionVi": "Zed để lại một cái bóng sau lưng rồi lướt tới tướng mục tiêu, khắc dấu ấn tử thần lên nạn nhân. Sau 3 giây, dấu ấn sẽ kích nổ, gây một số phần trăm sát thương Zed đã gây ra khi dấu ấn còn trong thời gian hiệu lực. Nếu tướng địch chết dưới tác dụng của Dấu Ấn Tử Thần, Zed có thể đánh cắp một phần Sức mạnh Công kích của nạn nhân.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZED-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZED-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "ARMOR",
+        "groupTitleVi": "Giáp & Giảm Sát Thương Vật Lý",
+        "groupDescVi": "Giáp giúp giảm mạnh lượng sát thương vật lý và đòn đánh thường phải gánh chịu.",
+        "items": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+35 Giáp",
+              "Giảm mạnh sát thương đòn đánh thường & vật lý"
+            ],
+            "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+          },
+          {
+            "itemId": "randuins-omen",
+            "nameVi": "Khiên Băng Randuin",
+            "nameEn": "Randuin's Omen",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389031_randuins-omen.avif",
+            "cost": 2800,
+            "shortEffectVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+            "statsVi": [
+              "+65 Giáp",
+              "+400 Máu",
+              "Hấp thụ & giảm mạnh sát thương chí mạng"
+            ],
+            "passiveVi": "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
+            "cost": 2700,
+            "shortEffectVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+            "statsVi": [
+              "+75 Giáp",
+              "+200 Máu",
+              "Phản sát thương đòn đánh & áp Vết Thương Sâu"
+            ],
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép."
+          },
+          {
+            "itemId": "dead-man-s-plate",
+            "nameVi": "Giáp Liệt Sĩ",
+            "nameEn": "Dead Man's Plate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389106_dead-mans-plate.avif",
+            "cost": 2800,
+            "shortEffectVi": "+350 Máu, +70 Giáp, +4% Tốc chạy",
+            "statsVi": [
+              "+350 Máu",
+              "+70 Giáp",
+              "+4% Tốc chạy"
+            ],
+            "passiveVi": "Nội tại — Nhịp Độ Đáy Sâu: Khi di chuyển, cộng dồn Tốc Độ Di Chuyển. Đòn đánh tiếp theo sử dụng cộng dồn Tốc Độ Di Chuyển để gây sát thương. Nếu đòn đánh gây ra bởi tướng Cận Chiến ở tốc độ tối đa, Đòn Đánh sẽ Làm Chậm mục tiêu. • Nội tại — Không Thể Nhấn Chìm: Hiệu quả của các hiệu ứng làm chậm tốc độ di chuyển bị giảm bớt."
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "GAIN A SHIELD",
+        "groupTitleVi": "Tạo Lá Chắn Sinh Tồn",
+        "groupDescVi": "Tạo lớp lá chắn hấp thụ sát thương khi bị dồn combo.",
+        "items": [
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305021_steraks-gage.avif",
+            "cost": 3000,
+            "shortEffectVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
+            "statsVi": [
+              "+400 Máu",
+              "Tăng SMCK cơ bản",
+              "Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu"
+            ],
+            "passiveVi": "Nội tại — Vuốt Nhọn: Nhận 0 Sức Mạnh Công Kích cộng thêm. • Nội tại — Bảo Hiểm Ma Pháp: (0 giây) Khi nhận sát thương khiến Máu giảm xuống dưới 30%, nhận 0 Lá Chắn giảm dần trong 4.5 giây."
+          },
+          {
+            "itemId": "enchant-locket",
+            "nameVi": "Dây Chuyền Iron Solari",
+            "nameEn": "Locket of the Iron Solari",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389710_locket-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+            "statsVi": [
+              "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
+            ],
+            "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
+          },
+          {
+            "itemId": "enchant-gargoyle",
+            "nameVi": "Thú Tượng Thạch Giáp",
+            "nameEn": "Gargoyle Stoneplate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+            "statsVi": [
+              "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch"
+            ],
+            "passiveVi": "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "aurora"
+      ],
+      "evenMatchups": [],
+      "synergiesLow": [
+        "ambessa"
+      ],
+      "synergiesOk": [],
+      "counts": {
+        "minor": 0,
+        "even": 0,
+        "major": 0,
+        "extreme": 0,
+        "low": 0,
+        "ok": 0,
+        "strong": 0,
+        "ideal": 0
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Zed Long Distance All-In",
+        "steps": [
+          "W1",
+          "W2",
+          "F",
+          "R1",
+          "E",
+          "Q",
+          "AA",
+          "R2"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2023-02/1677324614_living_shadow.avif",
+          "https://wr-meta.com/uploads/posts/2023-02/1677324864_living_shadow_2.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2023-02/1677324611_death_mark.avif",
+          "https://wr-meta.com/uploads/posts/2023-02/1677324537_shadow_slash.avif",
+          "https://wr-meta.com/uploads/posts/2023-02/1677324502_razor_shuriken.avif",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/posts/2023-02/1677324823_death_mark_2.avif"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/ZED/Zed%20Long%20Distance%20All-In.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Zed%20Long%20Distance%20All-In.avif",
+        "introVi": "Chuỗi combo thực chiến của Zed theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (W1) Phân Thân Bóng Tối → (W2) Phân Thân Bóng Tối → Tốc Biến (F) → (R1) Dấu Ấn Tử Thần → (E) Đường Kiếm Bóng Tối → (Q) Phi Tiêu Sắc Lẻm → đánh thường (AA) → (R2) Dấu Ấn Tử Thần. Ghi chú thực chiến: W → Q → E: tung bản sao ra trước để phi tiêu và đường chém của nó trúng cùng lúc với của bạn, giúp nhân đôi lượng poke lên một mục tiêu mà bạn chưa hoàn toàn dấn thân."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Zed)",
+        "bulletsVi": [
+          "Trước cấp 5, đây là một đường bài poke-và-farm, không phải một đường all-in — bạn không có cách thoát thân thực sự nào cho đến khi có Death Mark, nên hãy mở đầu các pha đổi máu bằng bản sao (W) để Q và E trúng hai lần, rồi rút lui thay vì theo đuổi một trận đánh bất lợi. Ưu tiên farm lính an toàn hơn là các pha đối đầu kéo dài, và dùng bản sao để đe dọa một pha roam hoặc kiểm tra bụi cỏ bên cạnh mà không phải từ bỏ sự hiện diện ở đường. Cấp 5 là cột mốc sức mạnh thực sự đầu tiên: một khi có Death Mark, một combo gọn gàng có thể solo-kill một đối thủ dấn quá sâu, nên hãy bắt đầu tìm kiếm cơ hội đó ngay lập tức."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Zed)",
+        "bulletsVi": [
+          "Zed không phải một chiến binh tuyến đầu — hãy chơi từ mặt bên, để các tuyến đầu va chạm với nhau, và chờ khoảnh khắc một mục tiêu ưu tiên (nguồn sát thương chính của họ, không phải tank) đứng sai vị trí. Chỉ dấn thân với Death Mark khi bạn có thể theo sát bằng cả combo và hoặc kết liễu mục tiêu hoặc hoán đổi ra an toàn; một chiêu cuối trượt sẽ khiến bạn mắc kẹt mà không có công cụ phòng thủ nào của riêng mình. Khi dấu ấn phát nổ, hãy dùng lượt bản sao còn lại để rút lui thay vì bám trụ lại, vì không có gì trong bộ kỹ năng giúp bạn sống sót qua một đợt phản công thứ hai."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Zed)",
+        "bulletsVi": [
+          "Luôn nắm rõ bản sao 'lối thoát' của mình ở đâu trước khi dấn thân — bản sao từ Living Shadow hoặc bản sao mà Death Mark để lại — và lên kế hoạch hoán đổi trước khi giao tranh bắt đầu, không phải giữa combo.",
+          "Dàn trải Contempt for the Weak: hiệu ứng này chỉ làm mới trên cùng một mục tiêu mỗi 10 giây, nên trong một giao tranh tổng, hãy dùng đòn đánh thường để kết liễu một mục tiêu máu thấp thứ hai thay vì dồn sát thương thừa vào một người.",
+          "Lên đồ tùy theo thứ đang ngăn dấu ấn của bạn kết liễu mục tiêu — Serpent's Fang khi gặp khiên, Serylda's Grudge khi bạn cần bám dính một carry đang kite."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Sát thương dồn đơn mục tiêu cực kỳ tàn khốc — bộ đếm giờ 2,8 giây của Death Mark chuyển một phần lớn mọi sát thương bạn gây ra trong khoảng thời gian đó thành một đòn đánh cuối cùng, nên một combo gọn gàng có thể xóa sổ một carry mỏng manh chỉ trong một pha đổi máu.",
+      "Khả năng cơ động thuộc hàng đỉnh cao mà không cần phép bổ trợ kiểu Tốc Biến: Living Shadow cho phép bạn lướt bản sao về phía trước, dụ một chiêu thức có hướng ngắm hoặc một pha lao vào, rồi hoán đổi trở lại nơi an toàn.",
+      "Contempt for the Weak khiến các pha hạ gục bùng nổ theo cấp số nhân — khi mục tiêu tụt xuống dưới 50% máu, đòn đánh thường của bạn cộng thêm sát thương phép miễn phí lên trên phần sát thương dồn vật lý.",
+      "Khả năng roam và đi đường tách mạnh mẽ: chỉ riêng bản sao bóng tối cũng đủ gây áp lực lên một đợt lính hoặc đe dọa một trận 1v1 ngay cả khi Zed đang ở nơi khác trên bản đồ."
+    ],
+    "weaknessesVi": [
+      "Rất mong manh và gần như không có công dụng gì ngoài combo — không khiên, không khống chế cứng, không có khả năng hồi phục, nên một pha engage hụt sẽ chẳng còn gì để bấu víu.",
+      "Mọi sát thương đều là vật lý, nên chỉ cần một món đồ giáp, hay một đối thủ như Malphite, cũng làm cùn cả bộ kỹ năng nặng nề hơn nhiều so với một đấu sĩ sát thương hỗn hợp.",
+      "Death Mark là một pha lướt dấn thân, dễ đoán trước — khống chế cứng, hiệu ứng đẩy/kéo, hoặc các hiệu ứng vô hiệu hóa sát thương có thể hủy pha engage hoặc lãng phí thẳng chiêu cuối.",
+      "Gặp khó khăn trong các giao tranh tổng hỗn loạn nơi anh không thể cô lập một mục tiêu — nếu không có một cửa sổ bắt lẻ gọn gàng, anh chỉ là một lưỡi kiếm mỏng manh khác giữa đám hỗn chiến."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.651.",
+              "Tốc độ đánh cơ bản: 0.651.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.23.",
+              "Tốc độ đánh mỗi cấp: 0.024."
+            ]
+          },
+          {
+            "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
+            "linesVi": [
+              "[Removed] 80% damage modifier against monsters."
+            ]
+          },
+          {
+            "headingVi": "(E) Đường Kiếm Bóng Tối",
+            "linesVi": [
+              "[Removed] 60% damage modifier against monsters."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2",
+        "dateText": "09/07/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(R) Dấu Ấn Tử Thần",
+            "linesVi": [
+              "After the ultimate lands, there is now a 0.5s window during which the return cast cannot be used.",
+              "Hồi chiêu: 85/65/45 → 85/70/55."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.0",
+        "dateText": "22/01/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Energy Regen: 10 per giây → 12 per giây."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.3F",
+        "dateText": "18/12/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
+            "linesVi": [
+              "Tiêu hao nội năng: 65/60/55/50 → 60/55/50/45."
+            ]
+          },
+          {
+            "headingVi": "(W) Phân Thân Bóng Tối",
+            "linesVi": [
+              "When Zed and the his shadows hit the same target with the same ability, Regen Energy: 35/40/45/50 → 40/45/50/55."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.3C",
+        "dateText": "06/11/2025",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Giáp cơ bản: 35 → 40.",
+              "Kháng phép cơ bản: 38 → 40."
+            ]
+          },
+          {
+            "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
+            "linesVi": [
+              "Damage Dealt to other enemies in the path: 42/72/102/132 + 66% Bonus SMCK → 49/84/119/154 + 77% Bonus SMCK."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0E",
+        "dateText": "02/04/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
+            "linesVi": [
+              "Damage to monsters: 100% → 80%."
+            ]
+          },
+          {
+            "headingVi": "(E) Đường Kiếm Bóng Tối",
+            "linesVi": [
+              "Sát thương: 70/100/130/160 + 75% bonus SMCK → 65/95/125/155 + 70% bonus SMCK.",
+              "Subsequent damage from multiple slashes: 60% → 50%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 650 → 690.",
+              "Máu mỗi cấp: 105 → 120.",
+              "Giáp mỗi cấp: 4.3 → 5.",
+              "Magic Resist per level: 1.6 → 2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.3D",
+        "dateText": "26/12/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
+            "linesVi": [
+              "Energy consumption: 70/65/60/55 → 65/60/55/50."
+            ]
+          },
+          {
+            "headingVi": "(E) Đường Kiếm Bóng Tối",
+            "linesVi": [
+              "Energy consumption: full level 50 → full level 40."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Zed là một sát thủ sát thương vật lý trong Wild Rift được xây dựng quanh một nhiệm vụ duy nhất: xóa sổ một mục tiêu giá trị cao trước khi họ kịp phản ứng. Bản sao Living Shadow của anh cho phép anh đánh lừa vị trí, nhân đôi lượng poke, và tẩu thoát bằng cách hoán đổi vị trí thay vì dùng Tốc Biến, trong khi Death Mark biến vài giây tiếp xúc thành một đòn kết liễu trả chậm. Anh mạnh nhất khi săn lùng các carry mỏng manh lang thang sai vị trí, nhưng toàn bộ bộ kỹ năng phụ thuộc vào việc combo đó tung trúng gọn gàng.",
+    "strengthsVi": [
+      "Sát thương dồn đơn mục tiêu cực kỳ tàn khốc — bộ đếm giờ 2,8 giây của Death Mark chuyển một phần lớn mọi sát thương bạn gây ra trong khoảng thời gian đó thành một đòn đánh cuối cùng, nên một combo gọn gàng có thể xóa sổ một carry mỏng manh chỉ trong một pha đổi máu.",
+      "Khả năng cơ động thuộc hàng đỉnh cao mà không cần phép bổ trợ kiểu Tốc Biến: Living Shadow cho phép bạn lướt bản sao về phía trước, dụ một chiêu thức có hướng ngắm hoặc một pha lao vào, rồi hoán đổi trở lại nơi an toàn.",
+      "Contempt for the Weak khiến các pha hạ gục bùng nổ theo cấp số nhân — khi mục tiêu tụt xuống dưới 50% máu, đòn đánh thường của bạn cộng thêm sát thương phép miễn phí lên trên phần sát thương dồn vật lý.",
+      "Khả năng roam và đi đường tách mạnh mẽ: chỉ riêng bản sao bóng tối cũng đủ gây áp lực lên một đợt lính hoặc đe dọa một trận 1v1 ngay cả khi Zed đang ở nơi khác trên bản đồ."
+    ],
+    "weaknessesVi": [
+      "Rất mong manh và gần như không có công dụng gì ngoài combo — không khiên, không khống chế cứng, không có khả năng hồi phục, nên một pha engage hụt sẽ chẳng còn gì để bấu víu.",
+      "Mọi sát thương đều là vật lý, nên chỉ cần một món đồ giáp, hay một đối thủ như Malphite, cũng làm cùn cả bộ kỹ năng nặng nề hơn nhiều so với một đấu sĩ sát thương hỗn hợp.",
+      "Death Mark là một pha lướt dấn thân, dễ đoán trước — khống chế cứng, hiệu ứng đẩy/kéo, hoặc các hiệu ứng vô hiệu hóa sát thương có thể hủy pha engage hoặc lãng phí thẳng chiêu cuối.",
+      "Gặp khó khăn trong các giao tranh tổng hỗn loạn nơi anh không thể cô lập một mục tiêu — nếu không có một cửa sổ bắt lẻ gọn gàng, anh chỉ là một lưỡi kiếm mỏng manh khác giữa đám hỗn chiến."
+    ],
+    "combosVi": [
+      "W → Q → E: tung bản sao ra trước để phi tiêu và đường chém của nó trúng cùng lúc với của bạn, giúp nhân đôi lượng poke lên một mục tiêu mà bạn chưa hoàn toàn dấn thân.",
+      "R → Q → E → đánh thường: lướt vào bằng Death Mark để bắt đầu bộ đếm giờ 2,8 giây, sau đó dồn hết mọi chiêu thức và đòn đánh thường có thể trước khi nó phát nổ — càng cộng thêm nhiều sát thương, đòn đánh cuối cùng càng lớn.",
+      "R (lướt) → R (dùng lại): pha lướt của Death Mark để lại một bản sao phía sau bạn, và dùng lại chiêu cuối sẽ hoán đổi bạn trở về đó, cho phép bạn tung đòn kết liễu và thoát khỏi nguy hiểm chỉ trong một động tác.",
+      "W (tung bản sao) → dụ địch → hoán đổi vào: đẩy bản sao vào một bụi cỏ hoặc góc khuất để câu một chiêu thức có hướng ngắm, sau đó hoán đổi vào đó để theo sau an toàn hoặc mở giao tranh từ một góc mà họ không ngờ tới."
+    ],
+    "skillOrderNoteVi": "Q > E > W",
+    "earlyGameVi": [
+      "Trước cấp 5, đây là một đường bài poke-và-farm, không phải một đường all-in — bạn không có cách thoát thân thực sự nào cho đến khi có Death Mark, nên hãy mở đầu các pha đổi máu bằng bản sao (W) để Q và E trúng hai lần, rồi rút lui thay vì theo đuổi một trận đánh bất lợi. Ưu tiên farm lính an toàn hơn là các pha đối đầu kéo dài, và dùng bản sao để đe dọa một pha roam hoặc kiểm tra bụi cỏ bên cạnh mà không phải từ bỏ sự hiện diện ở đường. Cấp 5 là cột mốc sức mạnh thực sự đầu tiên: một khi có Death Mark, một combo gọn gàng có thể solo-kill một đối thủ dấn quá sâu, nên hãy bắt đầu tìm kiếm cơ hội đó ngay lập tức."
+    ],
+    "midLateGameVi": [
+      "Zed không phải một chiến binh tuyến đầu — hãy chơi từ mặt bên, để các tuyến đầu va chạm với nhau, và chờ khoảnh khắc một mục tiêu ưu tiên (nguồn sát thương chính của họ, không phải tank) đứng sai vị trí. Chỉ dấn thân với Death Mark khi bạn có thể theo sát bằng cả combo và hoặc kết liễu mục tiêu hoặc hoán đổi ra an toàn; một chiêu cuối trượt sẽ khiến bạn mắc kẹt mà không có công cụ phòng thủ nào của riêng mình. Khi dấu ấn phát nổ, hãy dùng lượt bản sao còn lại để rút lui thay vì bám trụ lại, vì không có gì trong bộ kỹ năng giúp bạn sống sót qua một đợt phản công thứ hai."
+    ],
+    "proTipsVi": [
+      "Luôn nắm rõ bản sao 'lối thoát' của mình ở đâu trước khi dấn thân — bản sao từ Living Shadow hoặc bản sao mà Death Mark để lại — và lên kế hoạch hoán đổi trước khi giao tranh bắt đầu, không phải giữa combo.",
+      "Dàn trải Contempt for the Weak: hiệu ứng này chỉ làm mới trên cùng một mục tiêu mỗi 10 giây, nên trong một giao tranh tổng, hãy dùng đòn đánh thường để kết liễu một mục tiêu máu thấp thứ hai thay vì dồn sát thương thừa vào một người.",
+      "Lên đồ tùy theo thứ đang ngăn dấu ấn của bạn kết liễu mục tiêu — Serpent's Fang khi gặp khiên, Serylda's Grudge khi bạn cần bám dính một carry đang kite."
+    ]
+  }
+}

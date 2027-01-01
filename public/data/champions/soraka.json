@@ -1,0 +1,981 @@
+{
+  "championId": "soraka",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T02:56:29.775Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/37-soraka.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/soraka/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Hỗ Trợ",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2022-02/1644097474_soraka.avif",
+    "heroRolesVi": [
+      "Pháp Sư",
+      "Hỗ Trợ"
+    ],
+    "heroMetaStats": {
+      "tier": "S",
+      "winRateText": "51.52%",
+      "pickRateText": "4.39%",
+      "banRateText": "1.90%",
+      "trendText": "+5.00%",
+      "championScoreText": "59",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "18 NOV 2026",
+    "matchupAvatarMap": {
+      "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
+      "janna": "https://wr-meta.com/uploads/posts/2023-01/1675026310_1644096907_janna_27_11zon.webp",
+      "braum": "https://wr-meta.com/uploads/posts/2023-01/1675025429_1644097809_braum_42_11zon.webp",
+      "zilean": "https://wr-meta.com/uploads/posts/2022-10/1665262547_zilean_10_21_11zon.webp",
+      "rell": "https://wr-meta.com/uploads/posts/2022-10/1665251379_rell_10_2_11zon.webp",
+      "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
+      "karma": "https://wr-meta.com/uploads/posts/2023-01/1675026581_1646578015_karma-liga-legend-lol-oboi-3840x2160_54_78_11zon.webp",
+      "katarina": "https://wr-meta.com/uploads/posts/2023-01/1675026617_1644098440_katarina_55_11zon.webp",
+      "lux": "https://wr-meta.com/uploads/posts/2023-01/1675035226_1644097052_lux_28_11zon.webp",
+      "brand": "https://wr-meta.com/uploads/posts/2023-01/1675025350_1644099012_brand_69_11zon.webp",
+      "alistar": "https://wr-meta.com/uploads/posts/2023-01/1675025085_1644097668_alistar_37_11zon.webp",
+      "morgana": "https://wr-meta.com/uploads/posts/2024-01/1705767322_blade-mistress-morgana-splash-art-new-update-lol-8k-uhdpaper_com-18_11zon.avif",
+      "lulu": "https://wr-meta.com/uploads/posts/2023-01/1675035220_1644098216_lulu_50_11zon.webp",
+      "vayne": "https://wr-meta.com/uploads/posts/2025-01/1737556346_vayne-lol-splash-art-uhdpaper_com-4k-609.avif",
+      "milio": "https://wr-meta.com/uploads/posts/2023-04/1680822721_milio_10_11zon.webp",
+      "jhin": "https://wr-meta.com/uploads/posts/2023-01/1675026385_1644096787_jhin_26_11zon.webp",
+      "lucian": "https://wr-meta.com/uploads/posts/2023-01/1675035126_1644098915_lucian_67_11zon.webp",
+      "kalista": "https://wr-meta.com/uploads/posts/2022-07/1657049452_riotx_championlist_kalista1-min.avif",
+      "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
+      "poppy": "https://wr-meta.com/uploads/posts/2022-10/1665249656_poppy_10_1_11zon.webp",
+      "amumu": "https://wr-meta.com/uploads/posts/2023-01/1675025110_1644097883_amumu_43_11zon.webp",
+      "galio": "https://wr-meta.com/uploads/posts/2023-01/1675026058_1644098624_galio_58_11zon.webp",
+      "annie": "https://wr-meta.com/uploads/posts/2023-01/1675025121_1644097791_annie_41_11zon.webp",
+      "sona": "https://wr-meta.com/uploads/posts/2023-01/1675036211_1644097486_sona_34_11zon.webp",
+      "heimerdinger": "https://wr-meta.com/uploads/posts/2022-07/1656968030_heimerdinger_10-min.avif",
+      "senna": "https://wr-meta.com/uploads/posts/2023-01/1675035911_1644098958_senna_68_11zon.webp",
+      "ezreal": "https://wr-meta.com/uploads/posts/2023-01/1675025950_1644097692_ezreal_39_11zon.webp",
+      "corki": "https://wr-meta.com/uploads/posts/2023-01/1675025603_1644098217_corki_51_11zon.webp",
+      "missfortune": "https://wr-meta.com/uploads/posts/2023-01/1675035395_1644097108_miss-fortune_29_11zon.webp",
+      "kogmaw": "https://wr-meta.com/uploads/posts/2022-07/1657052453_kogmaw_01-min.avif",
+      "xayah": "https://wr-meta.com/uploads/posts/2023-01/1675036571_1644098432_xayah_54_11zon.webp",
+      "tristana": "https://wr-meta.com/uploads/posts/2023-01/1675036242_1644098102_tristana_47_11zon.webp",
+      "sivir": "https://wr-meta.com/uploads/posts/2023-08/1692113336_sivir_11zon.avif",
+      "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
+      "samira": "https://wr-meta.com/uploads/posts/2023-01/1675035947_1656270620_samira.webp"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Liềm Ma. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Lưỡi Hái Sương Đen (Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến) làm món lớn đầu tiên, kế đến là Giày Khai Sáng Ionia (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Vọng Âm Hòa Điệu (+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh). Sau đó hãy cân nhắc nâng cấp giày lên Giày Khai Sáng T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Triệu Hồi Aery (Cấu Rỉa & Tạo Lá Chắn Đồng Minh) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Suối Nguồn Sinh Mệnh (Hồi Máu Cho Bản Thân & Đồng Minh), Giáp Cốt (Chống Dồn Sát Thương), Tiếp Sức (Tăng Hiệu Quả Hồi Máu & Lá Chắn); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "heal",
+        "nameVi": "Hồi Máu",
+        "nameEn": "Heal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+        "cooldownText": "130 giây",
+        "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "spectral-sickle",
+        "nameVi": "Liềm Ma",
+        "nameEn": "Spectral Sickle",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390656_spectral-sickle.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Nội tại — Cống Phẩm: Khi ở gần một tướng đồng minh, Đòn Đánh hoặc Kỹ Năng trúng tướng địch hoặc công trình sẽ cho 20 vàng. Hiệu ứng này có thể kích hoạt tối đa 3 lần mỗi 36 giây. • • Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lưỡi Hái U Linh, nhận được • Kích hoạt — Kích hoạt -: • Kích hoạt — Cắm Mắt: ."
+      },
+      {
+        "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+        "nameEn": "Trinket: Control Ward",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "black-mist-scythe",
+        "nameVi": "Lưỡi Hái Sương Đen",
+        "nameEn": "Black Mist Scythe",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "nameVi": "Giày Khai Sáng T3",
+        "nameEn": "Crimson Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "black-mist-scythe",
+        "nameVi": "Lưỡi Hái Sương Đen",
+        "nameEn": "Black Mist Scythe",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      },
+      {
+        "itemId": "ardent-censer",
+        "nameVi": "Lư Hương Sôi Sục",
+        "nameEn": "Ardent Censer",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+        "cost": 2600,
+        "shortEffectVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+        "statsVi": [
+          "+60 SMPT",
+          "+250 Máu",
+          "Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên"
+        ],
+        "passiveVi": "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn."
+      },
+      {
+        "itemId": "redemption",
+        "nameVi": "Dây Chuyền Chuộc Tội",
+        "nameEn": "Redemption",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+        "cost": 2600,
+        "shortEffectVi": "+400 Máu, +300 Năng lượng",
+        "statsVi": [
+          "+400 Máu",
+          "+300 Năng lượng"
+        ],
+        "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây.",
+        "alternatives": [
+          {
+            "itemId": "mikael-s-blessing",
+            "nameVi": "Chuông Bảo Hộ Mikael",
+            "nameEn": "Mikael's Blessing",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+            "cost": 2500,
+            "shortEffectVi": "+300 Máu",
+            "statsVi": [
+              "+300 Máu"
+            ],
+            "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+          }
+        ]
+      },
+      {
+        "nameVi": "Trượng Lưu Thủy",
+        "nameEn": "Staff of Flowing Waters",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388553_staff-of-flowing-water.avif",
+        "alternatives": [
+          {
+            "itemId": "echoes-of-helia",
+            "nameVi": "Vọng Âm Helia",
+            "nameEn": "Echoes of Helia",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790000547_6620.avif",
+            "cost": 2400,
+            "shortEffectVi": "+40 SMPT, +200 Máu",
+            "statsVi": [
+              "+40 SMPT",
+              "+200 Máu"
+            ],
+            "passiveVi": "Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất."
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+            "statsVi": [
+              "+130 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+            "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+          }
+        ],
+        "itemId": "staff-of-flowing-water",
+        "shortEffectVi": "Buff SMPT & Hồi Kỹ Năng Khi Hồi Máu/Lá Chắn",
+        "cost": 2500,
+        "statsVi": [
+          "+65 Sức Mạnh Phép Thuật",
+          "+350 Năng Lượng",
+          "+20 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Hồi máu hoặc tạo lá chắn cho đồng minh giúp cả hai nhận thêm Sức Mạnh Phép Thuật và Điểm Hồi Kỹ Năng."
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "aery",
+        "nameVi": "Triệu Hồi Aery",
+        "nameEn": "Aery",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+        "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+        "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn.",
+        "alternatives": [
+          {
+            "runeId": "arcane-comet",
+            "nameVi": "Thiên Thạch Bí Ẩn",
+            "nameEn": "Arcane Comet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Triệu Hồi Thiên Thạch Cấu Rỉa",
+            "shortDescVi": "Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.",
+            "detailDescVi": "Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát."
+          }
+        ]
+      },
+      {
+        "runeId": "font-of-life",
+        "nameVi": "Suối Nguồn Sinh Mệnh",
+        "nameEn": "Font of Life",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Hồi Máu Cho Bản Thân & Đồng Minh",
+        "shortDescVi": "Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.",
+        "detailDescVi": "Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế."
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+      },
+      {
+        "runeId": "revitalize",
+        "nameVi": "Tiếp Sức",
+        "nameEn": "Revitalize",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Hiệu Quả Hồi Máu & Lá Chắn",
+        "shortDescVi": "Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.",
+        "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn.",
+        "alternatives": [
+          {
+            "runeId": "perseverance",
+            "nameVi": "Kiên Cường",
+            "nameEn": "Perseverance",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+            "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+            "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+          }
+        ]
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "manaflow-band",
+            "nameVi": "Dải Băng Năng Lượng",
+            "nameEn": "Manaflow Band",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Năng Lượng Tối Đa",
+            "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+            "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "2",
+      "1",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "2": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "3": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 1,
+      "toughness": 1,
+      "utility": 3,
+      "difficulty": 1
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 52,
+        "perLvl": 1.7
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 112
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 6,
+        "perLvl": 0.6
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.007
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 345,
+        "perLvl": 65
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 18,
+        "perLvl": 0.5
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 340,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 37,
+        "perLvl": 4
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 30,
+        "perLvl": 1.2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Cứu Rỗi",
+        "nameEn": "SALVATION",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606429730_soraka_0.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Soraka chạy nhanh hơn khi hướng về đồng minh thấp máu ở gần.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/SORAKA-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/SORAKA-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Vẫn Tinh",
+        "nameEn": "STARCALL",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606429656_soraka_1.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "7/6/5/4 giây",
+        "costText": "45/50/55/60 Năng lượng",
+        "wrStatsLineVi": "60/110/160/210 + 40% SMPT · 60/90/120/150 + 45% SMPT",
+        "descriptionVi": "Sao rơi xuống điểm chỉ định, gây sát thương phép và làm chậm kẻ địch. Nếu một tướng địch bị trúng chiêu, Soraka được hồi Máu.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/SORAKA-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/SORAKA-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Tinh Tú Hộ Mệnh",
+        "nameEn": "ASTRAL INFUSION",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606429667_soraka_2.avif",
+        "tagsVi": [
+          "Hồi máu"
+        ],
+        "cooldownText": "7/6/5/4 giây",
+        "costText": "55/60/65/70 Năng lượng",
+        "wrStatsLineVi": "50/85/120/155 + 55% SMPT",
+        "descriptionVi": "Soraka hi sinh một phần Máu của bản thân để hồi máu cho một đơn vị đồng minh khác.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/SORAKA-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/SORAKA-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Điểm Phân Cực",
+        "nameEn": "EQUINOX",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606429685_soraka_3.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "20/18/16/14 giây",
+        "costText": "70 Năng lượng",
+        "wrStatsLineVi": "70/120/170/220 + 40% SMPT",
+        "descriptionVi": "Tạo ra một vùng xoáy làm câm lặng tất cả kẻ địch bên trong. Khi vùng xoáy biến mất, tất cả những kẻ địch còn bên trong đều bị trói chân.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/SORAKA-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/SORAKA-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Nguyện Ước",
+        "nameEn": "WISH",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2020-11/1606429715_soraka_4.avif",
+        "tagsVi": [
+          "Hồi máu"
+        ],
+        "cooldownText": "85/80/75 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "150/225/300 + 45% SMPT",
+        "descriptionVi": "Soraka hiệu triệu năng lượng hy vọng, ngay lập tức hồi máu cho bản thân và tất cả tướng đồng minh.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/SORAKA-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/SORAKA-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Thiêu đốt tướng địch gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu giảm mạnh hồi máu.",
+            "tipsVi": "Khắc chế khả năng hồi máu từ nội tại Trộm Tinh Hoa và các tướng hồi phục mạnh."
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985718_3123.avif",
+            "cost": 800,
+            "shortEffectVi": "+15 SMCK",
+            "statsVi": [
+              "+15 SMCK"
+            ],
+            "passiveVi": "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985971_3916.avif",
+            "cost": 900,
+            "shortEffectVi": "+35 SMPT",
+            "statsVi": [
+              "+35 SMPT"
+            ],
+            "passiveVi": "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304959_chempunk-chainsword.avif",
+            "cost": 2800,
+            "shortEffectVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+250 Máu",
+              "+15 Điểm hồi kỹ năng",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "hwei",
+        "janna",
+        "braum"
+      ],
+      "evenMatchups": [
+        "zilean",
+        "rell",
+        "yuumi",
+        "karma",
+        "katarina",
+        "lux",
+        "brand",
+        "alistar",
+        "morgana",
+        "lulu",
+        "vayne",
+        "milio",
+        "jhin",
+        "lucian",
+        "kalista",
+        "zeri",
+        "poppy",
+        "amumu",
+        "galio",
+        "annie",
+        "sona",
+        "heimerdinger"
+      ],
+      "synergiesLow": [
+        "senna",
+        "ezreal"
+      ],
+      "synergiesOk": [
+        "corki",
+        "missfortune",
+        "kalista",
+        "kogmaw",
+        "xayah",
+        "zeri",
+        "tristana",
+        "sivir",
+        "smolder",
+        "samira"
+      ],
+      "counts": {
+        "minor": 3,
+        "even": 22,
+        "major": 11,
+        "extreme": 9,
+        "low": 2,
+        "ok": 10,
+        "strong": 7,
+        "ideal": 5
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Soraka Ally Rescue",
+        "steps": [
+          "R",
+          "F",
+          "W",
+          "E",
+          "Q",
+          "W"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2020-11/1606429715_soraka_4.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606429667_soraka_2.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606429685_soraka_3.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606429656_soraka_1.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606429667_soraka_2.avif"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/SORAKA/Soraka%20Ally%20Rescue.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Soraka%20Ally%20Rescue.avif",
+        "introVi": "Chuỗi combo thực chiến của Soraka theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (R) Nguyện Ước → Tốc Biến (F) → (W) Tinh Tú Hộ Mệnh → (E) Điểm Phân Cực → (Q) Vẫn Tinh → (W) Tinh Tú Hộ Mệnh. Ghi chú thực chiến: Q vào W: trúng Starcall lên người đi đường địch — cú trúng hồi máu cho bạn và rút ngắn thời gian hồi chiêu của Astral Infusion, cho phép bạn ngay lập tức tiếp nối bằng một lượt hồi máu đầy đủ để thắng pha trụ."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Soraka)",
+        "bulletsVi": [
+          "Đứng gần tầm xa tối đa khi đi đường và poke bằng Starcall bất cứ khi nào địch bước lên lấy lính hoặc trao đổi — trúng nó lên tướng địch hồi máu ngược lại cho bạn và rút ngắn thời gian hồi chiêu của Astral Infusion, nên bạn hiếm khi cần tốn mana chỉ để trụ. Giữ Equinox như câu trả lời cho một pha all-in thay vì công cụ poke: một pha câm lặng đặt đúng chỗ lên jungler hay support đang gank có thể xoay chuyển tình thế trước khi nó bắt đầu. Vì khả năng sống sót của bạn quá thấp, đừng bao giờ trao đổi ở tầm mà một combo bùng nổ đơn lẻ có thể hạ gục bạn ngay lập tức, và để xạ thủ hay đồng đội đi đường chung hấp thụ hàng đầu trong khi bạn đứng ngay phía sau."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Soraka)",
+        "bulletsVi": [
+          "Từ giữa game trở đi, hãy đứng gần phía sau mọi pha giao tranh nhỏ và để carry của bạn engage trước — nhiệm vụ của bạn là hồi máu và peel, không phải đứng hàng đầu. Giữ Wish cho đúng khoảnh khắc một đồng minh thực sự dưới 35% máu để nhận lượng hồi máu cộng thêm, thay vì tung theo hồi chiêu; một Wish đúng thời điểm ngay trước hoặc sau một pha all-in có thể một mình xoay chuyển cả giao tranh có lợi cho bạn. Dùng Equinox một cách chủ động lên bất kỳ kẻ địch nào đang dive xạ thủ hay đường giữa nhà bạn — chỉ riêng hiệu ứng câm lặng cũng có thể hủy một chiêu lao-vào-rồi-tung — và liên tục định vị lại theo nội tại để luôn trong tầm của bất kỳ ai cần hồi máu tiếp theo."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Soraka)",
+        "bulletsVi": [
+          "Đừng hoảng loạn tung Wish quá sớm: 50% lượng hồi máu cộng thêm cho ai dưới 35% máu thường là khác biệt giữa thắng và thua một giao tranh, nên hãy giữ nó cho đúng khoảnh khắc đó khi có thể.",
+          "Theo dõi Starcall được tăng cường của bạn — sau khi hồi máu cho đồng minh ba lần, lượt tung tiếp theo trúng vùng rộng hơn với sát thương lớn hơn nhiều, nên hãy tìm một cơ hội poke hay kiểm soát vùng thực sự thay vì lãng phí nó vào một đợt lính đơn lẻ.",
+          "Lên đồ tăng cường sức mạnh hồi máu với các trang bị như Harmonic Echo và Ardent Censer, và chọn một món khiên như Bulwark of the Mountain trước đội hình bùng nổ nặng — lượng khiên thêm giúp cả bạn lẫn carry của bạn sống đủ lâu để Wish phát huy tác dụng."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Khả năng trụ giao tranh vô song: Wish hồi máu cho mọi đồng minh trên bản đồ cùng lúc, và 50% lượng hồi máu cộng thêm cho ai đang dưới 35% máu có thể lật ngược một pha giao tranh tệ chỉ bằng một lần bấm nút.",
+      "Khả năng trụ đường mạnh: Starcall hồi máu ngược lại cho cô và rút ngắn thời gian hồi chiêu của Astral Infusion mỗi khi trúng tướng địch, giúp cô trụ đường lâu hơn hầu hết các Hỗ Trợ poke khác.",
+      "Peel đáng tin cậy: Equinox gây câm lặng ngay khi tung để ngắt một kênh chiêu hay chiêu cuối, rồi trói chân bất kỳ ai còn đứng trong đó 1.5 giây sau.",
+      "Bộ kỹ năng cực kỳ thân thiện với người mới cùng khả năng di chuyển miễn phí: nội tại cho tối đa 100% tốc độ di chuyển khi chạy về phía đồng minh ít máu, nên cô luôn ở đúng vị trí để hồi máu."
+    ],
+    "weaknessesVi": [
+      "Cực kỳ mong manh: lượng máu và giáp rất thấp nghĩa là một cú móc, một pha dive, hay một combo bùng nổ có thể hạ gục cô trước khi cô kịp phản ứng.",
+      "Sát thương cá nhân tối thiểu: cô không thể trừng phạt một người đi đường tham lam hay thắng một pha đối đầu trực tiếp chỉ bằng sát thương, chỉ có thể thông qua phép tính hồi máu.",
+      "Starcall là một chiêu bắn theo đường thẳng có báo trước ngắn, nên một đối thủ giỏi có thể đơn giản bước ra khỏi nó, vô hiệu hóa cả pha poke lẫn lượng hồi máu bản thân mà nó mang lại.",
+      "Không có công cụ thoát hiểm cứng: một khi Equinox vào hồi chiêu, khả năng di chuyển duy nhất cô có là tốc độ di chuyển từ nội tại hướng về phía đồng minh, điều này không giúp ích gì khi chính cô là người bị đuổi."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.012."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0B",
+        "dateText": "23/01/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(W) Tinh Tú Hộ Mệnh",
+            "linesVi": [
+              "Hồi chiêu: 6/5/4/3s → 7/6/5/4s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 630.",
+              "Máu mỗi cấp: 104 → 112.",
+              "Giáp cơ bản: 31 → 37.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 335 → 340."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.3",
+        "dateText": "28/07/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Giáp cơ bản: 35 → 31.",
+              "Giáp mỗi cấp: 4.7 → 4."
+            ]
+          },
+          {
+            "headingVi": "(W) Tinh Tú Hộ Mệnh",
+            "linesVi": [
+              "Healing effect: 70/110/150/190 + 70% SMPT → 50/85/120/155 + 55% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.3",
+        "dateText": "18/07/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(Q) Vẫn Tinh",
+            "linesVi": [
+              "[NEW]: Cooldown will be reduced when it hits enemy champions."
+            ]
+          },
+          {
+            "headingVi": "(W) Tinh Tú Hộ Mệnh",
+            "linesVi": [
+              "Hồi chiêu: 5/4/3/2s → 6/5/4/3s.",
+              "[NEW]: When healing allies, any over healing will be transferred as a shield.",
+              "[REMOVED]: When casting Astral Infusion you’ll sacrifice a portion of your own health.",
+              "[REMOVED]: Ally gains Rejuvenation from Soraka."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.2",
+        "dateText": "25/05/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Tốc độ di chuyển +10.",
+              "Crit damage rate 200% → 175%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.1",
+        "dateText": "16/03/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(Q) Vẫn Tinh",
+            "linesVi": [
+              "Total healing from Rejuvenation: 60/80/100/120 + 35% SMPT → 60/90/120/150 + 45% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Tinh Tú Hộ Mệnh",
+            "linesVi": [
+              "Healing amount: 90/130/170/210 + 70% SMPT → 70/110/150/190 + 70% SMPT."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Soraka, Đứa Con Của Vì Sao, là một Hỗ Trợ (Support) trong Tốc Chiến với bộ kỹ năng xoay quanh sát thương phép để poke và khả năng hồi máu gần như liên tục thay vì tự mình gây sát thương. Cô mang đến một trong những khả năng trụ và tiện ích đồng đội tốt nhất trong số các Hỗ Trợ — bao gồm một chiêu cuối hồi máu toàn đội trên toàn bản đồ — nhưng cô cũng là một trong những tướng máu giấy nhất trong game, nên giá trị của cô đến từ việc định vị và canh thời điểm, không phải các combo kỹ thuật.",
+    "strengthsVi": [
+      "Khả năng trụ giao tranh vô song: Wish hồi máu cho mọi đồng minh trên bản đồ cùng lúc, và 50% lượng hồi máu cộng thêm cho ai đang dưới 35% máu có thể lật ngược một pha giao tranh tệ chỉ bằng một lần bấm nút.",
+      "Khả năng trụ đường mạnh: Starcall hồi máu ngược lại cho cô và rút ngắn thời gian hồi chiêu của Astral Infusion mỗi khi trúng tướng địch, giúp cô trụ đường lâu hơn hầu hết các Hỗ Trợ poke khác.",
+      "Peel đáng tin cậy: Equinox gây câm lặng ngay khi tung để ngắt một kênh chiêu hay chiêu cuối, rồi trói chân bất kỳ ai còn đứng trong đó 1.5 giây sau.",
+      "Bộ kỹ năng cực kỳ thân thiện với người mới cùng khả năng di chuyển miễn phí: nội tại cho tối đa 100% tốc độ di chuyển khi chạy về phía đồng minh ít máu, nên cô luôn ở đúng vị trí để hồi máu."
+    ],
+    "weaknessesVi": [
+      "Cực kỳ mong manh: lượng máu và giáp rất thấp nghĩa là một cú móc, một pha dive, hay một combo bùng nổ có thể hạ gục cô trước khi cô kịp phản ứng.",
+      "Sát thương cá nhân tối thiểu: cô không thể trừng phạt một người đi đường tham lam hay thắng một pha đối đầu trực tiếp chỉ bằng sát thương, chỉ có thể thông qua phép tính hồi máu.",
+      "Starcall là một chiêu bắn theo đường thẳng có báo trước ngắn, nên một đối thủ giỏi có thể đơn giản bước ra khỏi nó, vô hiệu hóa cả pha poke lẫn lượng hồi máu bản thân mà nó mang lại.",
+      "Không có công cụ thoát hiểm cứng: một khi Equinox vào hồi chiêu, khả năng di chuyển duy nhất cô có là tốc độ di chuyển từ nội tại hướng về phía đồng minh, điều này không giúp ích gì khi chính cô là người bị đuổi."
+    ],
+    "combosVi": [
+      "Q vào W: trúng Starcall lên người đi đường địch — cú trúng hồi máu cho bạn và rút ngắn thời gian hồi chiêu của Astral Infusion, cho phép bạn ngay lập tức tiếp nối bằng một lượt hồi máu đầy đủ để thắng pha trụ.",
+      "E lên kẻ dive, rồi để hiệu ứng trói chân kết liễu: thả Equinox dưới chân kẻ dive để câm lặng chiêu lao vào hay chiêu cuối của chúng, rồi để đội bạn dồn sát thương hạ gục ngay khi 1.5 giây trói chân giữ chúng tại chỗ.",
+      "Q được tăng cường vào R: sau khi Starcall đã hồi máu cho đồng minh ba lần, lượt tung tiếp theo trúng một vùng rộng hơn với 140% sát thương — dùng cú poke lớn này ngay trước khi gọi Wish để kiểm soát vùng địch và hồi đầy máu cho đội nhà trong cùng một giao tranh.",
+      "W được hỗ trợ bởi nội tại: chạy về phía đồng minh ít máu nhất với bonus tốc độ di chuyển và trúng Astral Infusion ngay khi vào tầm, thay vì hồi máu từ một góc khiến bạn bị bắt bài."
+    ],
+    "skillOrderNoteVi": "Q > W > E",
+    "earlyGameVi": [
+      "Đứng gần tầm xa tối đa khi đi đường và poke bằng Starcall bất cứ khi nào địch bước lên lấy lính hoặc trao đổi — trúng nó lên tướng địch hồi máu ngược lại cho bạn và rút ngắn thời gian hồi chiêu của Astral Infusion, nên bạn hiếm khi cần tốn mana chỉ để trụ. Giữ Equinox như câu trả lời cho một pha all-in thay vì công cụ poke: một pha câm lặng đặt đúng chỗ lên jungler hay support đang gank có thể xoay chuyển tình thế trước khi nó bắt đầu. Vì khả năng sống sót của bạn quá thấp, đừng bao giờ trao đổi ở tầm mà một combo bùng nổ đơn lẻ có thể hạ gục bạn ngay lập tức, và để xạ thủ hay đồng đội đi đường chung hấp thụ hàng đầu trong khi bạn đứng ngay phía sau."
+    ],
+    "midLateGameVi": [
+      "Từ giữa game trở đi, hãy đứng gần phía sau mọi pha giao tranh nhỏ và để carry của bạn engage trước — nhiệm vụ của bạn là hồi máu và peel, không phải đứng hàng đầu. Giữ Wish cho đúng khoảnh khắc một đồng minh thực sự dưới 35% máu để nhận lượng hồi máu cộng thêm, thay vì tung theo hồi chiêu; một Wish đúng thời điểm ngay trước hoặc sau một pha all-in có thể một mình xoay chuyển cả giao tranh có lợi cho bạn. Dùng Equinox một cách chủ động lên bất kỳ kẻ địch nào đang dive xạ thủ hay đường giữa nhà bạn — chỉ riêng hiệu ứng câm lặng cũng có thể hủy một chiêu lao-vào-rồi-tung — và liên tục định vị lại theo nội tại để luôn trong tầm của bất kỳ ai cần hồi máu tiếp theo."
+    ],
+    "proTipsVi": [
+      "Đừng hoảng loạn tung Wish quá sớm: 50% lượng hồi máu cộng thêm cho ai dưới 35% máu thường là khác biệt giữa thắng và thua một giao tranh, nên hãy giữ nó cho đúng khoảnh khắc đó khi có thể.",
+      "Theo dõi Starcall được tăng cường của bạn — sau khi hồi máu cho đồng minh ba lần, lượt tung tiếp theo trúng vùng rộng hơn với sát thương lớn hơn nhiều, nên hãy tìm một cơ hội poke hay kiểm soát vùng thực sự thay vì lãng phí nó vào một đợt lính đơn lẻ.",
+      "Lên đồ tăng cường sức mạnh hồi máu với các trang bị như Harmonic Echo và Ardent Censer, và chọn một món khiên như Bulwark of the Mountain trước đội hình bùng nổ nặng — lượng khiên thêm giúp cả bạn lẫn carry của bạn sống đủ lâu để Wish phát huy tác dụng."
+    ]
+  }
+}

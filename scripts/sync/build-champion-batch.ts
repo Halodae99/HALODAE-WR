@@ -88,6 +88,9 @@ function validateStrictZeroFabrication(data: ChampionDetailFile): string[] {
   if (containsChineseCharacters(serialized)) {
     errors.push('Chứa ký tự tiếng Trung');
   }
+  if (serialized.includes('game.gtimg.cn')) {
+    errors.push('Chứa URL game.gtimg.cn bị chặn ORB');
+  }
   for (const p of FORBIDDEN_PATTERNS) {
     if (p.re.test(serialized)) {
       errors.push(`Vi phạm mẫu cấm: ${p.name}`);
@@ -97,6 +100,9 @@ function validateStrictZeroFabrication(data: ChampionDetailFile): string[] {
   if (data.wrmeta.exampleFullBuild.length < 5) errors.push('Thiếu lộ trình 6 món WR-Meta');
   if (data.wrmeta.runes.length < 5) errors.push(`Thiếu ngọc WR-Meta (${data.wrmeta.runes.length}/5)`);
   if (data.wrmeta.abilities.length !== 5) errors.push('Thiếu 5 kỹ năng');
+  if (!data.wrmeta.dnaStats || data.wrmeta.dnaStats.length < 8) {
+    errors.push(`Thiếu dnaStats (${data.wrmeta.dnaStats?.length ?? 0})`);
+  }
 
   const allLv = [
     ...data.wrmeta.levelGrid['1'],
@@ -211,69 +217,84 @@ async function main(): Promise<void> {
 
   let okCount = 0;
   let warnCount = 0;
+  const concArg = process.argv.find((a) => a.startsWith('--concurrency='));
+  const concurrency = Math.max(1, Math.min(8, Number(concArg?.slice('--concurrency='.length) ?? 4) || 4));
+  let cursor = 0;
 
-  // Chạy từng tướng (hoặc song song 2 luồng) để kiểm soát chất lượng chặt, tránh bị chặn rate limit
-  for (const champ of targets) {
+  const processOne = async (champ: Champion): Promise<void> => {
     const wrmetaUrl = urlMap.get(champ.id);
     if (!wrmetaUrl) {
       console.error(`  [LỖI] ${champ.id}: không tìm thấy URL wr-meta.com`);
       warnCount += 1;
-      continue;
+      return;
     }
 
-    const [wrmeta, wrchinaRes] = await Promise.all([
-      fetchWrMetaChampionDetail({
+    try {
+      const wrchinaRes = await fetchWrChinaGuidaOnly(champ);
+      const wrmeta = await fetchWrMetaChampionDetail({
         url: wrmetaUrl,
         champ,
         dictionary,
         encyclopedia,
         mechanics,
         quickGuides,
-      }),
-      fetchWrChinaGuidaOnly(champ),
-    ]);
+        wrchinaGuide: wrchinaRes.guide,
+      });
 
-    const fetchedAt = new Date().toISOString();
-    const detailFile: ChampionDetailFile = {
-      championId: champ.id,
-      patch: mechanics.patch,
-      fetchedAt,
-      sources: {
+      const fetchedAt = new Date().toISOString();
+      const detailFile: ChampionDetailFile = {
+        championId: champ.id,
+        patch: mechanics.patch,
+        fetchedAt,
+        sources: {
+          wrmetaUrl,
+          wrchinaGuideUrl: wrchinaRes.url,
+        },
+        wrmeta,
+        wrchinaGuide: wrchinaRes.guide,
+      };
+
+      const issues = validateStrictZeroFabrication(detailFile);
+      await fs.writeFile(
+        path.join(CHAMPIONS_OUT_DIR, `${champ.id}.json`),
+        JSON.stringify(detailFile, null, 2),
+        'utf-8',
+      );
+
+      indexData.champions[champ.id] = {
+        championId: champ.id,
+        batch: BATCH_0_IDS.includes(champ.id) ? 0 : batchNumber,
+        fetchedAt,
         wrmetaUrl,
         wrchinaGuideUrl: wrchinaRes.url,
-      },
-      wrmeta,
-      wrchinaGuide: wrchinaRes.guide,
-    };
+        hasWrChinaGuide: wrchinaRes.guide.available,
+      };
 
-    const issues = validateStrictZeroFabrication(detailFile);
-    await fs.writeFile(
-      path.join(CHAMPIONS_OUT_DIR, `${champ.id}.json`),
-      JSON.stringify(detailFile, null, 2),
-      'utf-8',
-    );
-
-    indexData.champions[champ.id] = {
-      championId: champ.id,
-      batch: batchNumber,
-      fetchedAt,
-      wrmetaUrl,
-      wrchinaGuideUrl: wrchinaRes.url,
-      hasWrChinaGuide: wrchinaRes.guide.available,
-    };
-
-    if (issues.length === 0) {
-      okCount += 1;
-      console.log(
-        `  [OK] ${champ.id} | Spells: ${wrmeta.summonerSpells.map((s) => s.nameVi).join('+')} | Core: ${wrmeta.coreItems.length} | Full: ${wrmeta.exampleFullBuild.length} | Runes: ${wrmeta.runes.length} | Patches: ${wrmeta.patchChanges.length} | CounterGroups: ${wrmeta.counterItemGroups.length} | WRChinaGuide: ${wrchinaRes.guide.available ? `OK (S=${wrchinaRes.guide.strengthsVi.length}, W=${wrchinaRes.guide.weaknessesVi.length}, C=${wrchinaRes.guide.combosVi.length})` : 'CHƯA CÓ'}`,
-      );
-    } else {
+      if (issues.length === 0) {
+        okCount += 1;
+        console.log(
+          `  [OK ${okCount + warnCount}/${targets.length}] ${champ.id} | Runes:${wrmeta.runes.length} | DNA:${wrmeta.dnaStats?.length ?? 0} | Combos:${wrmeta.combos?.length ?? 0} | WRChina:${wrchinaRes.guide.available ? 'OK' : 'NO'}`,
+        );
+      } else {
+        warnCount += 1;
+        console.warn(`  [CẢNH BÁO] ${champ.id}: ${issues.join(' ; ')}`);
+      }
+    } catch (err) {
       warnCount += 1;
-      console.warn(`  [CẢNH BÁO] ${champ.id}: ${issues.join(' ; ')}`);
+      console.error(`  [LỖI] ${champ.id}:`, err instanceof Error ? err.message : err);
     }
+  };
 
-    await new Promise((r) => setTimeout(r, 200));
-  }
+  const workers = Array.from({ length: concurrency }, async () => {
+    while (true) {
+      const idx = cursor;
+      cursor += 1;
+      if (idx >= targets.length) break;
+      await processOne(targets[idx]);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+  });
+  await Promise.all(workers);
 
   indexData.updatedAt = new Date().toISOString();
   indexData.totalCompleted = Object.keys(indexData.champions).length;

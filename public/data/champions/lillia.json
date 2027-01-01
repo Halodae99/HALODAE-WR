@@ -1,0 +1,1148 @@
+{
+  "championId": "lillia",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T03:01:27.406Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/356-lillia.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/lillia/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đi Rừng",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-01/1675035145_1657054098_1085890-min_87_11zon.webp",
+    "heroRolesVi": [
+      "Đấu Sĩ"
+    ],
+    "heroMetaStats": {
+      "tier": "S+",
+      "winRateText": "53.66%",
+      "pickRateText": "2.42%",
+      "banRateText": "0.77%",
+      "trendText": "+2.00%",
+      "championScoreText": "69",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "matchupAvatarMap": {
+      "gwen": "https://wr-meta.com/uploads/posts/2023-01/1675026237_1656966553_1141364-min_85_11zon.webp",
+      "poppy": "https://wr-meta.com/uploads/posts/2022-10/1665249656_poppy_10_1_11zon.webp",
+      "rammus": "https://wr-meta.com/uploads/posts/2023-01/1675035755_1644098653_rammus_60_11zon.webp",
+      "skarner": "https://wr-meta.com/uploads/posts/2024-04/1712511780_skarner_01_11zon-1.avif",
+      "viego": "https://wr-meta.com/uploads/posts/2022-10/1665260082_viego_10_14_11zon.webp",
+      "volibear": "https://wr-meta.com/uploads/posts/2022-10/1665261229_volibear_10_17_11zon.webp",
+      "warwick": "https://wr-meta.com/uploads/posts/2022-09/1662398658_warwick_10.avif",
+      "nunu": "https://wr-meta.com/uploads/posts/2024-07/1721150812_screenshot-2024-07-16-192103_11zon-1.avif",
+      "amumu": "https://wr-meta.com/uploads/posts/2023-01/1675025110_1644097883_amumu_43_11zon.webp",
+      "jax": "https://wr-meta.com/uploads/posts/2023-10/1698181357_1336994_11zon.avif",
+      "nautilus": "https://wr-meta.com/uploads/posts/2024-01/1706053890_1675035519_1652125924_05092022_wrnewcontentpatch3_1article_naut-spwash-min_80_11zon.webp",
+      "nocturne": "https://wr-meta.com/uploads/posts/2022-09/1664570482_nocturne1_0_11zon.webp",
+      "pantheon": "https://wr-meta.com/uploads/posts/2023-01/1675035635_1644098630_pantheon_59_11zon.webp",
+      "rell": "https://wr-meta.com/uploads/posts/2022-10/1665251379_rell_10_2_11zon.webp",
+      "sylas": "https://wr-meta.com/uploads/posts/2022-10/1665253877_sylas_10_7_11zon.webp",
+      "vi": "https://wr-meta.com/uploads/posts/2023-01/1675036468_1644095816_vi_12_11zon.webp",
+      "monkeyking": "https://wr-meta.com/uploads/posts/2023-01/1675036534_1644097973_wukong_46_11zon.webp",
+      "morgana": "https://wr-meta.com/uploads/posts/2024-01/1705767322_blade-mistress-morgana-splash-art-new-update-lol-8k-uhdpaper_com-18_11zon.avif",
+      "ambessa": "https://wr-meta.com/uploads/posts/2024-10/1729619132_gacsdslw8a11au11q0i_11zon.avif",
+      "zyra": "https://wr-meta.com/uploads/posts/2023-12/1703106451_zyra2_11zon.avif",
+      "talon": "https://wr-meta.com/uploads/posts/2022-10/1665254953_talon_10_18_11zon.webp",
+      "zed": "https://wr-meta.com/uploads/posts/2023-01/1675036691_1644095119_zed_4_11zon.webp",
+      "lucian": "https://wr-meta.com/uploads/posts/2023-01/1675035126_1644098915_lucian_67_11zon.webp",
+      "renekton": "https://wr-meta.com/uploads/posts/2023-01/1675035777_1644098775_renekton_64_11zon.webp",
+      "diana": "https://wr-meta.com/uploads/posts/2023-01/1675025650_1644098540_diana_56_11zon.webp",
+      "leona": "https://wr-meta.com/uploads/posts/2023-01/1675035133_1644098551_leona_57_11zon.webp",
+      "lux": "https://wr-meta.com/uploads/posts/2023-01/1675035226_1644097052_lux_28_11zon.webp",
+      "nami": "https://wr-meta.com/uploads/posts/2024-07/1720896783_nami-lol-art-4k-phone-wallpaper-2160x3840-uhdpaper_com-330_0_a_11zon.avif",
+      "rakan": "https://wr-meta.com/uploads/posts/2023-01/1675035749_1644098405_rakan_53_11zon.webp",
+      "yone": "https://wr-meta.com/uploads/posts/2022-09/1662399395_esben-lash-rasmussen-riot-yone-esbenlash2_11zon.webp",
+      "yasuo": "https://wr-meta.com/uploads/posts/2023-01/1675036655_1644095698_yasuo_11_11zon.webp"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Mặt Nạ Đọa Đày Liandry (+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Quyền Trượng Ác Thần (+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Tăng Tốc Pha (Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu) làm Ngọc Siêu Cấp; nhánh chính Chuẩn Xác gồm Nhiệt Huyết Chiến Đấu (Tăng Sát Thương Giao Tranh Kéo Dài), Nhát Chém Ân Huệ (Tăng Sát Thương Lên Địch Thấp Máu), Huyền Thoại: Hút Máu (Tăng Hút Máu Toàn Phần Vĩnh Viễn); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "smite",
+        "nameVi": "Trừng Phạt",
+        "nameEn": "Smite",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695616_smite.avif",
+        "cooldownText": "15 giây",
+        "descriptionVi": "Gây sát thương chuẩn cực lớn lên quái rừng và mục tiêu lớn (Rồng/Baron), tăng khả năng dọn rừng và tranh chấp mục tiêu."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "amplifying-tome",
+        "nameVi": "Sách Cũ",
+        "nameEn": "Amplifying Tome",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+        "cost": 500,
+        "shortEffectVi": "Tăng Sức Mạnh Phép Thuật khởi đầu",
+        "statsVi": [
+          "+20 Sức Mạnh Phép Thuật"
+        ],
+        "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
+      },
+      {
+        "nameVi": "Trinket: Sweepieng Lens",
+        "nameEn": "Trinket: Sweepieng Lens",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "liandrys-torment",
+        "nameVi": "Mặt Nạ Đọa Đày Liandry",
+        "nameEn": "Liandry's Torment",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+        "cost": 3000,
+        "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+        "statsVi": [
+          "+70 SMPT",
+          "+250 Máu",
+          "Thiêu đốt theo % Máu tối đa của mục tiêu"
+        ],
+        "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "riftmaker",
+        "nameVi": "Quyền Trượng Ác Thần",
+        "nameEn": "Riftmaker",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388604_riftmaker.avif",
+        "cost": 3200,
+        "shortEffectVi": "+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài",
+        "statsVi": [
+          "+80 SMPT",
+          "+150 Máu",
+          "+15% Hút máu toàn phần",
+          "Gây sát thương chuẩn giao tranh dài"
+        ],
+        "passiveVi": "Nội tại — Tha Hóa Hư Không: Mỗi giây trong giao tranh với tướng địch, gây thêm 2% sát thương, tối đa 8%. Ở mức sức mạnh tối đa, nhận thêm Hút Máu Toàn Phần. • Nội tại — Dung Hợp Hư Không: Chuyển hóa 2% Máu cộng thêm thành Sức Mạnh Phép Thuật."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "liandrys-torment",
+        "nameVi": "Mặt Nạ Đọa Đày Liandry",
+        "nameEn": "Liandry's Torment",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+        "cost": 3000,
+        "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+        "statsVi": [
+          "+70 SMPT",
+          "+250 Máu",
+          "Thiêu đốt theo % Máu tối đa của mục tiêu"
+        ],
+        "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "riftmaker",
+        "nameVi": "Quyền Trượng Ác Thần",
+        "nameEn": "Riftmaker",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388604_riftmaker.avif",
+        "cost": 3200,
+        "shortEffectVi": "+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài",
+        "statsVi": [
+          "+80 SMPT",
+          "+150 Máu",
+          "+15% Hút máu toàn phần",
+          "Gây sát thương chuẩn giao tranh dài"
+        ],
+        "passiveVi": "Nội tại — Tha Hóa Hư Không: Mỗi giây trong giao tranh với tướng địch, gây thêm 2% sát thương, tối đa 8%. Ở mức sức mạnh tối đa, nhận thêm Hút Máu Toàn Phần. • Nội tại — Dung Hợp Hư Không: Chuyển hóa 2% Máu cộng thêm thành Sức Mạnh Phép Thuật."
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+        "cost": 3300,
+        "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+        "statsVi": [
+          "+40 Giáp",
+          "+110 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+        "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+        "alternatives": [
+          {
+            "nameVi": "Lời Nguyền Huyết Thư",
+            "nameEn": "Bloodletter's Curse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561458_bloodletters-curse.avif",
+            "cost": 3000,
+            "shortEffectVi": "Giảm Kháng Phép Địch Cộng Dồn Theo Kỹ Năng",
+            "statsVi": [
+              "+70 Sức Mạnh Phép Thuật",
+              "+350 Máu Tối Đa",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Gây sát thương phép lên tướng địch làm giảm dần Kháng Phép của chúng, cực mạnh cho Pháp Sư Đấu Sĩ giao tranh kéo dài."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      },
+      {
+        "itemId": "rylais-crystal-scepter",
+        "nameVi": "Trượng Pha Lê Rylai",
+        "nameEn": "Rylai's Crystal Scepter",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+        "cost": 2700,
+        "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+        "statsVi": [
+          "+350 Máu Tối Đa",
+          "+65 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+        "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động.",
+        "alternatives": [
+          {
+            "itemId": "cosmic-drive",
+            "nameVi": "Động Cơ Vũ Trụ",
+            "nameEn": "Cosmic Drive",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388596_cosmic-drive.avif",
+            "cost": 2900,
+            "shortEffectVi": "Gây sát thương kỹ năng giúp tăng Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+250 Máu",
+              "+75 Sức Mạnh Phép Thuật",
+              "+30 Điểm Hồi Kỹ Năng",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng địch giúp tăng mạnh Tốc Độ Di Chuyển tạm thời, hỗ trợ thả diều, đảo góc và tung kỹ năng liên tục.",
+            "tipsVi": "Cung cấp Máu, Điểm Hồi Kỹ Năng và độ cơ động vượt trội. Gây sát thương phép/chuẩn lên tướng địch giúp tăng tốc chạy tạm thời, dễ dàng thả diều, giữ vị trí và tung chiêu liên tục."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+            "statsVi": [
+              "+95 Sức Mạnh Phép Thuật",
+              "+40% Xuyên Kháng Phép"
+            ],
+            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+            "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
+          }
+        ]
+      },
+      {
+        "itemId": "rabadon-deathcap",
+        "nameVi": "Mũ Phù Thủy Rabadon",
+        "nameEn": "Rabadon's Deathcap",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+        "cost": 3400,
+        "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+        "statsVi": [
+          "+130 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+        "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "phase-rush",
+        "nameVi": "Tăng Tốc Pha",
+        "nameEn": "Phase Rush",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729570_8230.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu",
+        "shortDescVi": "Đánh trúng 3 đòn/kỹ năng riêng biệt tăng mạnh Tốc Độ Di Chuyển, Kháng Làm Chậm và giảm hồi chiêu kỹ năng cơ bản.",
+        "detailDescVi": "Cực hợp cho tướng cần thả diều, đảo góc và né khống chế làm chậm sau khi tung chuỗi chiêu."
+      },
+      {
+        "nameVi": "Nhiệt Huyết Chiến Đấu",
+        "nameEn": "Battle Zeal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Sát Thương Giao Tranh Kéo Dài",
+        "shortDescVi": "Tích tụ nhiệt huyết khi giao tranh liên tục với tướng địch để khuếch đại sát thương gây ra.",
+        "detailDescVi": "Càng bám giao tranh lâu với tướng địch, sát thương gây ra càng tăng mạnh — phù hợp tướng đấu sĩ/sát thủ giao tranh sớm như Lee Sin.",
+        "alternatives": [
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Sát Thương Đòn Đánh Thường",
+            "shortDescVi": "Các đòn đánh thường lên tướng địch gây thêm sát thương vật lý hoặc phép thích ứng.",
+            "detailDescVi": "Gia tăng trực tiếp sức trao đổi đòn đánh thường từ cấp 1 cho Xạ Thủ và Đấu Sĩ đánh tay nhiều."
+          }
+        ]
+      },
+      {
+        "runeId": "coup-de-grace",
+        "nameVi": "Nhát Chém Ân Huệ",
+        "nameEn": "Coup de Grace",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392209_coup-de-grace.avif",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Sát Thương Lên Địch Thấp Máu",
+        "shortDescVi": "Gây thêm sát thương lên tướng địch còn ít máu để kết liễu dứt điểm.",
+        "detailDescVi": "Các đòn đánh và kỹ năng của bạn gây thêm 8% sát thương thích ứng lên tướng địch có dưới 40% Máu.",
+        "alternatives": [
+          {
+            "nameVi": "Đốn Hạ",
+            "nameEn": "Cut Down",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Sát Thương Lên Địch Đầy Máu",
+            "shortDescVi": "Gây thêm sát thương lên tướng địch đang có lượng máu cao.",
+            "detailDescVi": "Gây thêm sát thương thích ứng lên tướng địch có lượng máu lớn hơn hoặc đang giữ tỷ lệ máu cao, hỗ trợ cấu rỉa và mở giao tranh hiệu quả hơn.",
+            "tipsVi": "Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa."
+          }
+        ]
+      },
+      {
+        "runeId": "legend-bloodline",
+        "nameVi": "Huyền Thoại: Hút Máu",
+        "nameEn": "Legend: Bloodline",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392254_legend-bloodline.avif",
+        "slotKind": "primary",
+        "treeVi": "Chuẩn Xác",
+        "shortTagVi": "Tăng Hút Máu Toàn Phần Vĩnh Viễn",
+        "shortDescVi": "Tích lũy điểm hạ gục để nhận thêm Hút Máu Toàn Phần vĩnh viễn giúp trụ giao tranh lâu hơn.",
+        "detailDescVi": "Tăng dần Hút Máu Toàn Phần qua lính/quái/tướng bị hạ gục, hỗ trợ hồi phục bền bỉ ở giai đoạn giữa và cuối trận."
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 1,
+      "utility": 2,
+      "difficulty": 3
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 62,
+        "perLvl": 2.5
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 600,
+        "perLvl": 112
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 8,
+        "perLvl": 0.64
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.01
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 420,
+        "perLvl": 50
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 34,
+        "perLvl": 1
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 340,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 40,
+        "perLvl": 4
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 32,
+        "perLvl": 1.4
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Quyền Trượng Mộng Mị",
+        "nameEn": "DREAM-LADEN BOUGH",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-07/1657054136_lillia_dream-laden_bough.avif",
+        "tagsVi": [
+          "Hồi máu"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "6% + 0.012% SMPT · 20 /cấp + 6% SMPT · 10 /cấp + 15% SMPT",
+        "descriptionVi": "Tấn công tướng hoặc quái vật bằng kỹ năng sẽ gây thêm một lượng sát thương theo thời gian tương đương Máu tối đa của mục tiêu.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LILLIA-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LILLIA-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Trượng Hoa Xoay Tròn",
+        "nameEn": "BLOOMING BLOWS",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-07/1657054122_lillia_blooming_blows.avif",
+        "tagsVi": [
+          "Cường hóa",
+          "Sát thương phép"
+        ],
+        "cooldownText": "5.5/5/4.5/4 giây",
+        "costText": "65 Năng lượng",
+        "wrStatsLineVi": "4.5/5.5/6.5/7.5 + 2% SMPT · 35/55/75/95 + 40% SMPT",
+        "descriptionVi": "Nội tại sẽ cho phép Lillia nhận cộng dồn tăng Tốc độ Di chuyển mỗi khi tấn công kẻ địch với kỹ năng. Cô có thể kích hoạt để gây sát thương lên những kẻ địch cạnh bên, và gây thêm sát thương chuẩn lên kẻ địch ở ngoài rìa kỹ năng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LILLIA-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LILLIA-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Nện Cái Nè!",
+        "nameEn": "WATCH OUT! EEP!",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-07/1657054212_lillia_watch_out21_eep21.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Cơ động"
+        ],
+        "cooldownText": "14/13/12/11 giây",
+        "costText": "65 Năng lượng",
+        "wrStatsLineVi": "70/110/150/190 + 35% SMPT · 140/220/300/380 + 70% SMPT",
+        "descriptionVi": "Lillia tấn công vào khu vực chỉ định ở gần, và gây lượng lớn sát thương tại điểm trung tâm.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LILLIA-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LILLIA-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Hạt Lăn Lóc",
+        "nameEn": "SWIRLSEED",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-07/1657054245_lillia_swirlseed.webp",
+        "tagsVi": [
+          "Sát thương phép",
+          "Suy yếu"
+        ],
+        "cooldownText": "15 giây",
+        "costText": "70 Năng lượng",
+        "wrStatsLineVi": "70/105/140/175 + 45% SMPT",
+        "descriptionVi": "Lillia đẩy hạt cây về phía trước, gây sát thương và làm chậm mục tiêu nó chạm vào. Nếu không trúng gì cả, nó sẽ tiếp tục lăn đến khi chạm vào tường hoặc mục tiêu nào đó.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LILLIA-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LILLIA-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Khúc Ru Rừng Thẳm",
+        "nameEn": "LILTING LULLABY",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-07/1657054270_lillia_lilting_lullaby.avif",
+        "tagsVi": [
+          "Khống chế"
+        ],
+        "cooldownText": "100/85/70 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "100/150/200 + 40% SMPT",
+        "descriptionVi": "Lillia khiến tất cả kẻ địch chịu ảnh hưởng bởi Phấn Hoa Mộng Mị trở nên Buồn Ngủ trước khi rơi vào giấc mộng. Những kẻ địch đó sẽ chịu thêm sát thương khi bị ép phải thức dậy.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/LILLIA-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/LILLIA-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE MOBILITY",
+        "groupTitleVi": "Giảm Cơ Động & Làm Chậm",
+        "groupDescVi": "Các trang bị và phép giúp làm chậm, kìm hãm độ cơ động của vị tướng này.",
+        "items": [
+          {
+            "nameVi": "Kiệt Sức (Phép bổ trợ)",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif",
+            "shortEffectVi": "Phép bổ trợ giảm 35% tốc chạy & 40% sát thương địch",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Làm kiệt sức tướng địch mục tiêu trong 2.5 giây, giảm 35% tốc độ di chuyển và giảm 40% tổng sát thương chúng gây ra.",
+            "tipsVi": "Chặn đứng pha lao vào bằng Phi Hồ (R) dồn sát thương của sát thủ/pháp sư cơ động, làm chậm nhịp rút lui của đối phương."
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+            "cost": 3100,
+            "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+            "statsVi": [
+              "+50 SMCK",
+              "+35% Xuyên Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+            "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp."
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+65 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+            "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động."
+          },
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389028_iceborn-gauntlet.avif",
+            "cost": 2900,
+            "shortEffectVi": "Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng",
+            "statsVi": [
+              "+300 Máu Tối Đa",
+              "+50 Giáp",
+              "+250 Năng Lượng Tối Đa",
+              "+30 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Kiếm Phép: Sau khi tung chiêu, đòn đánh kế tiếp gây sát thương vật lý diện rộng bằng 100% SMCK cơ bản + 25% Giáp cộng thêm và tạo vùng băng làm chậm.",
+            "tipsVi": "Khóa chân mục tiêu cơ động cực tốt cho Đấu Sĩ/Chống Chịu."
+          },
+          {
+            "itemId": "stridebreaker",
+            "nameVi": "Chùy Phản Kích",
+            "nameEn": "Stridebreaker",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389842_stridebreaker.avif",
+            "shortEffectVi": "Lướt ngắn chém vòng làm chậm 40% kẻ địch xung quanh",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+40 SMCK",
+              "+25% Tốc Độ Đánh"
+            ],
+            "passiveVi": "Sóng Xung Kích (Kích hoạt): Lướt một đoạn ngắn gây 100% SMCK sát thương vật lý xung quanh và làm chậm 40% trong 3 giây.",
+            "tipsVi": "Giúp Đấu Sĩ cận chiến áp sát và bám dính các tướng cơ động cao."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "gwen",
+        "poppy",
+        "rammus",
+        "skarner",
+        "viego",
+        "volibear",
+        "warwick",
+        "nunu"
+      ],
+      "evenMatchups": [
+        "amumu",
+        "jax",
+        "nautilus",
+        "nocturne",
+        "pantheon",
+        "rell",
+        "sylas",
+        "vi",
+        "monkeyking",
+        "morgana",
+        "ambessa"
+      ],
+      "synergiesLow": [
+        "zyra",
+        "talon",
+        "zed",
+        "lucian",
+        "renekton"
+      ],
+      "synergiesOk": [
+        "diana",
+        "leona",
+        "lux",
+        "nami",
+        "rakan",
+        "rell",
+        "yone",
+        "pantheon",
+        "yasuo"
+      ],
+      "counts": {
+        "minor": 8,
+        "even": 11,
+        "major": 12,
+        "extreme": 11,
+        "low": 5,
+        "ok": 9,
+        "strong": 12,
+        "ideal": 12
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Lillia Tốc Biến Mở Giao Tranh",
+        "steps": [
+          "E",
+          "Q",
+          "F",
+          "R",
+          "W",
+          "Q"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2022-07/1657054245_lillia_swirlseed.webp",
+          "https://wr-meta.com/uploads/posts/2022-07/1657054122_lillia_blooming_blows.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2022-07/1657054270_lillia_lilting_lullaby.avif",
+          "https://wr-meta.com/uploads/posts/2022-07/1657054212_lillia_watch_out21_eep21.avif",
+          "https://wr-meta.com/uploads/posts/2022-07/1657054122_lillia_blooming_blows.avif"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/LILLIA/Lillia%20Flash%20Engage.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Lillia%20Flash%20Engage.avif",
+        "introVi": "Chuỗi combo thực chiến của Lillia theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (E) Hạt Lăn Lóc → (Q) Trượng Hoa Xoay Tròn → Tốc Biến (F) → (R) Khúc Ru Rừng Thẳm → (W) Nện Cái Nè! → (Q) Trượng Hoa Xoay Tròn. Ghi chú thực chiến: Swirlseed (E) → Blooming Blows (Q) → Watch Out! Eep! (W), trúng tâm - làm chậm và rắc bụi lên mục tiêu bằng hạt giống từ xa, đánh dấu họ lần nữa bằng cái lư hương khi họ cố đi ra khỏi vùng làm chậm (nhắm vào rìa ngoài để có thêm sát thương chuẩn), rồi tung cú vung trúng ngay tâm để có trọn 140 sát thương phép."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Lillia)",
+        "bulletsVi": [
+          "Đi rừng dựa vào sát thương cộng thêm lên quái của Blooming Blows và hồi máu theo thời gian của Dream-Laden Bough - cả hai giúp cô clear trại nhanh hơn và khỏe hơn con số thô cho thấy, dù sát thương thuần của cô không ấn tượng trước cấp 5. Cô là một trong những jungler mỏng manh nhất trong vài lượt clear đầu, nên tránh tranh chấp trại quái hoặc chạm mặt một đấu sĩ mạnh sớm hơn, người có thể đơn giản out-trade cô trước khi bộ kỹ năng của cô phát huy tác dụng. Khi đã lên vài cấp, hãy tìm cơ hội gank bằng cách ném Swirlseed xuống một lối đi khả thi hoặc xuyên qua một bụi cỏ - nó tiếp tục lăn về phía trước cho đến khi trúng thứ gì đó, nên có thể làm chậm và lộ diện một mục tiêu mà cô thậm chí còn chưa nhìn thấy - rồi theo sau bằng Q và một đòn W trúng tâm. Cấp 5 là power spike thực sự đầu tiên của cô: với Lilting Lullaby sẵn sàng, chỉ cần một đòn poke sớm hơn lên mục tiêu ở đường cũng đủ để khiến họ ngủ ngay khi cô đến, nên hãy ưu tiên cuộc ẩu đả nơi cô có thể tung được cú đánh dấu đầu tiên đó trước khi dùng ultimate."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Lillia)",
+        "bulletsVi": [
+          "Từ giữa game trở đi, nhiệm vụ của cô là rắc bụi lên càng nhiều kẻ địch càng tốt trước khi dùng ultimate, vì Lilting Lullaby chỉ có thể khiến những tướng đã dính bụi mộng mơ ngủ thiếp đi - một đòn Q, E, hay W ngẫu nhiên trúng vào mỗi mục tiêu trong vài giây trước giao tranh quan trọng hơn cả lượng sát thương thô. Poke từ góc bên hông hoặc từ rìa rừng cây để đánh dấu các mục tiêu ưu tiên, rồi canh thời điểm dùng ultimate ngay khi đội địch tụ lại thành nhóm để chuỗi buồn ngủ-rồi-ngủ thiếp đi bắt được càng nhiều tướng cùng lúc càng tốt. Ngay khi họ ngủ thiếp đi, hãy follow-up ngay lập tức: đòn đánh đầu tiên đánh thức một mục tiêu đang ngủ sẽ cộng thêm 100 sát thương phép, nên một đòn Watch Out! Eep! trúng tâm hoặc một đòn Q trúng rìa vào hàng sau có thể kết thúc giao tranh trước khi họ tỉnh dậy. Cô không mang theo khiên, dash hay peel cứng nào cho các carry của mình, nên hãy giao tranh từ đường vòng và dựa vào tốc độ di chuyển tích lũy của chính mình để vào rồi ra thay vì giữ tuyến đầu."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Lillia)",
+        "bulletsVi": [
+          "Tung trúng ít nhất một kỹ năng lên mỗi mục tiêu bạn muốn cho ngủ trước khi bấm R - Lilting Lullaby chỉ ảnh hưởng đến những tướng đã mang sẵn bụi mộng mơ, nên bất kỳ ai bạn chưa chạm tới đơn giản là vẫn tỉnh táo trong khi phần còn lại của đội họ gục ngã.",
+          "Nhắm Blooming Blows vào rìa ngoài của cú vung thay vì ngay tâm - đó là đòn đánh cộng thêm sát thương chuẩn, bỏ qua hoàn toàn kháng phép và vẫn có giá trị ngay cả khi địch đã stack MR để khắc chế cô.",
+          "Lên đồ theo hướng hiệu ứng cháy: cả Liandry's Torment và Blackfire Torch đều scale theo các hiệu ứng sát thương theo thời gian bền bỉ như Dream-Laden Bough, nên một bộ đồ tập trung vào DOT thường carry giao tranh mạnh hơn là chạy theo burst thuần túy."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Mọi kỹ năng đều áp Dream-Laden Bough, một hiệu ứng cháy miễn phí 3 giây gây 6% máu tối đa của mục tiêu và cũng hồi máu lại cho cô - sát thương cộng thêm và sustain có sẵn cộng dồn lên bất kỳ kỹ năng nào cô vừa tung, đây chính là thứ giúp cô clear trại quái và thắng những cuộc ẩu đả kéo dài.",
+      "Blooming Blows (Q) thưởng cho sự chính xác: bắt trúng địch ở rìa ngoài của cú vung đòn sẽ cộng thêm một đòn sát thương chuẩn (true damage) cộng dồn lên sát thương phép, và mỗi đòn trúng đích stack thêm 4.5% tốc độ di chuyển cộng thêm, tối đa 4 lần, nên cô snowball thành một trong những tướng kite tốt nhất trong rừng.",
+      "Watch Out! Eep! (W) nhân đôi sát thương lên 140 sát thương phép nếu trúng ở tâm, mang lại cho cô một mối đe dọa burst thực sự cộng dồn lên hiệu ứng cháy bền bỉ - hầu hết các mage không có cả bản sắc DOT lẫn một đòn nuke đơn mục tiêu mạnh trong cùng một bộ kỹ năng.",
+      "Lilting Lullaby (R) là một nút bấm kết thúc teamfight thực thụ: mọi tướng địch đang mang bụi mộng mơ sẽ ngủ thiếp đi cùng lúc, và 100 sát thương phép cộng thêm khi thức dậy có nghĩa là đội của cô thường có thể dọn sạch cả một pha engage trước khi địch kịp phản ứng."
+    ],
+    "weaknessesVi": [
+      "Không có dash, blink hay khiên nào trong bộ kỹ năng - công cụ phòng thủ duy nhất cô có là tốc độ di chuyển stack được từ việc trúng Q, nên các hiệu ứng crowd control cứng và nhắm mục tiêu như fear, taunt, hay một đòn dash point-and-click sẽ vô hiệu hóa cô mà không có cách nào đáp trả.",
+      "Lilting Lullaby chỉ ảnh hưởng đến những kẻ địch đang mang sẵn bụi mộng mơ - nếu một mục tiêu chưa bị trúng bởi một trong các kỹ năng khác của cô gần đây, ultimate đơn giản là không có tác dụng gì lên họ, nên một pha all-in sạch sẽ vẫn cần được set up bằng poke trước.",
+      "Watch Out! Eep! là một cú vung đòn chậm, đòi hỏi cam kết, chỉ gây trọn 140 sát thương nếu trúng ở tâm; trượt điểm ngọt (sweet spot) trước một đối thủ cảnh giác thì sát thương giảm còn một nửa, trong khi thời gian tung chiêu dài sẽ để lộ ý định của bạn.",
+      "Yếu trong vài cấp độ đầu so với các jungler khác - cô scale qua tốc độ di chuyển tích lũy và sức mạnh trang bị thay vì chỉ số thô ở giai đoạn đầu, nên một đấu sĩ mạnh sớm hơn có thể giành trại quái trước cô hoặc trừng phạt cô trước khi bộ kỹ năng của cô phát huy tác dụng."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.28.",
+              "Tốc độ đánh mỗi cấp: 0.016."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 600.",
+              "Máu mỗi cấp: 104 → 112.",
+              "Giáp cơ bản: 34 → 40.",
+              "Magic Resist per level: 1 → 1.4."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.1C",
+        "dateText": "06/06/2024",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Trượng Hoa Xoay Tròn",
+            "linesVi": [
+              "Sát thương: 40/60/80/100 + 45% SMPT → 35/55/75/95 + 40% SMPT.",
+              "True damage from the outer ring: 40/60/80/100 + 45% SMPT → 35/55/75/95+40% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Nện Cái Nè!",
+            "linesVi": [
+              "Sát thương: 70/110/150/190 + 40% SMPT → 70/110/150/190 + 35% SMPT.",
+              "Center damage: 140/220/300/380 + 80% SMPT→ 140/220/300/380 + 70% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.1A",
+        "dateText": "25/04/2024",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(Q) Trượng Hoa Xoay Tròn",
+            "linesVi": [
+              "Tốc độ di chuyển: 3/4/5/6% + 0.02% SMPT → 4.5/5.5/6.5/7.5% + 0.02% SMPT.",
+              "Sát thương: 35/50/65/80 + 35% SMPT → 40/60/80/100 + 45% SMPT.",
+              "Outer Edge True Damage: 35/50/65/80 + 35% SMPT → 40/60/80/100 + 45% SMPT."
+            ]
+          },
+          {
+            "headingVi": "(W) Nện Cái Nè!",
+            "linesVi": [
+              "Sát thương: 60/100/140/180 + 40% SMPT → 70/110/150/190 + 40% SMPT.",
+              "Center Damage: 120/200/280/360 + 80% SMPT → 140/220/300/380 + 80% SMPT."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 340 → 350."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.2B",
+        "dateText": "28/06/2023",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "SMCK: 58 → 62.",
+              "Giáp: 31 → 34."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.2",
+        "dateText": "25/05/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Tốc độ di chuyển +10.",
+              "Crit damage rate 200% → 175%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.0",
+        "dateText": "12/01/2023",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu mỗi cấp: 112 → 104."
+            ]
+          },
+          {
+            "headingVi": "(Q) Trượng Hoa Xoay Tròn",
+            "linesVi": [
+              "Sát thương cơ bản: 35/55/75/95 → 35/50/65/80.",
+              "Monster modification: 130% → 110%."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Lillia, Đóa Hoa Bẽn Lẽn, là một Pháp sư (Mage) sát thương phép đòi hỏi kỹ năng cao, gần như chỉ được chơi ở vị trí đi rừng trong Wild Rift. Toàn bộ bộ kỹ năng của cô xoay quanh việc rắc bụi mộng mơ (dream dust) qua mỗi kỹ năng - một hiệu ứng cháy kéo dài gây 6% máu tối đa của mục tiêu trong 3 giây và hồi lại cho cô một lượng cố định trong lúc cháy, nhiều hơn khi nhắm vào quái rừng lớn so với tướng địch - trước khi cô kết liễu trận đấu bằng cách khiến tất cả tướng địch dính bụi mộng mơ ngủ thiếp đi cùng lúc nhờ ultimate. Cô gây sát thương phép thuần túy, càng đáng sợ hơn khi giao tranh kéo dài, đánh đổi độ trâu thô sơ ở giai đoạn đầu và bất kỳ loại dash hay khiên nào để lấy một trong những nút bấm kết thúc teamfight tốt nhất trong game.",
+    "strengthsVi": [
+      "Mọi kỹ năng đều áp Dream-Laden Bough, một hiệu ứng cháy miễn phí 3 giây gây 6% máu tối đa của mục tiêu và cũng hồi máu lại cho cô - sát thương cộng thêm và sustain có sẵn cộng dồn lên bất kỳ kỹ năng nào cô vừa tung, đây chính là thứ giúp cô clear trại quái và thắng những cuộc ẩu đả kéo dài.",
+      "Blooming Blows (Q) thưởng cho sự chính xác: bắt trúng địch ở rìa ngoài của cú vung đòn sẽ cộng thêm một đòn sát thương chuẩn (true damage) cộng dồn lên sát thương phép, và mỗi đòn trúng đích stack thêm 4.5% tốc độ di chuyển cộng thêm, tối đa 4 lần, nên cô snowball thành một trong những tướng kite tốt nhất trong rừng.",
+      "Watch Out! Eep! (W) nhân đôi sát thương lên 140 sát thương phép nếu trúng ở tâm, mang lại cho cô một mối đe dọa burst thực sự cộng dồn lên hiệu ứng cháy bền bỉ - hầu hết các mage không có cả bản sắc DOT lẫn một đòn nuke đơn mục tiêu mạnh trong cùng một bộ kỹ năng.",
+      "Lilting Lullaby (R) là một nút bấm kết thúc teamfight thực thụ: mọi tướng địch đang mang bụi mộng mơ sẽ ngủ thiếp đi cùng lúc, và 100 sát thương phép cộng thêm khi thức dậy có nghĩa là đội của cô thường có thể dọn sạch cả một pha engage trước khi địch kịp phản ứng."
+    ],
+    "weaknessesVi": [
+      "Không có dash, blink hay khiên nào trong bộ kỹ năng - công cụ phòng thủ duy nhất cô có là tốc độ di chuyển stack được từ việc trúng Q, nên các hiệu ứng crowd control cứng và nhắm mục tiêu như fear, taunt, hay một đòn dash point-and-click sẽ vô hiệu hóa cô mà không có cách nào đáp trả.",
+      "Lilting Lullaby chỉ ảnh hưởng đến những kẻ địch đang mang sẵn bụi mộng mơ - nếu một mục tiêu chưa bị trúng bởi một trong các kỹ năng khác của cô gần đây, ultimate đơn giản là không có tác dụng gì lên họ, nên một pha all-in sạch sẽ vẫn cần được set up bằng poke trước.",
+      "Watch Out! Eep! là một cú vung đòn chậm, đòi hỏi cam kết, chỉ gây trọn 140 sát thương nếu trúng ở tâm; trượt điểm ngọt (sweet spot) trước một đối thủ cảnh giác thì sát thương giảm còn một nửa, trong khi thời gian tung chiêu dài sẽ để lộ ý định của bạn.",
+      "Yếu trong vài cấp độ đầu so với các jungler khác - cô scale qua tốc độ di chuyển tích lũy và sức mạnh trang bị thay vì chỉ số thô ở giai đoạn đầu, nên một đấu sĩ mạnh sớm hơn có thể giành trại quái trước cô hoặc trừng phạt cô trước khi bộ kỹ năng của cô phát huy tác dụng."
+    ],
+    "combosVi": [
+      "Swirlseed (E) → Blooming Blows (Q) → Watch Out! Eep! (W), trúng tâm - làm chậm và rắc bụi lên mục tiêu bằng hạt giống từ xa, đánh dấu họ lần nữa bằng cái lư hương khi họ cố đi ra khỏi vùng làm chậm (nhắm vào rìa ngoài để có thêm sát thương chuẩn), rồi tung cú vung trúng ngay tâm để có trọn 140 sát thương phép.",
+      "Bất kỳ kỹ năng nào → Lilting Lullaby (R) → Watch Out! Eep! (W) hoặc đánh thường - vì ultimate chỉ ảnh hưởng đến những tướng đã mang sẵn bụi mộng mơ, chỉ cần một đòn trúng ngẫu nhiên vài giây trước đó cũng đủ làm nền tảng; khi cả nhóm buồn ngủ rồi ngủ thiếp đi, hãy tiến vào và để việc thức dậy kích hoạt thêm 100 sát thương phép cộng dồn lên bất cứ đòn nào tung tiếp theo.",
+      "Blooming Blows (Q), trúng rìa → đuổi theo → Watch Out! Eep! (W), trúng tâm → Swirlseed (E) để kết liễu - nếu lượng sát thương chuẩn từ rìa của Q đã đe dọa kết liễu, hãy đuổi theo mục tiêu đang chạy trốn, tung một đòn W trúng tâm, và dùng hiệu ứng làm chậm của hạt giống để đảm bảo kết liễu thay vì để họ đi ra khỏi tầm.",
+      "Blooming Blows (Q) → Watch Out! Eep! (W), trúng tâm, lên trại quái rừng - mở đầu bằng Q để lấy 110% sát thương lên quái và tốc độ di chuyển để lượn giữa các đợt quái, rồi burst hạ trại quái bằng một đòn W trúng tâm trong khi hiệu ứng hồi máu theo thời gian của Dream-Laden Bough bù lại sát thương phản đòn."
+    ],
+    "skillOrderNoteVi": "Q > W > E (cộng sớm một điểm vào E để có làm chậm và tầm nhìn từ Swirlseed; nâng R ở cấp 5/9/13)",
+    "earlyGameVi": [
+      "Đi rừng dựa vào sát thương cộng thêm lên quái của Blooming Blows và hồi máu theo thời gian của Dream-Laden Bough - cả hai giúp cô clear trại nhanh hơn và khỏe hơn con số thô cho thấy, dù sát thương thuần của cô không ấn tượng trước cấp 5. Cô là một trong những jungler mỏng manh nhất trong vài lượt clear đầu, nên tránh tranh chấp trại quái hoặc chạm mặt một đấu sĩ mạnh sớm hơn, người có thể đơn giản out-trade cô trước khi bộ kỹ năng của cô phát huy tác dụng. Khi đã lên vài cấp, hãy tìm cơ hội gank bằng cách ném Swirlseed xuống một lối đi khả thi hoặc xuyên qua một bụi cỏ - nó tiếp tục lăn về phía trước cho đến khi trúng thứ gì đó, nên có thể làm chậm và lộ diện một mục tiêu mà cô thậm chí còn chưa nhìn thấy - rồi theo sau bằng Q và một đòn W trúng tâm. Cấp 5 là power spike thực sự đầu tiên của cô: với Lilting Lullaby sẵn sàng, chỉ cần một đòn poke sớm hơn lên mục tiêu ở đường cũng đủ để khiến họ ngủ ngay khi cô đến, nên hãy ưu tiên cuộc ẩu đả nơi cô có thể tung được cú đánh dấu đầu tiên đó trước khi dùng ultimate."
+    ],
+    "midLateGameVi": [
+      "Từ giữa game trở đi, nhiệm vụ của cô là rắc bụi lên càng nhiều kẻ địch càng tốt trước khi dùng ultimate, vì Lilting Lullaby chỉ có thể khiến những tướng đã dính bụi mộng mơ ngủ thiếp đi - một đòn Q, E, hay W ngẫu nhiên trúng vào mỗi mục tiêu trong vài giây trước giao tranh quan trọng hơn cả lượng sát thương thô. Poke từ góc bên hông hoặc từ rìa rừng cây để đánh dấu các mục tiêu ưu tiên, rồi canh thời điểm dùng ultimate ngay khi đội địch tụ lại thành nhóm để chuỗi buồn ngủ-rồi-ngủ thiếp đi bắt được càng nhiều tướng cùng lúc càng tốt. Ngay khi họ ngủ thiếp đi, hãy follow-up ngay lập tức: đòn đánh đầu tiên đánh thức một mục tiêu đang ngủ sẽ cộng thêm 100 sát thương phép, nên một đòn Watch Out! Eep! trúng tâm hoặc một đòn Q trúng rìa vào hàng sau có thể kết thúc giao tranh trước khi họ tỉnh dậy. Cô không mang theo khiên, dash hay peel cứng nào cho các carry của mình, nên hãy giao tranh từ đường vòng và dựa vào tốc độ di chuyển tích lũy của chính mình để vào rồi ra thay vì giữ tuyến đầu."
+    ],
+    "proTipsVi": [
+      "Tung trúng ít nhất một kỹ năng lên mỗi mục tiêu bạn muốn cho ngủ trước khi bấm R - Lilting Lullaby chỉ ảnh hưởng đến những tướng đã mang sẵn bụi mộng mơ, nên bất kỳ ai bạn chưa chạm tới đơn giản là vẫn tỉnh táo trong khi phần còn lại của đội họ gục ngã.",
+      "Nhắm Blooming Blows vào rìa ngoài của cú vung thay vì ngay tâm - đó là đòn đánh cộng thêm sát thương chuẩn, bỏ qua hoàn toàn kháng phép và vẫn có giá trị ngay cả khi địch đã stack MR để khắc chế cô.",
+      "Lên đồ theo hướng hiệu ứng cháy: cả Liandry's Torment và Blackfire Torch đều scale theo các hiệu ứng sát thương theo thời gian bền bỉ như Dream-Laden Bough, nên một bộ đồ tập trung vào DOT thường carry giao tranh mạnh hơn là chạy theo burst thuần túy."
+    ]
+  }
+}

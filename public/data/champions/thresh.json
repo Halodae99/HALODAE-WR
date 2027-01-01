@@ -1,7 +1,7 @@
 {
   "championId": "thresh",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-31T04:07:37.705Z",
+  "fetchedAt": "2027-01-01T02:56:36.233Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/312-thresh.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/thresh/"
@@ -15,11 +15,11 @@
     ],
     "heroMetaStats": {
       "tier": "S+",
-      "winRateText": "51.76%",
-      "pickRateText": "15.53%",
-      "banRateText": "20.73%",
-      "trendText": "+3.00%",
-      "championScoreText": "70",
+      "winRateText": "51.80%",
+      "pickRateText": "15.67%",
+      "banRateText": "20.55%",
+      "trendText": "+1.00%",
+      "championScoreText": "67",
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
@@ -258,9 +258,17 @@
             "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif"
           },
           {
-            "nameVi": "Knight's Vow",
+            "nameVi": "Lời Thề Hiệp Sĩ",
             "nameEn": "Knight's Vow",
-            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif"
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif",
+            "shortEffectVi": "Gắn Kết Bảo Kê & Gánh Đỡ Sát Thương Cho Chủ Lực",
+            "cost": 2400,
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+30 Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Liên kết với đồng minh chủ lực để chuyển bớt sát thương họ phải chịu sang bạn đồng thời hồi máu từ sát thương họ gây ra."
           },
           {
             "itemId": "kaenic-rookern",
@@ -1137,7 +1145,16 @@
         "videoUrl": "https://wr-meta.com/uploads/combo/THRESH/Thresh%20Flash%20Engage.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Thresh%20Flash%20Engage.avif",
         "introVi": "Chuỗi combo mở giao tranh chắc trúng bằng Tốc Biến + Lưỡi Hái Xoáy trước để ép mục tiêu không thể né Án Tử.",
-        "detailVi": "Dùng (F) Tốc Biến áp sát tức thì rồi kéo ngược đối phương bằng (E) Lưỡi Hái Xoáy và dựng ngay (R) Đóng Hộp làm chậm 99%. Khi mục tiêu gần như đứng yên, tung chắc trúng (Q1) Án Tử, quăng (W) Con Đường Tăm Tối kéo đồng đội lao vào cùng, tái kích hoạt (Q2) bay tới và đánh thường (AA) kết thúc chuỗi khống chế."
+        "detailVi": "Dùng (F) Tốc Biến áp sát tức thì rồi kéo ngược đối phương bằng (E) Lưỡi Hái Xoáy và dựng ngay (R) Đóng Hộp làm chậm 99%. Khi mục tiêu gần như đứng yên, tung chắc trúng (Q1) Án Tử, quăng (W) Con Đường Tăm Tối kéo đồng đội lao vào cùng, tái kích hoạt (Q2) bay tới và đánh thường (AA) kết thúc chuỗi khống chế.",
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641887159_thresh_3-min.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641887089_thresh_4-min.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641887102_thresh_1-min.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641887058_thresh_2-min.avif",
+          "https://wr-meta.com/uploads/posts/2023-04/1681663286_death_leap.avif",
+          "https://wr-meta.com/uploads/aa.png"
+        ]
       }
     ],
     "tipsSections": [
@@ -1362,6 +1379,5 @@
       "Tập thói quen kích hoạt lại Q ngay khi nó trúng đích; cú lao tiếp theo vào mục tiêu đang choáng rất dễ bị quên trong khoảnh khắc đó nhưng thường chính là sự khác biệt giữa một mạng hạ gục gọn gàng và một pha engage trượt.",
       "Thả trước chiếc đèn lồng của bạn trong bụi cỏ hoặc một điểm nghẽn ngay trước khi một pha đụng độ bắt đầu, để lớp khiên hoặc đường thoát đã sẵn sàng ở đó ngay khoảnh khắc đội của bạn thực sự cần đến nó."
     ]
-  },
-  "updatedAt": "2026-12-31T18:35:59.855Z"
+  }
 }

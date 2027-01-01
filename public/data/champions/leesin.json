@@ -1,7 +1,7 @@
 {
   "championId": "leesin",
   "patch": "7.0c",
-  "fetchedAt": "2026-12-31T04:07:36.623Z",
+  "fetchedAt": "2027-01-01T02:55:01.742Z",
   "sources": {
     "wrmetaUrl": "https://wr-meta.com/6-lee-sin.html",
     "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/lee-sin/"
@@ -14,12 +14,12 @@
       "Đấu Sĩ"
     ],
     "heroMetaStats": {
-      "tier": "S",
-      "winRateText": "50.69%",
-      "pickRateText": "15.23%",
-      "banRateText": "15.92%",
-      "trendText": "+2.00%",
-      "championScoreText": "60",
+      "tier": "A",
+      "winRateText": "50.61%",
+      "pickRateText": "15.30%",
+      "banRateText": "15.95%",
+      "trendText": "-2.00%",
+      "championScoreText": "54",
       "rankLabelVi": "Kim Cương+"
     },
     "wrmetaPatchLabel": "7.3I",
@@ -68,7 +68,7 @@
       "akshan": "https://wr-meta.com/uploads/posts/2023-01/1675025001_1644098902_akshan_66_11zon.webp"
     },
     "itemStartTipVi": "Khởi đầu trận đấu với Kiếm Dài. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
-    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Kiếm Ma Youmuu (+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường) làm món lớn đầu tiên, kế đến là Giày Phàm Ăn (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Tam Hợp Kiếm (+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép). Sau đó hãy cân nhắc nâng cấp giày lên Immortal Treds. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Kiếm Ma Youmuu (+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường) làm món lớn đầu tiên, kế đến là Giày Phàm Ăn (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Tam Hợp Kiếm (+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép). Sau đó hãy cân nhắc nâng cấp giày lên Giày Bất Tử T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
     "runeIntroVi": "Về bảng ngọc, chọn Chinh Phục (Cộng Dồn Sát Thương, Hút Máu) làm Ngọc Siêu Cấp; nhánh chính Chuẩn Xác gồm Nhiệt Huyết Chiến Đấu (Tăng Sát Thương Giao Tranh Kéo Dài), Nhát Chém Ân Huệ (Tăng Sát Thương Lên Địch Thấp Máu), Huyền Thoại: Tốc Độ Đánh (Tăng Tốc Độ Đánh Vĩnh Viễn); nhánh phụ Kiên Định lấy Lan Tràn (Tăng Máu Tối Đa). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
     "summonerSpells": [
       {
@@ -170,10 +170,17 @@
         "passiveVi": "Nội tại — Phàm Ăn: Cung cấp Hút Máu Toàn Phần giúp trụ đường và giao tranh bền bỉ cho Đấu sĩ/Sát thủ."
       },
       {
-        "nameVi": "Immortal Treds",
+        "nameVi": "Giày Bất Tử T3",
         "nameEn": "Immortal Treds",
         "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.avif",
-        "tierTag": "T3"
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Hút Máu Toàn Phần & Chống Chịu Cân Bằng",
+        "statsVi": [
+          "+45 Tốc Độ Di Chuyển",
+          "+10% Hút Máu Toàn Phần",
+          "+30 SMCK / SMPT thích ứng"
+        ],
+        "passiveVi": "Giày nâng cấp Bậc 3 giúp tăng mạnh độ cơ động và khả năng hồi phục bền bỉ xuyên suốt giao tranh."
       }
     ],
     "exampleFullBuild": [
@@ -1047,7 +1054,13 @@
         "videoUrl": "https://wr-meta.com/uploads/combo/LEE%20SIN/Lee%20Sin%20Protobelt%20Chinese%20Insec.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Lee%20Sin%20Protobelt%20Chinese%20Insec.avif",
         "introVi": "Chuỗi combo Insec tốc độ cao kết hợp Đai Lưng Hextech + Tốc Biến + Hộ Thể để đá ngược chủ lực địch về đội mình.",
-        "detailVi": "Kích hoạt (HR) Đai Lưng Hextech rút ngắn khoảng cách tức thì, nối (F) Tốc Biến kết hợp (W) Hộ Thể vòng ra ngay phía sau lưng mục tiêu rồi tung chuẩn (R) Nộ Long Cước đá thẳng chủ lực địch vào lòng đồng đội trước khi đối phương kịp phản ứng."
+        "detailVi": "Kích hoạt (HR) Đai Lưng Hextech rút ngắn khoảng cách tức thì, nối (F) Tốc Biến kết hợp (W) Hộ Thể vòng ra ngay phía sau lưng mục tiêu rồi tung chuẩn (R) Nộ Long Cước đá thẳng chủ lực địch vào lòng đồng đội trước khi đối phương kịp phản ứng.",
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2025-07/1753389704_protobelt-enchant.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606358951_leesin_2.avif",
+          "https://wr-meta.com/uploads/posts/2020-11/1606359026_leesin_4.avif"
+        ]
       }
     ],
     "tipsSections": [
@@ -1278,6 +1291,5 @@
       "Lee Sin dùng Năng lượng (Energy), không phải mana, và Flurry là nguồn nạp lại chính: bỏ qua đánh thường giữa các kỹ năng không chỉ lãng phí sát thương, mà còn khiến thanh tài nguyên mà combo tiếp theo của bạn cần bị cạn kiệt.",
       "Dấn thân dùng Dragon's Rage với một kế hoạch, không phải hy vọng suông — một cú đá trượt thường đồng nghĩa với việc bạn đã đi thẳng vào đội địch với mọi cooldown đã dùng hết và không còn gì để thoát thân."
     ]
-  },
-  "updatedAt": "2026-12-31T18:35:59.263Z"
+  }
 }

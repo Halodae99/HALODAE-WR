@@ -1,0 +1,949 @@
+{
+  "championId": "zilean",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T03:01:59.042Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/416-zilean.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/zilean/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Hỗ Trợ",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262547_zilean_10_21_11zon.webp",
+    "heroRolesVi": [
+      "Pháp Sư",
+      "Hỗ Trợ"
+    ],
+    "heroMetaStats": {
+      "tier": "A",
+      "winRateText": "50.23%",
+      "pickRateText": "1.02%",
+      "banRateText": "0.81%",
+      "trendText": "0.00%",
+      "championScoreText": "41",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "19 NOV 2026",
+    "matchupAvatarMap": {
+      "ashe": "https://wr-meta.com/uploads/posts/2023-01/1675025262_1644097676_ashe_38_11zon.webp",
+      "zyra": "https://wr-meta.com/uploads/posts/2023-12/1703106451_zyra2_11zon.avif",
+      "rell": "https://wr-meta.com/uploads/posts/2022-10/1665251379_rell_10_2_11zon.webp",
+      "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
+      "annie": "https://wr-meta.com/uploads/posts/2023-01/1675025121_1644097791_annie_41_11zon.webp",
+      "sivir": "https://wr-meta.com/uploads/posts/2023-08/1692113336_sivir_11zon.avif",
+      "bard": "https://wr-meta.com/uploads/posts/2022-07/1656624734_bard1_0-min.avif",
+      "nami": "https://wr-meta.com/uploads/posts/2024-07/1720896783_nami-lol-art-4k-phone-wallpaper-2160x3840-uhdpaper_com-330_0_a_11zon.avif",
+      "lulu": "https://wr-meta.com/uploads/posts/2023-01/1675035220_1644098216_lulu_50_11zon.webp",
+      "milio": "https://wr-meta.com/uploads/posts/2023-04/1680822721_milio_10_11zon.webp",
+      "janna": "https://wr-meta.com/uploads/posts/2023-01/1675026310_1644096907_janna_27_11zon.webp",
+      "soraka": "https://wr-meta.com/uploads/posts/2022-02/1644097474_soraka.avif",
+      "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
+      "braum": "https://wr-meta.com/uploads/posts/2023-01/1675025429_1644097809_braum_42_11zon.webp",
+      "sona": "https://wr-meta.com/uploads/posts/2023-01/1675036211_1644097486_sona_34_11zon.webp",
+      "ezreal": "https://wr-meta.com/uploads/posts/2023-01/1675025950_1644097692_ezreal_39_11zon.webp",
+      "kalista": "https://wr-meta.com/uploads/posts/2022-07/1657049452_riotx_championlist_kalista1-min.avif",
+      "kaisa": "https://wr-meta.com/uploads/posts/2023-01/1675026561_1644095161_kaisa_5_11zon.webp",
+      "jhin": "https://wr-meta.com/uploads/posts/2023-01/1675026385_1644096787_jhin_26_11zon.webp",
+      "missfortune": "https://wr-meta.com/uploads/posts/2023-01/1675035395_1644097108_miss-fortune_29_11zon.webp",
+      "nilah": "https://wr-meta.com/uploads/posts/2022-09/1662401945_nilah_10_11zon.webp",
+      "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
+      "tristana": "https://wr-meta.com/uploads/posts/2023-01/1675036242_1644098102_tristana_47_11zon.webp",
+      "galio": "https://wr-meta.com/uploads/posts/2023-01/1675026058_1644098624_galio_58_11zon.webp",
+      "draven": "https://wr-meta.com/uploads/posts/2023-01/1675025773_1644098126_draven_48_11zon.webp",
+      "samira": "https://wr-meta.com/uploads/posts/2023-01/1675035947_1656270620_samira.webp",
+      "akshan": "https://wr-meta.com/uploads/posts/2023-01/1675025001_1644098902_akshan_66_11zon.webp",
+      "fizz": "https://wr-meta.com/uploads/posts/2023-01/1675026035_1644095401_fizz_8_11zon.webp",
+      "zed": "https://wr-meta.com/uploads/posts/2023-01/1675036691_1644095119_zed_4_11zon.webp",
+      "kassadin": "https://wr-meta.com/uploads/posts/2022-07/1659040689_posterkasadin.avif",
+      "yone": "https://wr-meta.com/uploads/posts/2022-09/1662399395_esben-lash-rasmussen-riot-yone-esbenlash2_11zon.webp",
+      "vladimir": "https://wr-meta.com/uploads/posts/2023-08/1692112398_f3hfipawaaalq_1b_11zon.avif",
+      "corki": "https://wr-meta.com/uploads/posts/2023-01/1675025603_1644098217_corki_51_11zon.webp",
+      "graves": "https://wr-meta.com/uploads/posts/2023-01/1675026234_1644095952_graves_14_11zon.webp",
+      "kindred": "https://wr-meta.com/uploads/posts/2024-12/1734372058_1348542.avif",
+      "shyvana": "https://wr-meta.com/uploads/posts/2023-01/1675036071_1644096582_shyvana_22_11zon.webp",
+      "nidalee": "https://wr-meta.com/uploads/posts/2025-10/1760129311_111.avif",
+      "caitlyn": "https://wr-meta.com/uploads/posts/2023-01/1675025427_1644099077_caitlyn_72_11zon.webp",
+      "ziggs": "https://wr-meta.com/uploads/posts/2023-01/1675036780_1644096955_ziggs_11zon.webp",
+      "senna": "https://wr-meta.com/uploads/posts/2023-01/1675035911_1644098958_senna_68_11zon.webp",
+      "veigar": "https://wr-meta.com/uploads/posts/2023-01/1675036484_1644099032_veigar_70_11zon.webp",
+      "diana": "https://wr-meta.com/uploads/posts/2023-01/1675025650_1644098540_diana_56_11zon.webp",
+      "warwick": "https://wr-meta.com/uploads/posts/2022-09/1662398658_warwick_10.avif",
+      "varus": "https://wr-meta.com/uploads/posts/2023-01/1675036340_1644096638_varus_23_11zon.webp",
+      "fiddlesticks": "https://wr-meta.com/uploads/posts/2022-07/1656884068_011422_fiddlesticks_sp1lash_v1-min.avif"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Khiên Cổ Vật. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Pháo Đài Sơn Thạch (+175 Máu) làm món lớn đầu tiên, kế đến là Giày Khai Sáng Ionia (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Vọng Âm Hòa Điệu (+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh). Sau đó hãy cân nhắc nâng cấp giày lên Giày Khai Sáng T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Triệu Hồi Aery (Cấu Rỉa & Tạo Lá Chắn Đồng Minh) làm Ngọc Siêu Cấp; nhánh chính Kiên Định gồm Suối Nguồn Sinh Mệnh (Hồi Máu Cho Bản Thân & Đồng Minh), Giáp Cốt (Chống Dồn Sát Thương), Tiếp Sức (Tăng Hiệu Quả Hồi Máu & Lá Chắn); nhánh phụ Pháp Thuật lấy Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "heal",
+        "nameVi": "Hồi Máu",
+        "nameEn": "Heal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+        "cooldownText": "130 giây",
+        "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "relic-shield",
+        "nameVi": "Khiên Cổ Vật",
+        "nameEn": "Relic Shield",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390612_relic-shield.avif",
+        "cost": 500,
+        "shortEffectVi": "+125 Máu",
+        "statsVi": [
+          "+125 Máu"
+        ],
+        "passiveVi": "{{ Item_Support_Spoils_Of_War_01 }} • • Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lá Chắn Targon, nhận được {{ Item_Active_Named_NoBullet }} • Kích hoạt — Cắm Mắt: . • {{ Item_Support_Minion_Warning }}"
+      },
+      {
+        "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+        "nameEn": "Trinket: Control Ward",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+        "cost": 500,
+        "shortEffectVi": "+175 Máu",
+        "statsVi": [
+          "+175 Máu"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "nameVi": "Giày Khai Sáng T3",
+        "nameEn": "Crimson Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+        "tierTag": "T3"
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "bulwark-of-the-mountain",
+        "nameVi": "Pháo Đài Sơn Thạch",
+        "nameEn": "Bulwark of the Mountain",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+        "cost": 500,
+        "shortEffectVi": "+175 Máu",
+        "statsVi": [
+          "+175 Máu"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-lucidity",
+        "nameVi": "Giày Khai Sáng Ionia",
+        "nameEn": "Ionian Boots of Lucidity",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+        "cost": 1400,
+        "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+        "statsVi": [
+          "+45 Tốc chạy",
+          "+30 Điểm hồi kỹ năng",
+          "Giảm hồi Phép bổ trợ"
+        ],
+        "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+      },
+      {
+        "itemId": "harmonic-echo",
+        "nameVi": "Vọng Âm Hòa Điệu",
+        "nameEn": "Harmonic Echo",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+        "cost": 2700,
+        "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+        "statsVi": [
+          "+75 SMPT",
+          "+300 Năng lượng",
+          "+20 Điểm hồi kỹ năng",
+          "Hồi máu lan đồng minh"
+        ],
+        "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh."
+      },
+      {
+        "itemId": "ardent-censer",
+        "nameVi": "Lư Hương Sôi Sục",
+        "nameEn": "Ardent Censer",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+        "cost": 2600,
+        "shortEffectVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+        "statsVi": [
+          "+60 SMPT",
+          "+250 Máu",
+          "Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên"
+        ],
+        "passiveVi": "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn."
+      },
+      {
+        "itemId": "redemption",
+        "nameVi": "Dây Chuyền Chuộc Tội",
+        "nameEn": "Redemption",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+        "cost": 2600,
+        "shortEffectVi": "+400 Máu, +300 Năng lượng",
+        "statsVi": [
+          "+400 Máu",
+          "+300 Năng lượng"
+        ],
+        "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây.",
+        "alternatives": [
+          {
+            "itemId": "imperial-mandate",
+            "nameVi": "Trát Lệnh Đế Vương",
+            "nameEn": "Imperial Mandate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT",
+            "statsVi": [
+              "+60 SMPT"
+            ],
+            "passiveVi": "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động. • Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+          },
+          {
+            "itemId": "mikael-s-blessing",
+            "nameVi": "Chuông Bảo Hộ Mikael",
+            "nameEn": "Mikael's Blessing",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+            "cost": 2500,
+            "shortEffectVi": "+300 Máu",
+            "statsVi": [
+              "+300 Máu"
+            ],
+            "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+          }
+        ]
+      },
+      {
+        "itemId": "oceanids-trident",
+        "nameVi": "Đinh Ba Hải Thần",
+        "nameEn": "Oceanid's Trident",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+        "cost": 2600,
+        "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+        "statsVi": [
+          "+80 SMPT",
+          "+200 Máu",
+          "+10 Điểm hồi kỹ năng",
+          "Phá tới 50% lá chắn địch"
+        ],
+        "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây.",
+        "alternatives": [
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+            "statsVi": [
+              "+80 Giáp",
+              "+300 Năng lượng",
+              "+25 Điểm hồi kỹ năng",
+              "Giảm tốc đánh kẻ địch xung quanh"
+            ],
+            "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+            "statsVi": [
+              "+130 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+            "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "aery",
+        "nameVi": "Triệu Hồi Aery",
+        "nameEn": "Aery",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+        "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+        "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+      },
+      {
+        "runeId": "font-of-life",
+        "nameVi": "Suối Nguồn Sinh Mệnh",
+        "nameEn": "Font of Life",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Hồi Máu Cho Bản Thân & Đồng Minh",
+        "shortDescVi": "Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.",
+        "detailDescVi": "Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế."
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+      },
+      {
+        "runeId": "revitalize",
+        "nameVi": "Tiếp Sức",
+        "nameEn": "Revitalize",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+        "slotKind": "primary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Tăng Hiệu Quả Hồi Máu & Lá Chắn",
+        "shortDescVi": "Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.",
+        "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn."
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "secondary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "manaflow-band",
+            "nameVi": "Dải Băng Năng Lượng",
+            "nameEn": "Manaflow Band",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Năng Lượng Tối Đa",
+            "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+            "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 2,
+      "toughness": 1,
+      "utility": 3,
+      "difficulty": 2
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 54,
+        "perLvl": 3
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 120
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 6,
+        "perLvl": 0.65
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.011
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 460,
+        "perLvl": 50
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 12,
+        "perLvl": 0.86
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 360,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 45,
+        "perLvl": 4.36
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 28,
+        "perLvl": 1.22
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Lọ Trữ Thời Gian",
+        "nameEn": "TIME IN A BOTTLE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262642_time_in_a_bottle.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "level 1/5/10",
+        "descriptionVi": "Zilean tích trữ thời gian dưới dạng Kinh Nghiệm và có thể tăng nó cho đồng minh. Khi có đủ Kinh Nghiệm để lên cấp cho một đồng minh, ông có thể ấn phải vào tướng đó để bắt đầu quá trình. Zilean đồng thời nhận một lượng Kinh Nghiệm tương ứng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZILEAN-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZILEAN-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Bom Hẹn Giờ",
+        "nameEn": "TIME BOMB",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262576_time_bomb.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "0.1 giây",
+        "costText": "60/65/70/75 Năng lượng",
+        "wrStatsLineVi": "60/125/190/255 + 75% SMPT",
+        "descriptionVi": "Ném một quả bom vào vùng chỉ định, thứ sẽ bám dính lấy bất kì đơn vị nào dám lại gần nó (ưu tiên Tướng). Quả bom sẽ phát nổ sau 3 giây, gây sát thương ra xung quanh. Nếu Bom Hẹn Giờ được kích nổ sớm hơn bởi một quả Bom Hẹn Giờ khác, nó sẽ làm choáng các nạn nhân.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZILEAN-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZILEAN-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Rút Ngắn Thời Gian",
+        "nameEn": "TWISTED TIMEFLOW",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262599_rewind.webp",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "14.5/13.5/12.5/11.5 giây",
+        "costText": "35 Năng lượng",
+        "wrStatsLineVi": "45/70/95/120 + 45% SMPT · 25/25/45/55% + 6% SMPT",
+        "descriptionVi": "Zilean có thể chuẩn bị trước cho những bất trắc trong tương lai, giảm thời gian hồi chiêu các kĩ năng cơ bản của nó.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZILEAN-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZILEAN-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Bẻ Cong Thời Gian",
+        "nameEn": "TIME WARP",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262687_time_warp.webp",
+        "tagsVi": [
+          "Suy yếu"
+        ],
+        "cooldownText": "25 giây",
+        "costText": "50 Năng lượng",
+        "wrStatsLineVi": "20/25/30/35 + 5% SMPT",
+        "descriptionVi": "Zilean bẻ cong thời gian quanh một đơn vị, giảm tốc độ di chuyển nếu đó là kẻ địch và gia tăng nếu đó là đồng minh trong một thời gian ngắn.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZILEAN-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZILEAN-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Đảo Ngược Thời Gian",
+        "nameEn": "CHRONOSHIFT",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-10/1665262698_chronoshift.avif",
+        "tagsVi": [],
+        "cooldownText": "110/95/80 giây",
+        "costText": "125/150/175 Năng lượng",
+        "wrStatsLineVi": "600/850/1100 + 200% SMPT",
+        "descriptionVi": "Zilean ếm bùa bảo vệ lên tướng đồng minh, giúp hồi sinh nạn nhân nếu mục tiêu chẳng may bị hạ gục trong thời gian hiệu lực.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/ZILEAN-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/ZILEAN-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "ashe",
+        "zyra",
+        "rell",
+        "hwei",
+        "annie",
+        "sivir",
+        "bard"
+      ],
+      "evenMatchups": [
+        "nami",
+        "lulu",
+        "milio",
+        "janna",
+        "soraka",
+        "yuumi",
+        "braum",
+        "sona",
+        "ezreal",
+        "kalista",
+        "kaisa",
+        "jhin",
+        "missfortune",
+        "nilah",
+        "smolder",
+        "tristana",
+        "galio"
+      ],
+      "synergiesLow": [
+        "draven",
+        "missfortune",
+        "samira",
+        "akshan",
+        "fizz",
+        "zed",
+        "kassadin",
+        "yone",
+        "vladimir",
+        "corki",
+        "kalista",
+        "graves",
+        "kindred",
+        "shyvana",
+        "nidalee"
+      ],
+      "synergiesOk": [
+        "kaisa",
+        "caitlyn",
+        "ziggs",
+        "senna",
+        "veigar",
+        "diana",
+        "warwick",
+        "varus",
+        "fiddlesticks"
+      ],
+      "counts": {
+        "minor": 8,
+        "even": 10,
+        "major": 14,
+        "extreme": 13,
+        "low": 11,
+        "ok": 11,
+        "strong": 17,
+        "ideal": 12
+      }
+    },
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Zilean)",
+        "bulletsVi": [
+          "Đi đường theo hướng thụ động: poke bằng từng quả Time Bomb đơn lẻ thay vì đốt cả hai lượt cùng lúc, và giữ chiêu choáng double-bomb cho khoảnh khắc đối phương đứng sai vị trí hoặc dốc lực all-in. Kích hoạt Twisted Timeflow ngay trước một pha trade để khiên hứng đòn poke của đối thủ, đồng thời tốc độ cộng thêm giúp Zilean chen thêm một đòn đánh thường hoặc rút lui an toàn sau đó. Chỉ kích hoạt chia sẻ kinh nghiệm của Time In A Bottle khi hoàn toàn an toàn, vì chỉ cần dính một đòn poke là bị hủy ngay — dồn nó cho người đi rừng hoặc đường giữa đang snowball trước cấp 5 có thể giúp họ thắng đường ngay lập tức. Khi đã lên cấp 5, hãy chủ động tìm cơ hội kích hoạt trước Chronoshift lên ADC trong pha dive của đối phương, thay vì chỉ giữ nó như phương án cứu mạng cuối cùng."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Zilean)",
+        "bulletsVi": [
+          "Từ giai đoạn giữa trận trở đi, hãy chơi ở tầm xa tối đa thay vì đứng ở tiền tuyến — nhiệm vụ của Zilean là double-bomb bất kỳ mục tiêu nào đối phương dồn vào, làm chậm đường tiến của chúng vào hậu tuyến bằng Temporal Mirage, và tạo khiên hoặc tăng tốc cho đồng minh sắp bị tập trung hỏa lực. Kích hoạt trước Chronoshift lên ADC hoặc chính bản thân ngay khi giao tranh mở màn, thay vì chờ đến đòn kết liễu, vì phần lớn các combo burst kết thúc chỉ trong một hai giây đầu, và một mục tiêu không chịu chết có thể xoay chuyển cả trận đánh ngay lập tức. Ưu tiên ném bom vào sát thủ và những tướng lao vào hậu tuyến hơn là tiền tuyến, và tuyệt đối không phí Chronoshift của chính mình trừ khi bản thân thực sự sắp chết."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Zilean)",
+        "bulletsVi": [
+          "Đặt một quả Time Bomb đơn lẻ lên người đi rừng của đội nhà trước khi gank xảy ra — ngay khi họ tiếp cận mục tiêu, quả bom thứ hai sẽ kích nổ quả đầu, tạo ra một pha choáng miễn phí.",
+          "Kích hoạt Chronoshift một cách chủ động thay vì phản ứng: hiệu ứng kéo dài 5 giây, nên tung chiêu trước khi combo của đối phương ập đến sẽ tốt hơn nhiều so với việc cố phản ứng đúng vào đòn kết liễu, và nếu không dùng đến thì vẫn được hoàn lại 10% thời gian hồi chiêu.",
+          "Sử dụng có tính toán thời gian hồi 90 giây của Time In A Bottle, vào những lúc rảnh rỗi như thế trận đi đường bế tắc hoặc ngay sau khi dọn mắt, thay vì giữa giao tranh — nơi chỉ một chút sát thương lạc cũng đủ hủy hiệu ứng."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Chronoshift (R) có thể vô hiệu hóa gần như mọi pha all-in hay chiêu kết liễu — kể cả các chiêu kết liễu nhắm thẳng mục tiêu như của Pyke — bằng cách tua ngược cái chết của mục tiêu, khiến các pha lao vào ăn mạng của đối phương trở nên rủi ro hơn hẳn.",
+      "Time Bomb (Q) có hai lượt sử dụng, và việc ném bom lần hai lên mục tiêu đã bị đánh dấu sẽ kích nổ ngay quả bom đầu, gây choáng 1.2 giây — một đòn trừng phạt tầm xa cực tốt cho những pha đối thủ đứng sai vị trí, đồng thời là combo gank có sẵn.",
+      "Time In A Bottle cho phép Zilean tặng một lượng kinh nghiệm miễn phí cho người đi rừng hoặc đường giữa đang snowball, giúp họ đạt power spike sớm hơn dự kiến.",
+      "Twisted Timeflow (W) tạo khiên cho cả bản thân lẫn đồng minh gần nhất, đồng thời tăng tốc độ di chuyển, tốc độ phi hành của đạn và giảm hồi chiêu cho chính Zilean, khiến Zilean khó bị burst chết hơn nhiều so với vẻ ngoài mong manh."
+    ],
+    "weaknessesVi": [
+      "Khả năng sống sót cá nhân thuộc hàng thấp nhất trong số các Support — không có dash, blink hay khả năng peel cứng, nên các tướng engage mạnh như Leona hoàn toàn có thể áp sát trước khi Q hay W kịp phát huy tác dụng.",
+      "Các hiệu ứng kiểu Cleanse sẽ xóa sạch hoàn toàn chiêu choáng double-bomb, còn các hiệu ứng hồi máu mạnh (ví dụ Milio) sẽ vô hiệu hóa lối chơi poke của Zilean vì tướng này không có cách nào xuyên sustain để trừng phạt.",
+      "Time In A Bottle có thời gian hồi chiêu 90 giây và sẽ bị hủy ngay khi Zilean nhận sát thương hoặc bị khống chế, nên việc kích hoạt nó khi ở quá gần đối phương là một rủi ro thực sự.",
+      "Ngoài chiêu choáng có độ trễ từ bom, Zilean không có bất kỳ khống chế cứng tức thời nào, nên việc chọn vị trí tốt và tính toán trước quan trọng hơn hẳn so với phần lớn các Support khác."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.017."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2B",
+        "dateText": "30/07/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Bom Hẹn Giờ",
+            "linesVi": [
+              "Sát thương cơ bản: 70/140/210/280 → 60/125/190/255."
+            ]
+          },
+          {
+            "headingVi": "(R) Đảo Ngược Thời Gian",
+            "linesVi": [
+              "Hồi chiêu: 100/85/70s → 110/95/80s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.0A",
+        "dateText": "29/01/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(R) Đảo Ngược Thời Gian",
+            "linesVi": [
+              "Hồi chiêu: 90/80/70s → 100/85/70s.",
+              "If the rune bearer does not trigger the rune’s revival effect, 15% → 10% of Chronoshift’s cooldown will be refunded."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.2E",
+        "dateText": "28/08/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Base Health Regen: 10 → 6.",
+              "Kháng phép cơ bản: 36 → 28."
+            ]
+          },
+          {
+            "headingVi": "(Q) Bom Hẹn Giờ",
+            "linesVi": [
+              "Hồi chiêu: 12/11.5/11/10.5s → 13.5/12.5/11.5/10.5s.",
+              "Sát thương cơ bản: 75/150/225/300 → 70/140/210/280."
+            ]
+          },
+          {
+            "headingVi": "(W) Rút Ngắn Thời Gian",
+            "linesVi": [
+              "Hồi chiêu: 13/12.5/12/11.5s → 14.5/13.5/12.5/11.5s.",
+              "Base Shield Value: 60/85/110/135 → 45/70/95/120."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1F",
+        "dateText": "03/07/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(P) Lọ Trữ Thời Gian",
+            "linesVi": [
+              "Added initial Cooldown: 0 → 13s.",
+              "Experience can be converted every 5s: 40/70/100 (level 1/5/10) → 20/50/80 (level 1/5/10)."
+            ]
+          },
+          {
+            "headingVi": "(W) Rút Ngắn Thời Gian",
+            "linesVi": [
+              "Base Shield: 80/105/130/155 → 60/85/110/135.",
+              "Basic Ability Haste increase during Fleeting time: 100% → 80%."
+            ]
+          },
+          {
+            "headingVi": "(E) Bẻ Cong Thời Gian",
+            "linesVi": [
+              "Tốc độ di chuyển reduced: 30/35/40/45% → 20/25/30/35%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1D",
+        "dateText": "16/06/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(W) Rút Ngắn Thời Gian",
+            "linesVi": [
+              "Hồi chiêu: 11/10.5/10/9.5 → 13/12.5/12/11.5.",
+              "Tốc độ di chuyển: 40/50/60/70% → 25/35/45/55%.",
+              "SMPT: 0.03% → 0.06%."
+            ]
+          },
+          {
+            "headingVi": "(R) Đảo Ngược Thời Gian",
+            "linesVi": [
+              "Hồi chiêu: 80/70/60 → 90/80/70."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Zilean là một Support thiên về hỗ trợ toàn diện trong Wild Rift, một trong số ít tướng có thể xoay chuyển cả pha giao tranh chứ không chỉ đơn thuần poke đối thủ — sát thương của Zilean là sát thương phép và đến gần như hoàn toàn từ việc chồng Time Bomb, trong khi điểm mạnh thực sự nằm ở khả năng bảo vệ carry và chặn đứng pha kill. Chronoshift có thể tua ngược cái chết của đồng đội, hồi sinh họ với 600 máu sau ba giây, còn Twisted Timeflow hay Temporal Mirage giúp tăng tốc đội nhà hoặc làm chậm đối phương đúng thời điểm then chốt. Đây là vị tướng dành cho những người thích tính trước hai bước trong giao tranh, thay vì đứng giữa tâm điểm hỗn chiến.",
+    "strengthsVi": [
+      "Chronoshift (R) có thể vô hiệu hóa gần như mọi pha all-in hay chiêu kết liễu — kể cả các chiêu kết liễu nhắm thẳng mục tiêu như của Pyke — bằng cách tua ngược cái chết của mục tiêu, khiến các pha lao vào ăn mạng của đối phương trở nên rủi ro hơn hẳn.",
+      "Time Bomb (Q) có hai lượt sử dụng, và việc ném bom lần hai lên mục tiêu đã bị đánh dấu sẽ kích nổ ngay quả bom đầu, gây choáng 1.2 giây — một đòn trừng phạt tầm xa cực tốt cho những pha đối thủ đứng sai vị trí, đồng thời là combo gank có sẵn.",
+      "Time In A Bottle cho phép Zilean tặng một lượng kinh nghiệm miễn phí cho người đi rừng hoặc đường giữa đang snowball, giúp họ đạt power spike sớm hơn dự kiến.",
+      "Twisted Timeflow (W) tạo khiên cho cả bản thân lẫn đồng minh gần nhất, đồng thời tăng tốc độ di chuyển, tốc độ phi hành của đạn và giảm hồi chiêu cho chính Zilean, khiến Zilean khó bị burst chết hơn nhiều so với vẻ ngoài mong manh."
+    ],
+    "weaknessesVi": [
+      "Khả năng sống sót cá nhân thuộc hàng thấp nhất trong số các Support — không có dash, blink hay khả năng peel cứng, nên các tướng engage mạnh như Leona hoàn toàn có thể áp sát trước khi Q hay W kịp phát huy tác dụng.",
+      "Các hiệu ứng kiểu Cleanse sẽ xóa sạch hoàn toàn chiêu choáng double-bomb, còn các hiệu ứng hồi máu mạnh (ví dụ Milio) sẽ vô hiệu hóa lối chơi poke của Zilean vì tướng này không có cách nào xuyên sustain để trừng phạt.",
+      "Time In A Bottle có thời gian hồi chiêu 90 giây và sẽ bị hủy ngay khi Zilean nhận sát thương hoặc bị khống chế, nên việc kích hoạt nó khi ở quá gần đối phương là một rủi ro thực sự.",
+      "Ngoài chiêu choáng có độ trễ từ bom, Zilean không có bất kỳ khống chế cứng tức thời nào, nên việc chọn vị trí tốt và tính toán trước quan trọng hơn hẳn so với phần lớn các Support khác."
+    ],
+    "combosVi": [
+      "Q → Q (cùng mục tiêu): quả bom đầu kích nổ ngay lập tức, gây choáng 1.2 giây — chiêu bài đặc trưng để pick và trừng phạt đối thủ.",
+      "W → Q → AA → Q: kích hoạt khiên và tăng tốc, poke bằng một quả bom, chen thêm một đòn đánh thường, rồi ném bom lần hai lên cùng mục tiêu ngay khi hồi lại để gây choáng.",
+      "E → Q → Q: làm chậm đội địch trong vùng hiệu ứng trước, để họ không thể thoát khỏi chiêu choáng double-bomb tiếp theo.",
+      "R (kích hoạt trước) khi đội nhà chuẩn bị engage: đặt lên ADC hoặc chính bản thân Zilean một giây trước khi đối phương dốc lực, để hiệu ứng đã sẵn sàng khi sát thương dồn ập đến."
+    ],
+    "skillOrderNoteVi": "Q > W > E",
+    "earlyGameVi": [
+      "Đi đường theo hướng thụ động: poke bằng từng quả Time Bomb đơn lẻ thay vì đốt cả hai lượt cùng lúc, và giữ chiêu choáng double-bomb cho khoảnh khắc đối phương đứng sai vị trí hoặc dốc lực all-in. Kích hoạt Twisted Timeflow ngay trước một pha trade để khiên hứng đòn poke của đối thủ, đồng thời tốc độ cộng thêm giúp Zilean chen thêm một đòn đánh thường hoặc rút lui an toàn sau đó. Chỉ kích hoạt chia sẻ kinh nghiệm của Time In A Bottle khi hoàn toàn an toàn, vì chỉ cần dính một đòn poke là bị hủy ngay — dồn nó cho người đi rừng hoặc đường giữa đang snowball trước cấp 5 có thể giúp họ thắng đường ngay lập tức. Khi đã lên cấp 5, hãy chủ động tìm cơ hội kích hoạt trước Chronoshift lên ADC trong pha dive của đối phương, thay vì chỉ giữ nó như phương án cứu mạng cuối cùng."
+    ],
+    "midLateGameVi": [
+      "Từ giai đoạn giữa trận trở đi, hãy chơi ở tầm xa tối đa thay vì đứng ở tiền tuyến — nhiệm vụ của Zilean là double-bomb bất kỳ mục tiêu nào đối phương dồn vào, làm chậm đường tiến của chúng vào hậu tuyến bằng Temporal Mirage, và tạo khiên hoặc tăng tốc cho đồng minh sắp bị tập trung hỏa lực. Kích hoạt trước Chronoshift lên ADC hoặc chính bản thân ngay khi giao tranh mở màn, thay vì chờ đến đòn kết liễu, vì phần lớn các combo burst kết thúc chỉ trong một hai giây đầu, và một mục tiêu không chịu chết có thể xoay chuyển cả trận đánh ngay lập tức. Ưu tiên ném bom vào sát thủ và những tướng lao vào hậu tuyến hơn là tiền tuyến, và tuyệt đối không phí Chronoshift của chính mình trừ khi bản thân thực sự sắp chết."
+    ],
+    "proTipsVi": [
+      "Đặt một quả Time Bomb đơn lẻ lên người đi rừng của đội nhà trước khi gank xảy ra — ngay khi họ tiếp cận mục tiêu, quả bom thứ hai sẽ kích nổ quả đầu, tạo ra một pha choáng miễn phí.",
+      "Kích hoạt Chronoshift một cách chủ động thay vì phản ứng: hiệu ứng kéo dài 5 giây, nên tung chiêu trước khi combo của đối phương ập đến sẽ tốt hơn nhiều so với việc cố phản ứng đúng vào đòn kết liễu, và nếu không dùng đến thì vẫn được hoàn lại 10% thời gian hồi chiêu.",
+      "Sử dụng có tính toán thời gian hồi 90 giây của Time In A Bottle, vào những lúc rảnh rỗi như thế trận đi đường bế tắc hoặc ngay sau khi dọn mắt, thay vì giữa giao tranh — nơi chỉ một chút sát thương lạc cũng đủ hủy hiệu ứng."
+    ]
+  }
+}

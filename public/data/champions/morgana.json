@@ -1,0 +1,1129 @@
+{
+  "championId": "morgana",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T03:01:35.471Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/318-morgana.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/morgana/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Hỗ Trợ",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2024-01/1705767322_blade-mistress-morgana-splash-art-new-update-lol-8k-uhdpaper_com-18_11zon.avif",
+    "heroRolesVi": [
+      "Pháp Sư",
+      "Hỗ Trợ"
+    ],
+    "heroMetaStats": {
+      "tier": "S+",
+      "winRateText": "51.10%",
+      "pickRateText": "5.96%",
+      "banRateText": "41.39%",
+      "trendText": "+3.00%",
+      "championScoreText": "67",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "03 DEC 2026",
+    "matchupAvatarMap": {
+      "nautilus": "https://wr-meta.com/uploads/posts/2024-01/1706053890_1675035519_1652125924_05092022_wrnewcontentpatch3_1article_naut-spwash-min_80_11zon.webp",
+      "thresh": "https://wr-meta.com/uploads/posts/2022-02/1644098944_thresh.avif",
+      "hwei": "https://wr-meta.com/uploads/posts/2024-01/1705952929_hwei_01_11zon.avif",
+      "leona": "https://wr-meta.com/uploads/posts/2023-01/1675035133_1644098551_leona_57_11zon.webp",
+      "blitzcrank": "https://wr-meta.com/uploads/posts/2023-01/1675025322_1644097743_blitzcrank_40_11zon.webp",
+      "pyke": "https://wr-meta.com/uploads/posts/2024-01/1705767549_pyke-lol-uhdpaper_com-4k-3_542_11zon.avif",
+      "alistar": "https://wr-meta.com/uploads/posts/2023-01/1675025085_1644097668_alistar_37_11zon.webp",
+      "sona": "https://wr-meta.com/uploads/posts/2023-01/1675036211_1644097486_sona_34_11zon.webp",
+      "rell": "https://wr-meta.com/uploads/posts/2022-10/1665251379_rell_10_2_11zon.webp",
+      "yuumi": "https://wr-meta.com/uploads/posts/2023-01/1675036681_1644099270_yuumi_74_11zon.webp",
+      "brand": "https://wr-meta.com/uploads/posts/2023-01/1675025350_1644099012_brand_69_11zon.webp",
+      "karma": "https://wr-meta.com/uploads/posts/2023-01/1675026581_1646578015_karma-liga-legend-lol-oboi-3840x2160_54_78_11zon.webp",
+      "nami": "https://wr-meta.com/uploads/posts/2024-07/1720896783_nami-lol-art-4k-phone-wallpaper-2160x3840-uhdpaper_com-330_0_a_11zon.avif",
+      "lux": "https://wr-meta.com/uploads/posts/2023-01/1675035226_1644097052_lux_28_11zon.webp",
+      "swain": "https://wr-meta.com/uploads/posts/2022-10/1665253648_swain_10_6_11zon.webp",
+      "tristana": "https://wr-meta.com/uploads/posts/2023-01/1675036242_1644098102_tristana_47_11zon.webp",
+      "zyra": "https://wr-meta.com/uploads/posts/2023-12/1703106451_zyra2_11zon.avif",
+      "braum": "https://wr-meta.com/uploads/posts/2023-01/1675025429_1644097809_braum_42_11zon.webp",
+      "caitlyn": "https://wr-meta.com/uploads/posts/2023-01/1675025427_1644099077_caitlyn_72_11zon.webp",
+      "jhin": "https://wr-meta.com/uploads/posts/2023-01/1675026385_1644096787_jhin_26_11zon.webp",
+      "zeri": "https://wr-meta.com/uploads/posts/2022-10/1665262235_zeri_10_20_11zon.webp",
+      "twitch": "https://wr-meta.com/uploads/posts/2022-10/1665258439_twitch_10_11_11zon.webp",
+      "ashe": "https://wr-meta.com/uploads/posts/2023-01/1675025262_1644097676_ashe_38_11zon.webp",
+      "missfortune": "https://wr-meta.com/uploads/posts/2023-01/1675035395_1644097108_miss-fortune_29_11zon.webp",
+      "smolder": "https://wr-meta.com/uploads/posts/2024-02/1706881983_smolder1_11zon.avif",
+      "ekko": "https://wr-meta.com/uploads/posts/2023-01/1675025864_1651947781_ekko-min_79_11zon.webp",
+      "jax": "https://wr-meta.com/uploads/posts/2023-10/1698181357_1336994_11zon.avif",
+      "lucian": "https://wr-meta.com/uploads/posts/2023-01/1675035126_1644098915_lucian_67_11zon.webp",
+      "ezreal": "https://wr-meta.com/uploads/posts/2023-01/1675025950_1644097692_ezreal_39_11zon.webp",
+      "nilah": "https://wr-meta.com/uploads/posts/2022-09/1662401945_nilah_10_11zon.webp",
+      "kindred": "https://wr-meta.com/uploads/posts/2024-12/1734372058_1348542.avif",
+      "gragas": "https://wr-meta.com/uploads/posts/2023-01/1675026138_1644096731_gragas_24_11zon.webp",
+      "sivir": "https://wr-meta.com/uploads/posts/2023-08/1692113336_sivir_11zon.avif",
+      "kayn": "https://wr-meta.com/uploads/posts/2023-01/1675026614_1657051031_848954-min_86_11zon.webp",
+      "gwen": "https://wr-meta.com/uploads/posts/2023-01/1675026237_1656966553_1141364-min_85_11zon.webp"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Liềm Ma. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Lưỡi Hái Sương Đen (Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Đuốc Lửa Đen (Gây sát thương đốt liên tục & cộng dồn SMPT). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Thiên Thạch Bí Ẩn (Triệu Hồi Thiên Thạch Cấu Rỉa) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Tốc Biến Ma Thuật (Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi), Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng), Thiêu Rụi (Kỹ Năng Gây Thêm Sát Thương Đốt); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "heal",
+        "nameVi": "Hồi Máu",
+        "nameEn": "Heal",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+        "cooldownText": "130 giây",
+        "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "spectral-sickle",
+        "nameVi": "Liềm Ma",
+        "nameEn": "Spectral Sickle",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390656_spectral-sickle.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Nội tại — Cống Phẩm: Khi ở gần một tướng đồng minh, Đòn Đánh hoặc Kỹ Năng trúng tướng địch hoặc công trình sẽ cho 20 vàng. Hiệu ứng này có thể kích hoạt tối đa 3 lần mỗi 36 giây. • • Nội tại — Nhiệm Vụ: Nhận 500 vàng từ trang bị này để chuyển hóa nó thành Lưỡi Hái U Linh, nhận được • Kích hoạt — Kích hoạt -: • Kích hoạt — Cắm Mắt: ."
+      },
+      {
+        "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+        "nameEn": "Trinket: Control Ward",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+      }
+    ],
+    "coreItems": [
+      {
+        "itemId": "black-mist-scythe",
+        "nameVi": "Lưỡi Hái Sương Đen",
+        "nameEn": "Black Mist Scythe",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Đuốc Lửa Đen",
+        "nameEn": "Blackfire Torch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif",
+        "cost": 2800,
+        "shortEffectVi": "Gây sát thương đốt liên tục & cộng dồn SMPT",
+        "statsVi": [
+          "+80 Sức Mạnh Phép Thuật",
+          "+500 Năng Lượng Tối Đa",
+          "+20 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Ngọn Lửa Tai Ương: Gây sát thương kỹ năng thiêu đốt kẻ địch 20 + 2% SMPT sát thương phép mỗi giây trong 3 giây (40 + 2% lên quái). Hắc Hỏa: Mỗi tướng địch hoặc quái chịu hiệu ứng đốt giúp bạn tăng 4% SMPT.",
+        "tipsVi": "Món đồ hoàn hảo cho pháp sư gây sát thương kỹ năng liên tục và diện rộng. Càng nhiều mục tiêu bị đốt cùng lúc bạn càng được cộng nhiều SMPT, tăng mạnh tốc độ dọn lính và sát thương giao tranh."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "itemId": "black-mist-scythe",
+        "nameVi": "Lưỡi Hái Sương Đen",
+        "nameEn": "Black Mist Scythe",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+        "cost": 500,
+        "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+        "statsVi": [
+          "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+        ],
+        "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Đuốc Lửa Đen",
+        "nameEn": "Blackfire Torch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif",
+        "cost": 2800,
+        "shortEffectVi": "Gây sát thương đốt liên tục & cộng dồn SMPT",
+        "statsVi": [
+          "+80 Sức Mạnh Phép Thuật",
+          "+500 Năng Lượng Tối Đa",
+          "+20 Điểm Hồi Kỹ Năng"
+        ],
+        "passiveVi": "Ngọn Lửa Tai Ương: Gây sát thương kỹ năng thiêu đốt kẻ địch 20 + 2% SMPT sát thương phép mỗi giây trong 3 giây (40 + 2% lên quái). Hắc Hỏa: Mỗi tướng địch hoặc quái chịu hiệu ứng đốt giúp bạn tăng 4% SMPT.",
+        "tipsVi": "Món đồ hoàn hảo cho pháp sư gây sát thương kỹ năng liên tục và diện rộng. Càng nhiều mục tiêu bị đốt cùng lúc bạn càng được cộng nhiều SMPT, tăng mạnh tốc độ dọn lính và sát thương giao tranh."
+      },
+      {
+        "itemId": "liandrys-torment",
+        "nameVi": "Mặt Nạ Đọa Đày Liandry",
+        "nameEn": "Liandry's Torment",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+        "cost": 3000,
+        "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+        "statsVi": [
+          "+70 SMPT",
+          "+250 Máu",
+          "Thiêu đốt theo % Máu tối đa của mục tiêu"
+        ],
+        "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+        "cost": 3300,
+        "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+        "statsVi": [
+          "+40 Giáp",
+          "+110 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+        "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+        "alternatives": [
+          {
+            "itemId": "imperial-mandate",
+            "nameVi": "Trát Lệnh Đế Vương",
+            "nameEn": "Imperial Mandate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT",
+            "statsVi": [
+              "+60 SMPT"
+            ],
+            "passiveVi": "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động. • Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+            "statsVi": [
+              "+130 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+            "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      },
+      {
+        "itemId": "rylais-crystal-scepter",
+        "nameVi": "Trượng Pha Lê Rylai",
+        "nameEn": "Rylai's Crystal Scepter",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+        "cost": 2700,
+        "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+        "statsVi": [
+          "+350 Máu Tối Đa",
+          "+65 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+        "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động.",
+        "alternatives": [
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+            "statsVi": [
+              "+95 Sức Mạnh Phép Thuật",
+              "+40% Xuyên Kháng Phép"
+            ],
+            "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+            "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "arcane-comet",
+        "nameVi": "Thiên Thạch Bí Ẩn",
+        "nameEn": "Arcane Comet",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Triệu Hồi Thiên Thạch Cấu Rỉa",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.",
+        "detailDescVi": "Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát.",
+        "alternatives": [
+          {
+            "runeId": "aery",
+            "nameVi": "Triệu Hồi Aery",
+            "nameEn": "Aery",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+            "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+            "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+          }
+        ]
+      },
+      {
+        "nameVi": "Tốc Biến Ma Thuật",
+        "nameEn": "Hextech Flashtraption",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi",
+        "shortDescVi": "Khi Tốc Biến đang hồi chiêu, biến thành Tốc Biến Ma Thuật cho phép vận sức nhảy qua tường mở góc bất ngờ.",
+        "detailDescVi": "Cực kỳ lợi hại trên các Hỗ Trợ mở giao tranh như Thresh, Blitzcrank, Alistar để tạo đột biến từ bụi cỏ và vượt địa hình liên tục.",
+        "alternatives": [
+          {
+            "runeId": "manaflow-band",
+            "nameVi": "Dải Băng Năng Lượng",
+            "nameEn": "Manaflow Band",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Năng Lượng Tối Đa",
+            "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+            "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+          }
+        ]
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+      },
+      {
+        "runeId": "scorch",
+        "nameVi": "Thiêu Rụi",
+        "nameEn": "Scorch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+        "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây)."
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+        "alternatives": [
+          {
+            "nameVi": "Đốn Hạ",
+            "nameEn": "Cut Down",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Sát Thương Lên Địch Đầy Máu",
+            "shortDescVi": "Gây thêm sát thương lên tướng địch đang có lượng máu cao.",
+            "detailDescVi": "Gây thêm sát thương thích ứng lên tướng địch có lượng máu lớn hơn hoặc đang giữ tỷ lệ máu cao, hỗ trợ cấu rỉa và mở giao tranh hiệu quả hơn.",
+            "tipsVi": "Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "2",
+      "3"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "3": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 2,
+      "toughness": 1,
+      "utility": 2,
+      "difficulty": 1
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 58,
+        "perLvl": 2.7
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 120
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 6,
+        "perLvl": 0.7
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.003
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 435,
+        "perLvl": 49
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 15,
+        "perLvl": 0.9
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 360,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 37,
+        "perLvl": 4.5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 36,
+        "perLvl": 1.2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Lực Hút Tâm Linh",
+        "nameEn": "SOUL SIPHON",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641940111_morgana_0-min.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Morgana hút hồn từ kẻ địch, hồi lại máu khi gây sát thương lên tướng, lính to, và quái rừng vừa và lớn.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/MORGANA-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/MORGANA-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Khóa Bóng Tối",
+        "nameEn": "DARK BINDING",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641940162_morgana_1-min.avif",
+        "tagsVi": [
+          "Sát thương phép",
+          "Khống chế"
+        ],
+        "cooldownText": "9 giây",
+        "costText": "55/60/65/70 Năng lượng",
+        "wrStatsLineVi": "80/160/240/320 + 90% SMPT",
+        "descriptionVi": "Morgana trói chân một kẻ địch và gây sát thương phép.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/MORGANA-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/MORGANA-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Vùng Đất Chết",
+        "nameEn": "TORMENTED SHADOW",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641940123_morgana_2-min.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "12 giây",
+        "costText": "70/90/110/130 Năng lượng",
+        "wrStatsLineVi": "7/12/17/22 + 7% SMPT",
+        "descriptionVi": "Morgana tạo một vùng đất bị nguyền rủa gây sát thương kẻ địch đứng trong đó. Sát thương tăng theo máu đã mất.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/MORGANA-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/MORGANA-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Khiên Đen",
+        "nameEn": "BLACK SHIELD",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641940130_morgana_3-min.avif",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "13/12/11/10 giây",
+        "costText": "60 Năng lượng",
+        "wrStatsLineVi": "70/150/230/310 + 50% SMPT",
+        "descriptionVi": "Morgana tạo khiên cho một đồng minh giúp chặn sát thương phép và miễn nhiễm khống chế.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/MORGANA-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/MORGANA-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Trói Hồn",
+        "nameEn": "SOUL SHACKLES",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1769042819_morgana_soul_shackles.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "75/65/55 giây",
+        "costText": "100 Năng lượng",
+        "wrStatsLineVi": "150/225/300 + 70% SMPT",
+        "descriptionVi": "Morgana giải phóng sức mạnh Thiên Giới bên trong cô, mở rộng đôi cánh và bay lên không trung. Cô kết nối những sợi xích hắc ám vào những tướng địch xung quanh, nhận thêm Tốc Độ Di Chuyển. Sợi xích làm chậm và gây một lượng sát thương ban đầu, và sau một khoảng trễ, nó sẽ làm choáng những kẻ địch không thể thoát ra.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/MORGANA-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/MORGANA-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "enchant-quicksilver",
+            "nameVi": "Khăn Giải Thuật",
+            "nameEn": "Quicksilver Sash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
+            "shortEffectVi": "Kích hoạt giải mọi hiệu ứng khống chế",
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ ngay mọi hiệu ứng khống chế đang chịu và miễn nhiễm khống chế trong 0.25 giây. Kiên Định (Nội tại): Khi hiệu ứng kết thúc, nhận 30% Kháng Hiệu Ứng.",
+            "tipsVi": "Hóa giải ngay lập tức cú Hôn Gió (E) của Ahri để không bị kéo đi và tránh toàn bộ lượng sát thương dồn phía sau."
+          },
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "mercurial-scimitar",
+            "nameVi": "Đao Thủy Ngân",
+            "nameEn": "Mercurial Scimitar",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+            "shortEffectVi": "Giải khống chế kèm SMCK, Hút Máu & Kháng Phép",
+            "statsVi": [
+              "+45 SMCK",
+              "+12% Hút Máu",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Khăn Giải Thuật (Kích hoạt): Xóa bỏ mọi hiệu ứng khống chế và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Trang bị hoàn chỉnh cho Xạ Thủ và Đấu Sĩ vật lý vừa cần giải Hôn Gió (E) vừa cần Kháng Phép và Hút Máu."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E)."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          },
+          {
+            "nameVi": "Thanh Tẩy (Phép bổ trợ)",
+            "nameEn": "Cleanse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1735511112_cleanse.avif",
+            "shortEffectVi": "Phép bổ trợ xóa mọi hiệu ứng khống chế tức thì",
+            "statsVi": [
+              "Hồi chiêu: 110 giây"
+            ],
+            "passiveVi": "Xóa bỏ mọi hiệu ứng khống chế bất lợi (bao gồm bùa hại phép như Hôn Gió, Thiêu Đốt) trên bản thân và miễn nhiễm khống chế trong 0.25 giây.",
+            "tipsVi": "Cực kỳ giá trị khi đi đường giữa hoặc chơi Xạ Thủ đối đầu Ahri — hóa giải ngay cú Hôn Gió (E) để sống sót qua toàn bộ combo dồn sát thương."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE SHIELDS",
+        "groupTitleVi": "Phá Lá Chắn",
+        "groupDescVi": "Phá hủy nhanh các lớp lá chắn bảo kê của đối phương.",
+        "items": [
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+            "cost": 2800,
+            "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+50 SMCK",
+              "+15 Xuyên giáp phẳng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [
+        "nautilus",
+        "thresh",
+        "hwei",
+        "leona",
+        "blitzcrank",
+        "pyke",
+        "alistar"
+      ],
+      "evenMatchups": [
+        "sona",
+        "rell",
+        "yuumi",
+        "brand",
+        "karma",
+        "blitzcrank",
+        "nami",
+        "lux",
+        "swain",
+        "tristana",
+        "zyra",
+        "braum",
+        "caitlyn",
+        "jhin",
+        "zeri",
+        "twitch",
+        "ashe",
+        "missfortune"
+      ],
+      "synergiesLow": [
+        "smolder",
+        "ekko",
+        "jax"
+      ],
+      "synergiesOk": [
+        "lucian",
+        "ezreal",
+        "tristana",
+        "nilah",
+        "kindred",
+        "gragas",
+        "zeri",
+        "sivir",
+        "kayn",
+        "gwen"
+      ],
+      "counts": {
+        "minor": 3,
+        "even": 20,
+        "major": 11,
+        "extreme": 7,
+        "low": 4,
+        "ok": 8,
+        "strong": 12,
+        "ideal": 6
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Morgana Giao Tranh Tổng Mở Giao Tranh",
+        "steps": [
+          "E",
+          "F",
+          "R",
+          "W",
+          "W",
+          "Q",
+          "AA",
+          "AA",
+          "AA"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2022-01/1641940130_morgana_3-min.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2026-01/1769042819_morgana_soul_shackles.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641940123_morgana_2-min.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641940123_morgana_2-min.avif",
+          "https://wr-meta.com/uploads/posts/2022-01/1641940162_morgana_1-min.avif",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/aa.png"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/MORGANA/Morgana%20Teamfight%20Engage.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Morgana%20Teamfight%20Engage.avif",
+        "introVi": "Chuỗi combo thực chiến của Morgana theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (E) Khiên Đen → Tốc Biến (F) → (R) Trói Hồn → (W) Vùng Đất Chết → (W) Vùng Đất Chết → (Q) Khóa Bóng Tối → đánh thường (AA) → đánh thường (AA) → đánh thường (AA). Ghi chú thực chiến: Q → W → auto-attack - Khống chế root mục tiêu bằng Dark Binding, thả ngay Tormented Shadow xuống dưới chân họ, rồi tiếp tục auto-attack trong lúc họ còn dính root, để sát thương theo thời gian (DOT) tăng dần theo lượng máu đang tụt của họ (lên tới +170% sát thương) khi giao tranh kéo dài."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Morgana)",
+        "bulletsVi": [
+          "Khi đi đường, hãy dùng Dark Binding làm công cụ trade chính: poke từ tầm xa tối đa và chỉ all-in khi tự tin root sẽ trúng, vì Morgana gần như không có gì để dựa vào nếu chiêu đó trượt. Lồng ghép Tormented Shadow vào line lính hoặc lên một kẻ địch đang trade khi an toàn thay vì cứ hết hồi chiêu là dùng - mỗi nhịp thiêu đốt đều có thể kích hoạt Soul Siphon để hồi máu và rút ngắn thời gian hồi chiêu của chính chiêu đó. Giữ Black Shield dự phòng cho một cú hook, một pha mở giao tranh, hay một combo sát thương diện rộng cụ thể thay vì tung trước, và chơi cẩn trọng hơn hẳn trước các đường có tướng kiểu hook: một cú bắt trúng lên chính Morgana sẽ khiến bên đường của cô không còn sự bảo vệ nào cho đến khi chiêu đó hồi lại. Các đường có poke tầm xa là đối đầu sớm khó nhất của cô, vì cô phải rút ngắn khoảng cách mà Dark Binding không thể đe dọa được từ tầm an toàn."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Morgana)",
+        "bulletsVi": [
+          "Từ giữa trận trở đi, Morgana đứng ngay phía sau hàng đầu và tìm khoảnh khắc Soul Shackles có thể tóm được một mục tiêu đẩy quá sâu, hoặc lý tưởng nhất là cả một nhóm địch tụ lại cùng lúc - tầm nhìn miễn phí và liên kết 3 giây cho đội cô thời gian để áp sát, còn đòn thứ hai bị trễ đảm bảo gây choáng lên bất kỳ ai không tạo được khoảng cách. Thả Tormented Shadow vào giữa hỗn chiến để có sát thương thiêu đốt càng lúc càng mạnh khi thanh máu càng tụt, và để dành Black Shield cho bất kỳ đồng minh nào thực sự đang thắng thế trong giao tranh cho đội cô, dù đó là gỡ một kẻ dive khỏi xạ thủ của đội hay vô hiệu hóa hoàn toàn pha mở giao tranh của địch. Vì không có dash hay blink của riêng mình, cô phải giao tranh từ tầm xa và tung root hay chiêu cuối trước khi bản thân trở thành mục tiêu có thể bị chạm tới, vì một giao tranh tổng thường được quyết định thắng thua dựa trên việc hai chiêu đó có trúng hay không."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Morgana)",
+        "bulletsVi": [
+          "Ngắm trước Black Shield ngay khoảnh khắc một pha mở giao tranh bắt đầu (một cú vung của Leona, animation của một cú hook, một sát thủ đang dive) - khiên chỉ cần trúng trước khống chế đúng một khung hình là đã chặn được hoàn toàn.",
+          "Bắn Dark Binding xuyên qua một điểm nghẽn thay vì vào một line lính tụ đông: nó dừng ngay tại thứ đầu tiên nó chạm phải, nên một lính lạc hay một con quái rừng sẵn sàng 'ăn hộ' root vốn dành cho một tướng địch.",
+          "Đừng tung Soul Shackles theo phản xạ - trượt chiêu này khiến bạn mất đi công cụ xoay chuyển trận đấu duy nhất trong suốt thời gian hồi chiêu, và nhớ rằng các đòn xử tử thực sự (ví dụ như chiêu cuối của Pyke) xuyên thẳng qua Black Shield, nên nó không phải là công cụ cứu nguy vạn năng."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Black Shield có thể chặn đứng hoàn toàn một hiệu ứng khống chế sắp trúng đồng minh, khiến cô trở thành khắc tinh cứng rắn của các tướng thiên về mở giao tranh như Leona hay Blitzcrank khi canh đúng thời điểm.",
+      "Dark Binding là một đòn root dài, đáng tin cậy trong 2 giây, biến một cú skillshot trúng đòn thành một pha kết liễu trọn vẹn cho cả đội.",
+      "Soul Siphon biến sát thương chiêu thức của chính cô thành lượng máu hồi miễn phí (20% khi trúng tướng địch, lính pháo, và quái rừng cao cấp), và các nhịp thiêu đốt liên tục của Tormented Shadow kích hoạt hiệu ứng này thường xuyên, tạo ra khả năng trụ đường thực sự.",
+      "Soul Shackles có thể tóm cùng lúc mọi tướng địch ở gần, gây 150 sát thương phép hai lần cùng hiệu ứng choáng chắc chắn lên bất kỳ ai không phá được liên kết, khiến nó trở thành một trong những chiêu cuối xoay chuyển giao tranh tổng tốt nhất hiện có."
+    ],
+    "weaknessesVi": [
+      "Không có dash, blink, hay công cụ thoát thân cứng nào, cùng độ trâu tổng thể thấp, nên một khi các chiêu đã dùng hết, cô sẽ chết trước gần như mọi pha dive.",
+      "Mọi công cụ gây rối của cô đều là skillshot hoặc một chiêu kênh sức mà mục tiêu chỉ cần đi bộ ra là né được, và các support có khả năng giải trừ/cơ động như Milio có thể vô hiệu hóa toàn bộ bộ chiêu của cô chỉ bằng một nút bấm.",
+      "Các support poke tầm xa như Sona áp đảo cô trong các pha trade trước khi Dark Binding kịp vào tầm, và khả năng hồi máu của Soul Siphon không đủ để thắng một cuộc chiến poke thuần túy.",
+      "Black Shield chỉ bao giờ bảo vệ được một đồng minh tại một thời điểm, nên bất kỳ pha dive nào tách ra nhắm vào mục tiêu thứ hai sẽ dễ dàng lách qua công cụ phòng thủ tốt nhất của cô."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.625.",
+              "Tốc độ đánh cơ bản: 0.625.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.2.",
+              "Tốc độ đánh mỗi cấp: 0.005."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.0",
+        "dateText": "22/01/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(R) Trói Hồn",
+            "linesVi": [
+              "Immediate damage dealt: Target’s Máu tối đa (14% + 0.015% SMPT) as Magic Damage → 150/225/300 + 70% SMPT as Magic Damage.",
+              "Damage after 3s: Target’s Máu tối đa (14% + 0.015% SMPT) as Magic Damage → 150/225/300 + 70% SMPT as Magic Damage.",
+              "While the Chain persists, Morgana gains 15% → 10%/25%/40% Bonus Tốc độ di chuyển."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.3E",
+        "dateText": "04/12/2025",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(W) Vùng Đất Chết",
+            "linesVi": [
+              "For each instance that Soul Siphon triggers, Tormented Shadow’s remaining cooldown is reduced by 5% → 3.5% total cooldown."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1",
+        "dateText": "17/04/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 350 → 360."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 630.",
+              "Máu mỗi cấp: 105 → 120.",
+              "Giáp cơ bản: 35 → 37.",
+              "Giáp mỗi cấp: 3.9 → 4.5.",
+              "Kháng phép cơ bản: 30 → 36.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "5.0C",
+        "dateText": "14/03/2024",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "(W) Vùng Đất Chết",
+            "linesVi": [
+              "Damage to monsters: 225% → 195%."
+            ]
+          },
+          {
+            "headingVi": "(E) Khiên Đen",
+            "linesVi": [
+              "Thời lượng: 4s → 5s."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 345 → 350."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.3C",
+        "dateText": "13/09/2023",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(W) Vùng Đất Chết",
+            "linesVi": [
+              "Sát thương cơ bản: 5/10/15/20 → 7/12/17/22."
+            ]
+          },
+          {
+            "headingVi": "(E) Khiên Đen",
+            "linesVi": [
+              "Hồi chiêu: 16/14/12/10s → 13/12/11/10s."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Morgana, Thiên Thần Sa Ngã (Fallen Angel), là một pháp sư khống chế (control mage) hầu như luôn được chơi ở vị trí hỗ trợ trong Wild Rift, được xây dựng để khiến cuộc sống của một kẻ địch trở nên khốn khổ thay vì để so sát thương với một xạ thủ. Bộ chiêu của cô kết hợp một đòn root dài, khắc nghiệt với một tấm khiên chặn đứng hoàn toàn khống chế, trong khi Tormented Shadow mang lại sát thương thiêu đốt ổn định, càng trở nên tàn khốc hơn khi máu mục tiêu càng tụt thấp. Cô được xếp vào hàng dễ chơi, nhưng việc canh thời điểm Black Shield và chọn đúng khoảnh khắc cho Soul Shackles mới là thứ phân biệt một Morgana giỏi với một Morgana xuất sắc.",
+    "strengthsVi": [
+      "Black Shield có thể chặn đứng hoàn toàn một hiệu ứng khống chế sắp trúng đồng minh, khiến cô trở thành khắc tinh cứng rắn của các tướng thiên về mở giao tranh như Leona hay Blitzcrank khi canh đúng thời điểm.",
+      "Dark Binding là một đòn root dài, đáng tin cậy trong 2 giây, biến một cú skillshot trúng đòn thành một pha kết liễu trọn vẹn cho cả đội.",
+      "Soul Siphon biến sát thương chiêu thức của chính cô thành lượng máu hồi miễn phí (20% khi trúng tướng địch, lính pháo, và quái rừng cao cấp), và các nhịp thiêu đốt liên tục của Tormented Shadow kích hoạt hiệu ứng này thường xuyên, tạo ra khả năng trụ đường thực sự.",
+      "Soul Shackles có thể tóm cùng lúc mọi tướng địch ở gần, gây 150 sát thương phép hai lần cùng hiệu ứng choáng chắc chắn lên bất kỳ ai không phá được liên kết, khiến nó trở thành một trong những chiêu cuối xoay chuyển giao tranh tổng tốt nhất hiện có."
+    ],
+    "weaknessesVi": [
+      "Không có dash, blink, hay công cụ thoát thân cứng nào, cùng độ trâu tổng thể thấp, nên một khi các chiêu đã dùng hết, cô sẽ chết trước gần như mọi pha dive.",
+      "Mọi công cụ gây rối của cô đều là skillshot hoặc một chiêu kênh sức mà mục tiêu chỉ cần đi bộ ra là né được, và các support có khả năng giải trừ/cơ động như Milio có thể vô hiệu hóa toàn bộ bộ chiêu của cô chỉ bằng một nút bấm.",
+      "Các support poke tầm xa như Sona áp đảo cô trong các pha trade trước khi Dark Binding kịp vào tầm, và khả năng hồi máu của Soul Siphon không đủ để thắng một cuộc chiến poke thuần túy.",
+      "Black Shield chỉ bao giờ bảo vệ được một đồng minh tại một thời điểm, nên bất kỳ pha dive nào tách ra nhắm vào mục tiêu thứ hai sẽ dễ dàng lách qua công cụ phòng thủ tốt nhất của cô."
+    ],
+    "combosVi": [
+      "Q → W → auto-attack - Khống chế root mục tiêu bằng Dark Binding, thả ngay Tormented Shadow xuống dưới chân họ, rồi tiếp tục auto-attack trong lúc họ còn dính root, để sát thương theo thời gian (DOT) tăng dần theo lượng máu đang tụt của họ (lên tới +170% sát thương) khi giao tranh kéo dài.",
+      "R → Q - Mở giao tranh bằng Soul Shackles để đánh dấu và làm chậm một mục tiêu (hoặc nhiều mục tiêu, vì nó trúng mọi tướng địch ở gần), rồi tung tiếp Dark Binding lên trên để gần như chắc chắn có thêm 2 giây root nữa trước cả khi hiệu ứng choáng riêng của Soul Shackles kích hoạt.",
+      "E (lên đồng minh) → tiếp theo Q/W - Ngay khoảnh khắc một kẻ dive hoặc một cú hook nhắm vào carry của bạn, hãy tạo khiên cho họ để khống chế đó trượt hoàn toàn, rồi trừng phạt pha mở giao tranh lãng phí đó bằng chính root và sát thương thiêu đốt của bạn thay vì chỉ phòng thủ suông."
+    ],
+    "skillOrderNoteVi": "W > Q > E",
+    "earlyGameVi": [
+      "Khi đi đường, hãy dùng Dark Binding làm công cụ trade chính: poke từ tầm xa tối đa và chỉ all-in khi tự tin root sẽ trúng, vì Morgana gần như không có gì để dựa vào nếu chiêu đó trượt. Lồng ghép Tormented Shadow vào line lính hoặc lên một kẻ địch đang trade khi an toàn thay vì cứ hết hồi chiêu là dùng - mỗi nhịp thiêu đốt đều có thể kích hoạt Soul Siphon để hồi máu và rút ngắn thời gian hồi chiêu của chính chiêu đó. Giữ Black Shield dự phòng cho một cú hook, một pha mở giao tranh, hay một combo sát thương diện rộng cụ thể thay vì tung trước, và chơi cẩn trọng hơn hẳn trước các đường có tướng kiểu hook: một cú bắt trúng lên chính Morgana sẽ khiến bên đường của cô không còn sự bảo vệ nào cho đến khi chiêu đó hồi lại. Các đường có poke tầm xa là đối đầu sớm khó nhất của cô, vì cô phải rút ngắn khoảng cách mà Dark Binding không thể đe dọa được từ tầm an toàn."
+    ],
+    "midLateGameVi": [
+      "Từ giữa trận trở đi, Morgana đứng ngay phía sau hàng đầu và tìm khoảnh khắc Soul Shackles có thể tóm được một mục tiêu đẩy quá sâu, hoặc lý tưởng nhất là cả một nhóm địch tụ lại cùng lúc - tầm nhìn miễn phí và liên kết 3 giây cho đội cô thời gian để áp sát, còn đòn thứ hai bị trễ đảm bảo gây choáng lên bất kỳ ai không tạo được khoảng cách. Thả Tormented Shadow vào giữa hỗn chiến để có sát thương thiêu đốt càng lúc càng mạnh khi thanh máu càng tụt, và để dành Black Shield cho bất kỳ đồng minh nào thực sự đang thắng thế trong giao tranh cho đội cô, dù đó là gỡ một kẻ dive khỏi xạ thủ của đội hay vô hiệu hóa hoàn toàn pha mở giao tranh của địch. Vì không có dash hay blink của riêng mình, cô phải giao tranh từ tầm xa và tung root hay chiêu cuối trước khi bản thân trở thành mục tiêu có thể bị chạm tới, vì một giao tranh tổng thường được quyết định thắng thua dựa trên việc hai chiêu đó có trúng hay không."
+    ],
+    "proTipsVi": [
+      "Ngắm trước Black Shield ngay khoảnh khắc một pha mở giao tranh bắt đầu (một cú vung của Leona, animation của một cú hook, một sát thủ đang dive) - khiên chỉ cần trúng trước khống chế đúng một khung hình là đã chặn được hoàn toàn.",
+      "Bắn Dark Binding xuyên qua một điểm nghẽn thay vì vào một line lính tụ đông: nó dừng ngay tại thứ đầu tiên nó chạm phải, nên một lính lạc hay một con quái rừng sẵn sàng 'ăn hộ' root vốn dành cho một tướng địch.",
+      "Đừng tung Soul Shackles theo phản xạ - trượt chiêu này khiến bạn mất đi công cụ xoay chuyển trận đấu duy nhất trong suốt thời gian hồi chiêu, và nhớ rằng các đòn xử tử thực sự (ví dụ như chiêu cuối của Pyke) xuyên thẳng qua Black Shield, nên nó không phải là công cụ cứu nguy vạn năng."
+    ]
+  }
+}

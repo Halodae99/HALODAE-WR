@@ -678,8 +678,7 @@ export const ChampionDetailPage: React.FC = () => {
         <div className="flex items-center gap-2 rounded border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>
-            Tướng này đang chờ chạy lô trích xuất chi tiết từ WR-Meta (hiện đã hoàn thiện chuẩn mẫu
-            Ahri và Lô 0: Fiora, Lee Sin, Jinx, Thresh).
+            Không tải được tệp dữ liệu chi tiết của {champion.nameVi} (có thể do kết nối mạng gián đoạn). Vui lòng tải lại trang.
           </span>
         </div>
       )}
@@ -694,11 +693,10 @@ export const ChampionDetailPage: React.FC = () => {
       ) : !championDetail ? (
         <div className="space-y-3 rounded border border-[#263036] bg-[#0e1214] p-5 text-xs text-slate-300">
           <div className="font-mono font-bold uppercase text-[#1cfb8c]">
-            {champion.nameVi} chưa được chạy lô trích xuất từ WR-Meta
+            Tạm thời không tải được hồ sơ chi tiết của {champion.nameVi}
           </div>
           <p className="text-[#7f8e95]">
-            Hệ thống chỉ hiển thị dữ liệu thật từ wr-meta.com và không tự bịa nội dung. Tướng này sẽ
-            có đầy đủ 8 mục khi chạy lô đồng bộ tiếp theo.
+            Hệ thống chỉ hiển thị dữ liệu thật từ wr-meta.com và wrchina.gg. Vui lòng thử tải lại trang để đọc dữ liệu mới nhất.
           </p>
         </div>
       ) : (

@@ -1,0 +1,1077 @@
+{
+  "championId": "vladimir",
+  "patch": "7.0c",
+  "fetchedAt": "2027-01-01T03:01:54.992Z",
+  "sources": {
+    "wrmetaUrl": "https://wr-meta.com/410-vladimir.html",
+    "wrchinaGuideUrl": "https://wrchina.gg/vi/guida/vladimir/"
+  },
+  "wrmeta": {
+    "laneTitleVi": "Đường Giữa",
+    "heroSplashUrl": "https://wr-meta.com/uploads/posts/2023-08/1692112398_f3hfipawaaalq_1b_11zon.avif",
+    "heroRolesVi": [
+      "Pháp Sư"
+    ],
+    "heroMetaStats": {
+      "tier": "A",
+      "winRateText": "49.73%",
+      "pickRateText": "3.09%",
+      "banRateText": "2.37%",
+      "trendText": "-2.00%",
+      "championScoreText": "39",
+      "rankLabelVi": "Kim Cương+"
+    },
+    "wrmetaPatchLabel": "7.3I",
+    "updatedDateVi": "09 DEC 2026",
+    "matchupAvatarMap": {
+      "aurora": "https://wr-meta.com/uploads/posts/2024-08/1724180150_aurora-splash-art-lol-4k-wallpaper-uhdpaper_c1om-2303b_11zon.avif"
+    },
+    "itemStartTipVi": "Khởi đầu trận đấu với Sách Cũ. Tiếp theo hãy để ý xem độ cơ động hiện tại đã đủ an toàn hay chưa để quyết định bước mua đồ tiếp theo: nếu bạn gặp khó khi né kỹ năng địch hoặc muốn đảo đường sớm sang hai cánh, hãy lên Giày Thường ngay từ giai đoạn đầu.",
+    "itemCoreTipVi": "Về bộ trang bị cốt lõi, bạn nên hoàn thành Bão Tố Sấm Sét (Dồn sát thương phép kích nổ tia sét diện rộng) làm món lớn đầu tiên, kế đến là Giày Năng Lượng (đôi khi lên giày trước món đầu vẫn tốt hơn để tăng mạnh độ cơ động), và mảnh ghép cốt lõi thứ ba là Ngọc Vô Cực (Kỹ năng chí mạng lên mục tiêu thấp máu). Sau đó hãy cân nhắc nâng cấp giày lên Giày Pháp Sư T3. Ba món trang bị cuối mang tính tình huống: bạn có thể dùng lộ trình mẫu bên dưới hoặc xoay đồ tùy theo thế trận thực tế.",
+    "runeIntroVi": "Về bảng ngọc, chọn Tăng Tốc Pha (Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu) làm Ngọc Siêu Cấp; nhánh chính Pháp Thuật gồm Thảo Dược Học (Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng), Thăng Tiến Sức Mạnh (Giảm Hồi Chiêu Kỹ Năng), Thiêu Rụi (Kỹ Năng Gây Thêm Sát Thương Đốt); nhánh phụ Kiên Định lấy Giáp Cốt (Chống Dồn Sát Thương). Bên dưới bạn có thể bấm nút ⇄ để xem các ngọc thay thế phù hợp từng kèo.",
+    "summonerSpells": [
+      {
+        "spellId": "flash",
+        "nameVi": "Tốc Biến",
+        "nameEn": "Flash",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+        "cooldownText": "150 giây",
+        "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+      },
+      {
+        "spellId": "ghost",
+        "nameVi": "Tốc Hành",
+        "nameEn": "Ghost",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694862_ghost.avif",
+        "cooldownText": "100 giây",
+        "descriptionVi": "Tăng mạnh tốc độ di chuyển và cho phép đi xuyên vật thể trong 8 giây, hỗ trợ thả diều hoặc truy đuổi cực tốt."
+      }
+    ],
+    "startItems": [
+      {
+        "itemId": "amplifying-tome",
+        "nameVi": "Sách Cũ",
+        "nameEn": "Amplifying Tome",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+        "cost": 500,
+        "shortEffectVi": "Tăng Sức Mạnh Phép Thuật khởi đầu",
+        "statsVi": [
+          "+20 Sức Mạnh Phép Thuật"
+        ],
+        "tipsVi": "Món khởi đầu chuẩn cho pháp sư để tăng sát thương cấu rỉa và lên sớm trang bị cốt lõi đầu tiên."
+      },
+      {
+        "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+        "nameEn": "Trinket: Warding Totem",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif",
+        "shortEffectVi": "Cắm mắt tàng hình kiểm soát tầm nhìn",
+        "passiveVi": "Đặt một mắt tàng hình soi sáng khu vực xung quanh trong 90 giây. Bấm nhanh sẽ ưu tiên đặt mắt vào bụi cỏ gần nhất (Hồi chiêu: 1 giây).",
+        "tipsVi": "Giữ tầm nhìn hai bên bụi sông để tránh bị rừng địch hỏi thăm khi đẩy đường."
+      }
+    ],
+    "coreItems": [
+      {
+        "nameVi": "Bão Tố Sấm Sét",
+        "nameEn": "Stormsurge",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+        "cost": 2900,
+        "shortEffectVi": "Dồn sát thương phép kích nổ tia sét diện rộng",
+        "statsVi": [
+          "+90 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cuồng Phong Tụ Hội: Gây lượng sát thương lớn lên tướng địch trong thời gian ngắn sẽ đánh dấu và kích nổ tia sét gây sát thương phép diện rộng kèm tăng tốc chạy.",
+        "tipsVi": "Trang bị bùng nổ cực mạnh cho pháp sư sát thủ dồn một nhịp combo, giúp kết liễu chủ lực máu giấy và lan sát thương trong giao tranh."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      }
+    ],
+    "boots": [
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "nameVi": "Giày Pháp Sư T3",
+        "nameEn": "Spellslinger's Shoes",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+        "tierTag": "T3",
+        "shortEffectVi": "Giày T3: Tăng mạnh Xuyên Phép & sát thương lên lính",
+        "statsVi": [
+          "+35 Sức Mạnh Phép Thuật",
+          "+18 Xuyên Kháng Phép",
+          "+8% Xuyên Kháng Phép",
+          "+100% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Bản nâng cấp Giày T3 mạnh nhất cho pháp sư dồn sát thương: vừa bổ sung thêm 8% Xuyên Kháng Phép vừa tối ưu lượng hồi năng lượng và tốc độ đẩy đường giữa–cuối trận."
+      }
+    ],
+    "exampleFullBuild": [
+      {
+        "nameVi": "Bão Tố Sấm Sét",
+        "nameEn": "Stormsurge",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+        "cost": 2900,
+        "shortEffectVi": "Dồn sát thương phép kích nổ tia sét diện rộng",
+        "statsVi": [
+          "+90 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cuồng Phong Tụ Hội: Gây lượng sát thương lớn lên tướng địch trong thời gian ngắn sẽ đánh dấu và kích nổ tia sét gây sát thương phép diện rộng kèm tăng tốc chạy.",
+        "tipsVi": "Trang bị bùng nổ cực mạnh cho pháp sư sát thủ dồn một nhịp combo, giúp kết liễu chủ lực máu giấy và lan sát thương trong giao tranh."
+      },
+      {
+        "itemId": "boots-of-mana",
+        "nameVi": "Giày Năng Lượng",
+        "nameEn": "Boots of Mana",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+        "cost": 1200,
+        "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+        "statsVi": [
+          "+25 Sức Mạnh Phép Thuật",
+          "+8 Xuyên Kháng Phép",
+          "+75% Hồi Năng Lượng",
+          "+45 Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+        "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+      },
+      {
+        "itemId": "infinity-orb",
+        "nameVi": "Ngọc Vô Cực",
+        "nameEn": "Infinity Orb",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+        "cost": 2900,
+        "shortEffectVi": "Kỹ năng chí mạng lên mục tiêu thấp máu",
+        "statsVi": [
+          "+85 Sức Mạnh Phép Thuật",
+          "+15 Xuyên Kháng Phép",
+          "+5% Tốc Độ Di Chuyển"
+        ],
+        "passiveVi": "Chấm Dứt: Kỹ năng và sát thương cường hóa gây chí mạng thêm 20% sát thương phép lên kẻ địch còn dưới 35% Máu.",
+        "tipsVi": "Gia tăng sức kết liễu dứt điểm cho pháp sư dồn sát thương, đảm bảo tiễn mục tiêu thấp máu lên bảng ngay sau chuỗi combo."
+      },
+      {
+        "itemId": "rabadon-deathcap",
+        "nameVi": "Mũ Phù Thủy Rabadon",
+        "nameEn": "Rabadon's Deathcap",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+        "cost": 3400,
+        "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+        "statsVi": [
+          "+130 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+        "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT.",
+        "alternatives": [
+          {
+            "itemId": "cosmic-drive",
+            "nameVi": "Động Cơ Vũ Trụ",
+            "nameEn": "Cosmic Drive",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388596_cosmic-drive.avif",
+            "cost": 2900,
+            "shortEffectVi": "Gây sát thương kỹ năng giúp tăng Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+250 Máu",
+              "+75 Sức Mạnh Phép Thuật",
+              "+30 Điểm Hồi Kỹ Năng",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Vũ Điệu Ma Pháp: Gây sát thương phép hoặc sát thương chuẩn lên tướng địch giúp tăng mạnh Tốc Độ Di Chuyển tạm thời, hỗ trợ thả diều, đảo góc và tung kỹ năng liên tục.",
+            "tipsVi": "Cung cấp Máu, Điểm Hồi Kỹ Năng và độ cơ động vượt trội. Gây sát thương phép/chuẩn lên tướng địch giúp tăng tốc chạy tạm thời, dễ dàng thả diều, giữ vị trí và tung chiêu liên tục."
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000,
+            "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+            "statsVi": [
+              "+70 SMPT",
+              "+250 Máu",
+              "Thiêu đốt theo % Máu tối đa của mục tiêu"
+            ],
+            "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+          }
+        ]
+      },
+      {
+        "itemId": "enchant-stasis",
+        "nameVi": "Đồng Hồ Cát Zhonya",
+        "nameEn": "Zhonya's Hourglass",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+        "cost": 3300,
+        "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+        "statsVi": [
+          "+40 Giáp",
+          "+110 Sức Mạnh Phép Thuật"
+        ],
+        "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+        "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+        "alternatives": [
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      },
+      {
+        "itemId": "void-staff",
+        "nameVi": "Trượng Hư Vô",
+        "nameEn": "Void Staff",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+        "cost": 3000,
+        "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+        "statsVi": [
+          "+95 Sức Mạnh Phép Thuật",
+          "+40% Xuyên Kháng Phép"
+        ],
+        "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+        "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất.",
+        "alternatives": [
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+          }
+        ]
+      }
+    ],
+    "situationalItems": [],
+    "runes": [
+      {
+        "runeId": "phase-rush",
+        "nameVi": "Tăng Tốc Pha",
+        "nameEn": "Phase Rush",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729570_8230.avif",
+        "slotKind": "keystone",
+        "shortTagVi": "Tăng Mạnh Tốc Chạy & Giảm Hồi Chiêu",
+        "shortDescVi": "Đánh trúng 3 đòn/kỹ năng riêng biệt tăng mạnh Tốc Độ Di Chuyển, Kháng Làm Chậm và giảm hồi chiêu kỹ năng cơ bản.",
+        "detailDescVi": "Cực hợp cho tướng cần thả diều, đảo góc và né khống chế làm chậm sau khi tung chuỗi chiêu."
+      },
+      {
+        "nameVi": "Thảo Dược Học",
+        "nameEn": "Botanist",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952316_botanist.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Tăng Hồi Máu Quả Hồi Phục & Nhận Vàng",
+        "shortDescVi": "Ăn Quả Hồi Phục giúp hồi thêm lượng máu lớn hơn và nhận thêm vàng thưởng khi trụ đường.",
+        "detailDescVi": "Cực kỳ hữu ích cho các kèo đi đường cần trụ lane lâu và tích lũy thêm vàng đầu trận."
+      },
+      {
+        "runeId": "transcendence",
+        "nameVi": "Thăng Tiến Sức Mạnh",
+        "nameEn": "Transcendence",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+        "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+        "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+          }
+        ]
+      },
+      {
+        "runeId": "scorch",
+        "nameVi": "Thiêu Rụi",
+        "nameEn": "Scorch",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+        "slotKind": "primary",
+        "treeVi": "Pháp Thuật",
+        "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+        "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+        "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây).",
+        "alternatives": [
+          {
+            "runeId": "gathering-storm",
+            "nameVi": "Cuồng Phong Tích Tụ",
+            "nameEn": "Gathering Storm",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952894_gathering-storm.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Dần Sức Mạnh Theo Thời Gian",
+            "shortDescVi": "Cứ mỗi 3 phút nhận thêm SMCK hoặc SMPT thích ứng cộng dồn không giới hạn về cuối trận.",
+            "detailDescVi": "Tối ưu hóa ngưỡng sức mạnh cuối trận cho các chủ lực gánh đội."
+          }
+        ]
+      },
+      {
+        "runeId": "bone-plating",
+        "nameVi": "Giáp Cốt",
+        "nameEn": "Bone Plating",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+        "slotKind": "secondary",
+        "treeVi": "Kiên Định",
+        "shortTagVi": "Chống Dồn Sát Thương",
+        "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+        "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+        "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+        "alternatives": [
+          {
+            "nameVi": "Đốn Hạ",
+            "nameEn": "Cut Down",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Sát Thương Lên Địch Đầy Máu",
+            "shortDescVi": "Gây thêm sát thương lên tướng địch đang có lượng máu cao.",
+            "detailDescVi": "Gây thêm sát thương thích ứng lên tướng địch có lượng máu lớn hơn hoặc đang giữ tỷ lệ máu cao, hỗ trợ cấu rỉa và mở giao tranh hiệu quả hơn.",
+            "tipsVi": "Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa."
+          },
+          {
+            "nameVi": "Nhiệt Huyết Chiến Đấu",
+            "nameEn": "Battle Zeal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
+            "slotKind": "secondary",
+            "shortTagVi": "Tăng Sát Thương Giao Tranh Kéo Dài",
+            "shortDescVi": "Tích tụ nhiệt huyết khi giao tranh liên tục với tướng địch để khuếch đại sát thương gây ra.",
+            "detailDescVi": "Càng bám giao tranh lâu với tướng địch, sát thương gây ra càng tăng mạnh — phù hợp tướng đấu sĩ/sát thủ giao tranh sớm như Lee Sin."
+          }
+        ]
+      }
+    ],
+    "communityBuilds": [],
+    "skillOrderMax": [
+      "1",
+      "3",
+      "2"
+    ],
+    "levelGrid": {
+      "1": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "2": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "3": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "R": [
+        5,
+        9,
+        13
+      ]
+    },
+    "dnaRatings": {
+      "damage": 3,
+      "toughness": 2,
+      "utility": 1,
+      "difficulty": 2
+    },
+    "dnaStats": [
+      {
+        "keyEn": "Attack Damage",
+        "labelVi": "Sức Mạnh Công Kích (SMCK)",
+        "baseVal": 52,
+        "perLvl": 3.64
+      },
+      {
+        "keyEn": "Heal",
+        "labelVi": "Máu Tối Đa",
+        "baseVal": 630,
+        "perLvl": 128
+      },
+      {
+        "keyEn": "Health Regeneration",
+        "labelVi": "Hồi Máu (mỗi 5s)",
+        "baseVal": 8,
+        "perLvl": 0.71
+      },
+      {
+        "keyEn": "Attack Speed",
+        "labelVi": "Tốc Độ Đánh",
+        "baseVal": 0.8,
+        "perLvl": 0.011
+      },
+      {
+        "keyEn": "Mana",
+        "labelVi": "Năng Lượng Tối Đa",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Mana Regeneration",
+        "labelVi": "Hồi Năng Lượng (mỗi 5s)",
+        "baseVal": 0,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Movement Speed",
+        "labelVi": "Tốc Độ Di Chuyển",
+        "baseVal": 355,
+        "perLvl": 0
+      },
+      {
+        "keyEn": "Armor",
+        "labelVi": "Giáp",
+        "baseVal": 34,
+        "perLvl": 5
+      },
+      {
+        "keyEn": "Magic Resistance",
+        "labelVi": "Kháng Phép",
+        "baseVal": 36,
+        "perLvl": 1.2
+      },
+      {
+        "keyEn": "Critical Strike Chance",
+        "labelVi": "Sát Thương Chí Mạng",
+        "baseVal": 200,
+        "perLvl": 0,
+        "suffix": "%"
+      }
+    ],
+    "abilities": [
+      {
+        "slot": "P",
+        "keyLabel": "P",
+        "nameVi": "Huyết Thệ",
+        "nameEn": "CRIMSON PACT",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-11/1701193716_vladimirp.webp",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "Nội tại",
+        "wrStatsLineVi": "",
+        "descriptionVi": "Mỗi 30 Máu cộng thêm cho Vladimir thêm 1 Sức Mạnh Phép Thuật và mỗi điểm Sức Mạnh Phép Thuật cho Vladimir 1,6 Máu cộng thêm. (không cộng dồn với chính nó)",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/VLADIMIR-p.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/VLADIMIR-p.mp4"
+      },
+      {
+        "slot": "1",
+        "keyLabel": "Q",
+        "nameVi": "Truyền Máu",
+        "nameEn": "TRANSFUSION",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-11/1701193820_vladimirq.avif",
+        "tagsVi": [
+          "Hồi máu",
+          "Sát thương phép"
+        ],
+        "cooldownText": "9/7.5/6/4.5 giây",
+        "wrStatsLineVi": "70/100/130/160 + 60% SMPT · 15/20/25/30 + 35% SMPT · changes at levels 1/5/9/13",
+        "descriptionVi": "Vladimir hút máu từ nạn nhân của hắn. Khi đạt mức tối đa, Truyền Máu sẽ được tăng nhiều sát thương và hồi máu trong thời gian ngắn.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/VLADIMIR-1.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/VLADIMIR-1.mp4"
+      },
+      {
+        "slot": "2",
+        "keyLabel": "W",
+        "nameVi": "Hồ Máu",
+        "nameEn": "SANGUINE POOL",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-11/1701193819_vladimirsanguinepool.webp",
+        "tagsVi": [
+          "Cường hóa"
+        ],
+        "cooldownText": "25/22/19/16 giây",
+        "costText": "20 Máu",
+        "wrStatsLineVi": "20/40/60/80 + 2% of Máu tối đa",
+        "descriptionVi": "Vladimir lặn vào một vũng máu và không thể bị định vị trong 2 giây. Ngoài ra, kẻ địch trúng phải vũng máu sẽ bị làm chậm đồng thời Vladimir cũng rút máu từ chúng.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/VLADIMIR-2.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/VLADIMIR-2.mp4"
+      },
+      {
+        "slot": "3",
+        "keyLabel": "E",
+        "nameVi": "Thủy Triều Máu",
+        "nameEn": "TIDES OF BLOOD",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-11/1701193826_vladimire.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "12.5/10/7.5/5 giây",
+        "costText": "8 Máu",
+        "wrStatsLineVi": "30/50/70/90 + 35% SMPT + 2% of Máu tối đa",
+        "descriptionVi": "Vladimir dùng máu để tích tụ sức mạnh, khi phóng thích, sẽ gây sát thương lên khu vực quanh hắn nhưng có thể bị chặn bởi đơn vị địch.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/VLADIMIR-3.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/VLADIMIR-3.mp4"
+      },
+      {
+        "slot": "R",
+        "keyLabel": "R",
+        "nameVi": "Máu Độc",
+        "nameEn": "HEMOPLAGUE",
+        "iconUrl": "https://wr-meta.com/uploads/posts/2023-11/1701193803_vladimirhemoplague.avif",
+        "tagsVi": [
+          "Sát thương phép"
+        ],
+        "cooldownText": "90 giây",
+        "wrStatsLineVi": "150 + 70% SMPT · 150/250/350 + 70% SMPT",
+        "descriptionVi": "Vladimir tiêm nhiễm một khu vực bằng dịch bệnh. Kẻ địch bị nhiễm sẽ chịu thêm sát thương trong thời gian đó. Sau vài giây, Máu Độc gây sát thương phép lên kẻ địch bị nhiễm và hồi máu cho Vladimir với mỗi Tướng địch trúng phải.",
+        "posterUrl": "https://wr-meta.com/uploads/skill-cadr/VLADIMIR-u.avif",
+        "videoUrl": "https://wr-meta.com/uploads/skills-video/VLADIMIR-u.mp4"
+      }
+    ],
+    "counterItemGroups": [
+      {
+        "groupKeyEn": "MAGIC RESIST",
+        "groupTitleVi": "Kháng Phép",
+        "groupDescVi": "Kháng Phép giúp bạn sống sót qua lượng sát thương phép dồn của vị tướng này.",
+        "items": [
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng Kháng Phép, Máu & 30% Kháng Hiệu Ứng",
+            "statsVi": [
+              "+150 Máu Tối Đa",
+              "+25 Kháng Phép",
+              "+30% Kháng Hiệu Ứng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "tipsVi": "Giảm đáng kể sát thương phép nhận vào đồng thời rút ngắn thời gian bị mê hoặc/choáng nhờ Kháng Hiệu Ứng — lựa chọn hàng đầu khi đối đầu pháp sư có khống chế cứng."
+          },
+          {
+            "itemId": "force-of-nature",
+            "nameVi": "Giáp Thiên Nhiên",
+            "nameEn": "Force of Nature",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+            "cost": 2800,
+            "shortEffectVi": "Cộng dồn Kháng Phép cực cao & Tốc Độ Di Chuyển",
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+60 Kháng Phép",
+              "+5% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Hấp Thụ: Chịu sát thương kỹ năng từ tướng địch cho 1 cộng dồn Kiên Định trong 7 giây (tối đa 4 tầng). Khi đủ tầng nhận thêm +6% Tốc Độ Di Chuyển và +70 Kháng Phép.",
+            "tipsVi": "Kết hợp lượng Máu, Kháng Phép cộng dồn cực lớn và Tốc Chạy, là tấm lá chắn tốt nhất cho Đấu Sĩ/Chống Chịu trước đội hình nhiều sát thương phép."
+          },
+          {
+            "itemId": "maw-of-malmortius",
+            "nameVi": "Chùy Gai Malmortius",
+            "nameEn": "Maw of Malmortius",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+            "cost": 3000,
+            "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+            "statsVi": [
+              "+55 SMCK",
+              "+45 Kháng Phép",
+              "+10 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+            "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi."
+          },
+          {
+            "nameVi": "Abyssal Mask",
+            "nameEn": "Abyssal Mask",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+            "cost": 650
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "REDUCE HEALING",
+        "groupTitleVi": "Giảm Hồi Máu (Vết Thương Sâu)",
+        "groupDescVi": "Vết Thương Sâu làm giảm mạnh lượng hồi máu và hút máu của đối thủ.",
+        "items": [
+          {
+            "nameVi": "Ignite",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "shortEffectVi": "Phép bổ trợ gây sát thương chuẩn & 60% Vết Thương Sâu",
+            "statsVi": [
+              "Hồi chiêu: 100 giây"
+            ],
+            "passiveVi": "Thiêu đốt tướng địch gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu giảm mạnh hồi máu.",
+            "tipsVi": "Khắc chế khả năng hồi máu từ nội tại Trộm Tinh Hoa và các tướng hồi phục mạnh."
+          },
+          {
+            "itemId": "executioners-calling",
+            "nameVi": "Gươm Đồ Tể",
+            "nameEn": "Executioner's Calling",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985718_3123.avif",
+            "cost": 800,
+            "shortEffectVi": "+15 SMCK",
+            "statsVi": [
+              "+15 SMCK"
+            ],
+            "passiveVi": "Đòn Chém Xé: Đòn Đánh Thường sẽ áp dụng hiệu ứng Vết Thương Sâu lên tướng địch trong 1.5 giây khi đánh trúng. • (Vết Thương Sâu giảm 50% hiệu quả hồi máu và hồi phục nhận vào.)"
+          },
+          {
+            "itemId": "oblivion-orb",
+            "nameVi": "Ngọc Quên Lãng",
+            "nameEn": "Oblivion Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985971_3916.avif",
+            "cost": 900,
+            "shortEffectVi": "+35 SMPT",
+            "statsVi": [
+              "+35 SMPT"
+            ],
+            "passiveVi": "Nội tại — Vết Thương Sâu: Gây sát thương phép lên tướng sẽ đặt 40% Vết Thương Sâu trong 3 giây."
+          },
+          {
+            "itemId": "mortal-reminder",
+            "nameVi": "Lời Nhắc Tử Vong",
+            "nameEn": "Mortal Reminder",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+            "cost": 3000,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "+30% Xuyên giáp",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "chempunk-chainsword",
+            "nameVi": "Cưa Xích Hóa Kỹ",
+            "nameEn": "Chempunk Chainsword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304959_chempunk-chainsword.avif",
+            "cost": 2800,
+            "shortEffectVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+            "statsVi": [
+              "+45 SMCK",
+              "+250 Máu",
+              "+15 Điểm hồi kỹ năng",
+              "Vết Thương Sâu"
+            ],
+            "passiveVi": "Nội tại — Xích Cưa Sắc Nhọn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành Vết Thương Sâu 80%. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+          },
+          {
+            "itemId": "morellonomicon",
+            "nameVi": "Quỷ Thư Morello",
+            "nameEn": "Morellonomicon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+            "cost": 2600,
+            "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+            "statsVi": [
+              "+90 Sức Mạnh Phép Thuật",
+              "+150 Máu"
+            ],
+            "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+            "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+          }
+        ]
+      },
+      {
+        "groupKeyEn": "CLEANSE OR BLOCK SPELLS",
+        "groupTitleVi": "Giải Khống Chế & Chặn Kỹ Năng",
+        "groupDescVi": "Các trang bị và phép giúp hóa giải khống chế hoặc chặn đứng kỹ năng bất lợi.",
+        "items": [
+          {
+            "itemId": "seeker-s-armguard",
+            "nameVi": "Giáp Tay Seeker",
+            "nameEn": "Seeker's Armguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
+            "cost": 1200,
+            "shortEffectVi": "Ngưng Đọng sơ cấp — chống sốc sát thương sớm",
+            "statsVi": [
+              "+20 Giáp",
+              "+35 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Bất tử và không thể bị chỉ định trong 2.5 giây (Hồi chiêu: 120 giây).",
+            "tipsVi": "Mảnh ghép giá rẻ giúp pháp sư có ngay kích hoạt Ngưng Đọng từ sớm để sống sót qua các pha dồn chiêu cuối."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch."
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+          }
+        ]
+      }
+    ],
+    "publicMatchups": {
+      "minorThreats": [],
+      "evenMatchups": [
+        "aurora"
+      ],
+      "synergiesLow": [],
+      "synergiesOk": [],
+      "counts": {
+        "minor": 0,
+        "even": 1,
+        "major": 0,
+        "extreme": 0,
+        "low": 0,
+        "ok": 0,
+        "strong": 0,
+        "ideal": 0
+      }
+    },
+    "combos": [
+      {
+        "tierVi": "Combo 1 / Khó",
+        "titleVi": "Vladimir Tốc Biến Dồn Chết Nhanh",
+        "steps": [
+          "E",
+          "F",
+          "R",
+          "AA",
+          "Q",
+          "W"
+        ],
+        "stepIcons": [
+          "https://wr-meta.com/uploads/posts/2023-11/1701193826_vladimire.avif",
+          "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+          "https://wr-meta.com/uploads/posts/2023-11/1701193803_vladimirhemoplague.avif",
+          "https://wr-meta.com/uploads/aa.png",
+          "https://wr-meta.com/uploads/posts/2023-11/1701193820_vladimirq.avif",
+          "https://wr-meta.com/uploads/posts/2023-11/1701193819_vladimirsanguinepool.webp"
+        ],
+        "videoUrl": "https://wr-meta.com/uploads/combo/VLADIMIR/Vladimir%20FLASH%20Oneshot.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Vladimir%20FLASH%20Oneshot.avif",
+        "introVi": "Chuỗi combo thực chiến của Vladimir theo thứ tự chuẩn WR-Meta (kèm video minh họa từng nhịp).",
+        "detailVi": "Thực hiện nối tiếp theo trình tự: (E) Thủy Triều Máu → Tốc Biến (F) → (R) Máu Độc → đánh thường (AA) → (Q) Truyền Máu → (W) Hồ Máu. Ghi chú thực chiến: Q vào Q vào Q tăng cường (Crimson Rush): trúng hai lần Transfusion sẽ lấp đầy stack Bloodthirst và mở khóa một đợt tăng tốc độ di chuyển cộng thêm một đòn Q tăng cường mạnh hơn 75% - đây là pha trade đường cốt lõi của hắn khi đã đủ stack."
+      }
+    ],
+    "tipsSections": [
+      {
+        "indexLabel": "01 / GIAI ĐOẠN ĐẦU TRẬN",
+        "titleVi": "Đi Đường & Giai Đoạn Đầu Trận (Vladimir)",
+        "bulletsVi": [
+          "Đi đường dựa vào các đòn poke của Transfusion và giữ Tides of Blood cùng Sanguine Pool cho những khoảnh khắc quan trọng, vì cả hai đều đốt máu của chính bạn và cộng dồn nhanh nếu spam vào lính. Tìm pha trade thực sự đầu tiên khi Bloodthirst đạt hai stack: khoảng thời gian Crimson Rush biến Q tiếp theo thành một đòn poke nặng hơn và hồi máu nhiều hơn, nên hãy giữ một pha trade đứng yên ngay lúc nó kích hoạt. Cẩn trọng trước các đường all-in như Kassadin và Fizz trước cấp 5, vì burst của họ có thể vượt qua khả năng sustain của bạn - chơi ở tầm Transfusion tối đa và giữ Sanguine Pool cho pha engage của họ thay vì dùng để farm. Khi chiêu cuối đã sẵn sàng, tìm cơ hội hạ gục các mục tiêu overextend, vì vụ nổ trễ của Hemoplague cộng lượng hồi máu của nó có thể tự mình thắng cả một đường."
+        ]
+      },
+      {
+        "indexLabel": "02 / GIỮA & CUỐI TRẬN",
+        "titleVi": "Giao Tranh Tổng & Giai Đoạn Cuối Trận (Vladimir)",
+        "bulletsVi": [
+          "Từ giữa game trở đi, nhiệm vụ của bạn là đưa Hemoplague trúng càng nhiều kẻ địch đang tụ tập càng tốt: mỗi tướng bị nhiễm sẽ cộng thêm vào lượng hồi máu của bạn, và mỗi điểm sát thương họ nhận trước khi nổ sẽ trở thành sát thương khuếch đại cộng thêm. Theo sau chiêu cuối bằng một Tides of Blood tích lực tối đa lên cùng các mục tiêu đó, vì Vladimir phải áp sát gần kẻ địch để đòn đó trúng thay vì poke từ tầm xa tối đa. Dùng Sanguine Pool để lao vào giao tranh an toàn hoặc biến mất ngay khoảnh khắc burst nhắm vào bạn, canh thời điểm để né một chiêu quan trọng thay vì phản ứng trễ. Vì Crimson Pact chuyển máu cộng thêm thành sức mạnh, hãy lên đồ pha trộn giữa sức mạnh phép và máu để có thể trụ trong giao tranh lâu hơn trong khi vẫn là mối đe dọa sát thương ưu tiên, chứ không chỉ là một glass cannon một-đòn-là-hết."
+        ]
+      },
+      {
+        "indexLabel": "03 / MẸO CAO THỦ",
+        "titleVi": "Mẹo Chơi Thực Chiến (Vladimir)",
+        "bulletsVi": [
+          "Theo dõi stack Bloodthirst của chính mình, không chỉ cooldown: Crimson Rush sẽ bị lãng phí nếu kích hoạt lên lính thay vì được giữ lại cho một pha trade với tướng địch.",
+          "Sanguine Pool tiêu tốn 20% máu hiện tại của bạn, nên đừng dùng nó chỉ để farm hay poke; hãy giữ nó cho các pha engage, hard CC hoặc burst mà bạn không thể sống sót bằng cách nào khác.",
+          "Omnivamp và máu cộng thêm của Riftmaker kết hợp trực tiếp với Crimson Pact, giúp đòn poke Q và E của bạn kiêm luôn chức năng sustain - lên món này sớm, rồi scale dần sang Rabadon's Deathcap khi đã dẫn trước."
+        ]
+      }
+    ],
+    "strengthsVi": [
+      "Khả năng tự hồi máu ở đường thuộc hàng đỉnh cao: lượng hồi của Transfusion và cơ chế hồi máu dựa trên sát thương của Sanguine Pool giúp hắn thắng các pha trade kéo dài mà sẽ vắt kiệt hầu hết pháp sư khác.",
+      "Sanguine Pool là công cụ vừa thoát thân vừa trừng phạt thực sự trước các pha all-in, dive và chiêu cuối hard CC, mang lại 2 giây miễn nhiễm bị nhắm mục tiêu cùng sát thương khu vực và hồi máu tích hợp sẵn.",
+      "Crimson Pact chuyển máu cộng thêm thành sức mạnh phép, nên lên đồ trâu vẫn chuyển hóa thành sát thương, mang lại cho hắn những lối lên đồ linh hoạt, dễ tha thứ sai lầm và vẫn tiếp tục scale vào cuối game.",
+      "Hemoplague là chiêu cuối định đoạt giao tranh: nó đánh dấu toàn bộ đội hình địch đang tụ tập, hồi máu cho hắn từ mỗi tướng bị nhiễm, và kết thúc bằng một vụ nổ khuếch đại trừng phạt lượng sát thương họ đã nhận."
+    ],
+    "weaknessesVi": [
+      "Không có cách thoát thân cứng hay áp sát nào ngoài cú lặn ngắn, phụ thuộc cooldown của Sanguine Pool, nên khi chiêu đó đã dùng hết, hắn là mục tiêu dễ dàng cho các đội hình dive.",
+      "Cả Sanguine Pool và Tides of Blood đều tiêu hao chính thanh máu của hắn, nên các cặp đấu nặng burst có thể trừng phạt hắn trước khi Crimson Rush và khả năng sustain của hắn phát huy tác dụng.",
+      "Utility cho đội cực thấp: một vùng làm chậm và một dấu hiệu nhóm có độ trễ là hai hình thức peel duy nhất của hắn, khiến các carry máu giấy phần lớn không được bảo vệ.",
+      "Grievous Wounds (hiệu ứng giảm hồi máu) cắt thẳng vào bản chất của hắn, vì Transfusion, Sanguine Pool và Hemoplague đều kiêm chức năng hồi máu, nên các cặp đấu có anti-heal cảm giác tệ hơn nhiều so với những con số sát thương thuần túy cho thấy."
+    ],
+    "patchChanges": [
+      {
+        "patch": "7.3H",
+        "dateText": "09/12/2026",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Giáp cơ bản: 37 → 34."
+            ]
+          },
+          {
+            "headingVi": "(E) Thủy Triều Máu",
+            "linesVi": [
+              "Máu tối đa Damage Scaling: 3% → 2%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.3",
+        "dateText": "22/09/2026",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Sát thương chí mạng: 175% → 200%.",
+              "Giới hạn tốc độ đánh: 2.5 → 3 đòn/giây.",
+              "Hệ số tốc độ đánh (AS Ratio): 0.658.",
+              "Tốc độ đánh cơ bản: 0.658.",
+              "Tốc độ đánh cộng thêm cơ bản: 0.14.",
+              "Tốc độ đánh mỗi cấp: 0.0165."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.2D",
+        "dateText": "27/08/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "(P) Huyết Thệ",
+            "linesVi": [
+              "Bonus Health to SMPT conversion ratio: 4.5% → 5%.",
+              "SMPT to Health conversion ratio: 140% → 150%."
+            ]
+          },
+          {
+            "headingVi": "(Q) Truyền Máu",
+            "linesVi": [
+              "Crimson Rush bonus damage ratio: 75% → 85%."
+            ]
+          },
+          {
+            "headingVi": "(E) Thủy Triều Máu",
+            "linesVi": [
+              "Minimum Damage: 20/40/60/80 + 35% SMPT + 2.5% Máu tối đa → 30/50/70/90 + 35% SMPT + 3% Máu tối đa."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "7.1D",
+        "dateText": "29/04/2026",
+        "changeType": "buff",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Giáp cơ bản: 34 → 37."
+            ]
+          },
+          {
+            "headingVi": "(P) Huyết Thệ",
+            "linesVi": [
+              "SMPT to Bonus Health conversion ratio: 120% → 140%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.1",
+        "dateText": "17/04/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 345 → 355."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "6.0",
+        "dateText": "09/01/2025",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Máu cơ bản: 570 → 630.",
+              "Máu mỗi cấp: 115 → 128.",
+              "Giáp cơ bản: 30 → 34.",
+              "Giáp mỗi cấp: 4.3 → 5.",
+              "Kháng phép cơ bản: 30 → 36.",
+              "Magic Resist per level: 0.8 → 1.2."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4D",
+        "dateText": "27/12/2023",
+        "changeType": "nerf",
+        "sections": [
+          {
+            "headingVi": "(Q) Truyền Máu",
+            "linesVi": [
+              "Sát thương: 80/110/140/170 + 60% SMPT → 70/100/130/160 + 60% SMPT.",
+              "Crimson Dash causes extra damage ratio: 85% → 75%."
+            ]
+          },
+          {
+            "headingVi": "(W) Hồ Máu",
+            "linesVi": [
+              "Tốc độ di chuyển increased: 35% → 27.5%."
+            ]
+          }
+        ]
+      },
+      {
+        "patch": "4.4",
+        "dateText": "25/10/2023",
+        "changeType": "adjust",
+        "sections": [
+          {
+            "headingVi": "Chỉ số cơ bản",
+            "linesVi": [
+              "Tốc độ di chuyển: 340 → 345."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wrchinaGuide": {
+    "available": true,
+    "introVi": "Vladimir, Tử Thần Đỏ (the Crimson Reaper), là Pháp Sư scaling trong meta server Trung Quốc của Wild Rift, người đánh đổi chính máu của mình lấy sát thương phép và khả năng sustain, nhờ chỉ số bị động chuyển máu cộng thêm thành sức mạnh phép (ability power). Hắn thắng giao tranh bằng cách poke với Transfusion, né vào Sanguine Pool để hóa giải burst, và kết liễu nhóm địch tụ tập bằng vụ nổ diện rộng trễ của Hemoplague. Hắn đánh đau và trụ tốt trong các pha trade kéo dài, nhưng mang lại rất ít khả năng peel hay crowd control cho đội.",
+    "strengthsVi": [
+      "Khả năng tự hồi máu ở đường thuộc hàng đỉnh cao: lượng hồi của Transfusion và cơ chế hồi máu dựa trên sát thương của Sanguine Pool giúp hắn thắng các pha trade kéo dài mà sẽ vắt kiệt hầu hết pháp sư khác.",
+      "Sanguine Pool là công cụ vừa thoát thân vừa trừng phạt thực sự trước các pha all-in, dive và chiêu cuối hard CC, mang lại 2 giây miễn nhiễm bị nhắm mục tiêu cùng sát thương khu vực và hồi máu tích hợp sẵn.",
+      "Crimson Pact chuyển máu cộng thêm thành sức mạnh phép, nên lên đồ trâu vẫn chuyển hóa thành sát thương, mang lại cho hắn những lối lên đồ linh hoạt, dễ tha thứ sai lầm và vẫn tiếp tục scale vào cuối game.",
+      "Hemoplague là chiêu cuối định đoạt giao tranh: nó đánh dấu toàn bộ đội hình địch đang tụ tập, hồi máu cho hắn từ mỗi tướng bị nhiễm, và kết thúc bằng một vụ nổ khuếch đại trừng phạt lượng sát thương họ đã nhận."
+    ],
+    "weaknessesVi": [
+      "Không có cách thoát thân cứng hay áp sát nào ngoài cú lặn ngắn, phụ thuộc cooldown của Sanguine Pool, nên khi chiêu đó đã dùng hết, hắn là mục tiêu dễ dàng cho các đội hình dive.",
+      "Cả Sanguine Pool và Tides of Blood đều tiêu hao chính thanh máu của hắn, nên các cặp đấu nặng burst có thể trừng phạt hắn trước khi Crimson Rush và khả năng sustain của hắn phát huy tác dụng.",
+      "Utility cho đội cực thấp: một vùng làm chậm và một dấu hiệu nhóm có độ trễ là hai hình thức peel duy nhất của hắn, khiến các carry máu giấy phần lớn không được bảo vệ.",
+      "Grievous Wounds (hiệu ứng giảm hồi máu) cắt thẳng vào bản chất của hắn, vì Transfusion, Sanguine Pool và Hemoplague đều kiêm chức năng hồi máu, nên các cặp đấu có anti-heal cảm giác tệ hơn nhiều so với những con số sát thương thuần túy cho thấy."
+    ],
+    "combosVi": [
+      "Q vào Q vào Q tăng cường (Crimson Rush): trúng hai lần Transfusion sẽ lấp đầy stack Bloodthirst và mở khóa một đợt tăng tốc độ di chuyển cộng thêm một đòn Q tăng cường mạnh hơn 75% - đây là pha trade đường cốt lõi của hắn khi đã đủ stack.",
+      "W vào E vào Q: lặn vào bằng Sanguine Pool để áp sát an toàn, kênh Tides of Blood để làm chậm bất kỳ ai cố rút lui, rồi kết thúc bằng Transfusion để lấy lại sustain.",
+      "R vào E vào Q: mở giao tranh tổng bằng cách lây nhiễm Hemoplague lên đội địch đang tụ tập, rồi dồn một Tides of Blood tích lực tối đa và một Transfusion vào họ trước khi dịch bệnh phát nổ, vì mỗi điểm sát thương thêm họ nhận trong lúc bị nhiễm sẽ trở thành sát thương khuếch đại cộng thêm khi nổ.",
+      "W để thoát thân: lặn vào Sanguine Pool ngay khoảnh khắc burst nhắm vào bạn, vì 2 giây miễn nhiễm bị nhắm mục tiêu cộng hồi máu dựa trên sát thương có thể hóa giải toàn bộ một combo của địch."
+    ],
+    "skillOrderNoteVi": "Q > E > W (nâng R mỗi khi có thể)",
+    "earlyGameVi": [
+      "Đi đường dựa vào các đòn poke của Transfusion và giữ Tides of Blood cùng Sanguine Pool cho những khoảnh khắc quan trọng, vì cả hai đều đốt máu của chính bạn và cộng dồn nhanh nếu spam vào lính. Tìm pha trade thực sự đầu tiên khi Bloodthirst đạt hai stack: khoảng thời gian Crimson Rush biến Q tiếp theo thành một đòn poke nặng hơn và hồi máu nhiều hơn, nên hãy giữ một pha trade đứng yên ngay lúc nó kích hoạt. Cẩn trọng trước các đường all-in như Kassadin và Fizz trước cấp 5, vì burst của họ có thể vượt qua khả năng sustain của bạn - chơi ở tầm Transfusion tối đa và giữ Sanguine Pool cho pha engage của họ thay vì dùng để farm. Khi chiêu cuối đã sẵn sàng, tìm cơ hội hạ gục các mục tiêu overextend, vì vụ nổ trễ của Hemoplague cộng lượng hồi máu của nó có thể tự mình thắng cả một đường."
+    ],
+    "midLateGameVi": [
+      "Từ giữa game trở đi, nhiệm vụ của bạn là đưa Hemoplague trúng càng nhiều kẻ địch đang tụ tập càng tốt: mỗi tướng bị nhiễm sẽ cộng thêm vào lượng hồi máu của bạn, và mỗi điểm sát thương họ nhận trước khi nổ sẽ trở thành sát thương khuếch đại cộng thêm. Theo sau chiêu cuối bằng một Tides of Blood tích lực tối đa lên cùng các mục tiêu đó, vì Vladimir phải áp sát gần kẻ địch để đòn đó trúng thay vì poke từ tầm xa tối đa. Dùng Sanguine Pool để lao vào giao tranh an toàn hoặc biến mất ngay khoảnh khắc burst nhắm vào bạn, canh thời điểm để né một chiêu quan trọng thay vì phản ứng trễ. Vì Crimson Pact chuyển máu cộng thêm thành sức mạnh, hãy lên đồ pha trộn giữa sức mạnh phép và máu để có thể trụ trong giao tranh lâu hơn trong khi vẫn là mối đe dọa sát thương ưu tiên, chứ không chỉ là một glass cannon một-đòn-là-hết."
+    ],
+    "proTipsVi": [
+      "Theo dõi stack Bloodthirst của chính mình, không chỉ cooldown: Crimson Rush sẽ bị lãng phí nếu kích hoạt lên lính thay vì được giữ lại cho một pha trade với tướng địch.",
+      "Sanguine Pool tiêu tốn 20% máu hiện tại của bạn, nên đừng dùng nó chỉ để farm hay poke; hãy giữ nó cho các pha engage, hard CC hoặc burst mà bạn không thể sống sót bằng cách nào khác.",
+      "Omnivamp và máu cộng thêm của Riftmaker kết hợp trực tiếp với Crimson Pact, giúp đòn poke Q và E của bạn kiêm luôn chức năng sustain - lên món này sớm, rồi scale dần sang Rabadon's Deathcap khi đã dẫn trước."
+    ]
+  }
+}
