@@ -437,3 +437,5 @@ export interface SyncStatusData {
   lastRunAt: string;
   sources: Record<SourceId, SourceSyncRecord>;
 }
+
+export type { MatchupsData } from './matchups.ts';

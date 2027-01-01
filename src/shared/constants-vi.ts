@@ -27,11 +27,11 @@ export const LANE_MAP_VI: Record<LaneId, string> = {
 };
 
 export const RANK_TIERS_VI: Array<{ id: RankTierId; label: string }> = [
-  { id: 'diamond_plus', label: 'Kim Cương+' },
-  { id: 'master_plus', label: 'Cao Thủ+' },
-  { id: 'challenger_plus', label: 'Thách Đấu+' },
-  { id: 'sovereign', label: 'Đỉnh Cao' },
-  { id: 'legendary', label: 'Huyền Thoại' },
+  { id: 'diamond_plus', label: 'Kim Cương' },
+  { id: 'master_plus', label: 'Cao Thủ' },
+  { id: 'challenger_plus', label: 'Đại Cao Thủ' },
+  { id: 'sovereign', label: 'Thách Đấu' },
+  { id: 'legendary', label: 'Tối Cao' },
 ];
 
 export const ROLES_VI: Array<{ id: ChampionRole; label: string }> = [

@@ -1,21 +1,28 @@
 import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BarChart3,
   BookMarked,
   BookOpen,
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  Clock,
   Dices,
-  Flame,
+  History,
+  LineChart,
+  ListOrdered,
   Menu,
   MessageSquarePlus,
   PanelLeftClose,
   PanelLeftOpen,
   RefreshCw,
   Search,
+  Shuffle,
   Swords,
+  Trophy,
   X,
+  Zap,
 } from 'lucide-react';
 import type { ChampionRole } from '../core/types/index.ts';
 import { useAppData } from './DataContext.tsx';
@@ -44,7 +51,18 @@ const CHAMPION_ROLE_SUBITEMS: Array<{ role: ChampionRole; label: string }> = [
 ];
 
 const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
-  { to: '/meta', label: 'Meta & Xếp Hạng', shortLabel: 'Meta', badge: 'TIER', icon: Flame, end: false },
+  { to: '/meta', label: 'Bảng Xếp Hạng', shortLabel: 'Xếp Hạng', badge: 'TIER', icon: Trophy, end: false },
+  { to: '/ranked-tools/tier-maker', label: 'Tự Xếp Hạng', shortLabel: 'Tự Xếp', icon: ListOrdered, end: false },
+  { to: '/ranked-tools/meta-trends', label: 'Xu Hướng Meta', shortLabel: 'Xu Hướng', badge: 'MỚI', icon: Shuffle, end: false },
+  { to: '/ranked-tools/meta-shift', label: 'Biến Động Bậc', shortLabel: 'Biến Động', icon: History, end: false },
+  { to: '/ranked-tools/matchup-prediction', label: 'Dự Đoán Kèo 5v5', shortLabel: 'Kèo 5v5', icon: Swords, end: false },
+  { to: '/ranked-tools/analytics', label: 'Phân Tích & So Sánh', shortLabel: 'Phân Tích', icon: LineChart, end: false },
+  { to: '/ranked-tools/statistics', label: 'Bảng Thống Kê', shortLabel: 'Thống Kê', icon: BarChart3, end: false },
+  { to: '/ranked-tools/top-meta', label: 'Top Meta', shortLabel: 'Top Meta', icon: Zap, end: false },
+  { to: '/ranked-tools/timing-map', label: 'Bản Đồ Mục Tiêu', shortLabel: 'Bản Đồ', icon: Clock, end: false },
+];
+
+const UTILITY_TOOL_ITEMS: SidebarNavItem[] = [
   { to: '/random', label: 'Giải Trí Random', shortLabel: 'Random', icon: Dices, end: false },
   { to: '/dong-bo', label: 'Đồng Bộ Dữ Liệu', shortLabel: 'Đồng Bộ', icon: RefreshCw, end: false },
 ];
@@ -54,7 +72,7 @@ const MOBILE_NAV_ITEMS: SidebarNavItem[] = [
   RANKED_TOOL_ITEMS[0],
   { to: '/tuong', label: 'Hướng Dẫn Tướng', shortLabel: 'Tướng', icon: BookOpen, end: false },
   { to: '/bach-khoa', label: 'Bách Khoa', shortLabel: 'Bách Khoa', icon: BookMarked, end: false },
-  RANKED_TOOL_ITEMS[1],
+  UTILITY_TOOL_ITEMS[0],
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -100,7 +118,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       return [{ label: 'TRỢ LÝ VÀO TRẬN' }];
     }
     if (p.startsWith('/meta')) {
-      return [{ label: 'META & XẾP HẠNG' }];
+      return [{ label: 'BẢNG XẾP HẠNG META' }];
+    }
+    if (p.startsWith('/ranked-tools')) {
+      return [{ label: 'CÔNG CỤ XẾP HẠNG' }];
     }
     if (p.startsWith('/tuong/')) {
       const cid = p.replace('/tuong/', '').split('/')[0];
@@ -331,11 +352,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="space-y-1">
             {!sidebarCollapsed && (
               <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
-                XẾP HẠNG &amp; CÔNG CỤ
+                CÔNG CỤ XẾP HẠNG
               </div>
             )}
             <nav className="space-y-1">
               {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, sidebarCollapsed))}
+            </nav>
+          </div>
+
+          <div className="space-y-1">
+            {!sidebarCollapsed && (
+              <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                TIỆN ÍCH
+              </div>
+            )}
+            <nav className="space-y-1">
+              {UTILITY_TOOL_ITEMS.map((it) => renderLinkItem(it, sidebarCollapsed))}
             </nav>
           </div>
         </div>
@@ -416,9 +448,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </div>
               <div className="space-y-1">
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
-                  XẾP HẠNG &amp; CÔNG CỤ
+                  CÔNG CỤ XẾP HẠNG
                 </div>
                 {RANKED_TOOL_ITEMS.map((it) => renderLinkItem(it, false, true))}
+              </div>
+              <div className="space-y-1">
+                <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                  TIỆN ÍCH
+                </div>
+                {UTILITY_TOOL_ITEMS.map((it) => renderLinkItem(it, false, true))}
               </div>
             </div>
           </div>

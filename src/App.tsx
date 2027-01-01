@@ -9,6 +9,7 @@ import { ChampionDetailPage } from './features/champion-guide/ChampionDetailPage
 import { FunRandomPage } from './features/fun-random/FunRandomPage.tsx';
 import { EncyclopediaPage } from './features/encyclopedia/EncyclopediaPage.tsx';
 import { SyncCenterPage } from './features/sync-center/SyncCenterPage.tsx';
+import { RankedToolsPage } from './features/ranked-tools/RankedToolsPage.tsx';
 
 const AppRoutes: React.FC = () => {
   const { loading, errorVi, reloadData } = useAppData();
@@ -44,6 +45,8 @@ const AppRoutes: React.FC = () => {
       <Route path="/" element={<MatchAssistantPage />} />
       <Route path="/trong-tran" element={<MatchAssistantPage />} />
       <Route path="/meta" element={<MetaLabPage />} />
+      <Route path="/ranked-tools" element={<RankedToolsPage />} />
+      <Route path="/ranked-tools/:tool" element={<RankedToolsPage />} />
       <Route path="/tuong" element={<ChampionCatalogPage />} />
       <Route path="/tuong/:id" element={<ChampionDetailPage />} />
       <Route path="/bach-khoa" element={<EncyclopediaPage />} />
