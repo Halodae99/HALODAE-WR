@@ -12,7 +12,7 @@ export const HexTierBadge: React.FC<{ tier: string; size?: 'xs' | 'sm' | 'md' }>
   size = 'sm',
 }) => {
   const t = String(tier || 'A').toUpperCase();
-  const px = size === 'xs' ? 24 : size === 'md' ? 40 : 32;
+  const px = size === 'xs' ? 28 : size === 'md' ? 44 : 36;
   const base = import.meta.env.BASE_URL;
   const file =
     t === 'S+' ? 'SP.svg' : t === 'S' ? 'S.svg' : t === 'A' ? 'A.svg' : t === 'B' ? 'B.svg' : null;

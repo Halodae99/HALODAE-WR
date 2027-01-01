@@ -24,6 +24,14 @@
 }
 
 @layer base {
+  html {
+    font-size: 17px;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
   body {
     font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--wrm2-canvas);

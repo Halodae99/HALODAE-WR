@@ -173,9 +173,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       >
         <span className={`flex min-w-0 items-center ${mini ? '' : 'gap-2.5'}`}>
           {item.wrmetaIcon ? (
-            <WrMetaUiIcon name={item.wrmetaIcon} className="h-[18px] w-[18px]" />
+            <WrMetaUiIcon name={item.wrmetaIcon} className="h-[22px] w-[22px]" />
           ) : (
-            <Icon className="h-[18px] w-[18px] shrink-0 text-[#1cfb8c]" />
+            <Icon className="h-[22px] w-[22px] shrink-0 text-[#1cfb8c]" />
           )}
           {!mini && <span className="truncate">{item.label}</span>}
         </span>
@@ -208,7 +208,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             mini ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2'
           }`}
         >
-          <WrMetaUiIcon name="champions" className="h-[18px] w-[18px]" />
+          <WrMetaUiIcon name="champions" className="h-[22px] w-[22px]" />
           {!mini && <span className="truncate">Hướng Dẫn Tướng</span>}
         </NavLink>
         {!mini && (
@@ -244,7 +244,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
                 }`}
               >
-                <RoleIconSvg role={role} className="h-[18px] w-[18px] shrink-0" />
+                <RoleIconSvg role={role} className="h-[22px] w-[22px] shrink-0" />
                 <span>{label}</span>
               </Link>
             );
@@ -262,7 +262,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <aside
         aria-label="Điều hướng chính HALODAE WR"
         className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0a0e13] transition-[width] duration-200 md:flex ${
-          sidebarCollapsed ? 'w-[60px]' : 'w-[232px]'
+          sidebarCollapsed ? 'w-[60px]' : 'w-[258px]'
         }`}
       >
         {/* Đường ray neon xanh phát sáng chạy dọc rìa phải Sidebar */}
@@ -475,7 +475,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* =================================================================== */}
       <div
         className={`transition-[padding] duration-200 ${
-          sidebarCollapsed ? 'md:pl-[60px]' : 'md:pl-[232px]'
+          sidebarCollapsed ? 'md:pl-[60px]' : 'md:pl-[258px]'
         }`}
       >
         <header className="sticky top-0 z-30 border-b border-[#263036] bg-[#0c0f10]/95 backdrop-blur-md">
