@@ -91,6 +91,13 @@ export const CommunityPage: React.FC<{ mode: 'builds' | 'counters' }> = ({ mode 
     for (const b of entries) {
       const c = championMap.get(b.championId);
       if (!c) continue;
+      const rawIds = [
+        ...(b.coreItemIds ?? []),
+        b.bootId,
+        b.enchantId,
+        ...(b.situationalItemIds ?? []),
+      ].filter((x): x is string => Boolean(x && itemMap.has(x)));
+      const uniqueIds = Array.from(new Set(rawIds)).slice(0, 6);
       seeded.push({
         id: `seed-${b.championId}-${b.lane}`,
         championId: b.championId,
@@ -100,7 +107,7 @@ export const CommunityPage: React.FC<{ mode: 'builds' | 'counters' }> = ({ mode 
         patch: '7.3I',
         votes: 42 + ((b.championId.charCodeAt(0) * 7) % 85),
         views: 1200 + ((b.championId.charCodeAt(0) * 131) % 4500),
-        itemIds: [...(b.coreItemIds ?? []), b.bootId].filter(Boolean).slice(0, 6),
+        itemIds: uniqueIds,
         skillOrder: 'Q > W > E > R',
         noteVi: `Bộ trang bị tối ưu tỉ lệ thắng cho ${c.nameVi} ở ${LANE_MAP_VI[b.lane]}, cân bằng giữa sát thương chủ lực và độ sống sót giao tranh.`,
         createdAt: '02/01/2027',

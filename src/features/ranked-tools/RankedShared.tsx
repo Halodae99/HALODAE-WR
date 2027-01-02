@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Champion, LaneId, RankTierId } from '../../core/types/index.ts';
 import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI } from '../../shared/constants-vi.ts';
@@ -72,7 +72,9 @@ export const ChampPortrait: React.FC<{
   size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
 }> = ({ icon, champion, name, size = 'sm', className = '' }) => {
-  const src = icon || champion?.avatarUrl || '';
+  const [imgError, setImgError] = useState(0);
+  const candidates = [icon, champion?.avatarUrl].filter((u): u is string => Boolean(u));
+  const src = candidates[imgError] ?? '';
   const sizeCls =
     size === 'xs'
       ? 'h-6 w-6'
@@ -91,6 +93,7 @@ export const ChampPortrait: React.FC<{
           src={src}
           alt={name}
           loading="lazy"
+          onError={() => setImgError((prev) => prev + 1)}
           className="h-full w-full object-cover object-top"
         />
       ) : (

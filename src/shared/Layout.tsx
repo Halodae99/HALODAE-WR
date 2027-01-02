@@ -144,6 +144,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     if (p.startsWith('/bach-khoa')) {
       return [{ label: 'BÁCH KHOA TRANG BỊ & NGỌC' }];
     }
+    if (p.startsWith('/cong-dong/builds')) {
+      return [{ label: 'CỘNG ĐỒNG' }, { label: 'BUILD CỘNG ĐỒNG' }];
+    }
+    if (p.startsWith('/cong-dong/khac-che')) {
+      return [{ label: 'CỘNG ĐỒNG' }, { label: 'KHẮC CHẾ CỘNG ĐỒNG' }];
+    }
     if (p.startsWith('/random')) {
       return [{ label: 'GIẢI TRÍ RANDOM' }];
     }
