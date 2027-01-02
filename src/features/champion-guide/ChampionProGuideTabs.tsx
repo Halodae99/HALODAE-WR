@@ -431,45 +431,60 @@ export const GamePlanTabView: React.FC<ProTabCommonProps> = ({
   const core2 = wm.coreItems[1]?.nameVi ?? 'Trang bị cốt lõi 2';
   const laneLabel = LANE_MAP_VI[lane];
 
+  const realGp = wm.gamePlanVi;
+  const phaseTitles: Record<'early' | 'mid' | 'late', { code: string; title: string }> = {
+    early: { code: '01 / CHIẾN THUẬT TRẬN ĐẤU', title: 'ĐẦU TRẬN' },
+    mid: { code: '02 / CHIẾN THUẬT TRẬN ĐẤU', title: 'GIỮA TRẬN' },
+    late: { code: '03 / CHIẾN THUẬT TRẬN ĐẤU', title: 'CUỐI TRẬN' },
+  };
+
   const phases: Array<{
     code: string;
     title: string;
     strength: PhaseStrength;
     paragraphs: string[];
-  }> = [
-    {
-      code: '01 / CHIẾN THUẬT TRẬN ĐẤU',
-      title: 'ĐẦU TRẬN',
-      strength: ratings.early,
-      paragraphs: [
-        `Ở giai đoạn đi đường ${laneLabel}, ưu tiên giữ lính ổn định và trao đổi chiêu ngắn bằng ${qName} kết hợp ${wName} để không mất quá nhiều máu trước cấp 5.`,
-        lane === 'jungle'
-          ? `Tập trung hoàn thành vòng rừng đầu gọn gàng, kiểm soát Cua Kỳ Cục ở phút 01:25 và chỉ gank các đường có kẻ địch dâng cao.`
-          : `Quản lý thế lính quanh trụ và giữ ${eName} làm công cụ thoát gank hoặc phản công khi rừng đối phương xuất hiện.`,
-        `Tích lũy vàng nhanh nhất có thể để hoàn thành mảnh lớn của ${core1} trước pha giao tranh Sứ Giả / Rồng đầu tiên.`,
-      ],
-    },
-    {
-      code: '02 / CHIẾN THUẬT TRẬN ĐẤU',
-      title: 'GIỮA TRẬN',
-      strength: ratings.mid,
-      paragraphs: [
-        `Khi đã hoàn thành ${core1} và ${core2}, ${champion.nameVi} đạt ngưỡng sức mạnh bùng nổ nhất để kiểm soát bản đồ và ép giao tranh mục tiêu lớn.`,
-        `Chủ động đẩy lẻ hoặc di chuyển cùng đồng đội ăn Rồng Nguyên Tố / Sứ Giả Khe Nứt, luôn giữ góc khuất tầm nhìn để tung ${rName} bất ngờ.`,
-        `Ưu tiên bắt vào chủ lực yếu máu hoặc chia cắt đội hình đối phương thay vì tiêu tốn bộ chiêu vào tướng chống chịu đứng đầu.`,
-      ],
-    },
-    {
-      code: '03 / CHIẾN THUẬT TRẬN ĐẤU',
-      title: 'CUỐI TRẬN',
-      strength: ratings.late,
-      paragraphs: [
-        `Giai đoạn cuối trận (từ phút 15 trở đi), mọi sai lầm di chuyển lẻ đều có thể mất Baron hoặc Rồng Ngàn Tuổi. Luôn bám sát đội hình chính và kiểm soát tầm nhìn trước mục tiêu 30 giây.`,
-        `Kiên nhẫn chờ đối phương dùng hết khống chế cứng trước khi lao vào với ${rName} và chuỗi ${qName} → ${eName}.`,
-        `Tận dụng tối đa trang bị tình huống và giày phù phép (Đồng Hồ Cát / Khăn Giải Thuật / Đai Lưng) để sống sót qua nhịp dồn sát thương đầu tiên trong giao tranh tổng.`,
-      ],
-    },
-  ];
+  }> =
+    realGp && realGp.length >= 3
+      ? realGp.slice(0, 3).map((b) => ({
+          code: phaseTitles[b.phase]?.code ?? 'CHIẾN THUẬT TRẬN ĐẤU',
+          title: phaseTitles[b.phase]?.title ?? 'GIAI ĐOẠN',
+          strength: b.ratingVi,
+          paragraphs: b.paragraphsVi,
+        }))
+      : [
+          {
+            code: '01 / CHIẾN THUẬT TRẬN ĐẤU',
+            title: 'ĐẦU TRẬN',
+            strength: ratings.early,
+            paragraphs: [
+              `Ở giai đoạn đi đường ${laneLabel}, ưu tiên giữ lính ổn định và trao đổi chiêu ngắn bằng ${qName} kết hợp ${wName} để không mất quá nhiều máu trước cấp 5.`,
+              lane === 'jungle'
+                ? `Tập trung hoàn thành vòng rừng đầu gọn gàng, kiểm soát Cua Kỳ Cục ở phút 01:25 và chỉ gank các đường có kẻ địch dâng cao.`
+                : `Quản lý thế lính quanh trụ và giữ ${eName} làm công cụ thoát gank hoặc phản công khi rừng đối phương xuất hiện.`,
+              `Tích lũy vàng nhanh nhất có thể để hoàn thành mảnh lớn của ${core1} trước pha giao tranh Sứ Giả / Rồng đầu tiên.`,
+            ],
+          },
+          {
+            code: '02 / CHIẾN THUẬT TRẬN ĐẤU',
+            title: 'GIỮA TRẬN',
+            strength: ratings.mid,
+            paragraphs: [
+              `Khi đã hoàn thành ${core1} và ${core2}, ${champion.nameVi} đạt ngưỡng sức mạnh bùng nổ nhất để kiểm soát bản đồ và ép giao tranh mục tiêu lớn.`,
+              `Chủ động đẩy lẻ hoặc di chuyển cùng đồng đội ăn Rồng Nguyên Tố / Sứ Giả Khe Nứt, luôn giữ góc khuất tầm nhìn để tung ${rName} bất ngờ.`,
+              `Ưu tiên bắt vào chủ lực yếu máu hoặc chia cắt đội hình đối phương thay vì tiêu tốn bộ chiêu vào tướng chống chịu đứng đầu.`,
+            ],
+          },
+          {
+            code: '03 / CHIẾN THUẬT TRẬN ĐẤU',
+            title: 'CUỐI TRẬN',
+            strength: ratings.late,
+            paragraphs: [
+              `Giai đoạn cuối trận (từ phút 15 trở đi), mọi sai lầm di chuyển lẻ đều có thể mất Baron hoặc Rồng Ngàn Tuổi. Luôn bám sát đội hình chính và kiểm soát tầm nhìn trước mục tiêu 30 giây.`,
+              `Kiên nhẫn chờ đối phương dùng hết khống chế cứng trước khi lao vào với ${rName} và chuỗi ${qName} → ${eName}.`,
+              `Tận dụng tối đa trang bị tình huống và giày phù phép (Đồng Hồ Cát / Khăn Giải Thuật / Đai Lưng) để sống sót qua nhịp dồn sát thương đầu tiên trong giao tranh tổng.`,
+            ],
+          },
+        ];
 
   return (
     <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
@@ -557,47 +572,63 @@ export const PowerSpikesTabView: React.FC<ProTabCommonProps> = ({
   const core3 = wm.coreItems[2]?.nameVi ?? 'Trang bị cốt lõi 3';
   const laneLabel = LANE_MAP_VI[lane];
 
+  const realPs = wm.powerSpikesVi;
+  const psMeta: Record<'early' | 'mid' | 'late', { code: string; title: string; badges: string[] }> = {
+    early: { code: '01 / CỬA SỔ SỨC MẠNH', title: 'MỐC ĐẦU TRẬN', badges: ['Cấp 2–3', 'Cấp 5 (Chiêu Cuối)', bootName] },
+    mid: { code: '02 / CỬA SỔ SỨC MẠNH', title: 'MỐC GIỮA TRẬN', badges: ['Cấp 7 (Max Chiêu chính)', 'Cấp 9 (R bậc 2)', core1, core2] },
+    late: { code: '03 / CỬA SỔ SỨC MẠNH', title: 'MỐC CUỐI TRẬN', badges: ['Cấp 13 (R bậc 3)', core3, 'Full 5 Trang Bị + Phù Phép'] },
+  };
+
   const windows: Array<{
     code: string;
     title: string;
     strength: PhaseStrength;
     badges: string[];
     paragraphs: string[];
-  }> = [
-    {
-      code: '01 / CỬA SỔ SỨC MẠNH',
-      title: 'MỐC ĐẦU TRẬN',
-      strength: ratings.early,
-      badges: ['Cấp 2–3', 'Cấp 5 (Chiêu Cuối)', bootName],
-      paragraphs: [
-        `Cấp 2–3: Khi mở khóa đủ bộ chiêu cơ bản, ${champion.nameVi} bắt đầu có thể trao đổi chiêu chủ động và ép góc lính tại ${laneLabel}.`,
-        `Cấp 5: Mở khóa ${rName} là bước ngoặt lớn nhất đầu trận — ngay lập tức tạo áp lực kết liễu hoặc đảo đường hỗ trợ ăn mục tiêu.`,
-        `Hoàn thành ${bootName} cùng mảnh trang bị đầu tiên giúp tăng mạnh tốc độ di chuyển và độ cơ động khi kiểm soát sông.`,
-      ],
-    },
-    {
-      code: '02 / CỬA SỔ SỨC MẠNH',
-      title: 'MỐC GIỮA TRẬN',
-      strength: ratings.mid,
-      badges: ['Cấp 7 (Max Chiêu chính)', 'Cấp 9 (R bậc 2)', core1, core2],
-      paragraphs: [
-        `Hoàn thành ${core1}: Đây là mốc tăng sát thương và tốc độ dọn lính / dọn rừng rõ rệt nhất, cho phép ${champion.nameVi} thắng hầu hết kèo đấu tay đôi 1v1.`,
-        `Cấp 7 & Cấp 9: Tối đa ${qName} và nâng ${rName} lên bậc 2 rút ngắn đáng kể thời gian hồi chiêu, mở khóa chuỗi combo liên hoàn trong giao tranh nhỏ 2v2 / 3v3.`,
-        `Hoàn thành ${core2}: Khung sức mạnh 2 trang bị lớn giúp ${champion.nameVi} đủ sát thương dứt điểm chủ lực đối phương chỉ trong một lượt tung chiêu.`,
-      ],
-    },
-    {
-      code: '03 / CỬA SỔ SỨC MẠNH',
-      title: 'MỐC CUỐI TRẬN',
-      strength: ratings.late,
-      badges: ['Cấp 13 (R bậc 3)', core3, 'Full 5 Trang Bị + Phù Phép'],
-      paragraphs: [
-        `Hoàn thành ${core3}: Bổ sung xuyên kháng / chống chịu hoặc hồi phục quan trọng để xử lý tuyến trước và duy trì ảnh hưởng giao tranh kéo dài.`,
-        `Cấp 13: ${rName} đạt bậc 3 tối đa — sát thương và hiệu ứng giao tranh tổng chạm ngưỡng cao nhất của trận đấu.`,
-        `Full trang bị + Phù phép giày: Kết hợp trang bị tình huống khắc chế đội hình địch để định đoạt các pha giao tranh Baron và Rồng Ngàn Tuổi.`,
-      ],
-    },
-  ];
+  }> =
+    realPs && realPs.length >= 3
+      ? realPs.slice(0, 3).map((b) => ({
+          code: psMeta[b.phase]?.code ?? 'CỬA SỔ SỨC MẠNH',
+          title: psMeta[b.phase]?.title ?? 'MỐC SỨC MẠNH',
+          strength: b.ratingVi,
+          badges: psMeta[b.phase]?.badges ?? [],
+          paragraphs: b.paragraphsVi,
+        }))
+      : [
+          {
+            code: '01 / CỬA SỔ SỨC MẠNH',
+            title: 'MỐC ĐẦU TRẬN',
+            strength: ratings.early,
+            badges: ['Cấp 2–3', 'Cấp 5 (Chiêu Cuối)', bootName],
+            paragraphs: [
+              `Cấp 2–3: Khi mở khóa đủ bộ chiêu cơ bản, ${champion.nameVi} bắt đầu có thể trao đổi chiêu chủ động và ép góc lính tại ${laneLabel}.`,
+              `Cấp 5: Mở khóa ${rName} là bước ngoặt lớn nhất đầu trận — ngay lập tức tạo áp lực kết liễu hoặc đảo đường hỗ trợ ăn mục tiêu.`,
+              `Hoàn thành ${bootName} cùng mảnh trang bị đầu tiên giúp tăng mạnh tốc độ di chuyển và độ cơ động khi kiểm soát sông.`,
+            ],
+          },
+          {
+            code: '02 / CỬA SỔ SỨC MẠNH',
+            title: 'MỐC GIỮA TRẬN',
+            strength: ratings.mid,
+            badges: ['Cấp 7 (Max Chiêu chính)', 'Cấp 9 (R bậc 2)', core1, core2],
+            paragraphs: [
+              `Hoàn thành ${core1}: Đây là mốc tăng sát thương và tốc độ dọn lính / dọn rừng rõ rệt nhất, cho phép ${champion.nameVi} thắng hầu hết kèo đấu tay đôi 1v1.`,
+              `Cấp 7 & Cấp 9: Tối đa ${qName} và nâng ${rName} lên bậc 2 rút ngắn đáng kể thời gian hồi chiêu, mở khóa chuỗi combo liên hoàn trong giao tranh nhỏ 2v2 / 3v3.`,
+              `Hoàn thành ${core2}: Khung sức mạnh 2 trang bị lớn giúp ${champion.nameVi} đủ sát thương dứt điểm chủ lực đối phương chỉ trong một lượt tung chiêu.`,
+            ],
+          },
+          {
+            code: '03 / CỬA SỔ SỨC MẠNH',
+            title: 'MỐC CUỐI TRẬN',
+            strength: ratings.late,
+            badges: ['Cấp 13 (R bậc 3)', core3, 'Full 5 Trang Bị + Phù Phép'],
+            paragraphs: [
+              `Hoàn thành ${core3}: Bổ sung xuyên kháng / chống chịu hoặc hồi phục quan trọng để xử lý tuyến trước và duy trì ảnh hưởng giao tranh kéo dài.`,
+              `Cấp 13: ${rName} đạt bậc 3 tối đa — sát thương và hiệu ứng giao tranh tổng chạm ngưỡng cao nhất của trận đấu.`,
+              `Full trang bị + Phù phép giày: Kết hợp trang bị tình huống khắc chế đội hình địch để định đoạt các pha giao tranh Baron và Rồng Ngàn Tuổi.`,
+            ],
+          },
+        ];
 
   return (
     <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
@@ -771,12 +802,27 @@ export const JunglePathTabView: React.FC<ProTabCommonProps> = ({
   const core1 = detail.wrmeta.coreItems[0]?.nameVi ?? 'Trang bị cốt lõi 1';
   const rName = detail.wrmeta.abilities.find((a) => a.keyLabel === 'R')?.nameVi ?? 'Chiêu Cuối';
 
-  const proTips = [
-    `Tranh chấp Cua Kỳ Cục (01:25): Luôn giữ ít nhất 1 tích trữ Trừng Phạt và kiểm tra thế lính Đường Giữa trước khi tiến ra sông.`,
-    `Ngưỡng sức mạnh đi rừng: Hoàn thành ${core1} và mở khóa ${rName} ở Cấp 5 cho phép ${champion.nameVi} chủ động gọi đồng đội ăn Rồng hoặc Sứ Giả ở phút 05:00.`,
-    `Theo dõi rừng địch: Nếu phát hiện rừng đối phương lộ diện ở cánh đối diện, lập tức phản gank hoặc cướp toàn bộ bãi quái đối xứng + mục tiêu lớn.`,
-    `Tối ưu nhịp biến về: Luôn biến về trước thời điểm Rồng / Baron xuất hiện 30 giây để kịp mua trang bị và đặt mắt kiểm soát hang mục tiêu.`,
-  ];
+  const realJg = detail.wrmeta.junglePathVi;
+  const routesToRender = JUNGLE_ROUTES.map((baseRoute, idx) => {
+    const proR = realJg?.routes?.[idx];
+    if (!proR) return baseRoute;
+    return {
+      ...baseRoute,
+      titleVi: proR.titleVi || baseRoute.titleVi,
+      summaryVi: proR.summaryVi || baseRoute.summaryVi,
+      stepsVi: proR.stepsVi && proR.stepsVi.length > 0 ? proR.stepsVi : baseRoute.stepsVi,
+    };
+  });
+
+  const proTips =
+    realJg?.tipsVi && realJg.tipsVi.length > 0
+      ? realJg.tipsVi
+      : [
+          `Tranh chấp Cua Kỳ Cục (01:25): Luôn giữ ít nhất 1 tích trữ Trừng Phạt và kiểm tra thế lính Đường Giữa trước khi tiến ra sông.`,
+          `Ngưỡng sức mạnh đi rừng: Hoàn thành ${core1} và mở khóa ${rName} ở Cấp 5 cho phép ${champion.nameVi} chủ động gọi đồng đội ăn Rồng hoặc Sứ Giả ở phút 05:00.`,
+          `Theo dõi rừng địch: Nếu phát hiện rừng đối phương lộ diện ở cánh đối diện, lập tức phản gank hoặc cướp toàn bộ bãi quái đối xứng + mục tiêu lớn.`,
+          `Tối ưu nhịp biến về: Luôn biến về trước thời điểm Rồng / Baron xuất hiện 30 giây để kịp mua trang bị và đặt mắt kiểm soát hang mục tiêu.`,
+        ];
 
   return (
     <section className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]">
@@ -798,7 +844,7 @@ export const JunglePathTabView: React.FC<ProTabCommonProps> = ({
       </div>
 
       <div className="space-y-5 p-4 sm:p-5">
-        {JUNGLE_ROUTES.map((route) => {
+        {routesToRender.map((route) => {
           const campMarkers = route.markers.filter((m) => !m.isGank);
           const polyPts = campMarkers.map((m) => `${m.xPct},${m.yPct}`).join(' ');
           return (

@@ -140,11 +140,31 @@ export interface ChampionDetailRoleBuildVariant {
   levelGrid?: Record<'1' | '2' | '3' | 'R', number[]>;
 }
 
+export interface ChampionDetailProPhaseBlock {
+  phase: 'early' | 'mid' | 'late';
+  ratingVi: 'MẠNH' | 'TRUNG BÌNH' | 'YẾU';
+  paragraphsVi: string[];
+}
+
+export interface ChampionDetailProJungleRoute {
+  titleVi: string;
+  summaryVi: string;
+  stepsVi: string[];
+}
+
+export interface ChampionDetailProJunglePath {
+  routes: ChampionDetailProJungleRoute[];
+  tipsVi: string[];
+}
+
 export interface ChampionDetailWrMetaBlock {
   laneTitleVi: string;
   roleBuilds?: Partial<
     Record<'baron' | 'jungle' | 'mid' | 'dragon' | 'support', ChampionDetailRoleBuildVariant>
   >;
+  gamePlanVi?: ChampionDetailProPhaseBlock[];
+  powerSpikesVi?: ChampionDetailProPhaseBlock[];
+  junglePathVi?: ChampionDetailProJunglePath;
   heroSplashUrl?: string;
   heroRolesVi?: string[];
   heroMetaStats?: ChampionDetailHeroMetaStats;

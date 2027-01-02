@@ -1304,8 +1304,8 @@
     },
     "combos": [
       {
-        "tierVi": "Combo 1 / Khó",
-        "titleVi": "Jinx Tốc Biến All-In Kết Liễu",
+        "tierVi": "Combo 1 / KHÓ",
+        "titleVi": "Jinx R Tốc Biến Tổng Lực",
         "steps": [
           "R",
           "F",
@@ -1314,10 +1314,6 @@
           "AA",
           "AA"
         ],
-        "videoUrl": "https://wr-meta.com/uploads/combo/JINX/Jinx%20Flash%20All-In.mp4",
-        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Jinx%20Flash%20All-In.avif",
-        "introVi": "Chuỗi combo tạo bất ngờ với Tên Lửa + Tốc Biến để ép mục tiêu giẫm bẫy trói chân và xả sát thương dứt điểm.",
-        "detailVi": "Bắn (R) Tên Lửa Đạn Đạo Siêu Khủng Khiếp rồi lập tức (F) Tốc Biến đổi góc bất ngờ (R-Flash), ném (E) Lựu Đạn Ma Hỏa chặn đường rút lui của đối phương, nối chuẩn (W) Giật Bắn! làm chậm mạnh rồi xả liên tục đòn đánh thường (AA → AA) kích Nội tại Hưng Phấn kết liễu.",
         "stepIcons": [
           "https://wr-meta.com/uploads/posts/2020-11/1606430995_jinx_4.avif",
           "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
@@ -1325,7 +1321,129 @@
           "https://wr-meta.com/uploads/posts/2020-11/1606431059_jinx_2.avif",
           "https://wr-meta.com/uploads/aa.png",
           "https://wr-meta.com/uploads/aa.png"
-        ]
+        ],
+        "introVi": "Dùng combo này để nhanh chóng khống chế và dồn sát thương hạ gục mục tiêu.",
+        "detailVi": "Kích hoạt (R), sau đó Tốc Biến ngay giữa hoạt ảnh để rút ngắn thời gian tung chiêu, đồng thời bấm sẵn (E) và (W). Cách này giúp giấu hoạt ảnh tung chiêu và đường đạn của các kỹ năng tiếp theo, khiến kẻ địch cực kỳ khó phản ứng. Kết thúc bằng các đòn đánh thường liên tiếp.",
+        "videoUrl": "https://wr-meta.com/uploads/combo/JINX/Jinx%20Flash%20All-In.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Jinx%20Flash%20All-In.avif"
+      },
+      {
+        "tierVi": "Combo 1 / TRUNG BÌNH",
+        "titleVi": "Jinx Dồn Sát Thương Nhanh",
+        "steps": [
+          "E",
+          "AA",
+          "W",
+          "R",
+          "AA",
+          "AA"
+        ],
+        "introVi": "Dùng combo này để nhanh chóng dồn sát thương hạ gục kẻ địch.",
+        "detailVi": "Mở đầu bằng (E) để trói chân mục tiêu và đảm bảo các chiêu sau trúng đích. Nhanh chóng đánh thường, bắn (W) rồi tung (R). Kết thúc bằng các đòn đánh thường liên tiếp."
+      },
+      {
+        "tierVi": "Combo 2 / TRUNG BÌNH",
+        "titleVi": "Jinx W Tốc Biến",
+        "steps": [
+          "W",
+          "F"
+        ],
+        "introVi": "Dùng combo này để rút ngắn thời gian ra chiêu của (W), khiến kẻ địch khó né hơn.",
+        "detailVi": "Bấm (W), sau đó lập tức Tốc Biến."
+      },
+      {
+        "tierVi": "Combo 3 / TRUNG BÌNH",
+        "titleVi": "Jinx R Tốc Biến",
+        "steps": [
+          "R",
+          "F"
+        ],
+        "introVi": "Dùng combo này để rút ngắn thời gian ra chiêu của (R), khiến kẻ địch khó phản ứng hơn.",
+        "detailVi": "Bấm (R), sau đó lập tức Tốc Biến."
+      },
+      {
+        "tierVi": "Combo 4 / TRUNG BÌNH",
+        "titleVi": "Jinx Trói Chân Chuẩn Xác",
+        "steps": [
+          "E",
+          "W",
+          "AA",
+          "AA",
+          "AA"
+        ],
+        "introVi": "Dùng combo này để đảm bảo cú trói chân chắc chắn trúng đích.",
+        "detailVi": "Ở cự ly gần, đặt (E) ngay sát mục tiêu và lập tức bắn (W). Hiệu ứng làm chậm từ (W) sẽ giữ chân kẻ địch đủ lâu để lựu đạn kịp kích nổ và trói chân đối thủ. Kết thúc bằng các đòn đánh thường liên tiếp."
+      },
+      {
+        "tierVi": "Combo 1 / DỄ",
+        "titleVi": "Jinx Trao Đổi Chiêu Kéo Dài",
+        "steps": [
+          "AA",
+          "W",
+          "AA",
+          "AA",
+          "E",
+          "Q",
+          "AA",
+          "AA",
+          "AA"
+        ],
+        "introVi": "Dùng combo này cho những pha trao đổi chiêu thức kéo dài khi đi đường.",
+        "detailVi": "Đánh thường và bắn (W) để làm chậm kẻ địch rồi bồi thêm các đòn đánh thường. Sau đó đặt (E) trói chân mục tiêu và bật (Q) để chuyển sang Súng Phóng Lựu tiếp tục bắn tỉa từ khoảng cách an toàn."
+      },
+      {
+        "tierVi": "Combo 2 / DỄ",
+        "titleVi": "Jinx Cấu Rỉa Đi Đường",
+        "steps": [
+          "W",
+          "E",
+          "Q",
+          "AA",
+          "AA",
+          "AA"
+        ],
+        "introVi": "Dùng combo này để cấu rỉa kẻ địch từ khoảng cách an toàn.",
+        "detailVi": "Bắn (W) làm chậm kẻ địch để dễ đặt trúng (E) hơn. Sau đó dùng (Q) chuyển sang Súng Phóng Lựu và đánh thường vào mục tiêu đang bị trói từ tầm xa an toàn."
+      },
+      {
+        "tierVi": "Combo 3 / DỄ",
+        "titleVi": "Jinx Tổng Lực Đầu Trận",
+        "steps": [
+          "E",
+          "AA",
+          "AA",
+          "AA",
+          "W",
+          "Q",
+          "AA",
+          "AA",
+          "AA"
+        ],
+        "introVi": "Dùng combo này để tổng lực hạ gục kẻ địch khi đi đường.",
+        "detailVi": "Hiệu quả nhất khi mục tiêu đã dính sẵn hiệu ứng khống chế. Đặt (E) để trói chân kẻ địch và bắt đầu đánh thường. Nối tiếp bằng (W) để duy trì khống chế, rồi lập tức bật (Q) tăng tầm bắn tiếp tục đánh thường khi mục tiêu có dấu hiệu chạy thoát."
+      },
+      {
+        "tierVi": "Combo 4 / DỄ",
+        "titleVi": "Jinx Bắn Tỉa Tầm Xa",
+        "steps": [
+          "W",
+          "R"
+        ],
+        "introVi": "Dùng combo này để kết liễu kẻ địch từ khoảng cách rất xa.",
+        "detailVi": "Bắn (W), sau đó phóng (R) vào kẻ địch từ tầm xa."
+      },
+      {
+        "tierVi": "Combo 5 / DỄ",
+        "titleVi": "Jinx Mẹo Đổi Súng Giữ Tốc Đánh",
+        "steps": [
+          "AA",
+          "AA",
+          "AA",
+          "Q",
+          "AA"
+        ],
+        "introVi": "Dùng combo này để tận dụng lượng Tốc Độ Đánh cộng thêm từ Súng Máy sang Súng Phóng Lựu.",
+        "detailVi": "Đánh thường 3 lần ở dạng Súng Máy để tích tối đa điểm cộng dồn tốc độ đánh. Sau đó lập tức nhấn (Q) để đổi sang Súng Phóng Lựu và đánh thường ngay."
       }
     ],
     "tipsSections": [
@@ -1500,6 +1618,64 @@
               "Kháng Phép mỗi cấp: 0.8 → 1.4."
             ]
           }
+        ]
+      }
+    ],
+    "gamePlanVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Chơi an toàn trong vài cấp độ đầu. Bạn cần thời gian để đạt ngưỡng sức mạnh và không nên giao tranh trừ khi có lợi thế đầu trận rõ rệt (như đi cùng Hỗ Trợ mở giao tranh mạnh).",
+          "Khi đã có vài cấp độ và trang bị cơ bản, bạn có thể bắt đầu đánh chủ động và tìm kiếm các pha giao tranh. Jinx rất lợi thế trong các pha trao đổi kéo dài, nên hãy tận dụng điều đó thường xuyên.",
+          "Sau khi phá hủy trụ đường Rồng, hãy đảo ra đường Giữa để tiếp tục công trụ đó. Việc này giúp mở rộng bản đồ và mang lại lợi thế vàng cho cả đội."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Luôn đi sát Hỗ Trợ trong suốt giai đoạn giữa trận. Nếu tách khỏi Hỗ Trợ, bạn sẽ trở thành con mồi ngon cho kẻ địch. Hãy đảm bảo luôn có ít nhất 1 đồng đội ở bên cạnh.",
+          "Tập hợp và đi chung cùng đồng đội mọi lúc. Tuyệt đối không đẩy lẻ hay tách đội hình trừ khi có lý do thực sự chính đáng.",
+          "Phối hợp cùng Hỗ Trợ hoặc người Đi Rừng để bắt lẻ kiếm mạng và gia tăng lợi thế. Nếu hạ gục được mục tiêu chủ chốt của địch, hãy kêu gọi đồng đội ăn Baron."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Điều tối quan trọng là phải đi sát đồng đội ở giai đoạn cuối trận. Không di chuyển đơn lẻ hay đi bất cứ đâu trên bản đồ nếu không có người đi cùng.",
+          "Đứng ở tuyến sau đội hình bên cạnh Hỗ Trợ. Tránh đứng quá xa đồng đội vào cuối trận, vì chỉ một pha bị bắt lẻ sẽ tạo cơ hội cho đối phương đẩy thẳng và kết thúc trận đấu.",
+          "Kiểm soát vị trí thật cẩn thận ở cuối trận. Tập trung thả diều và bắn vào tướng địch đứng gần nhất. Tránh bước lên quá cao để không bị đối phương bắt và dồn sát thương."
+        ]
+      }
+    ],
+    "powerSpikesVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Đạt cấp 5 là ngưỡng sức mạnh đáng kể của Jinx khi giúp cô bắn tỉa hạ gục mục tiêu ở đầu kia bản đồ, hoặc kết liễu những kẻ địch còn ít máu chạy thoát sau giao tranh kéo dài.",
+          "Mảnh trang bị đầu tiên giúp tăng đáng kể khả năng giao tranh nhỏ lẻ của Jinx, cho phép cô xả ra nhiều sát thương hơn. Cô phát huy tối đa sức mạnh khi dùng tên lửa (Q) bắn lan vào đội hình địch đứng tụm lại, miễn là có đồng đội bảo kê.",
+          "Mỗi điểm cộng thêm vào (Q) giúp Jinx gây nhiều sát thương hơn và tăng tiến sức mạnh cực tốt về cuối trận. Kết hợp với các trang bị trấn phái, việc sử dụng thành thạo chiêu thức này là ranh giới giữa một người chơi Jinx xuất sắc và bình thường."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Chiêu cuối (R) gây ra lượng sát thương rất lớn ở giai đoạn này, đóng vai trò then chốt trong việc dứt điểm giao tranh và hạ gục những kẻ địch mất cảnh giác.",
+          "(Q) của Jinx sẽ được nâng tối đa ở cấp 9, giúp sát thương đầu ra tăng vọt và dễ dàng gánh đội, miễn là được đồng đội bảo kê tốt.",
+          "Jinx rất mạnh trong các pha giao tranh giữa trận nhờ tầm bắn của (Q) cùng đòn đánh thường, và sẽ càng tỏa sáng nếu đi cùng một Hỗ Trợ bảo kê hoặc tăng sức mạnh tốt."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Cô có thể kết liễu nhiều mục tiêu bằng chiêu cuối (R) khi đã nâng tối đa, giúp giữ khoảng cách an toàn và kích hoạt nội tại (P).",
+          "Ở cấp 11, Jinx đã nâng tối đa 2 kỹ năng, gia tăng đáng kể tổng sát thương và khả năng tự bảo vệ bản thân.",
+          "Jinx cực kỳ bá đạo trong giao tranh cuối trận khi đã đủ trang bị. Nội tại (P) giúp cô thả diều tốc độ cao ngay khi kích hoạt, tận dụng lợi thế sải tay dài để thổi bay toàn bộ đội hình địch."
         ]
       }
     ]
