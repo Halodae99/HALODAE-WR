@@ -46,6 +46,8 @@ for (const [champId, proData] of Object.entries(merged)) {
         (ex) => (ex.steps || []).join('').toUpperCase() === stepSig,
       );
       const useVideo = matchedExisting || (idx === 0 && primaryVideo ? primaryVideo : null);
+      const finalVideoUrl = c.videoUrl || useVideo?.videoUrl;
+      const finalPosterUrl = c.posterUrl || useVideo?.posterUrl;
       return {
         tierVi: `Combo ${tierCounter[key]} / ${DIFF_VI[key]}`,
         titleVi: c.titleVi,
@@ -53,8 +55,8 @@ for (const [champId, proData] of Object.entries(merged)) {
         ...(matchedExisting?.stepIcons ? { stepIcons: matchedExisting.stepIcons } : {}),
         introVi: c.introVi || '',
         detailVi: c.detailVi || '',
-        ...(useVideo?.videoUrl ? { videoUrl: useVideo.videoUrl } : {}),
-        ...(useVideo?.posterUrl ? { posterUrl: useVideo.posterUrl } : {}),
+        ...(finalVideoUrl ? { videoUrl: finalVideoUrl } : {}),
+        ...(finalPosterUrl ? { posterUrl: finalPosterUrl } : {}),
       };
     });
     wm.combos = mappedCombos;
