@@ -1310,7 +1310,543 @@
           }
         ]
       }
-    ]
+    ],
+    "roleBuilds": {
+      "jungle": {
+        "laneId": "jungle",
+        "laneTitleVi": "Đi Rừng",
+        "itemStartTipVi": "Khởi đầu Đi Rừng với Kiếm Dài + Máy Quét Oracle (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đi Rừng: Tam Hợp Kiếm → Giày Thép Gai → Rìu Đen — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đi Rừng: Ngọc siêu cấp Chinh Phục, kết hợp nhánh chính (Kiên Định Bất Khuất, Giáp Cốt, Lan Tràn) và ngọc phụ Đắc Thắng.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "smite",
+            "nameVi": "Trừng Phạt",
+            "nameEn": "Smite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695616_smite.avif"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "long-sword",
+            "nameVi": "Kiếm Dài",
+            "nameEn": "Long Sword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390561_long-sword.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Máy Quét Oracle (Phụ kiện)",
+            "nameEn": "Trinket: Sweepieng Lens",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247128_sweeping_lens_11zon.webp"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "trinity-force",
+            "nameVi": "Tam Hợp Kiếm",
+            "nameEn": "Trinity Force",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301537_trinity-force.avif",
+            "cost": 3333
+          },
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "black-cleaver",
+            "nameVi": "Rìu Đen",
+            "nameEn": "Black Cleaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301421_black-cleaver.avif",
+            "cost": 3000
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "armored-advance-t3",
+            "nameVi": "Giày Thép Gai T3",
+            "nameEn": "Armored Advance",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          },
+          {
+            "itemId": "chainlaced-crushers-t3",
+            "nameVi": "Giày Thủy Ngân T3",
+            "nameEn": "Chainlaced Crushers",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "trinity-force",
+            "nameVi": "Tam Hợp Kiếm",
+            "nameEn": "Trinity Force",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301537_trinity-force.avif",
+            "cost": 3333
+          },
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "black-cleaver",
+            "nameVi": "Rìu Đen",
+            "nameEn": "Black Cleaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301421_black-cleaver.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305021_steraks-gage.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "goredrinker",
+                "nameVi": "Chùy Hấp Huyết",
+                "nameEn": "Goredrinker",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389878_goredrinker.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "enchant-gargoyle",
+                "nameVi": "Phù Phép: Thú Tượng Thạch Giáp",
+                "nameEn": "Gargoyle Stoneplate",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+                "cost": 2900
+              },
+              {
+                "itemId": "unending-despair-aram",
+                "nameVi": "Tuyệt Vọng Vô Tận",
+                "nameEn": "Unending Despair",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1772630350_unending-despair.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "deaths-dance",
+                "nameVi": "Vũ Điệu Tử Thần",
+                "nameEn": "Death's Dance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301539_yordle-deaths-dance.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "maw-of-malmortius",
+                "nameVi": "Chùy Gai Malmortius",
+                "nameEn": "Maw of Malmortius",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "alternatives": [
+              {
+                "itemId": "thornmail",
+                "nameVi": "Giáp Gai",
+                "nameEn": "Thornmail",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "force-of-nature",
+                "nameVi": "Giáp Thiên Nhiên",
+                "nameEn": "Force of Nature",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+                "cost": 2850
+              }
+            ]
+          },
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389236_amaranths-twinguard.avif",
+            "cost": 3200,
+            "alternatives": [
+              {
+                "itemId": "randuins-omen",
+                "nameVi": "Khiên Băng Randuin",
+                "nameEn": "Randuin's Omen",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389031_randuins-omen.avif",
+                "cost": 2800
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "conqueror",
+            "nameVi": "Chinh Phục",
+            "nameEn": "Conqueror",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "nameVi": "Kiên Định Bất Khuất",
+            "nameEn": "Unshakeable",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761195304_unshakeable.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "second-wind",
+                "nameVi": "Ngọn Gió Thứ Hai",
+                "nameEn": "Second Wind",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+                "slotKind": "secondary"
+              },
+              {
+                "runeId": "nullifying-orb",
+                "nameVi": "Quả Cầu Hư Không",
+                "nameEn": "Nullifying Orb",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392609_nullifying-orb.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "triumph",
+            "nameVi": "Đắc Thắng",
+            "nameEn": "Triumph",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392053_triumph.avif",
+            "slotKind": "secondary",
+            "treeVi": "Chuẩn Xác"
+          }
+        ]
+      },
+      "baron": {
+        "laneId": "baron",
+        "laneTitleVi": "Đường Baron",
+        "itemStartTipVi": "Khởi đầu Đường Baron với Kiếm Dài + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Baron: Búa Rìu Sát Thần → Giày Thép Gai → Rìu Đen — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đường Baron: Ngọc siêu cấp Chinh Phục, kết hợp nhánh chính (Tàn Phá Hủy Diệt, Giáp Cốt, Lan Tràn) và ngọc phụ Đắc Thắng.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "long-sword",
+            "nameVi": "Kiếm Dài",
+            "nameEn": "Long Sword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390561_long-sword.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "divine-sunderer",
+            "nameVi": "Búa Rìu Sát Thần",
+            "nameEn": "Divine Sunderer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303444_divine-sunderer.avif",
+            "cost": 3400
+          },
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "black-cleaver",
+            "nameVi": "Rìu Đen",
+            "nameEn": "Black Cleaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301421_black-cleaver.avif",
+            "cost": 3000
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "boots-mercury-treads",
+            "nameVi": "Giày Thủy Ngân",
+            "nameEn": "Mercury's Treads",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "armored-advance-t3",
+            "nameVi": "Giày Thép Gai T3",
+            "nameEn": "Armored Advance",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          },
+          {
+            "itemId": "chainlaced-crushers-t3",
+            "nameVi": "Giày Thủy Ngân T3",
+            "nameEn": "Chainlaced Crushers",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "divine-sunderer",
+            "nameVi": "Búa Rìu Sát Thần",
+            "nameEn": "Divine Sunderer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303444_divine-sunderer.avif",
+            "cost": 3400
+          },
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "black-cleaver",
+            "nameVi": "Rìu Đen",
+            "nameEn": "Black Cleaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301421_black-cleaver.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "steraks-gage",
+            "nameVi": "Móng Vuốt Sterak",
+            "nameEn": "Sterak's Gage",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305021_steraks-gage.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "unending-despair-aram",
+                "nameVi": "Tuyệt Vọng Vô Tận",
+                "nameEn": "Unending Despair",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1772630350_unending-despair.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "maw-of-malmortius",
+                "nameVi": "Chùy Gai Malmortius",
+                "nameEn": "Maw of Malmortius",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "deaths-dance",
+                "nameVi": "Vũ Điệu Tử Thần",
+                "nameEn": "Death's Dance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301539_yordle-deaths-dance.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "goredrinker",
+                "nameVi": "Chùy Hấp Huyết",
+                "nameEn": "Goredrinker",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389878_goredrinker.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "enchant-gargoyle",
+                "nameVi": "Phù Phép: Thú Tượng Thạch Giáp",
+                "nameEn": "Gargoyle Stoneplate",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+                "cost": 2900
+              }
+            ]
+          },
+          {
+            "itemId": "frozen-heart",
+            "nameVi": "Tim Băng",
+            "nameEn": "Frozen Heart",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+            "cost": 2700,
+            "alternatives": [
+              {
+                "itemId": "thornmail",
+                "nameVi": "Giáp Gai",
+                "nameEn": "Thornmail",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "force-of-nature",
+                "nameVi": "Giáp Thiên Nhiên",
+                "nameEn": "Force of Nature",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
+                "cost": 2850
+              }
+            ]
+          },
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389236_amaranths-twinguard.avif",
+            "cost": 3200,
+            "alternatives": [
+              {
+                "itemId": "randuins-omen",
+                "nameVi": "Khiên Băng Randuin",
+                "nameEn": "Randuin's Omen",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389031_randuins-omen.avif",
+                "cost": 2800
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "conqueror",
+            "nameVi": "Chinh Phục",
+            "nameEn": "Conqueror",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "demolish",
+            "nameVi": "Tàn Phá Hủy Diệt",
+            "nameEn": "Demolish",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951923_demolish.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "nameVi": "Kiên Định Bất Khuất",
+                "nameEn": "Unshakeable",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761195304_unshakeable.avif",
+                "slotKind": "secondary",
+                "treeVi": "Kiên Định"
+              }
+            ]
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "nullifying-orb",
+                "nameVi": "Quả Cầu Hư Không",
+                "nameEn": "Nullifying Orb",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392609_nullifying-orb.avif",
+                "slotKind": "secondary"
+              },
+              {
+                "runeId": "second-wind",
+                "nameVi": "Ngọn Gió Thứ Hai",
+                "nameEn": "Second Wind",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "triumph",
+            "nameVi": "Đắc Thắng",
+            "nameEn": "Triumph",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392053_triumph.avif",
+            "slotKind": "secondary",
+            "treeVi": "Chuẩn Xác"
+          }
+        ]
+      }
+    }
   },
   "wrchinaGuide": {
     "available": true,

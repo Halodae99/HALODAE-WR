@@ -1250,7 +1250,491 @@
           }
         ]
       }
-    ]
+    ],
+    "roleBuilds": {
+      "dragon": {
+        "laneId": "dragon",
+        "laneTitleVi": "Đường Rồng",
+        "itemStartTipVi": "Khởi đầu Đường Rồng với Kiếm Dài + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Rồng: Lưỡi Hái Linh Hồn → Giày Cuồng Nộ → Đoản Đao Navori — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đường Rồng: Ngọc siêu cấp Sẵn Sàng Tấn Công, kết hợp nhánh chính (Tàn Bạo, Nhát Chém Ân Huệ, Huyền Thoại: Hút Máu) và ngọc phụ Tác Động Bất Chợt.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "exhaust",
+            "nameVi": "Kiệt Sức",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "long-sword",
+            "nameVi": "Kiếm Dài",
+            "nameEn": "Long Sword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390561_long-sword.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "essence-reaver",
+            "nameVi": "Lưỡi Hái Linh Hồn",
+            "nameEn": "Essence Reaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790080912_essence_reaver_item_hd.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "boots-berserkers",
+            "nameVi": "Giày Cuồng Nộ",
+            "nameEn": "Berserker's Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389864_berserkers-greaves.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "navori-quickblades",
+            "nameVi": "Đoản Đao Navori",
+            "nameEn": "Navori Quickblades",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302298_navori-quickblades.avif",
+            "cost": 2650
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-berserkers",
+            "nameVi": "Giày Cuồng Nộ",
+            "nameEn": "Berserker's Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389864_berserkers-greaves.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "gunmetal-greaves-t3",
+            "nameVi": "Giày Cuồng Nộ T3",
+            "nameEn": "Gunmetal Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "essence-reaver",
+            "nameVi": "Lưỡi Hái Linh Hồn",
+            "nameEn": "Essence Reaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790080912_essence_reaver_item_hd.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "boots-berserkers",
+            "nameVi": "Giày Cuồng Nộ",
+            "nameEn": "Berserker's Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389864_berserkers-greaves.avif",
+            "cost": 1200
+          },
+          {
+            "itemId": "navori-quickblades",
+            "nameVi": "Đoản Đao Navori",
+            "nameEn": "Navori Quickblades",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302298_navori-quickblades.avif",
+            "cost": 2650
+          },
+          {
+            "itemId": "infinity-edge",
+            "nameVi": "Vô Cực Kiếm",
+            "nameEn": "Infinity Edge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300938_infinity-edge.avif",
+            "cost": 3400
+          },
+          {
+            "itemId": "lord-dominik-s-regards",
+            "nameVi": "Nỏ Thần Dominik",
+            "nameEn": "Dominik’s Regards",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774953440_lord-dominiks-regards.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "mortal-reminder",
+                "nameVi": "Lời Nhắc Tử Vong",
+                "nameEn": "Mortal Reminder",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "rapid-firecannon",
+                "nameVi": "Đại Bác Liên Thanh",
+                "nameEn": "Rapid Firecannon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789129391_rapid-firecannon.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "the-collector",
+                "nameVi": "Súng Hải Tặc",
+                "nameEn": "The Collector",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304861_the-collector.avif",
+                "cost": 2900
+              }
+            ]
+          },
+          {
+            "itemId": "bloodthirster",
+            "nameVi": "Huyết Kiếm",
+            "nameEn": "Bloodthirster",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1733876753_3072.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "mercurial-scimitar",
+                "nameVi": "Đao Thủy Ngân",
+                "nameEn": "Mercurial Scimitar",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "guardian-angel",
+                "nameVi": "Giáp Thiên Thần",
+                "nameEn": "Guardian Angel",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "black-cleaver",
+                "nameVi": "Rìu Đen",
+                "nameEn": "Black Cleaver",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301421_black-cleaver.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "serpents-fang",
+                "nameVi": "Kiếm Ác Xà",
+                "nameEn": "Serpent's Fang",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+                "cost": 2800
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "empowerment",
+            "nameVi": "Sẵn Sàng Tấn Công",
+            "nameEn": "Empowerment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729601_8005.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác"
+          },
+          {
+            "runeId": "coup-de-grace",
+            "nameVi": "Nhát Chém Ân Huệ",
+            "nameEn": "Coup de Grace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392209_coup-de-grace.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          },
+          {
+            "runeId": "legend-bloodline",
+            "nameVi": "Huyền Thoại: Hút Máu",
+            "nameEn": "Legend: Bloodline",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392254_legend-bloodline.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "runeId": "legend-alacrity",
+                "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+                "nameEn": "Legend: Alacrity",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392174_legend-alacrity.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "sudden-impact",
+            "nameVi": "Tác Động Bất Chợt",
+            "nameEn": "Sudden Impact",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+            "slotKind": "secondary",
+            "treeVi": "Áp Đảo",
+            "alternatives": [
+              {
+                "runeId": "bone-plating",
+                "nameVi": "Giáp Cốt",
+                "nameEn": "Bone Plating",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          }
+        ]
+      },
+      "mid": {
+        "laneId": "mid",
+        "laneTitleVi": "Đường Giữa",
+        "itemStartTipVi": "Khởi đầu Đường Giữa với Kiếm Dài + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Giữa: Lưỡi Hái Linh Hồn → Giày Khai Sáng Ionia → Đoản Đao Navori — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đường Giữa: Ngọc siêu cấp Sẵn Sàng Tấn Công, kết hợp nhánh chính (Tàn Bạo, Nhát Chém Ân Huệ, Huyền Thoại: Hút Máu) và ngọc phụ Giáp Cốt.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "long-sword",
+            "nameVi": "Kiếm Dài",
+            "nameEn": "Long Sword",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390561_long-sword.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "essence-reaver",
+            "nameVi": "Lưỡi Hái Linh Hồn",
+            "nameEn": "Essence Reaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790080912_essence_reaver_item_hd.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "navori-quickblades",
+            "nameVi": "Đoản Đao Navori",
+            "nameEn": "Navori Quickblades",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302298_navori-quickblades.avif",
+            "cost": 2650
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "crimson-lucidity-t3",
+            "nameVi": "Giày Khai Sáng T3",
+            "nameEn": "Crimson Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+            "tierTag": "T3",
+            "cost": 2000
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "essence-reaver",
+            "nameVi": "Lưỡi Hái Linh Hồn",
+            "nameEn": "Essence Reaver",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790080912_essence_reaver_item_hd.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "navori-quickblades",
+            "nameVi": "Đoản Đao Navori",
+            "nameEn": "Navori Quickblades",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302298_navori-quickblades.avif",
+            "cost": 2650
+          },
+          {
+            "itemId": "infinity-edge",
+            "nameVi": "Vô Cực Kiếm",
+            "nameEn": "Infinity Edge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300938_infinity-edge.avif",
+            "cost": 3400
+          },
+          {
+            "itemId": "lord-dominik-s-regards",
+            "nameVi": "Nỏ Thần Dominik",
+            "nameEn": "Dominik’s Regards",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774953440_lord-dominiks-regards.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "mortal-reminder",
+                "nameVi": "Lời Nhắc Tử Vong",
+                "nameEn": "Mortal Reminder",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "rapid-firecannon",
+                "nameVi": "Đại Bác Liên Thanh",
+                "nameEn": "Rapid Firecannon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789129391_rapid-firecannon.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "the-collector",
+                "nameVi": "Súng Hải Tặc",
+                "nameEn": "The Collector",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304861_the-collector.avif",
+                "cost": 2900
+              }
+            ]
+          },
+          {
+            "itemId": "bloodthirster",
+            "nameVi": "Huyết Kiếm",
+            "nameEn": "Bloodthirster",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1733876753_3072.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "guardian-angel",
+                "nameVi": "Giáp Thiên Thần",
+                "nameEn": "Guardian Angel",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "mercurial-scimitar",
+                "nameVi": "Đao Thủy Ngân",
+                "nameEn": "Mercurial Scimitar",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783568239_3139_11zon.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "serpents-fang",
+                "nameVi": "Kiếm Ác Xà",
+                "nameEn": "Serpent's Fang",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+                "cost": 2800
+              },
+              {
+                "itemId": "maw-of-malmortius",
+                "nameVi": "Chùy Gai Malmortius",
+                "nameEn": "Maw of Malmortius",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+                "cost": 3000
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "empowerment",
+            "nameVi": "Sẵn Sàng Tấn Công",
+            "nameEn": "Empowerment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729601_8005.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác"
+          },
+          {
+            "runeId": "coup-de-grace",
+            "nameVi": "Nhát Chém Ân Huệ",
+            "nameEn": "Coup de Grace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392209_coup-de-grace.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          },
+          {
+            "runeId": "legend-bloodline",
+            "nameVi": "Huyền Thoại: Hút Máu",
+            "nameEn": "Legend: Bloodline",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392254_legend-bloodline.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "runeId": "legend-alacrity",
+                "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+                "nameEn": "Legend: Alacrity",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392174_legend-alacrity.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "sudden-impact",
+                "nameVi": "Tác Động Bất Chợt",
+                "nameEn": "Sudden Impact",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          }
+        ]
+      }
+    }
   },
   "wrchinaGuide": {
     "available": true,

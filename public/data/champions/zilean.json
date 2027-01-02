@@ -949,7 +949,451 @@
           }
         ]
       }
-    ]
+    ],
+    "roleBuilds": {
+      "support": {
+        "laneId": "support",
+        "laneTitleVi": "Hỗ Trợ",
+        "itemStartTipVi": "Khởi đầu Hỗ Trợ với Khiên Cổ Vật + Mắt Kiểm Soát (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Hỗ Trợ: Pháo Đài Sơn Thạch → Giày Khai Sáng Ionia → Vọng Âm Hòa Điệu — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Hỗ Trợ: Ngọc siêu cấp Triệu Hồi Aery, kết hợp nhánh chính (Suối Nguồn Sinh Mệnh, Giáp Cốt, Tiếp Sức) và ngọc phụ Thăng Tiến Sức Mạnh.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "heal",
+            "nameVi": "Hồi Máu",
+            "nameEn": "Heal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "relic-shield",
+            "nameVi": "Khiên Cổ Vật",
+            "nameEn": "Relic Shield",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390612_relic-shield.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Kiểm Soát (Phụ kiện)",
+            "nameEn": "Trinket: Control Ward",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2024-02/1709247225_2055_class_t1_controlward_11zon.webp"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "bulwark-of-the-mountain",
+            "nameVi": "Pháo Đài Sơn Thạch",
+            "nameEn": "Bulwark of the Mountain",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+            "cost": 500
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "harmonic-echo",
+            "nameVi": "Vọng Âm Hòa Điệu",
+            "nameEn": "Harmonic Echo",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+            "cost": 2700
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "crimson-lucidity-t3",
+            "nameVi": "Giày Khai Sáng T3",
+            "nameEn": "Crimson Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+            "tierTag": "T3",
+            "cost": 2000
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "bulwark-of-the-mountain",
+            "nameVi": "Pháo Đài Sơn Thạch",
+            "nameEn": "Bulwark of the Mountain",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+            "cost": 500
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "harmonic-echo",
+            "nameVi": "Vọng Âm Hòa Điệu",
+            "nameEn": "Harmonic Echo",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+            "cost": 2700
+          },
+          {
+            "itemId": "ardent-censer",
+            "nameVi": "Lư Hương Sôi Sục",
+            "nameEn": "Ardent Censer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+            "cost": 2600
+          },
+          {
+            "itemId": "redemption",
+            "nameVi": "Dây Chuyền Chuộc Tội",
+            "nameEn": "Redemption",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+            "cost": 2450,
+            "alternatives": [
+              {
+                "itemId": "imperial-mandate",
+                "nameVi": "Trát Lệnh Đế Vương",
+                "nameEn": "Imperial Mandate",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+                "cost": 2600
+              },
+              {
+                "itemId": "mikael-s-blessing",
+                "nameVi": "Chuông Bảo Hộ Mikael",
+                "nameEn": "Mikael's Blessing",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+                "cost": 2500
+              }
+            ]
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "alternatives": [
+              {
+                "itemId": "frozen-heart",
+                "nameVi": "Tim Băng",
+                "nameEn": "Frozen Heart",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "rabadon-deathcap",
+                "nameVi": "Mũ Phù Thủy Rabadon",
+                "nameEn": "Rabadon's Deathcap",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+                "cost": 3400
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "aery",
+            "nameVi": "Triệu Hồi Aery",
+            "nameEn": "Aery",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "font-of-life",
+            "nameVi": "Suối Nguồn Sinh Mệnh",
+            "nameEn": "Font of Life",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định"
+          },
+          {
+            "runeId": "revitalize",
+            "nameVi": "Tiếp Sức",
+            "nameEn": "Revitalize",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định"
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "secondary",
+            "treeVi": "Pháp Thuật",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          }
+        ]
+      },
+      "mid": {
+        "laneId": "mid",
+        "laneTitleVi": "Đường Giữa",
+        "itemStartTipVi": "Khởi đầu Đường Giữa với Nước Mắt Nữ Thần + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Giữa: Trượng Trường Sinh → Giày Năng Lượng → Quyền Trượng Đại Thiên Sứ — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đường Giữa: Ngọc siêu cấp Tăng Tốc Pha, kết hợp nhánh chính (Thảo Dược Học, Thăng Tiến Sức Mạnh, Thiêu Rụi) và ngọc phụ Giáp Cốt.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "tear-of-the-goddess",
+            "nameVi": "Nước Mắt Nữ Thần",
+            "nameEn": "Tear of the Goddess",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-01/1611442459_tear-of-the-goddess.webp",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "rod-of-ages",
+            "nameVi": "Trượng Trường Sinh",
+            "nameEn": "Rod of Ages",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388412_rod-of-ages.avif",
+            "cost": 2600
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "seraph-s-embrace",
+            "nameVi": "Quyền Trượng Đại Thiên Sứ",
+            "nameEn": "Seraph's Embrace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388429_seraphs-embrace.avif",
+            "cost": 3000
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "crimson-lucidity-t3",
+            "nameVi": "Giày Khai Sáng T3",
+            "nameEn": "Crimson Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
+            "tierTag": "T3",
+            "cost": 2000
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "rod-of-ages",
+            "nameVi": "Trượng Trường Sinh",
+            "nameEn": "Rod of Ages",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388412_rod-of-ages.avif",
+            "cost": 2600
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "seraph-s-embrace",
+            "nameVi": "Quyền Trượng Đại Thiên Sứ",
+            "nameEn": "Seraph's Embrace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388429_seraphs-embrace.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "alternatives": [
+              {
+                "itemId": "horizon-focus",
+                "nameVi": "Kính Nhắm Ma Pháp",
+                "nameEn": "Horizon Focus",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388673_horizon-focus.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "cosmic-drive",
+                "nameVi": "Động Cơ Vũ Trụ",
+                "nameEn": "Cosmic Drive",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388596_cosmic-drive.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900,
+            "alternatives": [
+              {
+                "itemId": "shurelya-s-battlesong",
+                "nameVi": "Vương Miện Shurelya",
+                "nameEn": "Shurelya's Battlesong",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783187148_shurelyas-battlesong.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "enchant-stasis",
+                "nameVi": "Phù Phép: Đồng Hồ Cát",
+                "nameEn": "Zhonya's Hourglass",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+                "cost": 3300
+              }
+            ]
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "phase-rush",
+            "nameVi": "Tăng Tốc Pha",
+            "nameEn": "Phase Rush",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729570_8230.avif",
+            "slotKind": "keystone",
+            "alternatives": [
+              {
+                "runeId": "aery",
+                "nameVi": "Triệu Hồi Aery",
+                "nameEn": "Aery",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "nameVi": "Thảo Dược Học",
+            "nameEn": "Botanist",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952316_botanist.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "scorch",
+            "nameVi": "Thiêu Rụi",
+            "nameEn": "Scorch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định"
+          }
+        ]
+      }
+    }
   },
   "wrchinaGuide": {
     "available": true,

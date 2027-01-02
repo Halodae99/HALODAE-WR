@@ -1281,7 +1281,427 @@
           }
         ]
       }
-    ]
+    ],
+    "roleBuilds": {
+      "baron": {
+        "laneId": "baron",
+        "laneTitleVi": "Đường Baron",
+        "itemStartTipVi": "Khởi đầu Đường Baron với Sách Cũ + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Baron: Quyền Trượng Bão Tố → Giày Năng Lượng → Ngọc Vô Cực — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "runeIntroVi": "Bảng ngọc Đường Baron: Ngọc siêu cấp Sốc Điện, kết hợp nhánh chính (Tàn Bạo, Nhát Chém Ân Huệ, Huyền Thoại: Tốc Độ Đánh) và ngọc phụ Giáp Cốt.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "barrier",
+            "nameVi": "Lá Chắn",
+            "nameEn": "Barrier",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695152_barrier.avif"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "amplifying-tome",
+            "nameVi": "Sách Cũ",
+            "nameEn": "Amplifying Tome",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "stormsurge-aram",
+            "nameVi": "Quyền Trượng Bão Tố",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "spellslingers-shoes-t3",
+            "nameVi": "Giày Pháp Sư T3",
+            "nameEn": "Spellslinger's Shoes",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "stormsurge-aram",
+            "nameVi": "Quyền Trượng Bão Tố",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Phù Phép: Đồng Hồ Cát",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "enchant-protobelt",
+                "nameVi": "Đai Lưng Hextech",
+                "nameEn": "Hextech Roketbelt",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389704_protobelt-enchant.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "banshee-s-veil",
+                "nameVi": "Dây Chuyền Chữ Thập",
+                "nameEn": "Banshee's Veil",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "alternatives": [
+              {
+                "itemId": "cryptbloom",
+                "nameVi": "Hoa Tử Linh",
+                "nameEn": "Cryptbloom",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "liandrys-torment",
+                "nameVi": "Mặt Nạ Đọa Đày Liandry",
+                "nameEn": "Liandry's Torment",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": [
+          {
+            "runeId": "electrocute",
+            "nameVi": "Sốc Điện",
+            "nameEn": "Electrocute",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729550_8112.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "nameVi": "Nhiệt Huyết Chiến Đấu",
+                "nameEn": "Battle Zeal",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          },
+          {
+            "runeId": "coup-de-grace",
+            "nameVi": "Nhát Chém Ân Huệ",
+            "nameEn": "Coup de Grace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392209_coup-de-grace.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          },
+          {
+            "runeId": "legend-alacrity",
+            "nameVi": "Huyền Thoại: Tốc Độ Đánh",
+            "nameEn": "Legend: Alacrity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392174_legend-alacrity.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "second-wind",
+                "nameVi": "Ngọn Gió Thứ Hai",
+                "nameEn": "Second Wind",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+                "slotKind": "secondary"
+              },
+              {
+                "runeId": "nimbus-cloak",
+                "nameVi": "Áo Choàng Mây",
+                "nameEn": "Nimbus Cloak",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392930_nimbus-cloak.avif",
+                "slotKind": "secondary"
+              },
+              {
+                "runeId": "sudden-impact",
+                "nameVi": "Tác Động Bất Chợt",
+                "nameEn": "Sudden Impact",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          }
+        ]
+      },
+      "mid": {
+        "laneId": "mid",
+        "laneTitleVi": "Đường Giữa",
+        "itemStartTipVi": "Khởi đầu Đường Giữa với Sách Cũ + Mắt Vật Tổ (Phụ kiện). Ưu tiên hoàn thành sớm Giày nâng cấp và mảnh trang bị lớn đầu tiên trước giao tranh mục tiêu.",
+        "itemCoreTipVi": "Bộ trang bị cốt lõi Đường Giữa: Quyền Trượng Bão Tố → Giày Năng Lượng → Ngọc Vô Cực — tối ưu ngưỡng sức mạnh giữa trận chuẩn WR-Meta Patch 7.3I.",
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "barrier",
+            "nameVi": "Lá Chắn",
+            "nameEn": "Barrier",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695152_barrier.avif"
+          }
+        ],
+        "startItems": [
+          {
+            "itemId": "amplifying-tome",
+            "nameVi": "Sách Cũ",
+            "nameEn": "Amplifying Tome",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753390572_amplifying-tome.avif",
+            "cost": 500
+          },
+          {
+            "nameVi": "Mắt Vật Tổ (Phụ kiện)",
+            "nameEn": "Trinket: Warding Totem",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-10/1792731934_3340.avif"
+          }
+        ],
+        "coreItems": [
+          {
+            "itemId": "stormsurge-aram",
+            "nameVi": "Quyền Trượng Bão Tố",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900
+          }
+        ],
+        "boots": [
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "spellslingers-shoes-t3",
+            "nameVi": "Giày Pháp Sư T3",
+            "nameEn": "Spellslinger's Shoes",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
+            "tierTag": "T3",
+            "cost": 2200
+          }
+        ],
+        "exampleFullBuild": [
+          {
+            "itemId": "stormsurge-aram",
+            "nameVi": "Quyền Trượng Bão Tố",
+            "nameEn": "Stormsurge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192090_4646_11zon.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "infinity-orb",
+            "nameVi": "Ngọc Vô Cực",
+            "nameEn": "Infinity Orb",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+            "cost": 2900
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Phù Phép: Đồng Hồ Cát",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "enchant-protobelt",
+                "nameVi": "Đai Lưng Hextech",
+                "nameEn": "Hextech Roketbelt",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389704_protobelt-enchant.avif",
+                "cost": 2700
+              },
+              {
+                "itemId": "banshee-s-veil",
+                "nameVi": "Dây Chuyền Chữ Thập",
+                "nameEn": "Banshee's Veil",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "alternatives": [
+              {
+                "itemId": "cryptbloom",
+                "nameVi": "Hoa Tử Linh",
+                "nameEn": "Cryptbloom",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "liandrys-torment",
+                "nameVi": "Mặt Nạ Đọa Đày Liandry",
+                "nameEn": "Liandry's Torment",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "void-staff",
+            "nameVi": "Trượng Hư Vô",
+            "nameEn": "Void Staff",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600
+              }
+            ]
+          }
+        ],
+        "situationalItems": [],
+        "runes": []
+      }
+    }
   },
   "wrchinaGuide": {
     "available": true,

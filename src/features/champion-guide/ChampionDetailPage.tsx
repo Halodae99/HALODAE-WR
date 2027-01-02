@@ -329,15 +329,58 @@ export const ChampionDetailPage: React.FC = () => {
 
   const supportedLanes = useMemo<LaneId[]>(() => {
     const set = new Set<LaneId>([defaultLaneId, ...champion.primaryLanes]);
+    const rb = championDetail?.wrmeta?.roleBuilds;
+    if (rb) {
+      for (const k of Object.keys(rb) as LaneId[]) set.add(k);
+    }
     const stats = wrmetaRanked?.statistics?.[selectedRank] ?? [];
     for (const row of stats) {
       if (row.championId === champion.id && row.lane !== 'all') set.add(row.lane);
     }
     return Array.from(set);
-  }, [defaultLaneId, champion.primaryLanes, champion.id, wrmetaRanked, selectedRank]);
+  }, [defaultLaneId, champion.primaryLanes, champion.id, championDetail?.wrmeta?.roleBuilds, wrmetaRanked, selectedRank]);
 
   const activeLaneId: LaneId =
     selectedLane && supportedLanes.includes(selectedLane) ? selectedLane : defaultLaneId;
+
+  const activeDetail = useMemo(() => {
+    if (!championDetail) return null;
+    const variant = championDetail.wrmeta.roleBuilds?.[activeLaneId];
+    if (!variant) return championDetail;
+    return {
+      ...championDetail,
+      wrmeta: {
+        ...championDetail.wrmeta,
+        laneTitleVi: variant.laneTitleVi || championDetail.wrmeta.laneTitleVi,
+        itemStartTipVi: variant.itemStartTipVi ?? championDetail.wrmeta.itemStartTipVi,
+        itemCoreTipVi: variant.itemCoreTipVi ?? championDetail.wrmeta.itemCoreTipVi,
+        runeIntroVi: variant.runeIntroVi ?? championDetail.wrmeta.runeIntroVi,
+        summonerSpells:
+          variant.summonerSpells.length > 0
+            ? variant.summonerSpells
+            : championDetail.wrmeta.summonerSpells,
+        startItems:
+          variant.startItems.length > 0 ? variant.startItems : championDetail.wrmeta.startItems,
+        coreItems:
+          variant.coreItems.length > 0 ? variant.coreItems : championDetail.wrmeta.coreItems,
+        boots: variant.boots.length > 0 ? variant.boots : championDetail.wrmeta.boots,
+        exampleFullBuild:
+          variant.exampleFullBuild.length > 0
+            ? variant.exampleFullBuild
+            : championDetail.wrmeta.exampleFullBuild,
+        situationalItems:
+          variant.situationalItems.length > 0
+            ? variant.situationalItems
+            : championDetail.wrmeta.situationalItems,
+        runes: variant.runes.length >= 5 ? variant.runes : championDetail.wrmeta.runes,
+        skillOrderMax:
+          variant.skillOrderMax && variant.skillOrderMax.length >= 3
+            ? variant.skillOrderMax
+            : championDetail.wrmeta.skillOrderMax,
+        levelGrid: variant.levelGrid ?? championDetail.wrmeta.levelGrid,
+      },
+    };
+  }, [championDetail, activeLaneId]);
 
   const liveRankRow = useMemo(() => {
     const stats = wrmetaRanked?.statistics?.[selectedRank] ?? [];
@@ -1377,10 +1420,10 @@ export const ChampionDetailPage: React.FC = () => {
         </div>
       ) : (
         <>
-          {activeTab === 'build' && (
+          {activeTab === 'build' && activeDetail && (
             <ChampionWrMetaBuildSection
               champion={champion}
-              detail={championDetail}
+              detail={activeDetail}
               itemMap={itemMap}
               runeMap={runeMap}
               spellMap={spellMap}
@@ -1389,10 +1432,10 @@ export const ChampionDetailPage: React.FC = () => {
             />
           )}
 
-          {activeTab === 'dna' && (
+          {activeTab === 'dna' && activeDetail && (
             <ChampionWrMetaBuildSection
               champion={champion}
-              detail={championDetail}
+              detail={activeDetail}
               itemMap={itemMap}
               runeMap={runeMap}
               spellMap={spellMap}
@@ -1564,30 +1607,30 @@ export const ChampionDetailPage: React.FC = () => {
             />
           )}
 
-          {activeTab === 'game-plan' && (
+          {activeTab === 'game-plan' && activeDetail && (
             <GamePlanTabView
               champion={champion}
-              detail={championDetail}
+              detail={activeDetail}
               lane={activeLaneId}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
             />
           )}
 
-          {activeTab === 'power-spikes' && (
+          {activeTab === 'power-spikes' && activeDetail && (
             <PowerSpikesTabView
               champion={champion}
-              detail={championDetail}
+              detail={activeDetail}
               lane={activeLaneId}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
             />
           )}
 
-          {activeTab === 'jungle-path' && (
+          {activeTab === 'jungle-path' && activeDetail && (
             <JunglePathTabView
               champion={champion}
-              detail={championDetail}
+              detail={activeDetail}
               lane={activeLaneId}
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}

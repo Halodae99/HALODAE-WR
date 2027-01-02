@@ -123,8 +123,28 @@ export interface ChampionDetailHeroMetaStats {
   rankLabelVi?: string;
 }
 
+export interface ChampionDetailRoleBuildVariant {
+  laneId: 'baron' | 'jungle' | 'mid' | 'dragon' | 'support';
+  laneTitleVi: string;
+  itemStartTipVi?: string;
+  itemCoreTipVi?: string;
+  runeIntroVi?: string;
+  summonerSpells: ChampionDetailSpellRef[];
+  startItems: ChampionDetailItemRef[];
+  coreItems: ChampionDetailItemRef[];
+  boots: ChampionDetailItemRef[];
+  exampleFullBuild: ChampionDetailItemRef[];
+  situationalItems: ChampionDetailItemRef[];
+  runes: ChampionDetailRuneRef[];
+  skillOrderMax?: Array<'1' | '2' | '3'>;
+  levelGrid?: Record<'1' | '2' | '3' | 'R', number[]>;
+}
+
 export interface ChampionDetailWrMetaBlock {
   laneTitleVi: string;
+  roleBuilds?: Partial<
+    Record<'baron' | 'jungle' | 'mid' | 'dragon' | 'support', ChampionDetailRoleBuildVariant>
+  >;
   heroSplashUrl?: string;
   heroRolesVi?: string[];
   heroMetaStats?: ChampionDetailHeroMetaStats;
