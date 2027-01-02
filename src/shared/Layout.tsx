@@ -64,6 +64,11 @@ const RANKED_TOOL_ITEMS: SidebarNavItem[] = [
   { to: '/ranked-tools/timing-map', label: 'Bản Đồ Mục Tiêu', shortLabel: 'Bản Đồ', icon: Clock, wrmetaIcon: 'clock', end: false },
 ];
 
+const COMMUNITY_TOOL_ITEMS: SidebarNavItem[] = [
+  { to: '/cong-dong/builds', label: 'Build Cộng Đồng', shortLabel: 'Builds', badge: 'MỚI', icon: BookOpen, wrmetaIcon: 'community-builds', end: false },
+  { to: '/cong-dong/khac-che', label: 'Khắc Chế Cộng Đồng', shortLabel: 'Khắc Chế', icon: Swords, wrmetaIcon: 'fa-comments', end: false },
+];
+
 const UTILITY_TOOL_ITEMS: SidebarNavItem[] = [
   { to: '/random', label: 'Giải Trí Random', shortLabel: 'Random', icon: Dices, end: false },
   { to: '/dong-bo', label: 'Đồng Bộ Dữ Liệu', shortLabel: 'Đồng Bộ', icon: RefreshCw, end: false },
@@ -370,6 +375,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="space-y-1">
             {!sidebarCollapsed && (
               <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                CỘNG ĐỒNG
+              </div>
+            )}
+            <nav className="space-y-1">
+              {COMMUNITY_TOOL_ITEMS.map((it) => renderLinkItem(it, sidebarCollapsed))}
+            </nav>
+          </div>
+
+          <div className="space-y-1">
+            {!sidebarCollapsed && (
+              <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
                 TIỆN ÍCH
               </div>
             )}
@@ -458,6 +474,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   CÔNG CỤ XẾP HẠNG
                 </div>
                 {RANKED_TOOL_ITEMS.filter((it) => !it.hidden).map((it) => renderLinkItem(it, false, true))}
+              </div>
+              <div className="space-y-1">
+                <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">
+                  CỘNG ĐỒNG
+                </div>
+                {COMMUNITY_TOOL_ITEMS.map((it) => renderLinkItem(it, false, true))}
               </div>
               <div className="space-y-1">
                 <div className="px-3 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#536168]">

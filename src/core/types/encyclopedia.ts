@@ -43,6 +43,7 @@ export interface EncyclopediaItem {
   combineCost?: number;
   passivesVi: string[];
   wrmetaFormulaVi?: string;
+  wrmetaTipsVi?: string;
 }
 
 export interface EncyclopediaItemEntry {
@@ -67,6 +68,7 @@ export interface EncyclopediaItemEntry {
   combineCost?: number;
   passivesVi: string[];
   wrmetaFormulaVi?: string;
+  wrmetaTipsVi?: string;
 }
 
 export type EncyclopediaRuneTree =

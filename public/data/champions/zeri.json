@@ -1133,7 +1133,7 @@
           {
             "headingVi": "(P) Nguồn Điện Di Động",
             "linesVi": [
-              "Excess Attack Speed to SMCK conversion ratio: 50% → 60%.",
+              "Excess Tốc Độ Đánh to SMCK conversion ratio: 50% → 60%.",
               "Sát thương: 13/15/17/19/21 + 105/110/115/120/125% SMCK → 20/24/28/32/36 + 102/104/106/108/110% SMCK."
             ]
           },
@@ -1141,7 +1141,7 @@
             "headingVi": "(Q) Súng Điện Liên Hoàn",
             "linesVi": [
               "Sát thương: 35/60/85/110 + 55/70/85/100% SMCK + 30/35/40/45% SMPT → 70/100/130/160 + 80% SMCK cộng thêm + 30/35/40/45% SMPT.",
-              "Slow duration: 2s → 1.5s."
+              "Slow Thời gian hiệu lực: 2s → 1.5s."
             ]
           },
           {
@@ -1154,15 +1154,15 @@
           {
             "headingVi": "(E) Nhanh Như Điện",
             "linesVi": [
-              "Subsequent damage ratio: 80/85/90/95% → 85/90/95/100%."
+              "Subsequent Sát thương ratio: 80/85/90/95% → 85/90/95/100%."
             ]
           },
           {
             "headingVi": "(R) Điện Đạt Đỉnh Điểm",
             "linesVi": [
-              "Nova damage: 150/200/250 + 70% SMCK cộng thêm + 80% SMPT → 150/225/300 + 60% SMCK cộng thêm + 100% SMPT.",
-              "Overload duration: 1.5s → 2.5s.",
-              "Overload extension duration: 1.5s on non-critical strikes, 4.5s on critical strikes → 2.5s on non-critical strikes, 7.5s on critical strikes.",
+              "Nova Sát thương: 150/200/250 + 70% SMCK cộng thêm + 80% SMPT → 150/225/300 + 60% SMCK cộng thêm + 100% SMPT.",
+              "Overload Thời gian hiệu lực: 1.5s → 2.5s.",
+              "Overload extension Thời gian hiệu lực: 1.5s on non-critical strikes, 4.5s on critical strikes → 2.5s on non-critical strikes, 7.5s on critical strikes.",
               "Overload lightning SMCK ratio: 25% → 30%.",
               "Sát thương chí mạng: current Sát thương chí mạng → 150% + (Sát thương chí mạng - 2) × 0.5."
             ]
@@ -1235,38 +1235,38 @@
             "headingVi": "(P) Nguồn Điện Di Động",
             "linesVi": [
               "[Remove] Gain 15% Move speed for 3s when Shielded.",
-              "[Remove] Zeri Shields herself for 60% of the damage she deals to Shields.",
-              "[New (Previously passive of ability 1)]: Base Attack fires a burst of 6 rounds in the target direction, dealing 8/10/12/14/16 (+100/102.5/105/107.5/110% SMCK) Sát thương vật lý (level 1/4/7/10/13) Zeri’s Attack Speed is capped at 1.5 times/s (maximum attack speed 140%), 50% of the Attack Speed in excess of the cap is converted into SMCK cộng thêm."
+              "[Remove] Zeri Shields herself for 60% of the Sát thương she deals to Shields.",
+              "[New (Previously passive of ability 1)]: Base Attack fires a burst of 6 rounds in the target direction, dealing 8/10/12/14/16 (+100/102.5/105/107.5/110% SMCK) Sát thương vật lý (level 1/4/7/10/13) Zeri’s Tốc Độ Đánh is capped at 1.5 times/s (maximum Tốc Độ Đánh 140%), 50% of the Tốc Độ Đánh in excess of the cap is converted into SMCK cộng thêm."
             ]
           },
           {
             "headingVi": "(Q) Súng Điện Liên Hoàn",
             "linesVi": [
-              "[Mới] If this ability kills an enemy, it refunds 50% of its Hồi chiêu and 100% of its mana cost. Slow effect decays over the duration of the ability.",
+              "[Mới] If this ability kills an enemy, it refunds 50% of its Hồi chiêu and 100% of its mana cost. Slow effect decays over the Thời gian hiệu lực of the ability.",
               "[Remove] This ability’s passive effect has been moved to Living Battery, Zeri’s passive."
             ]
           },
           {
             "headingVi": "(W) Xung Điện Cao Thế",
             "linesVi": [
-              "Damage type: Sát thương phép → Sát thương vật lý."
+              "Sát thương type: Sát thương phép → Sát thương vật lý."
             ]
           },
           {
             "headingVi": "(E) Nhanh Như Điện",
             "linesVi": [
-              "[Mới] Zeri deals a bonus (20/23/26/29+10% SMCK cộng thêm+20% SMPT) Sát thương phép to the first target hit based on her Tỉ lệ chí mạng, maximum of 100%.",
-              "Zeri deals 0/65/80/95% damage to the target behind the first target → Zeri deals 80/85/90/95% damage to the target behind the first target.",
+              "[Mới] Zeri deals a bonus (20/23/26/29+10% SMCK cộng thêm+20% SMPT) Sát thương phép to the first target hit dựa trên her Tỉ lệ chí mạng, maximum of 100%.",
+              "Zeri deals 0/65/80/95% Sát thương to the target behind the first target → Zeri deals 80/85/90/95% Sát thương to the target behind the first target.",
               "Hitting an enemy champion with an attack reduces this ability’s Hồi chiêu by 1s → Hitting an enemy champion with an attack or ability reduces this ability's Hồi chiêu by 0.5s. Critical Strikes reduce the Hồi chiêu by 1.5 giây(s) instead."
             ]
           },
           {
             "headingVi": "(R) Điện Đạt Đỉnh Điểm",
             "linesVi": [
-              "[Mới] Zeri discharges a nova of electricity, upon hitting an enemy champion, she gains 10% Tốc độ di chuyển and 30% attack speed bonus that can bypass her Attack Speed cap for 5s.",
-              "[Mới] Hitting an enemy champion with an ability or attack extends this ability’s duration and adds 1 stack of Overcharge for 1.5s; Critical Strikes adds 3 stacks, each stack grants 0.5% Tốc độ di chuyển.",
-              "During this time, her attack becomes a faster triple shot, she gains 25% Attack Speed, and can deal (5/10/15+15% SMPT) bonus Sát thương phép, and chains to nearby enemies dealing (5/10/15+15% SMPT) bonus Sát thương phép and (20% SMCK) Sát thương vật lý → During this time, her attack becomes a faster triple shot that chains to nearby enemies to deal (25% SMCK) Sát thương vật lý.",
-              "[Xóa bỏ] Zeri discharges a nova of electricity, gains 8 stacks of Overcharge for each champion hit. While active, kills or participation in kills extends Overchage’s duration for 4s."
+              "[Mới] Zeri discharges a nova of electricity, upon hitting an enemy champion, she gains 10% Tốc độ di chuyển and 30% Tốc Độ Đánh bonus that can bypass her Tốc Độ Đánh cap for 5s.",
+              "[Mới] Hitting an enemy champion with an ability or attack extends this ability’s Thời gian hiệu lực and adds 1 stack of Overcharge for 1.5s; Critical Strikes adds 3 stacks, each stack grants 0.5% Tốc độ di chuyển.",
+              "During this time, her attack becomes a faster triple shot, she gains 25% Tốc Độ Đánh, and can deal (5/10/15+15% SMPT) bonus Sát thương phép, and chains to nearby enemies dealing (5/10/15+15% SMPT) bonus Sát thương phép and (20% SMCK) Sát thương vật lý → During this time, her attack becomes a faster triple shot that chains to nearby enemies to deal (25% SMCK) Sát thương vật lý.",
+              "[Xóa bỏ] Zeri discharges a nova of electricity, gains 8 stacks of Overcharge for each champion hit. While active, kills or participation in kills extends Overchage’s Thời gian hiệu lực for 4s."
             ]
           }
         ]

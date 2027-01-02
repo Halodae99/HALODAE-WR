@@ -1112,8 +1112,8 @@
           {
             "headingVi": "(Q) Lưỡi Gươm Suy Vong",
             "linesVi": [
-              "Passive Damage: 2/3/4/5% → 3/4/5/6%.",
-              "Crit Damage ratio: 80% → 85%."
+              "Passive Sát thương: 2/3/4/5% → 3/4/5/6%.",
+              "Crit Sát thương ratio: 80% → 85%."
             ]
           },
           {
@@ -1145,27 +1145,27 @@
           {
             "headingVi": "(P) Thống Trị Tối Cao",
             "linesVi": [
-              "Base heal: 7% → 5%."
+              "Base Hồi máu: 7% → 5%."
             ]
           },
           {
             "headingVi": "(Q) Lưỡi Gươm Suy Vong",
             "linesVi": [
-              "Sát thương chí mạng: ratio on current Health damage: current Sát thương chí mạng → current Sát thương chí mạng × 80%.",
+              "Sát thương chí mạng: ratio on current Health Sát thương: current Sát thương chí mạng → current Sát thương chí mạng × 80%.",
               "Sát thương chí mạng: ratio on giây strike: current Sát thương chí mạng → current Sát thương chí mạng × 80%.",
-              "Thrust damage: 20/40/60/80 + 80% SMCK, scaled by Tỉ lệ chí mạng → 25/45/65/85 + 70% SMCK, scaled by Tỉ lệ chí mạng and Sát thương chí mạng."
+              "Thrust Sát thương: 20/40/60/80 + 80% SMCK, scaled by Tỉ lệ chí mạng → 25/45/65/85 + 70% SMCK, scaled by Tỉ lệ chí mạng and Sát thương chí mạng."
             ]
           },
           {
             "headingVi": "(E) Lãnh Thổ Sương Đen",
             "linesVi": [
-              "Attack Speed: 45/50/55/60% → 35/40/45/50%."
+              "Tốc Độ Đánh: 45/50/55/60% → 35/40/45/50%."
             ]
           },
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "SMCK portion: 110%-165% SMCK (based on Tỉ lệ chí mạng) → 120% SMCK × (1 + 50% × Tỉ lệ chí mạng + (Sát thương chí mạng - 2) × Tỉ lệ chí mạng × 50%).",
+              "SMCK portion: 110%-165% SMCK (dựa trên Tỉ lệ chí mạng) → 120% SMCK × (1 + 50% × Tỉ lệ chí mạng + (Sát thương chí mạng - 2) × Tỉ lệ chí mạng × 50%).",
               "Missing Health scaling from SMCK cộng thêm: 6% → 5%."
             ]
           }
@@ -1179,13 +1179,13 @@
           {
             "headingVi": "(Q) Lưỡi Gươm Suy Vong",
             "linesVi": [
-              "Damage based on the target’s current Health: 3/4/5/6% → 2/3/4/5%."
+              "Sát thương dựa trên the target’s current Health: 3/4/5/6% → 2/3/4/5%."
             ]
           },
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "Damage Radius: 3 → 2.75."
+              "Sát thương Radius: 3 → 2.75."
             ]
           }
         ]
@@ -1204,7 +1204,7 @@
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "Area Damage: (1 + 50% Crit Rate) × 120% SMCK → (1 + 50% Crit Rate) × 110% SMCK."
+              "Area Sát thương: (1 + 50% Crit Rate) × 120% SMCK → (1 + 50% Crit Rate) × 110% SMCK."
             ]
           }
         ]
@@ -1223,7 +1223,7 @@
           {
             "headingVi": "(E) Lãnh Thổ Sương Đen",
             "linesVi": [
-              "Bonus Attack Speed while camouflaged: 35/40/45/50% → 45/50/55/60%."
+              "Bonus Tốc Độ Đánh while camouflaged: 35/40/45/50% → 45/50/55/60%."
             ]
           }
         ]
@@ -1242,7 +1242,7 @@
           {
             "headingVi": "(R) Tuyệt Mệnh",
             "linesVi": [
-              "Additional damage: 12/16/20% Target’s lost health → 14/17/20% Target’s lost health."
+              "Additional Sát thương: 12/16/20% Target’s lost health → 14/17/20% Target’s lost health."
             ]
           }
         ]

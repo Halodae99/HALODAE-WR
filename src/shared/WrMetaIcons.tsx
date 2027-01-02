@@ -135,14 +135,25 @@ export const TierHexOutlineSvg: React.FC<{
 
   if (file) {
     return (
-      <img
-        src={`${import.meta.env.BASE_URL}assets/tiers/${file}`}
-        alt={`Bậc ${t}`}
-        width={px}
-        height={px}
+      <span
         style={{ width: px, height: px }}
-        className="inline-block shrink-0 object-contain select-none"
-      />
+        className="relative inline-flex shrink-0 items-center justify-center select-none"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}assets/tiers/${file}`}
+          alt={`Bậc ${t}`}
+          width={px}
+          height={px}
+          style={{ width: px, height: px }}
+          className="inline-block shrink-0 object-contain select-none"
+        />
+        {t === 'S+' && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#1cdeff] bg-[#09131c] font-mono text-[11px] font-black leading-none text-[#1cdeff] shadow-[0_0_8px_rgba(28,222,255,0.8)]"
+          >+</span>
+        )}
+      </span>
     );
   }
 

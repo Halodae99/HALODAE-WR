@@ -1028,7 +1028,7 @@ export const ChampionDetailPage: React.FC = () => {
                       ? `Xem hướng dẫn ${champion.nameVi} — ${l.label}`
                       : `${champion.nameVi} không phổ biến ở ${l.label}`
                   }
-                  className={`flex h-12 w-12 items-center justify-center border-r border-[#263036] transition last:border-r-0 ${
+                  className={`flex h-10 w-10 items-center justify-center border-r border-[#263036] transition last:border-r-0 ${
                     isPrimary
                       ? 'bg-[#10291e] text-[#1cfb8c] shadow-[inset_0_-3px_0_#1cfb8c]'
                       : isSupported
@@ -1046,7 +1046,7 @@ export const ChampionDetailPage: React.FC = () => {
             aria-label="Chọn bậc xếp hạng"
             value={selectedRank}
             onChange={(e) => setSelectedRank(e.target.value as RankTierId)}
-            className="h-12 min-w-[156px] cursor-pointer rounded border border-[#263036] bg-[#0c0f10] px-3.5 text-sm font-bold text-white outline-none transition hover:border-[#1cfb8c] focus:border-[#1cfb8c]"
+            className="h-10 min-w-[144px] cursor-pointer rounded border border-[#263036] bg-[#0c0f10] px-3 py-0 text-sm font-bold leading-none text-white outline-none transition hover:border-[#1cfb8c] focus:border-[#1cfb8c]"
           >
             {RANK_TIERS_VI.map((rk) => (
               <option key={rk.id} value={rk.id} className="bg-[#0c0f10] text-white">
@@ -1057,26 +1057,26 @@ export const ChampionDetailPage: React.FC = () => {
 
           <Link
             to="/meta"
-            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#ffbc00] hover:text-[#ffbc00]"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded border border-[#263036] bg-[#0c0f10] px-3.5 text-sm font-bold text-[#e2eaee] transition hover:border-[#ffbc00] hover:text-[#ffbc00]"
           >
-            <WrMetaUiIcon name="fa-trophy-alt" className="h-5 w-5" />
+            <WrMetaUiIcon name="fa-trophy-alt" className="h-4 w-4" />
             <span>Bảng Xếp Hạng</span>
           </Link>
 
           <Link
             to="/bach-khoa"
-            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#60f0ff] hover:text-[#60f0ff]"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded border border-[#263036] bg-[#0c0f10] px-3.5 text-sm font-bold text-[#e2eaee] transition hover:border-[#60f0ff] hover:text-[#60f0ff]"
           >
-            <WrMetaUiIcon name="axe" className="h-5 w-5" />
+            <WrMetaUiIcon name="axe" className="h-4 w-4" />
             <span>Bách Khoa</span>
           </Link>
 
           <button
             type="button"
             onClick={scrollToCommunityBuilds}
-            className="inline-flex h-12 items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-[#e2eaee] transition hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded border border-[#263036] bg-[#0c0f10] px-3.5 text-sm font-bold text-[#e2eaee] transition hover:border-[#1cfb8c] hover:text-[#1cfb8c]"
           >
-            <WrMetaUiIcon name="community-builds" className="h-5 w-5" />
+            <WrMetaUiIcon name="community-builds" className="h-4 w-4" />
             <span>Build Cộng Đồng</span>
           </button>
         </div>

@@ -10,6 +10,7 @@ import { FunRandomPage } from './features/fun-random/FunRandomPage.tsx';
 import { EncyclopediaPage } from './features/encyclopedia/EncyclopediaPage.tsx';
 import { SyncCenterPage } from './features/sync-center/SyncCenterPage.tsx';
 import { RankedToolsPage } from './features/ranked-tools/RankedToolsPage.tsx';
+import { CommunityPage } from './features/community/CommunityPage.tsx';
 
 const AppRoutes: React.FC = () => {
   const { loading, errorVi, reloadData } = useAppData();
@@ -50,6 +51,8 @@ const AppRoutes: React.FC = () => {
       <Route path="/tuong" element={<ChampionCatalogPage />} />
       <Route path="/tuong/:id" element={<ChampionDetailPage />} />
       <Route path="/bach-khoa" element={<EncyclopediaPage />} />
+      <Route path="/cong-dong/builds" element={<CommunityPage mode="builds" />} />
+      <Route path="/cong-dong/khac-che" element={<CommunityPage mode="counters" />} />
       <Route path="/random" element={<FunRandomPage />} />
       <Route path="/dong-bo" element={<SyncCenterPage />} />
       <Route path="*" element={<MatchAssistantPage />} />

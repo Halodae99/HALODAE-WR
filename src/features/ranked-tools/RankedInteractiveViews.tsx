@@ -165,6 +165,7 @@ export const MatchupPredictionView: React.FC<{
             slots: teamA,
             setSlots: setTeamA,
             count: countA,
+            score100: proReport.teamAScore100,
             total: result.teamATotal,
             border: 'border-[#1cfb8c]/45',
             accent: 'text-[#1cfb8c]',
@@ -174,6 +175,7 @@ export const MatchupPredictionView: React.FC<{
             slots: teamB,
             setSlots: setTeamB,
             count: countB,
+            score100: proReport.teamBScore100,
             total: result.teamBTotal,
             border: 'border-[#a56cff]/45',
             accent: 'text-[#a56cff]',
@@ -185,12 +187,14 @@ export const MatchupPredictionView: React.FC<{
                 {team.label} · {team.count}/5
               </span>
               <span className="text-sm font-black text-white">
-                {team.total.toFixed(1)} <span className="text-[10px] text-[#7f8e95]">/ 140</span>
+                {team.score100.toFixed(1)} <span className="text-[10px] text-[#7f8e95]">/ 100 ({team.total.toFixed(0)}/140)</span>
               </span>
             </div>
             <div className="grid grid-cols-5 gap-2">
               {team.slots.map((cid, idx) => {
                 const c = cid ? championMap.get(cid) : undefined;
+                const slotLane = LANES_VI[idx]?.id ?? 'mid';
+                const champLane = c?.primaryLanes?.[0] ?? slotLane;
                 return (
                   <button
                     key={idx}
@@ -201,8 +205,12 @@ export const MatchupPredictionView: React.FC<{
                       next[idx] = null;
                       team.setSlots(next);
                     }}
+                    title={c ? `${c.nameVi} (${LANE_MAP_VI[champLane]}) — Bấm để gỡ` : `Vị trí ${LANE_MAP_VI[slotLane]}`}
                     className="flex flex-col items-center justify-center gap-1 rounded border border-[#263036] bg-[#0c0f10] p-2 text-center hover:border-[#ff1c5c]"
                   >
+                    <span className="w-full truncate text-[8px] font-bold uppercase text-[#60f0ff]">
+                      {LANES_VI[idx]?.shortLabel ?? `0${idx + 1}`}
+                    </span>
                     {c ? (
                       <>
                         <ChampPortrait icon={iconById.get(c.id)} champion={c} name={c.nameVi} size="md" />

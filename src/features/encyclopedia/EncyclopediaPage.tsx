@@ -133,6 +133,7 @@ export const EncyclopediaPage: React.FC = () => {
 
   const [runeTree, setRuneTree] = useState<EncyclopediaRuneTree | 'all'>('all');
   const [runeQuery, setRuneQuery] = useState('');
+  const [selectedRuneId, setSelectedRuneId] = useState<string | null>(null);
 
   const [spellQuery, setSpellQuery] = useState('');
 
@@ -145,6 +146,26 @@ export const EncyclopediaPage: React.FC = () => {
   const selectedItem: EncyclopediaItem | null = selectedItemId
     ? itemById.get(selectedItemId) ?? null
     : null;
+
+  const selectedRune = useMemo(() => {
+    if (!selectedRuneId || !encyclopedia) return null;
+    return encyclopedia.runes.find((r) => r.id === selectedRuneId) ?? null;
+  }, [encyclopedia, selectedRuneId]);
+
+  useEffect(() => {
+    if (!selectedItem && !selectedRune) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (selectedRune) setSelectedRuneId(null);
+        if (selectedItem) {
+          setItemHistory([]);
+          setSearchParams({});
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem, selectedRune, setSearchParams]);
 
   useEffect(() => {
     if (selectedItemId && itemById.has(selectedItemId)) {
@@ -582,47 +603,36 @@ export const EncyclopediaPage: React.FC = () => {
                       {treeRunes.length} NGỌC
                     </span>
                   </header>
-                  <div className="grid gap-3 p-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-3 p-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                     {treeRunes.map((r) => {
                       const badge = RUNE_TREE_BADGE[r.tree];
                       return (
-                        <div
+                        <button
                           key={r.id}
-                          className="flex flex-col gap-2 rounded border border-[#263036] bg-[#0c0f10] p-3.5 transition hover:border-[#1cfb8c]/70"
+                          type="button"
+                          onClick={() => setSelectedRuneId(r.id)}
+                          title={`${r.nameVi} — Bấm xem thông số chi tiết`}
+                          className="group flex flex-col items-center gap-2 rounded border border-[#263036] bg-[#0c0f10] p-3 text-center transition hover:border-[#1cfb8c] hover:bg-[#11181c]"
                         >
-                          <div className="flex items-start gap-3">
-                            <img
-                              src={r.iconUrl}
-                              alt={r.nameVi}
-                              loading="lazy"
-                              className={`h-12 w-12 shrink-0 rounded-full border-2 bg-[#0e1214] object-cover ${treeSec.borderCls}`}
-                            />
-                            <div className="min-w-0 flex-1">
-                              <h3 className="text-sm font-black uppercase text-white">{r.nameVi}</h3>
-                              <div className="mt-1 flex flex-wrap gap-1 font-mono">
-                                <span
-                                  className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.cls}`}
-                                >
-                                  {badge.label}
-                                </span>
-                                <span className="rounded border border-[#263036] bg-[#0e1214] px-1.5 py-0.5 text-[10px] text-[#7f8e95]">
-                                  {r.slotLabelVi}
-                                </span>
-                              </div>
+                          <img
+                            src={r.iconUrl}
+                            alt={r.nameVi}
+                            loading="lazy"
+                            className={`h-14 w-14 rounded-full border-2 bg-[#0e1214] object-cover transition group-hover:scale-105 ${treeSec.borderCls}`}
+                          />
+                          <div className="w-full space-y-1">
+                            <h3 className="line-clamp-2 text-xs font-black uppercase leading-tight text-white group-hover:text-[#1cfb8c]">
+                              {r.nameVi}
+                            </h3>
+                            <div className="flex flex-wrap items-center justify-center gap-1 font-mono">
+                              <span
+                                className={`rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase ${badge.cls}`}
+                              >
+                                {badge.label}
+                              </span>
                             </div>
                           </div>
-                          <p className="text-xs font-semibold text-white">
-                            <RichSkillText text={r.summaryVi} skills={EMPTY_SKILLS} />
-                          </p>
-                          <p className="text-xs leading-relaxed text-[#c9c9c9]">
-                            <RichSkillText text={r.detailVi} skills={EMPTY_SKILLS} />
-                          </p>
-                          {r.wrmetaFormulaVi && (
-                            <div className="rounded border border-[#1cfb8c]/35 bg-[#0a1612] px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#1cfb8c]">
-                              <RichSkillText text={r.wrmetaFormulaVi} skills={EMPTY_SKILLS} />
-                            </div>
-                          )}
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
@@ -903,6 +913,12 @@ export const EncyclopediaPage: React.FC = () => {
                     <RichSkillText text={selectedItem.wrmetaFormulaVi} skills={EMPTY_SKILLS} />
                   </div>
                 )}
+                {selectedItem.wrmetaTipsVi && (
+                  <div className="mt-2 rounded border border-[#60f0ff]/35 bg-[#09181f] px-3 py-2 text-xs leading-relaxed text-[#e2eaee]">
+                    <strong className="font-mono uppercase text-[#60f0ff]">MẸO SỬ DỤNG TRANG BỊ:</strong>{' '}
+                    <RichSkillText text={selectedItem.wrmetaTipsVi} skills={EMPTY_SKILLS} />
+                  </div>
+                )}
                 {selectedItem.counterTipVi && (
                   <div className="mt-2 rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-3 py-2 text-xs text-white">
                     <strong className="font-mono uppercase text-[#ffbc00]">Mẹo khắc chế:</strong>{' '}
@@ -995,6 +1011,72 @@ export const EncyclopediaPage: React.FC = () => {
                       );
                     })}
                   </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Modal Chi Tiết Ngọc Bổ Trợ (Chuẩn WR-Meta /items/ Runes, đóng bằng Escape) */}
+      {selectedRune && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-2 backdrop-blur-sm sm:items-center sm:p-4"
+          onClick={() => setSelectedRuneId(null)}
+        >
+          <div
+            className="w-full max-w-lg overflow-hidden rounded border border-[#1cfb8c]/55 bg-[#0e1214] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="wrm2-grid-header flex items-center justify-between gap-3 border-b border-[#263036] px-4 py-3">
+              <span className="font-mono text-xs font-black uppercase tracking-wider text-[#1cfb8c]">
+                CHI TIẾT NGỌC BỔ TRỢ
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedRuneId(null)}
+                className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:border-[#1cfb8c] hover:text-white"
+                aria-label="Đóng chi tiết ngọc"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="space-y-4 p-4">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src={selectedRune.iconUrl}
+                  alt={selectedRune.nameVi}
+                  className="h-16 w-16 shrink-0 rounded-full border-2 border-[#1cfb8c]/70 bg-[#0c0f10] object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg font-black uppercase text-white">{selectedRune.nameVi}</h2>
+                  <div className="mt-1 flex flex-wrap gap-1.5 font-mono">
+                    <span
+                      className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
+                        RUNE_TREE_BADGE[selectedRune.tree].cls
+                      }`}
+                    >
+                      {RUNE_TREE_BADGE[selectedRune.tree].label}
+                    </span>
+                    <span className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-0.5 text-[10px] text-[#9ca8af]">
+                      {selectedRune.slotLabelVi}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2 rounded border border-[#263036] bg-[#0c0f10] p-3.5">
+                <p className="text-sm font-bold text-white">
+                  <RichSkillText text={selectedRune.summaryVi} skills={EMPTY_SKILLS} />
+                </p>
+                <p className="text-xs leading-relaxed text-[#d7dfe3]">
+                  <RichSkillText text={selectedRune.detailVi} skills={EMPTY_SKILLS} />
+                </p>
+              </div>
+
+              {selectedRune.wrmetaFormulaVi && (
+                <div className="rounded border border-[#1cfb8c]/40 bg-[#0a1612] px-3.5 py-2.5 font-mono text-xs font-bold text-[#1cfb8c]">
+                  <span className="uppercase text-[#60f0ff]">Thông số Patch 7.3i: </span>
+                  <RichSkillText text={selectedRune.wrmetaFormulaVi} skills={EMPTY_SKILLS} />
                 </div>
               )}
             </div>
