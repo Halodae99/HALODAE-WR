@@ -1281,6 +1281,7 @@
     "combos": [
       {
         "tierVi": "Combo 1 / KHÓ",
+        "titleVi": "Shyvana Tốc Biến Dồn Sát Thương",
         "steps": [
           "R",
           "E",
@@ -1301,13 +1302,14 @@
           "https://wr-meta.com/uploads/aa.png",
           "https://wr-meta.com/uploads/aa.png"
         ],
-        "introVi": "",
+        "introVi": "Dùng combo này để mở giao tranh hoặc dồn sát thương vào kẻ địch từ khoảng cách xa. Khi mục tiêu đứng xa, kích hoạt (R) Hóa Rồng để biến hình và áp sát. Nhấn sẵn (E) Hơi Thở Của Rồng rồi Tốc Biến ngay khi đang bay. Khi đáp xuống, bật (W) Rực Cháy để tăng tốc độ chạy và bám sát kẻ địch. Đánh Thường (AA) rồi (Q) Song Long Thủ ngay khi vào tầm đánh để dồn sát thương bùng nổ. Kết thúc bằng thêm các đòn Đánh Thường (AA).",
         "detailVi": "",
         "videoUrl": "https://wr-meta.com/uploads/combo/SHYVANA/Shyvana%20Flash%20All-In.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Shyvana%20Flash%20All-In.avif"
       },
       {
         "tierVi": "Combo 1 / TRUNG BÌNH",
+        "titleVi": "Shyvana Dồn Sát Thương Chuẩn",
         "steps": [
           "R",
           "E",
@@ -1317,13 +1319,14 @@
           "AA",
           "AA"
         ],
-        "introVi": "",
+        "introVi": "Dùng combo này để gank hoặc giao tranh tổng cùng Shyvana. Bay thẳng (R) Hóa Rồng lên người kẻ địch và nhấn sẵn (E) Hơi Thở Của Rồng. Ngay khi tiếp đất, bật (W) Rực Cháy, rồi Đánh Thường (AA) và (Q) Song Long Thủ lập tức để dồn sát thương. Kết thúc bằng thêm các đòn Đánh Thường (AA).",
         "detailVi": "",
         "videoUrl": "https://wr-meta.com/uploads/combo/SHYVANA/Shyvana%20Standard%20All-In.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Shyvana%20Standard%20All-In.avif"
       },
       {
         "tierVi": "Combo 2 / TRUNG BÌNH",
+        "titleVi": "Shyvana Dồn Sát Thương Nhanh",
         "steps": [
           "W",
           "E",
@@ -1331,18 +1334,19 @@
           "AA",
           "F"
         ],
-        "introVi": "",
+        "introVi": "Dùng combo này để dồn sát thương bất ngờ vào một kẻ địch. Kích hoạt (W) Rực Cháy, sau đó nhanh tay tung (E) Hơi Thở Của Rồng, (Q) Song Long Thủ, Đánh Thường (AA) rồi Tốc Biến thẳng vào người mục tiêu. Combo này giúp bạn áp sát và dồn toàn bộ kỹ năng cùng một lúc.",
         "detailVi": "",
         "videoUrl": "https://wr-meta.com/uploads/combo/SHYVANA/Shyvana%20Quick%20Burst.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Shyvana%20Quick%20Burst.avif"
       },
       {
         "tierVi": "Combo 3 / TRUNG BÌNH",
+        "titleVi": "Shyvana E Tốc Biến",
         "steps": [
           "E",
           "F"
         ],
-        "introVi": "",
+        "introVi": "Dùng combo này để rút ngắn thời gian ra chiêu và kéo dài tầm của (E) Hơi Thở Của Rồng. Dùng (E), sau đó Tốc Biến ngay lập tức.",
         "detailVi": "",
         "videoUrl": "https://wr-meta.com/uploads/combo/SHYVANA/Shyvana%20E%20Flash.mp4",
         "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Shyvana%20E%20Flash.avif"
@@ -1571,7 +1575,106 @@
           }
         ]
       }
-    ]
+    ],
+    "gamePlanVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Tập trung farm và đạt cấp 5 nhanh nhất có thể. Bạn cần lên cấp 5 thật nhanh để gia tăng khả năng đi gank.",
+          "Chiêu cuối (R) Hóa Rồng là công cụ cực kỳ mạnh mẽ. Bất cứ khi nào hồi xong, hãy cố gắng tận dụng để hỗ trợ đồng đội và lấy điểm hạ gục.",
+          "Phối hợp cùng đồng đội để kiểm soát các mục tiêu lớn. Nếu chưa đủ điều kiện ăn ngay, hãy luôn giữ mắt kiểm soát tầm nhìn xung quanh."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Tiếp tục dọn dẹp các bãi quái rừng bất cứ khi nào có thể. Việc không bị tụt lại ở giai đoạn giữa trận rất quan trọng đối với người Đi Rừng, nên hãy luôn duy trì nhịp farm!",
+          "Là người Đi Rừng, bạn cần cố gắng kiểm soát mọi con Rồng ở giai đoạn giữa trận. Ăn được chúng và sở hữu Linh Hồn Rồng cho đội sẽ nâng cao đáng kể tỷ lệ thắng.",
+          "Tìm kiếm pha bắt lẻ cùng đồng đội. Nếu hạ gục được người bên địch, hãy kêu gọi ăn Baron hoặc Rồng để nới rộng khoảng cách."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Sau khi lao vào bằng chiêu cuối (R) Hóa Rồng, hãy sẵn sàng lùi lại và bảo kê cho đồng đội trong các pha giao tranh cuối trận.",
+          "Để tiếp cận tuyến sau của địch dễ dàng hơn, hãy đi cùng đội nhưng hơi chếch sang bên cánh. Nếu đánh úp từ một bụi cỏ không có mắt, đối thủ sẽ rất khó phản ứng trước pha lao vào của bạn. Tránh tách lẻ hay đi xa đội hình vào cuối trận vì đối thủ có thể ép giao tranh lúc bạn vắng mặt.",
+          "Đánh xoay quanh chiêu cuối (R) Hóa Rồng ở giai đoạn cuối ván đấu. Tránh giao tranh khi (R) Hóa Rồng chưa sẵn sàng vì đánh thiếu chiêu cuối sẽ khiến giao tranh cuối trận khó khăn hơn nhiều. Hãy kéo giãn nhịp độ và sẵn sàng rút lui nếu chiêu vẫn đang hồi."
+        ]
+      }
+    ],
+    "powerSpikesVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Shyvana khá yếu trước cấp 5 vì cô thiếu công cụ đi gank đáng tin cậy. Cô nên tập trung farm và lên cấp 5 nhanh nhất có thể để bắt đầu tạo ảnh hưởng lên giao tranh.",
+          "Khi lên được mảnh trang bị đầu tiên, Shyvana sẽ dọn quái rừng nhanh hơn và gây rất nhiều sát thương khi tay đôi. Nó cũng giúp cô thổi bay kẻ địch dễ dàng ngay khi có chiêu cuối (R) Hóa Rồng.",
+          "Khả năng kiểm soát mục tiêu của cô rất tuyệt vời nhờ tốc độ ăn mục tiêu cực nhanh. Cô chỉ cần cắm mắt kiểm soát từ trước để nắm được hướng di chuyển của người Đi Rừng đối phương."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Chiêu thứ ba của cô sẽ được nâng tối đa ở cấp 7. Đây là ngưỡng sức mạnh cực lớn, cho phép Shyvana dồn hàng tấn sát thương lên kẻ địch.",
+          "Cô giao tranh tổng rất tốt, đặc biệt khi tiếp cận được đội hình địch từ vùng khuất tầm nhìn. Đánh bọc sườn sẽ giúp ích rất nhiều cho cô trong giao tranh.",
+          "Điểm thứ hai ở chiêu cuối (R) Hóa Rồng sẽ gia tăng lượng sát thương cô gây ra. Một lần nữa, cô cần tận dụng các góc đánh úp từ hai cánh để phát huy tối đa sức mạnh của kỹ năng này."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Sức mạnh tổng thể của Shyvana tăng tiến dựa trên số Rồng cô đã kiểm soát được trong giai đoạn đầu và giữa trận. Vì vậy, cô bắt buộc phải ưu tiên ăn Rồng.",
+          "Cấp 13 cũng là một ngưỡng sức mạnh ổn khi cường hóa sát thương cho chiêu cuối (R) Hóa Rồng, giúp cô dễ dàng thổi bay các mục tiêu.",
+          "Sức mạnh của cô phụ thuộc vào lối lên đồ đã chọn: có thể dồn sát thương từ xa với lối lên đồ SMPT hoặc SMCK, hoặc lao thẳng vào giữa đội hình địch đóng vai trò Đấu Sĩ."
+        ]
+      }
+    ],
+    "junglePathVi": {
+      "routes": [
+        {
+          "titleVi": "Dọn sạch rừng khởi đầu từ Chim Biến Dị không cần đồng đội hỗ trợ",
+          "summaryVi": "Lộ trình Đi Rừng chuẩn cho Shyvana là dọn sạch toàn bộ vòng rừng, tập trung vào khả năng tăng tiến sức mạnh. Bạn bắt đầu ăn Chim Biến Dị ở cấp 1 với (W) Rực Cháy. Lên cấp 2, nâng (E) Hơi Thở Của Rồng rồi tiến sang ăn Người Đá. Sau đó ăn Bùa Đỏ để lên cấp và mở khóa (Q) Song Long Thủ. Khi xong các bãi này, di chuyển sang cánh Bùa Xanh để ăn Sói, Bùa Xanh và Cóc Thành Tinh. Nâng cấp (E) Hơi Thở Của Rồng ở cấp 4 rồi ra ăn Cua Kỳ Cục. Cuối cùng, bạn có thể thử gank một đường nếu có cơ hội ăn mạng dễ dàng, hoặc biến về mua trang bị và tiếp tục farm rừng lên cấp 5. Với vòng rừng này, Shyvana tối đa hóa lượng Vàng và Kinh nghiệm mỗi phút, đồng thời vẫn linh hoạt kiếm điểm hạ gục bằng cách đổi hướng di chuyển, chẳng hạn đi theo lộ trình Chim Biến Dị → Bùa Đỏ → Người Đá → Gank.",
+          "stepsVi": [
+            "Bãi 1: Chim Biến Dị",
+            "Bãi 2: Người Đá",
+            "Bãi 3: Bùa Đỏ",
+            "Bãi 4: Sói",
+            "Bãi 5: Bùa Xanh",
+            "Bãi 6: Cóc Thành Tinh",
+            "Bãi 7: Cua Kỳ Cục",
+            "Gank Đường Giữa",
+            "Gank Đường Baron"
+          ]
+        },
+        {
+          "titleVi": "Dọn sạch rừng khởi đầu từ Bùa Xanh",
+          "summaryVi": "Lộ trình Đi Rừng dọn sạch từ Bùa Xanh giúp bạn chủ động hướng vòng di chuyển về phía một đường cụ thể, đồng thời giữ thời gian Bùa Đỏ lâu hơn. Bắt đầu bằng việc ăn Bùa Xanh ở cấp 1 với (E) Hơi Thở Của Rồng, lên cấp 2 nâng (Q) Song Long Thủ rồi dọn Cóc Thành Tinh và Sói. Khi đạt cấp 3, bạn mở khóa (W) Rực Cháy — kỹ năng gây sát thương diện rộng rất hữu ích để dọn nốt các bãi còn lại. Sang phía Bùa Đỏ ăn Chim Biến Dị, Bùa Đỏ và Người Đá. Lúc này bạn đã đạt cấp 4, nâng (E) Hơi Thở Của Rồng lên bậc 2 và ra ăn Cua Kỳ Cục. Khi hạ xong Cua Kỳ Cục, bạn có thể đi gank một đường, xâm lăng rừng địch để farm thêm hoặc biến về nhanh mua trang bị. Lộ trình này rất được ưa chuộng ở đội Xanh vì đưa bạn thẳng xuống khu vực Đường Rồng và hang Rồng.",
+          "stepsVi": [
+            "Bãi 1: Bùa Xanh",
+            "Bãi 2: Cóc Thành Tinh",
+            "Bãi 3: Sói",
+            "Bãi 4: Chim Biến Dị",
+            "Bãi 5: Bùa Đỏ",
+            "Bãi 6: Người Đá",
+            "Bãi 7: Cua Kỳ Cục",
+            "Gank Đường Rồng",
+            "Gank Đường Giữa"
+          ]
+        }
+      ],
+      "tipsVi": [
+        "Shyvana là tướng tăng tiến sức mạnh về sau, đồng nghĩa cô khá yếu trong phần lớn giai đoạn đầu trận. Luôn ưu tiên farm nhiều vàng và kinh nghiệm nhất có thể để vượt trội hẳn người Đi Rừng đối phương.",
+        "Nội Tại Cuồng Nộ Long Tộc giúp Shyvana cường hóa kỹ năng dựa trên các mục tiêu Rồng và quái lớn hạ gục được, vì vậy hãy cố gắng ăn càng nhiều càng tốt.",
+        "(W) Rực Cháy cho Shyvana lượng tốc độ di chuyển cộng thêm rất lớn, cực kỳ hữu ích khi đi gank, truy đuổi hoặc rút lui khỏi kẻ địch.",
+        "(Q) Song Long Thủ giúp Shyvana đánh hai lần chỉ trong một đòn Đánh Thường (AA), kết hợp cực tốt với (E) Hơi Thở Của Rồng vì kích hoạt dấu ấn tới hai lần.",
+        "Nguồn sát thương chính của Shyvana lên đồ SMPT đến từ (R) Hóa Rồng và (E) Hơi Thở Của Rồng, nên hãy chỉ chủ động giao tranh khi đã có chiêu cuối."
+      ]
+    }
   },
   "wrchinaGuide": {
     "available": true,

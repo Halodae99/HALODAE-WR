@@ -16,10 +16,47 @@ for (const f of inputFiles) {
 }
 
 const DIFF_VI = {
+  'VERY HARD': 'RẤT KHÓ',
   SEVERE: 'RẤT KHÓ',
   HARD: 'KHÓ',
   MEDIUM: 'TRUNG BÌNH',
   EASY: 'DỄ',
+};
+
+const RATING_VI = {
+  STRONG: 'MẠNH',
+  AVERAGE: 'TRUNG BÌNH',
+  WEAK: 'YẾU',
+};
+
+const normPhaseKey = (p) => {
+  const s = String(p || '').toLowerCase();
+  if (s.includes('early')) return 'early';
+  if (s.includes('mid')) return 'mid';
+  if (s.includes('late')) return 'late';
+  return s || 'early';
+};
+
+const normPhaseList = (arr) =>
+  (arr || []).map((p) => {
+    const rawRating = String(p.ratingVi || p.rating || 'AVERAGE').trim().toUpperCase();
+    return {
+      phase: normPhaseKey(p.phase),
+      ratingVi: RATING_VI[rawRating] || p.ratingVi || 'TRUNG BÌNH',
+      paragraphsVi: p.paragraphsVi || p.paragraphs || [],
+    };
+  });
+
+const normJunglePath = (jg) => {
+  if (!jg || !Array.isArray(jg.routes) || jg.routes.length === 0) return null;
+  return {
+    routes: jg.routes.map((r) => ({
+      titleVi: r.titleVi ?? r.title ?? '',
+      summaryVi: r.summaryVi ?? r.summary ?? '',
+      stepsVi: r.stepsVi ?? r.steps ?? [],
+    })),
+    tipsVi: jg.tipsVi ?? jg.tips ?? [],
+  };
 };
 
 let updated = 0;
@@ -36,11 +73,12 @@ for (const [champId, proData] of Object.entries(merged)) {
   const primaryVideo = existingCombos.find((c) => c.videoUrl);
 
   if (Array.isArray(proData.combos) && proData.combos.length > 0) {
-    const tierCounter = { SEVERE: 0, HARD: 0, MEDIUM: 0, EASY: 0 };
+    const tierCounter = { 'VERY HARD': 0, SEVERE: 0, HARD: 0, MEDIUM: 0, EASY: 0 };
     const mappedCombos = proData.combos.map((c, idx) => {
       const diff = (c.difficulty || 'HARD').toUpperCase();
       const key = DIFF_VI[diff] ? diff : 'HARD';
-      tierCounter[key]++;
+      const counterKey = key === 'VERY HARD' ? 'SEVERE' : key;
+      tierCounter[counterKey]++;
       const stepSig = (c.steps || []).join('').toUpperCase();
       const matchedExisting = existingCombos.find(
         (ex) => (ex.steps || []).join('').toUpperCase() === stepSig,
@@ -49,12 +87,12 @@ for (const [champId, proData] of Object.entries(merged)) {
       const finalVideoUrl = c.videoUrl || useVideo?.videoUrl;
       const finalPosterUrl = c.posterUrl || useVideo?.posterUrl;
       return {
-        tierVi: `Combo ${tierCounter[key]} / ${DIFF_VI[key]}`,
-        titleVi: c.titleVi,
+        tierVi: `Combo ${tierCounter[counterKey]} / ${DIFF_VI[key]}`,
+        titleVi: c.titleVi ?? c.title ?? '',
         steps: c.steps || [],
         ...(matchedExisting?.stepIcons ? { stepIcons: matchedExisting.stepIcons } : {}),
-        introVi: c.introVi || '',
-        detailVi: c.detailVi || '',
+        introVi: c.introVi ?? c.intro ?? '',
+        detailVi: c.detailVi ?? c.detail ?? '',
         ...(finalVideoUrl ? { videoUrl: finalVideoUrl } : {}),
         ...(finalPosterUrl ? { posterUrl: finalPosterUrl } : {}),
       };
@@ -63,14 +101,18 @@ for (const [champId, proData] of Object.entries(merged)) {
     totalCombos += mappedCombos.length;
   }
 
-  if (Array.isArray(proData.gamePlanVi) && proData.gamePlanVi.length >= 3) {
-    wm.gamePlanVi = proData.gamePlanVi;
+  const rawGp = proData.gamePlanVi || proData.gamePlan;
+  if (Array.isArray(rawGp) && rawGp.length >= 3) {
+    wm.gamePlanVi = normPhaseList(rawGp);
   }
-  if (Array.isArray(proData.powerSpikesVi) && proData.powerSpikesVi.length >= 3) {
-    wm.powerSpikesVi = proData.powerSpikesVi;
+  const rawPs = proData.powerSpikesVi || proData.powerSpikes;
+  if (Array.isArray(rawPs) && rawPs.length >= 3) {
+    wm.powerSpikesVi = normPhaseList(rawPs);
   }
-  if (proData.junglePathVi && (proData.junglePathVi.routes?.length || 0) > 0) {
-    wm.junglePathVi = proData.junglePathVi;
+  const rawJg = proData.junglePathVi || proData.junglePath;
+  const normJg = normJunglePath(rawJg);
+  if (normJg) {
+    wm.junglePathVi = normJg;
   }
 
   fs.writeFileSync(filePath, JSON.stringify(doc, null, 2), 'utf8');
