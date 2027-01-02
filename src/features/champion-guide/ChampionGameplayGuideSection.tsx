@@ -43,7 +43,17 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
   view = 'combo',
 }) => {
   const wm = detail?.wrmeta;
-  const [playingComboIdx, setPlayingComboIdx] = useState<number | null>(null);
+  const [playingComboKey, setPlayingComboKey] = useState<string | null>(null);
+  const [openDifficulties, setOpenDifficulties] = useState<Record<string, boolean>>({
+    severe: false,
+    hard: true,
+    medium: true,
+    easy: true,
+  });
+
+  const toggleDifficulty = (key: string) => {
+    setOpenDifficulties((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const laneIdForIcon = useMemo(() => {
     const t = (wm?.laneTitleVi ?? '').toLowerCase();
@@ -219,133 +229,263 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
           )}
         </div>
 
-        <div className="space-y-5 p-4 sm:p-5">
-          {wm.combos && wm.combos.length > 0 ? (
-            wm.combos.map((cb, idx) => {
-              const isPlaying = playingComboIdx === idx;
-              const hasVideo = Boolean(cb.videoUrl);
-              return (
-                <article
-                  key={idx}
-                  className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10] p-4 sm:p-5"
-                >
-                  {/* Dòng nhãn xanh neon COMBO 1 / KHÓ + tiêu đề lớn trắng chuẩn ảnh WR-Meta */}
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
-                    {cb.tierVi}
-                  </div>
-                  <h3 className="mt-1 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
-                    {cb.titleVi}
-                  </h3>
+        <div className="space-y-4 p-4 sm:p-5">
+          {(() => {
+            type ComboTierKey = 'severe' | 'hard' | 'medium' | 'easy';
+            type ComboItem = NonNullable<typeof wm.combos>[number];
 
-                  {/* Bố cục 2 cột: Trái Video MP4 | Phải Chuỗi ô ảnh kỹ năng 56×56px + kiếm AA */}
-                  <div className="mt-4 grid gap-5 lg:grid-cols-12 lg:items-center">
-                    <div className="lg:col-span-5">
-                      {hasVideo ? (
-                        <div className="relative overflow-hidden rounded border border-[#263036] bg-black shadow-xl">
-                          {isPlaying ? (
-                            <video
-                              key={cb.videoUrl}
-                              src={resolveSelfHostedVideoUrl(cb.videoUrl)}
-                              poster={cb.posterUrl}
-                              controls
-                              autoPlay
-                              playsInline
-                              className="aspect-video w-full bg-black object-contain"
-                            />
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setPlayingComboIdx(idx)}
-                              className="group relative block aspect-video w-full overflow-hidden bg-black text-left"
+            const classifyCombo = (cb: ComboItem): ComboTierKey => {
+              const t = `${cb.tierVi ?? ''} ${cb.titleVi ?? ''}`.toLowerCase();
+              if (t.includes('rất khó') || t.includes('severe')) return 'severe';
+              if (t.includes('khó') || t.includes('hard') || cb.steps.length >= 7) return 'hard';
+              if (t.includes('trung bình') || t.includes('medium') || cb.steps.includes('F') || cb.steps.includes('FLASH')) return 'medium';
+              return 'easy';
+            };
+
+            const buckets: Record<ComboTierKey, ComboItem[]> = {
+              severe: [],
+              hard: [],
+              medium: [],
+              easy: [],
+            };
+
+            for (const cb of wm.combos ?? []) {
+              buckets[classifyCombo(cb)].push(cb);
+            }
+
+            const qAb = wm.abilities.find((a) => a.keyLabel === 'Q');
+            const wAb = wm.abilities.find((a) => a.keyLabel === 'W');
+            const eAb = wm.abilities.find((a) => a.keyLabel === 'E');
+            const rAb = wm.abilities.find((a) => a.keyLabel === 'R');
+
+            if (buckets.easy.length === 0 && qAb && wAb) {
+              buckets.easy.push({
+                tierVi: 'COMBO 1 / DỄ',
+                titleVi: `${champion.nameVi} Trao Đổi Nhanh Đi Đường`,
+                steps: eAb ? ['E', 'Q', 'W', 'AA'] : ['Q', 'W', 'AA'],
+                introVi: 'Combo cấu rỉa và trao đổi chiêu ngắn an toàn nhất trong giai đoạn đi đường.',
+                detailVi: `Mở đầu bằng ${eAb ? `${eAb.nameVi} → ` : ''}${qAb.nameVi} kết hợp ${wAb.nameVi} rồi xen kẽ đánh thường (AA) trước khi lùi về vị trí an toàn.`,
+                videoUrl: '',
+                posterUrl: '',
+              });
+            }
+            if (buckets.medium.length === 0 && qAb && rAb) {
+              buckets.medium.push({
+                tierVi: 'COMBO 1 / TRUNG BÌNH',
+                titleVi: `${champion.nameVi} Tốc Biến Bắt Chủ Lực`,
+                steps: eAb ? ['E', 'F', 'Q', 'W', 'R', 'AA'] : ['F', 'Q', 'W', 'R', 'AA'],
+                introVi: 'Combo tạo bất ngờ bằng Tốc Biến (F) để thu hẹp khoảng cách và dứt điểm mục tiêu yếu máu.',
+                detailVi: `Dùng Tốc Biến (F) ngay khi tung ${eAb ? eAb.nameVi : qAb.nameVi} để đối phương không kịp phản xạ, sau đó dồn trọn ${wAb ? `${wAb.nameVi} + ` : ''}${rAb.nameVi} kết liễu.`,
+                videoUrl: '',
+                posterUrl: '',
+              });
+            }
+
+            const sections: Array<{
+              key: ComboTierKey;
+              labelVi: string;
+              subVi: string;
+              accentCls: string;
+            }> = [
+              {
+                key: 'severe',
+                labelVi: 'RẤT KHÓ',
+                subVi: 'THỰC HIỆN NÂNG CAO',
+                accentCls: 'border-[#ff1c5c]/50 text-[#ff1c5c]',
+              },
+              {
+                key: 'hard',
+                labelVi: 'KHÓ',
+                subVi: 'COMBO NÂNG CAO',
+                accentCls: 'border-[#ffbc00]/50 text-[#ffbc00]',
+              },
+              {
+                key: 'medium',
+                labelVi: 'TRUNG BÌNH',
+                subVi: 'COMBO TRUNG CẤP',
+                accentCls: 'border-[#60f0ff]/50 text-[#60f0ff]',
+              },
+              {
+                key: 'easy',
+                labelVi: 'DỄ',
+                subVi: 'COMBO CƠ BẢN',
+                accentCls: 'border-[#1cfb8c]/50 text-[#1cfb8c]',
+              },
+            ];
+
+            return sections.map((sec) => {
+              const items = buckets[sec.key];
+              const isOpen = Boolean(openDifficulties[sec.key]);
+              return (
+                <div
+                  key={sec.key}
+                  className="overflow-hidden rounded border border-[#263036] bg-[#0c0f10]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleDifficulty(sec.key)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-3 bg-[#101518] px-4 py-3 text-left transition hover:bg-[#141c20]"
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5 font-mono">
+                      <span
+                        className={`rounded border px-2 py-0.5 text-[11px] font-black uppercase ${sec.accentCls}`}
+                      >
+                        {sec.labelVi}
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#9fb0b9]">
+                        {sec.subVi}
+                      </span>
+                      <span className="rounded bg-[#1a2328] px-2 py-0.5 text-[10px] font-bold text-[#d7dfe3]">
+                        {items.length} combo
+                      </span>
+                    </div>
+                    <span className="font-mono text-sm font-black text-[#1cfb8c]">
+                      {isOpen ? '×' : '+'}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="space-y-4 border-t border-[#263036] p-4 sm:p-5">
+                      {items.length === 0 ? (
+                        <p className="font-mono text-xs text-[#7f8e95]">
+                          Chưa có combo ở mức độ {sec.labelVi} cho {champion.nameVi}.
+                        </p>
+                      ) : (
+                        items.map((cb, idx) => {
+                          const comboKey = `${sec.key}-${idx}`;
+                          const isPlaying = playingComboKey === comboKey;
+                          const hasVideo = Boolean(cb.videoUrl);
+                          return (
+                            <article
+                              key={comboKey}
+                              className="overflow-hidden rounded border border-[#263036] bg-[#0e1214] p-4 sm:p-5"
                             >
-                              {cb.posterUrl ? (
-                                <img
-                                  src={cb.posterUrl}
-                                  alt={cb.titleVi}
-                                  className="h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
-                                />
-                              ) : (
-                                <div className="h-full w-full bg-[#12181b]" />
-                              )}
-                              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
-                                <span className="flex h-12 w-16 items-center justify-center rounded border-2 border-[#1cfb8c] bg-[#0c0f10]/85 text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.35)] transition group-hover:scale-105">
-                                  <Play className="h-5 w-5 fill-current" />
-                                </span>
-                                <span className="mt-2 font-mono text-xs font-bold text-[#1cfb8c] drop-shadow">
-                                  {cb.titleVi}
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+                                  {cb.tierVi}
+                                </div>
+                                <span className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-0.5 font-mono text-[11px] font-black tracking-widest text-[#60f0ff]">
+                                  {cb.steps.join('')}
                                 </span>
                               </div>
-                            </button>
-                          )}
-                        </div>
-                      ) : (
-                        <div className="flex aspect-video items-center justify-center rounded border border-[#263036] bg-[#12181b] font-mono text-xs text-[#7f8e95]">
-                          Video minh họa combo đang được cập nhật
-                        </div>
-                      )}
-                    </div>
+                              <h3 className="mt-1 text-xl font-black uppercase tracking-wide text-white sm:text-2xl">
+                                {cb.titleVi}
+                              </h3>
 
-                    {/* Chuỗi ô ảnh kỹ năng 64x64px + kiếm AA & kiếm phát sáng eAA + nhãn phím màu cạnh dưới */}
-                    <div className="lg:col-span-7">
-                      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-6 lg:justify-start">
-                        {cb.steps.map((step, sIdx) => {
-                          const vis = resolveStepVisual(step, cb.stepIcons?.[sIdx]);
-                          return (
-                            <React.Fragment key={`${step}-${sIdx}`}>
-                              <div
-                                title={vis.title}
-                                className="relative flex flex-col items-center pb-3"
-                              >
-                                <div
-                                  className={`h-16 w-16 overflow-hidden rounded-[2px] border-[1.5px] bg-[#0b0f11] shadow-md ${vis.frameBorder}`}
-                                >
-                                  {vis.iconUrl ? (
-                                    <img
-                                      src={vis.iconUrl}
-                                      alt={vis.title}
-                                      className="h-full w-full object-cover"
-                                    />
+                              <div className="mt-4 grid gap-5 lg:grid-cols-12 lg:items-center">
+                                <div className="lg:col-span-5">
+                                  {hasVideo ? (
+                                    <div className="relative overflow-hidden rounded border border-[#263036] bg-black shadow-xl">
+                                      {isPlaying ? (
+                                        <video
+                                          key={cb.videoUrl}
+                                          src={resolveSelfHostedVideoUrl(cb.videoUrl)}
+                                          poster={cb.posterUrl}
+                                          controls
+                                          autoPlay
+                                          playsInline
+                                          className="aspect-video w-full bg-black object-contain"
+                                        />
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          onClick={() => setPlayingComboKey(comboKey)}
+                                          className="group relative block aspect-video w-full overflow-hidden bg-black text-left"
+                                        >
+                                          {cb.posterUrl ? (
+                                            <img
+                                              src={cb.posterUrl}
+                                              alt={cb.titleVi}
+                                              className="h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
+                                            />
+                                          ) : (
+                                            <div className="h-full w-full bg-[#12181b]" />
+                                          )}
+                                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                                            <span className="flex h-12 w-16 items-center justify-center rounded border-2 border-[#1cfb8c] bg-[#0c0f10]/85 text-[#1cfb8c] shadow-[0_0_24px_rgba(28,251,140,0.35)] transition group-hover:scale-105">
+                                              <Play className="h-5 w-5 fill-current" />
+                                            </span>
+                                            <span className="mt-2 font-mono text-xs font-bold text-[#1cfb8c] drop-shadow">
+                                              {cb.titleVi}
+                                            </span>
+                                          </div>
+                                        </button>
+                                      )}
+                                    </div>
                                   ) : (
-                                    <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-white">
-                                      {vis.label}
+                                    <div className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded border border-[#263036] bg-[#12181b] p-4 text-center font-mono text-xs text-[#9fb0b9]">
+                                      <span className="text-[11px] font-black uppercase text-[#1cfb8c]">
+                                        CHUỖI PHÍM NHANH
+                                      </span>
+                                      <span className="text-base font-black tracking-wider text-white">
+                                        {cb.steps.join(' → ')}
+                                      </span>
                                     </div>
                                   )}
                                 </div>
-                                <span
-                                  className={`absolute bottom-0 rounded-[2px] border bg-[#0c0f10] px-2 py-0.5 font-mono text-[10px] font-black leading-none ${vis.badgeBorder}`}
-                                >
-                                  {vis.label}
-                                </span>
-                              </div>
-                              {sIdx < cb.steps.length - 1 && (
-                                <ChevronRight className="mb-3 h-4 w-4 shrink-0 text-[#1cfb8c]/60" />
-                              )}
-                            </React.Fragment>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Giải thích chi tiết combo bên dưới bằng font monospace thoáng kèm icon kỹ năng, trang bị & nổi bật hiệu ứng */}
-                  <div className="mt-5 space-y-2.5 border-t border-[#263036]/80 pt-4 font-mono">
-                    {cb.introVi && (
-                      <p className="text-xs leading-relaxed text-[#9ca8af]">
-                        <RichSkillText text={cb.introVi} skills={inlineSkills} entities={guideEntities} />
-                      </p>
-                    )}
-                    <p className="text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
-                      <RichSkillText text={cb.detailVi} skills={inlineSkills} entities={guideEntities} />
-                    </p>
-                  </div>
-                </article>
+                                <div className="lg:col-span-7">
+                                  <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-6 lg:justify-start">
+                                    {cb.steps.map((step, sIdx) => {
+                                      const vis = resolveStepVisual(step, cb.stepIcons?.[sIdx]);
+                                      return (
+                                        <React.Fragment key={`${step}-${sIdx}`}>
+                                          <div
+                                            title={vis.title}
+                                            className="relative flex flex-col items-center pb-3"
+                                          >
+                                            <div
+                                              className={`h-16 w-16 overflow-hidden rounded-[2px] border-[1.5px] bg-[#0b0f11] shadow-md ${vis.frameBorder}`}
+                                            >
+                                              {vis.iconUrl ? (
+                                                <img
+                                                  src={vis.iconUrl}
+                                                  alt={vis.title}
+                                                  className="h-full w-full object-cover"
+                                                />
+                                              ) : (
+                                                <div className="flex h-full w-full items-center justify-center font-mono text-sm font-black text-white">
+                                                  {vis.label}
+                                                </div>
+                                              )}
+                                            </div>
+                                            <span
+                                              className={`absolute bottom-0 rounded-[2px] border bg-[#0c0f10] px-2 py-0.5 font-mono text-[10px] font-black leading-none ${vis.badgeBorder}`}
+                                            >
+                                              {vis.label}
+                                            </span>
+                                          </div>
+                                          {sIdx < cb.steps.length - 1 && (
+                                            <ChevronRight className="mb-3 h-4 w-4 shrink-0 text-[#1cfb8c]/60" />
+                                          )}
+                                        </React.Fragment>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="mt-5 space-y-2.5 border-t border-[#263036]/80 pt-4 font-mono">
+                                {cb.introVi && (
+                                  <p className="text-xs leading-relaxed text-[#9ca8af]">
+                                    <RichSkillText text={cb.introVi} skills={inlineSkills} entities={guideEntities} />
+                                  </p>
+                                )}
+                                <p className="text-xs leading-relaxed text-[#e5e7eb] sm:text-[13px]">
+                                  <RichSkillText text={cb.detailVi} skills={inlineSkills} entities={guideEntities} />
+                                </p>
+                              </div>
+                            </article>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+                </div>
               );
-            })
-          ) : (
-            <p className="font-mono text-xs text-[#7f8e95]">
-              Trang gốc WR-Meta chưa bổ sung chuỗi combo riêng cho {champion.nameVi}.
-            </p>
-          )}
+            });
+          })()}
         </div>
       </section>
     );

@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
   ExternalLink,
   Flame,
+  HelpCircle,
   Play,
   X,
 } from 'lucide-react';
@@ -16,8 +17,19 @@ import { LaneIconSvg, RoleIconSvg, TierHexOutlineSvg, WrMetaUiIcon } from '../..
 import { ChampionWrMetaBuildSection } from './ChampionWrMetaBuildSection.tsx';
 import { ChampionGameplayGuideSection } from './ChampionGameplayGuideSection.tsx';
 import { ChampionCounterAndSynergySection } from './ChampionCounterAndSynergySection.tsx';
+import {
+  GamePlanTabView,
+  JunglePathTabView,
+  PatchPerformanceChart,
+  PowerSpikesTabView,
+} from './ChampionProGuideTabs.tsx';
 import { useChampionDetailFile } from './useChampionDetailFile.ts';
-import { LANE_MAP_VI, LANES_VI, ROLE_MAP_VI } from '../../shared/constants-vi.ts';
+import { LANE_MAP_VI, LANES_VI, RANK_TIERS_VI, ROLE_MAP_VI } from '../../shared/constants-vi.ts';
+import type { LaneId, RankTierId } from '../../core/types/index.ts';
+
+const RANK_LABEL_MAP: Record<RankTierId, string> = Object.fromEntries(
+  RANK_TIERS_VI.map((r) => [r.id, r.label]),
+) as Record<RankTierId, string>;
 
 type WrMetaTabId =
   | 'build'
@@ -27,7 +39,12 @@ type WrMetaTabId =
   | 'counter-items'
   | 'combo'
   | 'tips'
-  | 'con';
+  | 'con'
+  | 'game-plan'
+  | 'power-spikes'
+  | 'jungle-path';
+
+type HeroStatModalKey = 'tier' | 'winRate' | 'pickRate' | 'banRate' | 'trend' | 'score';
 
 const WRMETA_TABS: Array<{ id: WrMetaTabId; labelVi: string }> = [
   { id: 'build', labelVi: 'Trang Bị & Ngọc' },
@@ -38,10 +55,13 @@ const WRMETA_TABS: Array<{ id: WrMetaTabId; labelVi: string }> = [
   { id: 'combo', labelVi: 'Combo' },
   { id: 'tips', labelVi: 'Mẹo Chơi' },
   { id: 'con', labelVi: 'Mạnh & Yếu' },
+  { id: 'game-plan', labelVi: 'Kế Hoạch' },
+  { id: 'power-spikes', labelVi: 'Bùng Nổ' },
+  { id: 'jungle-path', labelVi: 'Vòng Rừng' },
 ];
 
 /**
- * Chuyển đổi tham số `?tab=` sang đúng 8 tab chuẩn WR-Meta.
+ * Chuyển đổi tham số `?tab=` sang đúng 11 tab chuẩn WR-Meta PRO.
  * Giữ tương thích ngược cho các liên kết bookmark cũ:
  * - mặc định / `build` (Tổng Quan & Build) -> `build`
  * - `guide` (Cách Chơi & Combo) -> `combo`
@@ -68,6 +88,12 @@ function resolveTabParam(raw: string | null): WrMetaTabId {
       return 'tips';
     case 'con':
       return 'con';
+    case 'game-plan':
+      return 'game-plan';
+    case 'power-spikes':
+      return 'power-spikes';
+    case 'jungle-path':
+      return 'jungle-path';
     default:
       return 'build';
   }
@@ -78,8 +104,27 @@ export const ChampionDetailPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedSkillIdx, setSelectedSkillIdx] = useState<number>(0);
   const [heroQuickSkillIdx, setHeroQuickSkillIdx] = useState<number | null>(null);
+  const [selectedRank, setSelectedRank] = useState<RankTierId>('diamond_plus');
+  const [selectedLane, setSelectedLane] = useState<LaneId | null>(null);
+  const [heroStatModal, setHeroStatModal] = useState<HeroStatModalKey | null>(null);
+  const [sparkHoverIdx, setSparkHoverIdx] = useState<number | null>(null);
 
-  const { championMap, upcomingChampionMap, itemMap, runeMap, spellMap, encyclopedia } = useAppData();
+  const {
+    championMap,
+    upcomingChampionMap,
+    itemMap,
+    runeMap,
+    spellMap,
+    encyclopedia,
+    wrmetaRanked,
+    wrmetaHistory30d,
+  } = useAppData();
+
+  useEffect(() => {
+    setSelectedLane(null);
+    setHeroStatModal(null);
+    setSparkHoverIdx(null);
+  }, [id]);
 
   const activeTab = resolveTabParam(searchParams.get('tab'));
   const champion = id ? championMap.get(id) : undefined;
@@ -272,15 +317,105 @@ export const ChampionDetailPage: React.FC = () => {
       ? wm.abilities[heroQuickSkillIdx]
       : null;
 
-  const activeLaneId = useMemo(() => {
+  const defaultLaneId = useMemo<LaneId>(() => {
     const t = (wm?.laneTitleVi ?? '').toLowerCase();
-    if (t.includes('baron')) return 'baron' as const;
-    if (t.includes('rừng')) return 'jungle' as const;
-    if (t.includes('giữa') || t.includes('mid')) return 'mid' as const;
-    if (t.includes('rồng') || t.includes('xạ thủ') || t.includes('duo')) return 'dragon' as const;
-    if (t.includes('hỗ trợ')) return 'support' as const;
+    if (t.includes('baron')) return 'baron';
+    if (t.includes('rừng')) return 'jungle';
+    if (t.includes('giữa') || t.includes('mid')) return 'mid';
+    if (t.includes('rồng') || t.includes('xạ thủ') || t.includes('duo')) return 'dragon';
+    if (t.includes('hỗ trợ')) return 'support';
     return champion.primaryLanes[0] ?? 'mid';
   }, [wm?.laneTitleVi, champion.primaryLanes]);
+
+  const supportedLanes = useMemo<LaneId[]>(() => {
+    const set = new Set<LaneId>([defaultLaneId, ...champion.primaryLanes]);
+    const stats = wrmetaRanked?.statistics?.[selectedRank] ?? [];
+    for (const row of stats) {
+      if (row.championId === champion.id && row.lane !== 'all') set.add(row.lane);
+    }
+    return Array.from(set);
+  }, [defaultLaneId, champion.primaryLanes, champion.id, wrmetaRanked, selectedRank]);
+
+  const activeLaneId: LaneId =
+    selectedLane && supportedLanes.includes(selectedLane) ? selectedLane : defaultLaneId;
+
+  const liveRankRow = useMemo(() => {
+    const stats = wrmetaRanked?.statistics?.[selectedRank] ?? [];
+    return (
+      stats.find((r) => r.championId === champion.id && r.lane === activeLaneId) ??
+      stats.find((r) => r.championId === champion.id) ??
+      null
+    );
+  }, [wrmetaRanked, selectedRank, champion.id, activeLaneId]);
+
+  const liveHeroMetaStats = useMemo(() => {
+    if (liveRankRow) {
+      return {
+        tier: liveRankRow.tier,
+        winRateText: `${liveRankRow.winRate.toFixed(2)}%`,
+        pickRateText: `${liveRankRow.pickRate.toFixed(2)}%`,
+        banRateText: `${liveRankRow.banRate.toFixed(2)}%`,
+        trendText: `${liveRankRow.trend >= 0 ? '+' : ''}${liveRankRow.trend.toFixed(2)}%`,
+        championScoreText: `${Math.round(liveRankRow.score)}`,
+        rankLabelVi: RANK_LABEL_MAP[selectedRank],
+        winRateNum: liveRankRow.winRate,
+        pickRateNum: liveRankRow.pickRate,
+        banRateNum: liveRankRow.banRate,
+        trendNum: liveRankRow.trend,
+        scoreNum: Math.round(liveRankRow.score),
+      };
+    }
+    if (!metaStats) return null;
+    return {
+      ...metaStats,
+      rankLabelVi: RANK_LABEL_MAP[selectedRank],
+      winRateNum: parseFloat(metaStats.winRateText) || 50,
+      pickRateNum: parseFloat(metaStats.pickRateText) || 4,
+      banRateNum: parseFloat(metaStats.banRateText) || 1,
+      trendNum: parseFloat(metaStats.trendText) || 0,
+      scoreNum: parseFloat(metaStats.championScoreText) || 50,
+    };
+  }, [liveRankRow, metaStats, selectedRank]);
+
+  const sevenDaySpark = useMemo(() => {
+    const allDates = wrmetaHistory30d?.dates ?? [];
+    const dates = allDates.slice(-7);
+    const key = `${champion.id}::${activeLaneId}`;
+    const seriesMap = wrmetaHistory30d?.series ?? {};
+    const entry =
+      seriesMap[key] ??
+      Object.entries(seriesMap).find(([k]) => k.startsWith(`${champion.id}::`))?.[1];
+    if (!entry || dates.length === 0) {
+      return dates.length > 0
+        ? dates.map((d) => ({ date: d, winRate: 50, pickRate: 4, banRate: 1, trend: 0, tier: 2 }))
+        : Array.from({ length: 7 }, (_, i) => ({
+            date: `N-${6 - i}`,
+            winRate: liveHeroMetaStats?.winRateNum ?? 50,
+            pickRate: liveHeroMetaStats?.pickRateNum ?? 4,
+            banRate: liveHeroMetaStats?.banRateNum ?? 1,
+            trend: liveHeroMetaStats?.trendNum ?? 0,
+            tier: 2,
+          }));
+    }
+    const offset = Math.max(0, entry.length - 7);
+    return dates.map((d, i) => {
+      const idx = offset + i;
+      const cur = entry[idx];
+      const prev = entry[Math.max(0, idx - 1)];
+      const wr = Number(cur?.[0] ?? liveHeroMetaStats?.winRateNum ?? 50);
+      const pr = Number(cur?.[1] ?? liveHeroMetaStats?.pickRateNum ?? 4);
+      const br = Number(cur?.[2] ?? liveHeroMetaStats?.banRateNum ?? 1);
+      const prevWr = Number(prev?.[0] ?? wr);
+      return {
+        date: d,
+        winRate: wr,
+        pickRate: pr,
+        banRate: br,
+        trend: Number((wr - prevWr).toFixed(2)),
+        tier: wr >= 52 ? 4 : wr >= 50.5 ? 3 : wr >= 48.5 ? 2 : 1,
+      };
+    });
+  }, [wrmetaHistory30d, champion.id, activeLaneId, liveHeroMetaStats]);
 
   const scrollToCommunityBuilds = () => {
     if (activeTab !== 'build') {
@@ -293,7 +428,9 @@ export const ChampionDetailPage: React.FC = () => {
     }
   };
 
-  const trendPositive = metaStats ? !metaStats.trendText.trim().startsWith('-') : true;
+  const trendPositive = liveHeroMetaStats
+    ? !liveHeroMetaStats.trendText.trim().startsWith('-')
+    : true;
 
   return (
     <div className="space-y-4">
@@ -355,9 +492,7 @@ export const ChampionDetailPage: React.FC = () => {
 
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
-                  {primaryLaneLabel && (
-                    <span className="text-[#1cfb8c]">{primaryLaneLabel}</span>
-                  )}
+                  <span className="text-[#1cfb8c]">{LANE_MAP_VI[activeLaneId] || primaryLaneLabel}</span>
                   {patchLabel && (
                     <span className="rounded border border-[#1cfb8c]/55 bg-[#0c0f10]/80 px-2 py-0.5 text-[10px] text-[#1cfb8c]">
                       BẢN {patchLabel}
@@ -460,71 +595,339 @@ export const ChampionDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Cột phải: 6 chỉ số Meta trong suốt 2x3 trên xl+ & tự chuyển 1 hàng ngang 6 cột (md:grid-cols-6) ở cửa sổ chia đôi (Ảnh 2 & 3) */}
-            {metaStats && (
+            {/* Cột phải: 6 chỉ số Meta tương tác — bấm từng ô mở Lịch sử 7 ngày hoặc Giải thích Điểm Tướng */}
+            {liveHeroMetaStats && (
               <div className="border-t border-[#263036]/80 pt-3 xl:col-span-4 xl:border-l xl:border-t-0 xl:pl-4 xl:pt-0">
                 <div className="grid grid-cols-3 divide-x divide-[#263036]/60 text-center font-mono md:grid-cols-6 xl:grid-cols-2 xl:divide-y">
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'tier' ? null : 'tier');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem lịch sử 7 ngày Hạng"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'tier' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span className="wrm2-hex-badge-wrap inline-flex items-center justify-center">
-                      <TierHexOutlineSvg tier={metaStats.tier} size="md" />
+                      <TierHexOutlineSvg tier={liveHeroMetaStats.tier} size="md" />
                     </span>
                     <span className="mt-1 text-[9px] uppercase tracking-wider text-[#7f8e95]">
                       HẠNG <span className="text-[#ff1c5c]">▼</span>
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'winRate' ? null : 'winRate');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem lịch sử 7 ngày Tỉ lệ thắng"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'winRate' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span className="text-lg font-black text-[#ffbc00]">
-                      {metaStats.winRateText}
+                      {liveHeroMetaStats.winRateText}
                     </span>
                     <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
                       TỈ LỆ THẮNG <span className="text-[#ff1c5c]">▼</span>
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'pickRate' ? null : 'pickRate');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem lịch sử 7 ngày Tỉ lệ chọn"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'pickRate' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span className="text-base font-black text-white">
-                      {metaStats.pickRateText}
+                      {liveHeroMetaStats.pickRateText}
                     </span>
                     <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
                       TỈ LỆ CHỌN <span className="text-[#ff1c5c]">▼</span>
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'banRate' ? null : 'banRate');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem lịch sử 7 ngày Tỉ lệ cấm"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'banRate' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span className="text-base font-black text-white">
-                      {metaStats.banRateText}
+                      {liveHeroMetaStats.banRateText}
                     </span>
                     <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
                       TỈ LỆ CẤM <span className="text-[#1cfb8c]">▲</span>
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'trend' ? null : 'trend');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem lịch sử 7 ngày Xu hướng"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'trend' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span
                       className={`text-base font-black ${
                         trendPositive ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'
                       }`}
                     >
-                      {metaStats.trendText}
+                      {liveHeroMetaStats.trendText}
                     </span>
                     <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
-                      XU HƯỚNG <span className={trendPositive ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'}>{trendPositive ? '▲' : '▼'}</span>
+                      XU HƯỚNG{' '}
+                      <span className={trendPositive ? 'text-[#1cfb8c]' : 'text-[#ff1c5c]'}>
+                        {trendPositive ? '▲' : '▼'}
+                      </span>
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col items-center justify-center px-2 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroStatModal(heroStatModal === 'score' ? null : 'score');
+                      setSparkHoverIdx(null);
+                    }}
+                    title="Bấm xem giải thích Điểm Tướng (Độ tin cậy & Tín hiệu)"
+                    className={`flex flex-col items-center justify-center px-2 py-2.5 transition hover:bg-[#1cfb8c]/10 ${
+                      heroStatModal === 'score' ? 'bg-[#1cfb8c]/15' : ''
+                    }`}
+                  >
                     <span className="text-base font-black text-white">
-                      {metaStats.championScoreText}
+                      {liveHeroMetaStats.championScoreText}
                     </span>
                     <span className="mt-0.5 text-[9px] uppercase tracking-wider text-[#7f8e95]">
                       ĐIỂM TƯỚNG
                     </span>
-                  </div>
+                  </button>
                 </div>
               </div>
             )}
           </div>
+
+          {/* HỘP CHI TIẾT LỊCH SỬ 7 NGÀY & GIẢI THÍCH ĐIỂM TƯỚNG (CHUẨN WR-META PRO) */}
+          {heroStatModal && liveHeroMetaStats && (
+            <div className="mt-4 rounded border border-[#1cfb8c]/55 bg-[#0c0f10]/95 p-4 font-mono shadow-2xl">
+              {heroStatModal === 'score' ? (
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1cfb8c]">
+                        GIẢI THÍCH ĐIỂM TƯỚNG ({liveHeroMetaStats.championScoreText} ĐIỂM)
+                      </div>
+                      <div className="mt-0.5 text-xs text-[#9fb0b9]">
+                        Dữ liệu xếp hạng hiện tại · {RANK_LABEL_MAP[selectedRank]} · {LANE_MAP_VI[activeLaneId]}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setHeroStatModal(null)}
+                      aria-label="Đóng giải thích Điểm Tướng"
+                      className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:text-white"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded border border-[#263036] bg-[#0e1214] p-3">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span
+                          className="inline-flex items-center gap-1 font-bold text-[#9fb0b9]"
+                          title="Độ tin cậy phản ánh mức độ phổ biến (tỉ lệ chọn tương đối), không phải khoảng tin cậy số lượng trận."
+                        >
+                          Độ tin cậy <HelpCircle className="h-3.5 w-3.5 text-[#60f0ff]" />
+                        </span>
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[11px] font-black uppercase ${
+                            liveHeroMetaStats.pickRateNum >= 6
+                              ? 'border-[#1cfb8c]/50 bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                              : liveHeroMetaStats.pickRateNum >= 2.5
+                                ? 'border-[#ffbc00]/50 bg-[#ffbc00]/15 text-[#ffbc00]'
+                                : 'border-[#ff1c5c]/50 bg-[#ff1c5c]/15 text-[#ff1c5c]'
+                          }`}
+                        >
+                          {liveHeroMetaStats.pickRateNum >= 6
+                            ? 'Cao'
+                            : liveHeroMetaStats.pickRateNum >= 2.5
+                              ? 'Trung bình'
+                              : 'Thấp'}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[11px] text-[#7f8e95]">
+                        Độ tin cậy phản ánh tỉ lệ chọn tương đối ({liveHeroMetaStats.pickRateText}), không phải số lượng trận trong mẫu.
+                      </p>
+                    </div>
+
+                    <div className="rounded border border-[#263036] bg-[#0e1214] p-3">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span
+                          className="inline-flex items-center gap-1 font-bold text-[#9fb0b9]"
+                          title="Tín hiệu được tổng hợp từ tỉ lệ thắng, tỉ lệ cấm và xu hướng 7 ngày gần nhất."
+                        >
+                          Tín hiệu <HelpCircle className="h-3.5 w-3.5 text-[#60f0ff]" />
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          <span
+                            className={`rounded border px-2 py-0.5 text-[11px] font-black ${
+                              liveHeroMetaStats.trendNum >= 1
+                                ? 'border-[#1cfb8c]/50 bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                                : liveHeroMetaStats.trendNum <= -1
+                                  ? 'border-[#60f0ff]/50 bg-[#60f0ff]/15 text-[#60f0ff]'
+                                  : 'border-[#263036] bg-[#141a1e] text-[#d7dfe3]'
+                            }`}
+                          >
+                            {liveHeroMetaStats.trendNum >= 1
+                              ? 'Đang tăng'
+                              : liveHeroMetaStats.trendNum <= -1
+                                ? 'Đang giảm'
+                                : 'Ổn định'}
+                          </span>
+                          {liveHeroMetaStats.banRateNum >= 10 && (
+                            <span className="rounded border border-[#ff1c5c]/50 bg-[#ff1c5c]/15 px-2 py-0.5 text-[11px] font-black text-[#ff1c5c]">
+                              Cấm cao
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="mt-1.5 text-[11px] text-[#7f8e95]">
+                        Tín hiệu tổng hợp từ chỉ số xếp hạng hiện tại ({liveHeroMetaStats.winRateText} thắng · {liveHeroMetaStats.trendText} xu hướng).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                (() => {
+                  const metricMap: Record<
+                    Exclude<HeroStatModalKey, 'score'>,
+                    { title: string; color: string; unit: string; getVal: (p: (typeof sevenDaySpark)[number]) => number }
+                  > = {
+                    tier: { title: 'HẠNG', color: '#1cfb8c', unit: '', getVal: (p) => p.tier },
+                    winRate: { title: 'TỈ LỆ THẮNG', color: '#ffbc00', unit: '%', getVal: (p) => p.winRate },
+                    pickRate: { title: 'TỈ LỆ CHỌN', color: '#60f0ff', unit: '%', getVal: (p) => p.pickRate },
+                    banRate: { title: 'TỈ LỆ CẤM', color: '#ff6b3d', unit: '%', getVal: (p) => p.banRate },
+                    trend: { title: 'XU HƯỚNG', color: '#1cfb8c', unit: '%', getVal: (p) => p.trend },
+                  };
+                  const cfg = metricMap[heroStatModal];
+                  const vals = sevenDaySpark.map((p) => cfg.getVal(p));
+                  const minV = Math.min(...vals);
+                  const maxV = Math.max(...vals);
+                  const spanV = Math.max(0.2, maxV - minV);
+                  const deltaV = vals.length >= 2 ? vals[vals.length - 1] - vals[0] : 0;
+                  const activeIdx = sparkHoverIdx !== null ? sparkHoverIdx : sevenDaySpark.length - 1;
+                  const activePoint = sevenDaySpark[activeIdx];
+                  const tierLabel = (n: number) => (n >= 4 ? 'S+' : n === 3 ? 'S' : n === 2 ? 'A' : 'B');
+                  const fmtVal = (v: number) =>
+                    heroStatModal === 'tier' ? tierLabel(Math.round(v)) : `${v.toFixed(2)}${cfg.unit}`;
+
+                  const W = 460;
+                  const H = 100;
+                  const pts = sevenDaySpark.map((p, i) => {
+                    const x = 24 + (sevenDaySpark.length > 1 ? (i / (sevenDaySpark.length - 1)) * (W - 48) : (W - 48) / 2);
+                    const y = 16 + (1 - (cfg.getVal(p) - minV) / spanV) * (H - 32);
+                    return { x, y, date: p.date, val: cfg.getVal(p) };
+                  });
+
+                  return (
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-black uppercase text-white">
+                            {cfg.title} · LỊCH SỬ 7 NGÀY (UTC)
+                          </span>
+                          <span
+                            className={`rounded border px-2 py-0.5 text-[10px] font-black ${
+                              deltaV > 0
+                                ? 'border-[#1cfb8c]/50 bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                                : deltaV < 0
+                                  ? 'border-[#ff1c5c]/50 bg-[#ff1c5c]/15 text-[#ff1c5c]'
+                                  : 'border-[#263036] bg-[#141a1e] text-[#9fb0b9]'
+                            }`}
+                          >
+                            {deltaV > 0
+                              ? `▲ TĂNG ${deltaV.toFixed(2)} đ%`
+                              : deltaV < 0
+                                ? `▼ GIẢM ${Math.abs(deltaV).toFixed(2)} đ%`
+                                : '• ỔN ĐỊNH'}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setHeroStatModal(null)}
+                          aria-label="Đóng lịch sử 7 ngày"
+                          className="rounded border border-[#263036] p-1 text-[#7f8e95] hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9fb0b9]">
+                        <span>
+                          {RANK_LABEL_MAP[selectedRank]} · {LANE_MAP_VI[activeLaneId]} · {sevenDaySpark.length} ngày ghi nhận
+                        </span>
+                        <span>
+                          MỚI NHẤT ({activePoint?.date}):{' '}
+                          <strong className="text-white">
+                            {activePoint ? fmtVal(cfg.getVal(activePoint)) : '—'}
+                          </strong>
+                        </span>
+                      </div>
+
+                      <svg viewBox={`0 0 ${W} ${H}`} className="h-24 w-full">
+                        <polyline
+                          fill="none"
+                          stroke={cfg.color}
+                          strokeWidth="2.5"
+                          strokeLinejoin="round"
+                          points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}
+                        />
+                        {pts.map((p, i) => (
+                          <g key={p.date}>
+                            <circle
+                              cx={p.x}
+                              cy={p.y}
+                              r={activeIdx === i ? 5 : 3}
+                              fill={activeIdx === i ? cfg.color : '#0c0f10'}
+                              stroke={cfg.color}
+                              strokeWidth="2"
+                            />
+                            <circle
+                              cx={p.x}
+                              cy={p.y}
+                              r="12"
+                              fill="transparent"
+                              className="cursor-pointer"
+                              onMouseEnter={() => setSparkHoverIdx(i)}
+                              onClick={() => setSparkHoverIdx(i)}
+                            />
+                          </g>
+                        ))}
+                      </svg>
+                    </div>
+                  );
+                })()
+              )}
+            </div>
+          )}
 
           {/* HỘP XEM NHANH KỸ NĂNG NGAY TẠI HERO KHI BẤM P/Q/W/E/R */}
           {quickHeroSkill && (
@@ -598,30 +1001,59 @@ export const ChampionDetailPage: React.FC = () => {
       {/* ================================================================= */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 rounded border border-[#263036] bg-[#0e1214] px-3.5 py-2.5 font-mono">
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* 5 Biểu tượng đường chính gốc 100% WR-Meta — to rõ 48×48px */}
-          <div className="flex items-center overflow-hidden rounded border border-[#263036] bg-[#0c0f10]">
+          {/* 5 Biểu tượng đường chính gốc 100% WR-Meta — chuyển đường trực tiếp ngay trong trang */}
+          <div
+            role="group"
+            aria-label="Chọn đường của tướng"
+            className="flex items-center overflow-hidden rounded border border-[#263036] bg-[#0c0f10]"
+          >
             {LANES_VI.map((l) => {
+              const isSupported = supportedLanes.includes(l.id);
               const isPrimary = l.id === activeLaneId;
               return (
-                <Link
+                <button
                   key={l.id}
-                  to={`/tuong?lane=${l.id}`}
-                  title={l.label}
+                  type="button"
+                  disabled={!isSupported}
+                  aria-pressed={isPrimary}
+                  onClick={() => {
+                    if (!isSupported) return;
+                    setSelectedLane(l.id);
+                    if (l.id !== 'jungle' && activeTab === 'jungle-path') {
+                      handleTabChange('build');
+                    }
+                  }}
+                  title={
+                    isSupported
+                      ? `Xem hướng dẫn ${champion.nameVi} — ${l.label}`
+                      : `${champion.nameVi} không phổ biến ở ${l.label}`
+                  }
                   className={`flex h-12 w-12 items-center justify-center border-r border-[#263036] transition last:border-r-0 ${
                     isPrimary
                       ? 'bg-[#10291e] text-[#1cfb8c] shadow-[inset_0_-3px_0_#1cfb8c]'
-                      : 'text-[#66b88e] hover:bg-[#131b20] hover:text-[#1cfb8c]'
+                      : isSupported
+                        ? 'text-[#66b88e] hover:bg-[#131b20] hover:text-[#1cfb8c]'
+                        : 'cursor-not-allowed text-[#3b474e] opacity-35'
                   }`}
                 >
                   <LaneIconSvg lane={l.id} className="h-6 w-6" />
-                </Link>
+                </button>
               );
             })}
           </div>
 
-          <span className="inline-flex h-12 min-w-[140px] items-center justify-center rounded border border-[#263036] bg-[#0c0f10] px-4 text-sm font-bold text-white">
-            {metaStats?.rankLabelVi ?? 'Kim Cương+'}
-          </span>
+          <select
+            aria-label="Chọn bậc xếp hạng"
+            value={selectedRank}
+            onChange={(e) => setSelectedRank(e.target.value as RankTierId)}
+            className="h-12 min-w-[156px] cursor-pointer rounded border border-[#263036] bg-[#0c0f10] px-3.5 text-sm font-bold text-white outline-none transition hover:border-[#1cfb8c] focus:border-[#1cfb8c]"
+          >
+            {RANK_TIERS_VI.map((rk) => (
+              <option key={rk.id} value={rk.id} className="bg-[#0c0f10] text-white">
+                {rk.label}
+              </option>
+            ))}
+          </select>
 
           <Link
             to="/meta"
@@ -662,7 +1094,7 @@ export const ChampionDetailPage: React.FC = () => {
       </div>
 
       {/* ================================================================= */}
-      {/* THANH 8 TAB NGANG + ĐƯỜNG TIẾN TRÌNH XANH NEON (ẢNH 3–4)          */}
+      {/* THANH 11 TAB NGANG CHUẨN WR-META PRO                              */}
       {/* ================================================================= */}
       <nav
         aria-label="Mục hướng dẫn tướng WR-Meta"
@@ -670,15 +1102,32 @@ export const ChampionDetailPage: React.FC = () => {
       >
         {WRMETA_TABS.map((tab) => {
           const active = activeTab === tab.id;
+          const isJungleTab = tab.id === 'jungle-path';
+          const canPlayJungle = supportedLanes.includes('jungle');
+          const jungleDisabled = isJungleTab && activeLaneId !== 'jungle' && !canPlayJungle;
           return (
             <button
               key={tab.id}
               type="button"
-              onClick={() => handleTabChange(tab.id)}
+              disabled={jungleDisabled}
+              onClick={() => {
+                if (jungleDisabled) return;
+                if (isJungleTab && activeLaneId !== 'jungle' && canPlayJungle) {
+                  setSelectedLane('jungle');
+                }
+                handleTabChange(tab.id);
+              }}
+              title={
+                jungleDisabled
+                  ? `${champion.nameVi} không có vai trò Đi Rừng`
+                  : tab.labelVi
+              }
               className={`flex-1 whitespace-nowrap border-r border-r-[#263036] px-3 py-2.5 text-center font-mono text-[11px] font-extrabold uppercase tracking-wider transition last:border-r-0 ${
                 active
                   ? 'wrm2-neon-tab-active bg-[#1cfb8c]/12 text-[#1cfb8c]'
-                  : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
+                  : jungleDisabled
+                    ? 'cursor-not-allowed text-[#43515a] opacity-45'
+                    : 'text-[#7f8e95] hover:bg-[#12181b] hover:text-white'
               }`}
             >
               {tab.labelVi}
@@ -768,6 +1217,15 @@ export const ChampionDetailPage: React.FC = () => {
               </div>
 
               <div className="space-y-3 p-4 sm:p-5">
+                <PatchPerformanceChart
+                  champion={champion}
+                  lane={activeLaneId}
+                  rank={selectedRank}
+                  history30d={wrmetaHistory30d}
+                  fallbackWinRate={liveHeroMetaStats?.winRateNum}
+                  fallbackPickRate={liveHeroMetaStats?.pickRateNum}
+                  fallbackBanRate={liveHeroMetaStats?.banRateNum}
+                />
                 {championDetail.wrmeta.patchChanges.length > 0 ? (
                   championDetail.wrmeta.patchChanges.map((p, idx) => (
                     <div
@@ -889,6 +1347,36 @@ export const ChampionDetailPage: React.FC = () => {
               inlineSkills={inlineSkills}
               guideEntities={guideEntities}
               view="con"
+            />
+          )}
+
+          {activeTab === 'game-plan' && (
+            <GamePlanTabView
+              champion={champion}
+              detail={championDetail}
+              lane={activeLaneId}
+              inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
+            />
+          )}
+
+          {activeTab === 'power-spikes' && (
+            <PowerSpikesTabView
+              champion={champion}
+              detail={championDetail}
+              lane={activeLaneId}
+              inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
+            />
+          )}
+
+          {activeTab === 'jungle-path' && (
+            <JunglePathTabView
+              champion={champion}
+              detail={championDetail}
+              lane={activeLaneId}
+              inlineSkills={inlineSkills}
+              guideEntities={guideEntities}
             />
           )}
         </>
