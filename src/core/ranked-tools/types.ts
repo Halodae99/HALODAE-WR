@@ -150,3 +150,44 @@ export interface Draft5PillarResult {
   pillars: Draft5PillarItem[];
   summaryVi: string;
 }
+
+export interface DraftProReport {
+  teamAScore100: number;
+  teamBScore100: number;
+  delta100: number;
+  favored: 'teamA' | 'teamB' | 'even';
+  summaryVi: string;
+  pillars100: Array<{
+    id: Draft5PillarItem['id'];
+    labelVi: string;
+    teamA: number;
+    teamB: number;
+    noteVi: string;
+  }>;
+  tierProfile: {
+    teamA: Record<'S+' | 'S' | 'A' | 'B', number>;
+    teamB: Record<'S+' | 'S' | 'A' | 'B', number>;
+  };
+  roleCoverage: Array<{
+    lane: LaneId;
+    teamACovered: boolean;
+    teamBCovered: boolean;
+  }>;
+  counterSignals: Array<{
+    winnerId: string;
+    loserId: string;
+    winnerTeam: 'teamA' | 'teamB';
+    severity: 'CỰC MẠNH' | 'LỚN';
+  }>;
+  synergySignals: Array<{
+    champ1Id: string;
+    champ2Id: string;
+    team: 'teamA' | 'teamB';
+    strength: 'LÝ TƯỞNG' | 'MẠNH';
+  }>;
+  draftTraitSignals: Array<{
+    labelVi: string;
+    teamA: number;
+    teamB: number;
+  }>;
+}

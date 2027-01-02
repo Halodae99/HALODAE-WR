@@ -15,6 +15,7 @@ import type { Champion, ChampionRole, LaneId, MatchupsData, RankTierId } from '.
 import type { WrMetaRankedData } from '../../core/ranked-tools/types.ts';
 import {
   WILD_RIFT_TIMING_MAP_EVENTS,
+  analyzeDraftProReport,
   predictDraft5Pillar140,
   type TimingMapPhase,
 } from '../../core/ranked-tools/index.ts';
@@ -79,6 +80,18 @@ export const MatchupPredictionView: React.FC<{
   const result = useMemo(
     () =>
       predictDraft5Pillar140({
+        teamA: teamA.filter(Boolean) as string[],
+        teamB: teamB.filter(Boolean) as string[],
+        statsRows,
+        champions,
+        matchups,
+      }),
+    [teamA, teamB, statsRows, champions, matchups],
+  );
+
+  const proReport = useMemo(
+    () =>
+      analyzeDraftProReport({
         teamA: teamA.filter(Boolean) as string[],
         teamB: teamB.filter(Boolean) as string[],
         statsRows,
@@ -210,28 +223,200 @@ export const MatchupPredictionView: React.FC<{
         ))}
       </div>
 
-      {/* 5-Pillar 140-Point Model Breakdown */}
-      <section className="rounded border border-[#263036] bg-[#0e1214] p-4 font-mono">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-1.5 text-xs font-black uppercase text-white">
-            <Swords className="h-4 w-4 text-[#1cfb8c]" /> MÔ HÌNH 5 TRỤ CỘT 140 ĐIỂM (MIỄN PHÍ KHÔNG GIỚI HẠN)
-          </h3>
-          <span className="text-[11px] text-[#1cfb8c]">{result.summaryVi}</span>
+      {/* 5-Pillar 0–100 Report + 5 Detailed PRO Analytical Sections */}
+      <section className="space-y-4 rounded border border-[#263036] bg-[#0e1214] p-4 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1d252b] pb-3">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1cfb8c]">
+              BÁO CÁO PHÂN TÍCH ĐỘI HÌNH 5V5 · MIỄN PHÍ KHÔNG GIỚI HẠN
+            </div>
+            <h3 className="mt-0.5 flex items-center gap-2 text-base font-black uppercase text-white">
+              <Swords className="h-4 w-4 text-[#1cfb8c]" />
+              ĐỘI XANH {proReport.teamAScore100} vs ĐỘI ĐỎ {proReport.teamBScore100}
+              {proReport.favored !== 'even' && (
+                <span
+                  className={`rounded border px-2 py-0.5 text-[10px] font-black ${
+                    proReport.favored === 'teamA'
+                      ? 'border-[#1cfb8c]/60 bg-[#1cfb8c]/15 text-[#1cfb8c]'
+                      : 'border-[#a56cff]/60 bg-[#a56cff]/15 text-[#a56cff]'
+                  }`}
+                >
+                  {proReport.favored === 'teamA' ? 'ĐỘI XANH ƯU THẾ' : 'ĐỘI ĐỎ ƯU THẾ'} (
+                  {proReport.delta100 > 0 ? '+' : ''}
+                  {proReport.delta100})
+                </span>
+              )}
+            </h3>
+          </div>
+          <span className="text-[11px] text-[#9eb0b8]">{result.summaryVi}</span>
         </div>
+
+        {/* 5 Normalized 0-100 Pillar Bars */}
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {result.pillars.map((p) => (
+          {proReport.pillars100.map((p) => (
             <div key={p.id} className="rounded border border-[#1d252b] bg-[#0c0f10] p-3">
-              <div className="text-[10px] font-bold uppercase text-[#7f8e95]">
-                {p.labelVi} ({p.maxPoints}đ)
-              </div>
+              <div className="text-[10px] font-bold uppercase text-[#7f8e95]">{p.labelVi}</div>
               <div className="mt-1.5 flex items-baseline justify-between text-sm font-black">
-                <span className="text-[#1cfb8c]">{p.teamAPoints}</span>
-                <span className="text-[10px] text-[#5e6e76]">vs</span>
-                <span className="text-[#a56cff]">{p.teamBPoints}</span>
+                <span className="text-[#1cfb8c]">{p.teamA}</span>
+                <span className="text-[10px] text-[#5e6e76]">/ 100</span>
+                <span className="text-[#a56cff]">{p.teamB}</span>
               </div>
-              <p className="mt-1 text-[10px] leading-snug text-[#7f8e95]">{p.noteVi}</p>
+              <div className="mt-2 flex h-1.5 overflow-hidden rounded bg-[#1a2227]">
+                <div
+                  className="bg-[#1cfb8c]"
+                  style={{ width: `${(p.teamA / Math.max(1, p.teamA + p.teamB)) * 100}%` }}
+                />
+                <div
+                  className="bg-[#a56cff]"
+                  style={{ width: `${(p.teamB / Math.max(1, p.teamA + p.teamB)) * 100}%` }}
+                />
+              </div>
             </div>
           ))}
+        </div>
+
+        {/* 5 Detailed PRO Sub-sections matching WR-Meta Screenshot 2b */}
+        <div className="grid gap-3 lg:grid-cols-2">
+          {/* 1. HỒ SƠ BẬC */}
+          <div className="rounded border border-[#1d252b] bg-[#0c0f10] p-3.5">
+            <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-[#1cfb8c]">
+              01 / HỒ SƠ BẬC (TIER PROFILE)
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              {(
+                [
+                  ['ĐỘI XANH', proReport.tierProfile.teamA, 'text-[#1cfb8c]'],
+                  ['ĐỘI ĐỎ', proReport.tierProfile.teamB, 'text-[#a56cff]'],
+                ] as const
+              ).map(([lbl, prof, cls]) => (
+                <div key={lbl} className="space-y-1.5 rounded border border-[#1a2227] bg-[#0e1214] p-2.5">
+                  <div className={`text-[10px] font-black ${cls}`}>{lbl}</div>
+                  <div className="flex flex-wrap gap-2">
+                    {(['S+', 'S', 'A', 'B'] as const).map((t) => (
+                      <span key={t} className="inline-flex items-center gap-1 text-[11px] font-bold text-white">
+                        <HexTierBadge tier={t} size="xs" /> {prof[t]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. ĐỘ PHỦ 5 ĐƯỜNG */}
+          <div className="rounded border border-[#1d252b] bg-[#0c0f10] p-3.5">
+            <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-[#1cfb8c]">
+              02 / ĐỘ PHỦ 5 ĐƯỜNG (ROLE COVERAGE)
+            </div>
+            <div className="grid grid-cols-5 gap-1.5 text-center text-[10px]">
+              {proReport.roleCoverage.map((rc) => (
+                <div key={rc.lane} className="rounded border border-[#1a2227] bg-[#0e1214] p-2">
+                  <div className="font-bold uppercase text-[#9eb0b8]">
+                    {LANE_MAP_VI[rc.lane].replace('Đường ', '')}
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-center gap-2 font-black">
+                    <span className={rc.teamACovered ? 'text-[#1cfb8c]' : 'text-[#425059]'}>
+                      {rc.teamACovered ? '✓' : '—'}
+                    </span>
+                    <span className={rc.teamBCovered ? 'text-[#a56cff]' : 'text-[#425059]'}>
+                      {rc.teamBCovered ? '✓' : '—'}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. TÍN HIỆU KHẮC CHẾ */}
+          <div className="rounded border border-[#1d252b] bg-[#0c0f10] p-3.5">
+            <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-[#ff3b6b]">
+              03 / TÍN HIỆU KHẮC CHẾ (COUNTER SIGNALS)
+            </div>
+            {proReport.counterSignals.length === 0 ? (
+              <p className="text-[11px] text-[#7f8e95]">Chọn tướng ở cả 2 đội để quét các cặp khắc chế chéo.</p>
+            ) : (
+              <div className="space-y-1.5">
+                {proReport.counterSignals.map((sig, i) => {
+                  const w = championMap.get(sig.winnerId);
+                  const l = championMap.get(sig.loserId);
+                  return (
+                    <div
+                      key={`${sig.winnerId}-${sig.loserId}-${i}`}
+                      className="flex items-center justify-between gap-2 rounded border border-[#1a2227] bg-[#0e1214] px-2.5 py-1.5 text-[11px]"
+                    >
+                      <span className="truncate font-bold text-white">
+                        <span className={sig.winnerTeam === 'teamA' ? 'text-[#1cfb8c]' : 'text-[#a56cff]'}>
+                          {w?.nameVi ?? sig.winnerId}
+                        </span>{' '}
+                        <span className="text-[#7f8e95]">khắc chế</span> {l?.nameVi ?? sig.loserId}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded border px-1.5 py-0.5 text-[9px] font-black ${
+                          sig.severity === 'CỰC MẠNH'
+                            ? 'border-[#ff1c5c]/50 bg-[#ff1c5c]/15 text-[#ff3b6b]'
+                            : 'border-[#ffbc00]/50 bg-[#ffbc00]/15 text-[#ffbc00]'
+                        }`}
+                      >
+                        {sig.severity}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* 4. TÍN HIỆU CỘNG HƯỞNG */}
+          <div className="rounded border border-[#1d252b] bg-[#0c0f10] p-3.5">
+            <div className="mb-2 text-[10px] font-black uppercase tracking-widest text-[#1cfb8c]">
+              04 / TÍN HIỆU CỘNG HƯỞNG (SYNERGY SIGNALS)
+            </div>
+            {proReport.synergySignals.length === 0 ? (
+              <p className="text-[11px] text-[#7f8e95]">Chọn từ 2 tướng trở lên mỗi đội để quét cặp combo đồng minh.</p>
+            ) : (
+              <div className="space-y-1.5">
+                {proReport.synergySignals.map((sig, i) => {
+                  const c1 = championMap.get(sig.champ1Id);
+                  const c2 = championMap.get(sig.champ2Id);
+                  return (
+                    <div
+                      key={`${sig.champ1Id}-${sig.champ2Id}-${i}`}
+                      className="flex items-center justify-between gap-2 rounded border border-[#1a2227] bg-[#0e1214] px-2.5 py-1.5 text-[11px]"
+                    >
+                      <span className="truncate font-bold text-white">
+                        <span className={sig.team === 'teamA' ? 'text-[#1cfb8c]' : 'text-[#a56cff]'}>
+                          {sig.team === 'teamA' ? '[Xanh]' : '[Đỏ]'}
+                        </span>{' '}
+                        {c1?.nameVi ?? sig.champ1Id} + {c2?.nameVi ?? sig.champ2Id}
+                      </span>
+                      <span className="shrink-0 rounded border border-[#1cfb8c]/50 bg-[#1cfb8c]/15 px-1.5 py-0.5 text-[9px] font-black text-[#1cfb8c]">
+                        {sig.strength}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 5. ĐẶC ĐIỂM ĐỘI HÌNH */}
+        <div className="rounded border border-[#1d252b] bg-[#0c0f10] p-3.5">
+          <div className="mb-2.5 text-[10px] font-black uppercase tracking-widest text-[#60f0ff]">
+            05 / ĐẶC ĐIỂM ĐỘI HÌNH (DRAFT TRAIT SIGNALS)
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {proReport.draftTraitSignals.map((tr) => (
+              <div key={tr.labelVi} className="flex items-center justify-between rounded border border-[#1a2227] bg-[#0e1214] px-3 py-2 text-[11px]">
+                <span className="text-[#c9c9c9]">{tr.labelVi}</span>
+                <span className="font-black">
+                  <span className="text-[#1cfb8c]">{tr.teamA}</span>
+                  <span className="mx-1 text-[#5e6e76]">:</span>
+                  <span className="text-[#a56cff]">{tr.teamB}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

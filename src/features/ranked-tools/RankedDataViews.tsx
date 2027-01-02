@@ -16,6 +16,7 @@ import type { Champion, LaneId, RankTierId } from '../../core/types/index.ts';
 import type {
   WrMetaHistory30dData,
   WrMetaRankedData,
+  WrMetaShiftItem,
   WrMetaStatRow,
   WrMetaTrendSeries,
 } from '../../core/ranked-tools/types.ts';
@@ -855,17 +856,76 @@ export const MetaTrendsView: React.FC<{
 };
 
 /* ============================================================================
- * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC — 5 KPI + 2 CỘT + HUY HIỆU LỤC GIÁC RÕ NÉT)
+ * 3. META SHIFT VIEW (BIẾN ĐỘNG BẬC PRO — 7/14/30 NGÀY + HỘP CHI TIẾT KHI BẤM)
  * ==========================================================================*/
 export const MetaShiftView: React.FC<{
   wrmetaRanked: WrMetaRankedData | null;
+  wrmetaHistory30d?: WrMetaHistory30dData | null;
   championMap: Map<string, Champion>;
   rankTier: RankTierId;
   lane: LaneId | 'all';
-}> = ({ wrmetaRanked, championMap, rankTier, lane }) => {
-  const shiftData =
-    wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ?? wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ?? null;
+}> = ({ wrmetaRanked, wrmetaHistory30d, championMap, rankTier, lane }) => {
+  const [shiftPeriod, setShiftPeriod] = useState<7 | 14 | 30>(7);
   const [activeBucket, setActiveBucket] = useState<'split' | 'stable' | 'new' | 'dropped'>('split');
+  const [selectedShift, setSelectedShift] = useState<WrMetaShiftItem | null>(null);
+
+  const shiftData = useMemo(() => {
+    const base7 =
+      wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ??
+      wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ??
+      null;
+    if (shiftPeriod === 7 || !wrmetaHistory30d?.dates?.length) return base7;
+
+    // Compute real 14d / 30d shift from wrmetaHistory30d
+    const stats = (wrmetaRanked?.statistics?.[rankTier] ?? []).filter((r) =>
+      lane === 'all' ? true : r.lane === lane,
+    );
+    const dates = wrmetaHistory30d.dates;
+    const oldIdx = Math.max(0, dates.length - shiftPeriod);
+    const tierOrder = { 'S+': 4, S: 3, A: 2, B: 1 } as Record<string, number>;
+    const toTier = (wr: number) => (wr >= 53.2 ? 'S+' : wr >= 51.4 ? 'S' : wr >= 49.0 ? 'A' : 'B');
+
+    const up: WrMetaShiftItem[] = [];
+    const down: WrMetaShiftItem[] = [];
+    const stable: WrMetaShiftItem[] = [];
+
+    for (const r of stats) {
+      const series = wrmetaHistory30d.series?.[`${r.championId}::${r.lane}`];
+      const oldTuple = series?.[oldIdx];
+      const oldWin = oldTuple ? oldTuple[0] : r.winRate;
+      const prevTier = toTier(oldWin);
+      const tDelta = (tierOrder[r.tier] ?? 2) - (tierOrder[prevTier] ?? 2);
+      const winDelta = Number((r.winRate - oldWin).toFixed(2));
+      const item: WrMetaShiftItem = {
+        championId: r.championId,
+        name: r.name,
+        lane: r.lane,
+        tier: r.tier,
+        previousTier: prevTier,
+        position: null,
+        previousPosition: null,
+        positionDelta: Math.round(winDelta * 12),
+        tierDelta: tDelta,
+        winRate: r.winRate,
+        pickRate: r.pickRate,
+        banRate: r.banRate,
+        winDelta,
+        trend: r.trend,
+        kind: tDelta > 0 ? 'up' : tDelta < 0 ? 'down' : 'stable',
+        icon: r.icon,
+      };
+      if (tDelta > 0) up.push(item);
+      else if (tDelta < 0) down.push(item);
+      else stable.push(item);
+    }
+    up.sort((a, b) => (b.winDelta ?? 0) - (a.winDelta ?? 0));
+    down.sort((a, b) => (a.winDelta ?? 0) - (b.winDelta ?? 0));
+
+    return {
+      counts: { up: up.length, down: down.length, stable: stable.length, new: 0, dropped: 0 },
+      lists: { up: up.slice(0, 20), down: down.slice(0, 20), stable: stable.slice(0, 30), new: [], dropped: [] },
+    };
+  }, [wrmetaRanked, wrmetaHistory30d, rankTier, lane, shiftPeriod]);
 
   if (!shiftData) return null;
   const { counts, lists } = shiftData;
@@ -894,11 +954,23 @@ export const MetaShiftView: React.FC<{
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#263036] bg-[#0e1214] px-3.5 py-2 font-mono text-[11px] text-[#7f8e95]">
-        <span>
-          SO SÁNH 7 NGÀY THẬT ({rankLabelVi(rankTier)}):{' '}
-          <strong className="text-white">{wrmetaRanked?.metaShift.previousDate}</strong> →{' '}
-          <strong className="text-[#1cfb8c]">{wrmetaRanked?.metaShift.latestDate}</strong>
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span>KỲ SO SÁNH ({rankLabelVi(rankTier)}):</span>
+          <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5">
+            {([7, 14, 30] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setShiftPeriod(p)}
+                className={`rounded px-2.5 py-0.5 text-[10px] font-black uppercase ${
+                  shiftPeriod === p ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                }`}
+              >
+                {p} ngày
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="flex gap-1.5">
           {(
             [
@@ -924,6 +996,52 @@ export const MetaShiftView: React.FC<{
         </div>
       </div>
 
+      {/* Hộp chi tiết đối chiếu khi bấm vào 1 tướng (chuẩn WR-Meta PRO) */}
+      {selectedShift && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded border border-[#1cfb8c]/60 bg-[#0b1612] p-4 font-mono">
+          <div className="flex items-center gap-3">
+            <ChampPortrait
+              icon={selectedShift.icon}
+              champion={championMap.get(selectedShift.championId)}
+              name={selectedShift.name}
+              size="md"
+            />
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-black uppercase text-white">{selectedShift.name}</span>
+                <HexTierBadge tier={selectedShift.previousTier || 'A'} size="xs" />
+                <span className="text-[#7f8e95]">→</span>
+                <HexTierBadge tier={selectedShift.tier} size="sm" />
+              </div>
+              <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-[#9eb0b8]">
+                <span>Thắng: <strong className="text-[#1cfb8c]">{selectedShift.winRate.toFixed(2)}%</strong></span>
+                <span>Chọn: <strong className="text-white">{selectedShift.pickRate.toFixed(2)}%</strong></span>
+                <span>Cấm: <strong className="text-[#ffaa38]">{selectedShift.banRate.toFixed(2)}%</strong></span>
+                <span>Xu hướng: <strong className="text-white">{fmtTrend(selectedShift.trend)}</strong></span>
+                {selectedShift.previousPosition && selectedShift.position && (
+                  <span>Hạng: <strong className="text-[#60f0ff]">#{selectedShift.previousPosition} → #{selectedShift.position}</strong></span>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              to={`/tuong/${selectedShift.championId}`}
+              className="rounded bg-[#1cfb8c] px-3 py-1.5 text-xs font-black uppercase text-[#0c0f10]"
+            >
+              Xem Hướng Dẫn ↗
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSelectedShift(null)}
+              className="rounded border border-[#263036] p-1.5 text-[#7f8e95] hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {activeBucket === 'split' ? (
         <div className="grid gap-4 lg:grid-cols-2">
           <section className="rounded border border-[#1cfb8c]/35 bg-[#0e1214] p-3.5">
@@ -932,10 +1050,11 @@ export const MetaShiftView: React.FC<{
             </h3>
             <div className="space-y-2">
               {lists.up.map((item) => (
-                <Link
+                <button
                   key={`up-${item.championId}-${item.lane}`}
-                  to={`/tuong/${item.championId}`}
-                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#1cfb8c]/50"
+                  type="button"
+                  onClick={() => setSelectedShift(item)}
+                  className="flex w-full items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 text-left font-mono text-xs hover:border-[#1cfb8c]/50"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
@@ -959,7 +1078,7 @@ export const MetaShiftView: React.FC<{
                     <span className="text-[#7f8e95]">→</span>
                     <HexTierBadge tier={item.tier} size="md" />
                   </div>
-                </Link>
+                </button>
               ))}
             </div>
           </section>
@@ -970,10 +1089,11 @@ export const MetaShiftView: React.FC<{
             </h3>
             <div className="space-y-2">
               {lists.down.map((item) => (
-                <Link
+                <button
                   key={`dn-${item.championId}-${item.lane}`}
-                  to={`/tuong/${item.championId}`}
-                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#ff1c5c]/50"
+                  type="button"
+                  onClick={() => setSelectedShift(item)}
+                  className="flex w-full items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 text-left font-mono text-xs hover:border-[#ff1c5c]/50"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
@@ -997,7 +1117,7 @@ export const MetaShiftView: React.FC<{
                     <span className="text-[#7f8e95]">→</span>
                     <HexTierBadge tier={item.tier} size="md" />
                   </div>
-                </Link>
+                </button>
               ))}
             </div>
           </section>
@@ -1007,14 +1127,15 @@ export const MetaShiftView: React.FC<{
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {(lists[activeBucket] || []).length === 0 ? (
               <p className="col-span-full py-6 text-center font-mono text-xs text-[#7f8e95]">
-                Không có tướng nào trong nhóm này ở kỳ 7 ngày gần nhất.
+                Không có tướng nào trong nhóm này ở kỳ {shiftPeriod} ngày gần nhất.
               </p>
             ) : (
               lists[activeBucket].map((item) => (
-                <Link
+                <button
                   key={`${activeBucket}-${item.championId}-${item.lane}`}
-                  to={`/tuong/${item.championId}`}
-                  className="flex items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 font-mono text-xs hover:border-[#60f0ff]/50"
+                  type="button"
+                  onClick={() => setSelectedShift(item)}
+                  className="flex w-full items-center justify-between gap-2 rounded border border-[#1d252b] bg-[#0c0f10] p-2.5 text-left font-mono text-xs hover:border-[#60f0ff]/50"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <ChampPortrait icon={item.icon} champion={championMap.get(item.championId)} name={item.name} size="sm" />
@@ -1027,7 +1148,7 @@ export const MetaShiftView: React.FC<{
                     <Minus className="h-3 w-3 text-[#7f8e95]" />
                     <HexTierBadge tier={item.tier} size="sm" />
                   </div>
-                </Link>
+                </button>
               ))
             )}
           </div>

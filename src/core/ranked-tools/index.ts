@@ -7,7 +7,7 @@ import type {
   MetaTierGrade,
   RankTierId,
 } from '../types/index.ts';
-import type { Draft5PillarResult, WrMetaStatRow } from './types.ts';
+import type { Draft5PillarResult, DraftProReport, WrMetaStatRow } from './types.ts';
 
 export * from './types.ts';
 
@@ -623,6 +623,175 @@ export function predictDraft5Pillar140(params: {
         : favored === 'teamB'
           ? `Đội Đỏ nhỉnh hơn +${Math.abs(diff).toFixed(1)} điểm tổng lực Draft (trên thang 140 chuẩn WR-Meta).`
           : 'Hai đội hình cực kỳ cân bằng theo thang 140 điểm — kỹ năng đi đường và kiểm soát mục tiêu sẽ quyết định.',
+  };
+}
+
+/**
+ * Báo cáo Phân Tích Đội Hình 5v5 PRO chuẩn 1:1 WR-Meta:
+ * Điểm chuẩn hóa 0–100 + 5 thanh trụ cột + 5 khối phân tích chi tiết (Hồ Sơ Bậc, Độ Phủ 5 Đường, Khắc Chế, Cộng Hưởng, Đặc Điểm Đội Hình).
+ */
+export function analyzeDraftProReport(params: {
+  teamA: string[];
+  teamB: string[];
+  statsRows: WrMetaStatRow[];
+  champions: Champion[];
+  matchups: MatchupsData | null;
+}): DraftProReport {
+  const base = predictDraft5Pillar140(params);
+  const { teamA, teamB, statsRows, champions, matchups } = params;
+  const cleanA = teamA.filter(Boolean);
+  const cleanB = teamB.filter(Boolean);
+  const champMap = new Map(champions.map((c) => [c.id, c]));
+
+  const bestRowByChamp = new Map<string, WrMetaStatRow>();
+  for (const r of statsRows) {
+    const prev = bestRowByChamp.get(r.championId);
+    if (!prev || r.score > prev.score) bestRowByChamp.set(r.championId, r);
+  }
+
+  const teamAScore100 = Number(((base.teamATotal / 140) * 100).toFixed(1));
+  const teamBScore100 = Number(((base.teamBTotal / 140) * 100).toFixed(1));
+  const delta100 = Number((teamAScore100 - teamBScore100).toFixed(1));
+
+  const pillars100 = base.pillars.map((p) => ({
+    id: p.id,
+    labelVi: p.labelVi,
+    teamA: Number(((p.teamAPoints / p.maxPoints) * 100).toFixed(1)),
+    teamB: Number(((p.teamBPoints / p.maxPoints) * 100).toFixed(1)),
+    noteVi: p.noteVi,
+  }));
+
+  const countTiers = (ids: string[]) => {
+    const res: Record<'S+' | 'S' | 'A' | 'B', number> = { 'S+': 0, S: 0, A: 0, B: 0 };
+    for (const id of ids) {
+      const t = bestRowByChamp.get(id)?.tier ?? 'A';
+      if (t === 'S+' || t === 'S' || t === 'A' || t === 'B') res[t] += 1;
+      else res.B += 1;
+    }
+    return res;
+  };
+
+  const lanes: LaneId[] = ['baron', 'jungle', 'mid', 'dragon', 'support'];
+  const roleCoverage = lanes.map((ln) => ({
+    lane: ln,
+    teamACovered: cleanA.some((id) => champMap.get(id)?.primaryLanes.includes(ln)),
+    teamBCovered: cleanB.some((id) => champMap.get(id)?.primaryLanes.includes(ln)),
+  }));
+
+  const counterSignals: DraftProReport['counterSignals'] = [];
+  if (matchups?.champions) {
+    for (const a of cleanA) {
+      const m = matchups.champions[a];
+      if (!m) continue;
+      for (const b of cleanB) {
+        const strongIdx = m.strongAgainst?.findIndex((x) => x.championId === b) ?? -1;
+        if (strongIdx >= 0) {
+          counterSignals.push({
+            winnerId: a,
+            loserId: b,
+            winnerTeam: 'teamA',
+            severity: strongIdx < 3 ? 'CỰC MẠNH' : 'LỚN',
+          });
+        }
+        const weakIdx = m.weakAgainst?.findIndex((x) => x.championId === b) ?? -1;
+        if (weakIdx >= 0) {
+          counterSignals.push({
+            winnerId: b,
+            loserId: a,
+            winnerTeam: 'teamB',
+            severity: weakIdx < 3 ? 'CỰC MẠNH' : 'LỚN',
+          });
+        }
+      }
+    }
+  }
+
+  const synergySignals: DraftProReport['synergySignals'] = [];
+  const collectSyn = (ids: string[], team: 'teamA' | 'teamB') => {
+    if (!matchups?.champions) return;
+    const seen = new Set<string>();
+    for (let i = 0; i < ids.length; i++) {
+      const m = matchups.champions[ids[i]];
+      if (!m?.synergies) continue;
+      for (let j = i + 1; j < ids.length; j++) {
+        const idx = m.synergies.findIndex((x) => x.championId === ids[j]);
+        const key = [ids[i], ids[j]].sort().join('::');
+        if (idx >= 0 && !seen.has(key)) {
+          seen.add(key);
+          synergySignals.push({
+            champ1Id: ids[i],
+            champ2Id: ids[j],
+            team,
+            strength: idx < 4 ? 'LÝ TƯỞNG' : 'MẠNH',
+          });
+        }
+      }
+    }
+  };
+  collectSyn(cleanA, 'teamA');
+  collectSyn(cleanB, 'teamB');
+
+  const countTrait = (ids: string[], pred: (c: Champion) => boolean) =>
+    ids.reduce((acc, id) => {
+      const c = champMap.get(id);
+      return acc + (c && pred(c) ? 1 : 0);
+    }, 0);
+
+  const draftTraitSignals: DraftProReport['draftTraitSignals'] = [
+    {
+      labelVi: 'Mở Giao Tranh',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.hasEngage)),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.hasEngage)),
+    },
+    {
+      labelVi: 'Tuyến Trước Chống Chịu',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.isFrontline) || c.roles.includes('tank')),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.isFrontline) || c.roles.includes('tank')),
+    },
+    {
+      labelVi: 'Khống Chế Cứng (CC)',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.hasHardCC)),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.hasHardCC)),
+    },
+    {
+      labelVi: 'Bảo Kê & Hồi Phục',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.hasHealOrShield) || c.roles.includes('support')),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.hasHealOrShield) || c.roles.includes('support')),
+    },
+    {
+      labelVi: 'Dồn Sát Thương (Burst)',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.isBurst) || c.roles.includes('assassin')),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.isBurst) || c.roles.includes('assassin')),
+    },
+    {
+      labelVi: 'Chủ Lực Về Cuối Trận',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.isScaling) || c.roles.includes('marksman')),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.isScaling) || c.roles.includes('marksman')),
+    },
+    {
+      labelVi: 'Độ Cơ Động Cao',
+      teamA: countTrait(cleanA, (c) => Boolean(c.tags?.isMobile)),
+      teamB: countTrait(cleanB, (c) => Boolean(c.tags?.isMobile)),
+    },
+    {
+      labelVi: 'Sát Thương Phép (AP)',
+      teamA: countTrait(cleanA, (c) => c.damageType === 'magic' || c.damageType === 'mixed'),
+      teamB: countTrait(cleanB, (c) => c.damageType === 'magic' || c.damageType === 'mixed'),
+    },
+  ];
+
+  return {
+    teamAScore100,
+    teamBScore100,
+    delta100,
+    favored: base.favored,
+    summaryVi: base.summaryVi,
+    pillars100,
+    tierProfile: { teamA: countTiers(cleanA), teamB: countTiers(cleanB) },
+    roleCoverage,
+    counterSignals: counterSignals.slice(0, 10),
+    synergySignals: synergySignals.slice(0, 10),
+    draftTraitSignals,
   };
 }
 

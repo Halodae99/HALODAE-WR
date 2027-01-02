@@ -59,6 +59,9 @@ export const MetaLabPage: React.FC = () => {
 
   const [section, setSection] = useState<MetaSection>('standard_meta');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [compareMode, setCompareMode] = useState(false);
+  const [comparePeriod, setComparePeriod] = useState<7 | 14 | 30>(7);
+  const [movementFilter, setMovementFilter] = useState<'all' | 'up' | 'down' | 'stable' | 'new'>('all');
   const [offMetaSub, setOffMetaSub] = useState<OffMetaSub>('hidden_gems');
   const [lane, setLane] = useState<LaneId | 'all'>('all');
   const [rankTier, setRankTier] = useState<RankTierId>('diamond_plus');
@@ -223,11 +226,54 @@ export const MetaLabPage: React.FC = () => {
             rightSlot={
               section === 'standard_meta' ? (
                 <div className="ml-auto flex flex-wrap items-center gap-2 font-mono">
+                  {viewMode === 'grid' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setCompareMode((v) => !v)}
+                        className={`h-10 rounded border px-3 text-xs font-black uppercase transition ${
+                          compareMode
+                            ? 'border-[#1cfb8c] bg-[#1cfb8c]/20 text-[#1cfb8c]'
+                            : 'border-[#263036] bg-[#0c0f10] text-[#9eb0b8] hover:border-[#1cfb8c]'
+                        }`}
+                      >
+                        {compareMode ? '✓ SO SÁNH BẬT' : 'SO SÁNH (COMPARE)'}
+                      </button>
+                      {compareMode && (
+                        <>
+                          <select
+                            value={comparePeriod}
+                            onChange={(e) => setComparePeriod(Number(e.target.value) as 7 | 14 | 30)}
+                            className="h-10 rounded border border-[#263036] bg-[#0c0f10] px-2.5 text-xs font-bold text-white"
+                          >
+                            <option value={7}>7 ngày</option>
+                            <option value={14}>14 ngày</option>
+                            <option value={30}>30 ngày</option>
+                          </select>
+                          <select
+                            value={movementFilter}
+                            onChange={(e) =>
+                              setMovementFilter(
+                                e.target.value as 'all' | 'up' | 'down' | 'stable' | 'new',
+                              )
+                            }
+                            className="h-10 rounded border border-[#263036] bg-[#0c0f10] px-2.5 text-xs font-bold text-white"
+                          >
+                            <option value="all">Mọi biến động</option>
+                            <option value="up">Tăng hạng ▲</option>
+                            <option value="down">Tụt hạng ▼</option>
+                            <option value="stable">Ổn định =</option>
+                            <option value="new">Mới xuất hiện</option>
+                          </select>
+                        </>
+                      )}
+                    </>
+                  )}
                   <div className="inline-flex rounded border border-[#263036] bg-[#0c0f10] p-0.5 text-[11px]">
                     <button
                       type="button"
                       onClick={() => setViewMode('grid')}
-                      className={`rounded px-2.5 py-1 font-bold uppercase ${
+                      className={`rounded px-2.5 py-1.5 font-bold uppercase ${
                         viewMode === 'grid' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
                       }`}
                     >
@@ -236,7 +282,7 @@ export const MetaLabPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setViewMode('table')}
-                      className={`rounded px-2.5 py-1 font-bold uppercase ${
+                      className={`rounded px-2.5 py-1.5 font-bold uppercase ${
                         viewMode === 'table' ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
                       }`}
                     >
@@ -269,67 +315,176 @@ export const MetaLabPage: React.FC = () => {
       {/* ========================================================= */}
       {/* NHÁNH 1: CHUẨN META (TIER LIST WR-META 4-TIER GRID / TABLE) */}
       {/* ========================================================= */}
-      {section === 'standard_meta' && viewMode === 'grid' && wrmetaRanked?.metaGrid?.[rankTier] && (
-        <div className="space-y-3">
-          {(['S+', 'S', 'A', 'B'] as const).map((tierKey) => {
-            const bucket =
-              wrmetaRanked.metaGrid[rankTier][lane] ?? wrmetaRanked.metaGrid[rankTier].all;
-            const cards = bucket?.[tierKey] ?? [];
-            if (!cards.length) return null;
-            return (
-              <section
-                key={tierKey}
-                className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]"
-              >
-                <div className="flex items-center justify-between border-b border-[#20292f] bg-[#0c0f10] px-4 py-2.5 font-mono">
-                  <div className="flex items-center gap-2.5">
-                    <HexTierBadge tier={tierKey} size="md" />
-                    <span className="text-xs font-black uppercase tracking-wider text-white">
-                      BẬC {tierKey}
+      {section === 'standard_meta' && viewMode === 'grid' && wrmetaRanked?.metaGrid?.[rankTier] && (() => {
+        const shiftBucket =
+          wrmetaRanked.metaShift?.byRank?.[rankTier]?.[lane] ??
+          wrmetaRanked.metaShift?.byRank?.[rankTier]?.all;
+        const shiftByChamp = new Map<string, { kind: string; posDelta: number | null; prevTier: string }>();
+        if (shiftBucket) {
+          for (const k of ['up', 'down', 'stable', 'new'] as const) {
+            for (const it of shiftBucket.lists[k] || []) {
+              shiftByChamp.set(it.championId, {
+                kind: it.kind,
+                posDelta: it.positionDelta,
+                prevTier: it.previousTier,
+              });
+            }
+          }
+        }
+        return (
+          <div className="space-y-3">
+            {(['S+', 'S', 'A', 'B'] as const).map((tierKey) => {
+              const bucket =
+                wrmetaRanked.metaGrid[rankTier][lane] ?? wrmetaRanked.metaGrid[rankTier].all;
+              const rawCards = bucket?.[tierKey] ?? [];
+              const cards = compareMode && movementFilter !== 'all'
+                ? rawCards.filter((c) => shiftByChamp.get(c.championId)?.kind === movementFilter)
+                : rawCards;
+              if (!cards.length) return null;
+
+              const prevCards = compareMode
+                ? rawCards.filter((c) => {
+                    const sh = shiftByChamp.get(c.championId);
+                    return sh ? sh.prevTier === tierKey || (!sh.prevTier && tierKey === 'A') : true;
+                  })
+                : [];
+
+              return (
+                <section
+                  key={tierKey}
+                  className="overflow-hidden rounded border border-[#263036] bg-[#0e1214]"
+                >
+                  <div className="flex items-center justify-between border-b border-[#20292f] bg-[#0c0f10] px-4 py-2.5 font-mono">
+                    <div className="flex items-center gap-2.5">
+                      <HexTierBadge tier={tierKey} size="md" />
+                      <span className="text-xs font-black uppercase tracking-wider text-white">
+                        BẬC {tierKey}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#7f8e95]">
+                      {cards.length} tướng{compareMode ? ` · So sánh ${comparePeriod} ngày` : ''}
                     </span>
                   </div>
-                  <span className="text-[11px] font-bold text-[#7f8e95]">{cards.length} tướng</span>
-                </div>
-                <div className="grid grid-cols-3 gap-2 p-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-10">
-                  {cards.map((card, idx) => {
-                    const champ = championMap.get(card.championId);
-                    const imgSrc = card.icon || champ?.avatarUrl || '';
-                    return (
-                      <Link
-                        key={`${tierKey}-${card.championId}-${card.lane}-${idx}`}
-                        to={`/tuong/${card.championId}`}
-                        className="group flex flex-col items-center gap-1.5 rounded border border-[#20292f] bg-[#0c0f10] p-2 text-center transition hover:border-[#1cfb8c]"
-                      >
-                        <div className="relative h-14 w-14 overflow-hidden rounded border border-[#2c3840] bg-[#11171a]">
-                          {imgSrc ? (
-                            <img
-                              src={imgSrc}
-                              alt={card.name}
-                              loading="lazy"
-                              className="h-full w-full object-cover object-top transition group-hover:scale-105"
-                            />
-                          ) : (
-                            <span className="flex h-full w-full items-center justify-center font-mono text-xs font-black text-[#1cfb8c]">
-                              {card.name.slice(0, 2)}
-                            </span>
-                          )}
+
+                  {compareMode ? (
+                    <div className="grid divide-y divide-[#20292f] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                      <div className="p-3">
+                        <div className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-[#1cfb8c]">
+                          HIỆN TẠI · {wrmetaRanked.latestDate} ({cards.length})
                         </div>
-                        <div className="w-full truncate font-mono text-[10px] font-black uppercase text-white group-hover:text-[#1cfb8c]">
-                          {card.name}
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                          {cards.map((card, idx) => {
+                            const champ = championMap.get(card.championId);
+                            const imgSrc = card.icon || champ?.avatarUrl || '';
+                            const sh = shiftByChamp.get(card.championId);
+                            const deltaBadge =
+                              sh?.kind === 'new'
+                                ? { text: 'MỚI', cls: 'bg-[#ffbc00] text-[#0c0f10]' }
+                                : sh?.posDelta && sh.posDelta > 0
+                                  ? { text: `+${sh.posDelta}`, cls: 'bg-[#1cfb8c] text-[#0c0f10]' }
+                                  : sh?.posDelta && sh.posDelta < 0
+                                    ? { text: `${sh.posDelta}`, cls: 'bg-[#ff1c5c] text-white' }
+                                    : null;
+                            return (
+                              <Link
+                                key={`cur-${tierKey}-${card.championId}-${idx}`}
+                                to={`/tuong/${card.championId}`}
+                                title={`${card.name} · Bậc ${tierKey} · WR ${card.winRate.toFixed(2)}% · PR ${card.pickRate.toFixed(2)}% · BR ${card.banRate.toFixed(2)}% · Trend ${card.trend > 0 ? '+' : ''}${card.trend.toFixed(2)}`}
+                                className="group relative flex flex-col items-center gap-1 rounded border border-[#20292f] bg-[#0c0f10] p-2 text-center transition hover:border-[#1cfb8c]"
+                              >
+                                {deltaBadge && (
+                                  <span
+                                    className={`absolute right-1 top-1 z-10 rounded px-1 py-0.5 font-mono text-[8px] font-black ${deltaBadge.cls}`}
+                                  >
+                                    {deltaBadge.text}
+                                  </span>
+                                )}
+                                <div className="h-12 w-12 overflow-hidden rounded border border-[#2c3840] bg-[#11171a]">
+                                  {imgSrc && (
+                                    <img src={imgSrc} alt={card.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                                  )}
+                                </div>
+                                <div className="w-full truncate font-mono text-[10px] font-black uppercase text-white">
+                                  {card.name}
+                                </div>
+                              </Link>
+                            );
+                          })}
                         </div>
-                        <div className="font-mono text-[9px] text-[#7f8e95]">
-                          {card.winRate.toFixed(1)}% ·{' '}
-                          {card.lane !== 'all' ? LANE_MAP_VI[card.lane].replace('Đường ', '') : 'Đa'}
+                      </div>
+
+                      <div className="bg-[#0b0f11] p-3">
+                        <div className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-[#7f8e95]">
+                          TRƯỚC ĐÓ · {comparePeriod} NGÀY ({prevCards.length})
                         </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      )}
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                          {prevCards.map((card, idx) => {
+                            const champ = championMap.get(card.championId);
+                            const imgSrc = card.icon || champ?.avatarUrl || '';
+                            return (
+                              <Link
+                                key={`prev-${tierKey}-${card.championId}-${idx}`}
+                                to={`/tuong/${card.championId}`}
+                                className="flex flex-col items-center gap-1 rounded border border-[#1d252b] bg-[#0c0f10] p-2 text-center opacity-80 transition hover:opacity-100"
+                              >
+                                <div className="h-12 w-12 overflow-hidden rounded border border-[#242e35] bg-[#11171a]">
+                                  {imgSrc && (
+                                    <img src={imgSrc} alt={card.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                                  )}
+                                </div>
+                                <div className="w-full truncate font-mono text-[10px] font-bold uppercase text-[#9eb0b8]">
+                                  {card.name}
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-3 gap-2 p-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 xl:grid-cols-10">
+                      {cards.map((card, idx) => {
+                        const champ = championMap.get(card.championId);
+                        const imgSrc = card.icon || champ?.avatarUrl || '';
+                        return (
+                          <Link
+                            key={`${tierKey}-${card.championId}-${card.lane}-${idx}`}
+                            to={`/tuong/${card.championId}`}
+                            title={`${card.name} · Bậc ${tierKey} · Thắng ${card.winRate.toFixed(2)}% · Chọn ${card.pickRate.toFixed(2)}% · Cấm ${card.banRate.toFixed(2)}% · Xu hướng ${card.trend > 0 ? '+' : ''}${card.trend.toFixed(2)}`}
+                            className="group flex flex-col items-center gap-1.5 rounded border border-[#20292f] bg-[#0c0f10] p-2 text-center transition hover:border-[#1cfb8c]"
+                          >
+                            <div className="relative h-14 w-14 overflow-hidden rounded border border-[#2c3840] bg-[#11171a]">
+                              {imgSrc ? (
+                                <img
+                                  src={imgSrc}
+                                  alt={card.name}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover object-top transition group-hover:scale-105"
+                                />
+                              ) : (
+                                <span className="flex h-full w-full items-center justify-center font-mono text-xs font-black text-[#1cfb8c]">
+                                  {card.name.slice(0, 2)}
+                                </span>
+                              )}
+                            </div>
+                            <div className="w-full truncate font-mono text-[10px] font-black uppercase text-white group-hover:text-[#1cfb8c]">
+                              {card.name}
+                            </div>
+                            <div className="font-mono text-[9px] text-[#7f8e95]">
+                              {card.winRate.toFixed(1)}% ·{' '}
+                              {card.lane !== 'all' ? LANE_MAP_VI[card.lane].replace('Đường ', '') : 'Đa'}
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        );
+      })()}
 
       {section === 'standard_meta' &&
         (viewMode === 'table' || !wrmetaRanked?.metaGrid?.[rankTier]) &&

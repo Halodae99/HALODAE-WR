@@ -197,7 +197,13 @@ export const RankedToolsPage: React.FC = () => {
         />
       )}
       {activeTool === 'meta-shift' && (
-        <MetaShiftView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
+        <MetaShiftView
+          wrmetaRanked={wrmetaRanked}
+          wrmetaHistory30d={wrmetaHistory30d}
+          championMap={championMap}
+          lane={lane}
+          rankTier={rankTier}
+        />
       )}
       {activeTool === 'top-meta' && (
         <TopMetaView wrmetaRanked={wrmetaRanked} championMap={championMap} lane={lane} rankTier={rankTier} />
