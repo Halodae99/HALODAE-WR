@@ -385,6 +385,14 @@ export const ChampionGameplayGuideSection: React.FC<ChampionGameplayGuideSection
                                           controls
                                           autoPlay
                                           playsInline
+                                          onError={(e) => {
+                                            const el = e.currentTarget;
+                                            if (cb.videoUrl && el.src !== cb.videoUrl) {
+                                              el.src = cb.videoUrl;
+                                              el.load();
+                                              void el.play().catch(() => {});
+                                            }
+                                          }}
                                           className="aspect-video w-full bg-black object-contain"
                                         />
                                       ) : (
