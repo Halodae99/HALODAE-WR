@@ -1358,14 +1358,14 @@
           {
             "headingVi": "(P) Cuồng Nộ Chiến Trường",
             "linesVi": [
-              "[Xóa bỏ] Basic attacks against enemy champions no longer grant 30% Tốc Độ Đánh for 5s."
+              "[Xóa bỏ] Basic attacks lên tướng địch no longer grant 30% Tốc Độ Đánh for 5s."
             ]
           },
           {
             "headingVi": "(Q) Say Máu",
             "linesVi": [
               "SMCK: 7/12/17/22 → 0.",
-              "SMCK cộng thêm per 1% missing Health: 0.35/0.40/0.45/0.5 → 0.3/0.5/0.7/0.9."
+              "SMCK cộng thêm per 1% Máu đã mất: 0.35/0.40/0.45/0.5 → 0.3/0.5/0.7/0.9."
             ]
           },
           {
@@ -1378,13 +1378,13 @@
             "headingVi": "(E) Chém Xoáy",
             "linesVi": [
               "Sát thương: 80/120/160/200 + 135% SMCK cộng thêm + 100% SMPT → 80/120/160/200 + 100% SMCK cộng thêm + 80% SMPT.",
-              "Critical-strike Hồi chiêu reduction can now be triggered by minions, monsters, champion-summoned units, and other units that can be critically struck."
+              "Critical-strike Hồi chiêu reduction can now be triggered by lính, quái rừng, tướng-summoned units, and other units that can be critically struck."
             ]
           },
           {
             "headingVi": "(R) Từ Chối Tử Thần",
             "linesVi": [
-              "[Xóa bỏ] Battle Fury's Tốc Độ Đánh bonus no longer increases to 45/60/75%."
+              "[Xóa bỏ] Battle Fury's Tốc Độ Đánh cộng thêm no longer increases to 45/60/75%."
             ]
           }
         ]
@@ -1397,14 +1397,14 @@
           {
             "headingVi": "(P) Cuồng Nộ Chiến Trường",
             "linesVi": [
-              "Bonus Tốc Độ Đánh: 35% → 30%.",
+              "cộng thêm Tốc Độ Đánh: 35% → 30%.",
               "Tryndamere converts Tỉ lệ chí mạng above 100% into SMCK at a rate of 0.8 → 1 per 1% Tỉ lệ chí mạng."
             ]
           },
           {
             "headingVi": "(R) Từ Chối Tử Thần",
             "linesVi": [
-              "Increase Battle Fury’s bonus Tốc Độ Đánh to: 45/55/65% → 45/60/75%."
+              "Increase Battle Fury’s cộng thêm Tốc Độ Đánh to: 45/55/65% → 45/60/75%."
             ]
           }
         ]
@@ -1417,13 +1417,13 @@
           {
             "headingVi": "(Q) Say Máu",
             "linesVi": [
-              "SMCK cộng thêm gained with per 1% health lost: 0.25/0.3/0.35/0.4 → 0.35/0.4/0.45/0.5."
+              "SMCK cộng thêm gained with per 1% Máu lost: 0.25/0.3/0.35/0.4 → 0.35/0.4/0.45/0.5."
             ]
           },
           {
             "headingVi": "(W) Tiếng Thét Uy Hiếp",
             "linesVi": [
-              "SMCK reduced: 35% → 40%."
+              "SMCK giảm: 35% → 40%."
             ]
           }
         ]
@@ -1452,7 +1452,7 @@
           {
             "headingVi": "(P) Cuồng Nộ Chiến Trường",
             "linesVi": [
-              "Tốc Độ Đánh gained by attacking champions: 55% → 35%."
+              "Tốc Độ Đánh gained by attacking tướng: 55% → 35%."
             ]
           },
           {
@@ -1464,7 +1464,7 @@
           {
             "headingVi": "(R) Từ Chối Tử Thần",
             "linesVi": [
-              "Bonus Tốc Độ Đánh from Battle Fury: 60/65/70% → 45/55/65%."
+              "cộng thêm Tốc Độ Đánh from Battle Fury: 60/65/70% → 45/55/65%."
             ]
           }
         ]
@@ -1477,8 +1477,8 @@
           {
             "headingVi": "(Q) Say Máu",
             "linesVi": [
-              "Nội tại: SMCK increased: 5/10/15/20 → 10/15/20/25.",
-              "Bonus health regeneration by every stack of Fury: 1/1.6/2.2/2.8 + 1.2% SMPT → 1.5/2.1/2.7/3.3 + 1.2% SMPT."
+              "Nội tại: SMCK tăng: 5/10/15/20 → 10/15/20/25.",
+              "Máu cộng thêm regeneration by every stack of Fury: 1/1.6/2.2/2.8 + 1.2% SMPT → 1.5/2.1/2.7/3.3 + 1.2% SMPT."
             ]
           }
         ]
@@ -1722,7 +1722,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            1,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1968,7 +1998,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            1,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

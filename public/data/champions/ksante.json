@@ -419,7 +419,278 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Đường Baron Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "iceborn-gauntlet",
+            "nameVi": "Găng Tay Băng Giá",
+            "nameEn": "Iceborn Gauntlet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389028_iceborn-gauntlet.avif",
+            "cost": 2900,
+            "shortEffectVi": "Đòn đánh sau tung chiêu tạo vùng băng làm chậm diện rộng",
+            "statsVi": [
+              "+300 Máu Tối Đa",
+              "+50 Giáp",
+              "+250 Năng Lượng Tối Đa",
+              "+30 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Kiếm Phép: Sau khi tung chiêu, đòn đánh kế tiếp gây sát thương vật lý diện rộng bằng 100% SMCK cơ bản + 25% Giáp cộng thêm và tạo vùng băng làm chậm.",
+            "tipsVi": "Khóa chân mục tiêu cơ động cực tốt cho Đấu Sĩ/Chống Chịu."
+          },
+          {
+            "itemId": "boots-plated-steelcaps",
+            "nameVi": "Giày Thép Gai",
+            "nameEn": "Plated Steelcaps",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+35 Giáp",
+              "Giảm mạnh sát thương đòn đánh thường & vật lý"
+            ],
+            "passiveVi": "Nội tại — Chặn Đòn: Giảm mạnh sát thương vật lý nhận vào từ đòn đánh thường của kẻ địch."
+          },
+          {
+            "nameVi": "Tuyệt Vọng Vô Tận",
+            "nameEn": "Unending Despair",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1772630350_unending-despair.avif",
+            "shortEffectVi": "Hút Máu Diện Rộng Theo % Máu Tối Đa",
+            "cost": 2800,
+            "statsVi": [
+              "+400 Máu Tối Đa",
+              "+55 Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Khi giao tranh với tướng địch, định kỳ gây sát thương phép diện rộng xung quanh và hồi máu bằng phần lớn lượng sát thương gây ra."
+          },
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389236_amaranths-twinguard.avif",
+            "cost": 3200,
+            "shortEffectVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+            "statsVi": [
+              "+55 Giáp",
+              "+55 Kháng phép",
+              "Tăng mạnh kích cỡ",
+              "Giáp",
+              "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
+            ],
+            "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh."
+          },
+          {
+            "itemId": "thornmail",
+            "nameVi": "Giáp Gai",
+            "nameEn": "Thornmail",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
+            "cost": 2700,
+            "shortEffectVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+            "statsVi": [
+              "+75 Giáp",
+              "+200 Máu",
+              "Phản sát thương đòn đánh & áp Vết Thương Sâu"
+            ],
+            "passiveVi": "Gai Ma Thuật: Khi trúng Đòn Đánh Thường, hoàn trả 30% sát thương nhận vào (trước khi bị giảm bởi phòng thủ) lên kẻ tấn công dưới dạng sát thương phép.",
+            "alternatives": [
+              {
+                "itemId": "enchant-gargoyle",
+                "nameVi": "Thú Tượng Thạch Giáp",
+                "nameEn": "Gargoyle Stoneplate",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
+                "cost": 500,
+                "shortEffectVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+                "statsVi": [
+                  "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch"
+                ],
+                "passiveVi": "Kích hoạt — Thạch Giáp: Nhận ngay lớp lá chắn cực lớn theo Máu tối đa (tăng mạnh hơn nữa khi đứng gần từ 3 tướng địch trở lên)."
+              }
+            ]
+          },
+          {
+            "itemId": "kaenic-rookern",
+            "nameVi": "Vòng Sắt Cổ Tự",
+            "nameEn": "Kaenic Rookern",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389228_kaenic-rookern.avif",
+            "cost": 2800,
+            "shortEffectVi": "Tự tạo Khiên Phép dày khi ngoài giao tranh",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+100% Hồi Máu",
+              "+85 Kháng Phép"
+            ],
+            "passiveVi": "Khắc Tinh Ma Thuật: Sau 12 giây không nhận sát thương phép, nhận Khiên Phép hấp thụ 50–150 + 14% Máu tối đa.",
+            "tipsVi": "Khắc chế cực mạnh các pháp sư cấu rỉa và dồn sát thương phép nhờ lớp khiên phép tự hồi và chỉ số Kháng Phép cơ bản cao nhất trò chơi.",
+            "alternatives": [
+              {
+                "itemId": "warmogs-armor",
+                "nameVi": "Giáp Máu Warmog",
+                "nameEn": "Warmog's Armor",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389074_warmogs-armor.avif",
+                "cost": 2850,
+                "shortEffectVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
+                "statsVi": [
+                  "+700 Máu",
+                  "Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng"
+                ],
+                "passiveVi": "Nội Tại: Vĩnh viễn nhận 3.5 Máu và 0.1 Hồi Máu mỗi 5 giây với mỗi cộng dồn. Nhận 1 cộng dồn mỗi khi tiêu diệt lính hoặc quái và nhận 10 cộng dồn mỗi khi Tham Gia Hạ Gục. Thưởng tối đa: 0 Máu và 0 Hồi Máu mỗi 5 giây."
+              },
+              {
+                "itemId": "frozen-heart",
+                "nameVi": "Tim Băng",
+                "nameEn": "Frozen Heart",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
+                "cost": 2700,
+                "shortEffectVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+                "statsVi": [
+                  "+80 Giáp",
+                  "+300 Năng lượng",
+                  "+25 Điểm hồi kỹ năng",
+                  "Giảm tốc đánh kẻ địch xung quanh"
+                ],
+                "passiveVi": "Hào Quang - Tê Cóng: Giảm Tốc Độ Đánh của kẻ địch xung quanh đi 20%."
+              },
+              {
+                "itemId": "randuins-omen",
+                "nameVi": "Khiên Băng Randuin",
+                "nameEn": "Randuin's Omen",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389031_randuins-omen.avif",
+                "cost": 2800,
+                "shortEffectVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+                "statsVi": [
+                  "+65 Giáp",
+                  "+400 Máu",
+                  "Hấp thụ & giảm mạnh sát thương chí mạng"
+                ],
+                "passiveVi": "Thép Lạnh: Nếu bị đánh trúng bởi một Đòn Đánh Thường, bạn sẽ làm chậm Tốc Độ Đánh của kẻ tấn công đi 15% và Tốc Độ Di Chuyển của kẻ đó đi 10% trong 1 giây.Kích Hoạt 60 giây Làm chậm các đơn vị địch gần đó đi 35% trong 0 giây."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "grasp",
+            "nameVi": "Quyền Năng Bất Diệt",
+            "nameEn": "Grasp of Undying",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729699_8437.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Hồi Máu & Cộng Máu Vĩnh Viễn",
+            "shortDescVi": "Trong giao tranh mỗi 3 giây, đòn đánh kế tiếp gây thêm sát thương phép, hồi máu và tăng vĩnh viễn Máu tối đa.",
+            "detailDescVi": "Ngọc trụ đường siêu khỏe cho Đấu Sĩ và Đỡ Đòn, vừa cấu máu theo % Máu tối đa vừa tích lũy máu vĩnh viễn suốt trận.",
+            "alternatives": [
+              {
+                "runeId": "glacial-augment",
+                "nameVi": "Nâng Cấp Băng Giá",
+                "nameEn": "Ice Overlord",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774949508_frost-sovereign.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch",
+                "shortDescVi": "Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.",
+                "detailDescVi": "Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn."
+              }
+            ]
+          },
+          {
+            "nameVi": "Kiên Định Bất Khuất",
+            "nameEn": "Unshakeable",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761195304_unshakeable.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Chịu Sát Thương",
+            "shortDescVi": "Nhận thêm Giáp và Kháng Phép cộng thêm giúp trụ vững trước các pha lao vào và giao tranh kéo dài.",
+            "detailDescVi": "Gia tăng khả năng chống chịu ổn định cho Đỡ Đòn, Đấu Sĩ và Hỗ Trợ tuyến trước.",
+            "alternatives": [
+              {
+                "runeId": "demolish",
+                "nameVi": "Tàn Phá Hủy Diệt",
+                "nameEn": "Demolish",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951923_demolish.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Phá Trụ Nhanh Hơn",
+                "shortDescVi": "Đòn đánh tích tụ lên trụ địch gây thêm sát thương công phá cực lớn theo Máu tối đa.",
+                "detailDescVi": "Đứng trong tầm trụ địch để tích tụ ấn ký; đòn đánh kế tiếp vào trụ giáng sát thương vật lý cực lớn tỉ lệ theo Máu tối đa giúp ăn nhanh lớp giáp trụ và đẩy lẻ."
+              }
+            ]
+          },
+          {
+            "runeId": "second-wind",
+            "nameVi": "Ngọn Gió Thứ Hai",
+            "nameEn": "Second Wind",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Khả Năng Hồi Phục",
+            "shortDescVi": "Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa."
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Máu Tối Đa",
+            "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+            "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+                "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+                "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+              }
+            ]
+          },
+          {
+            "runeId": "legend-haste",
+            "nameVi": "Huyền Thoại: Gia Tốc",
+            "nameEn": "Legend: Haste",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790113533_9105.avif",
+            "slotKind": "secondary",
+            "treeVi": "Chuẩn Xác",
+            "shortTagVi": "Tăng Dần Điểm Hồi Kỹ Năng",
+            "shortDescVi": "Tích cộng dồn khi tham gia hạ gục tướng, quái và lính để nhận thêm Điểm Hồi Kỹ Năng vĩnh viễn.",
+            "detailDescVi": "Giúp các Đấu Sĩ, Sát Thủ và Pháp Sư sử dụng kỹ năng liên tục hơn ở giữa và cuối trận.",
+            "alternatives": [
+              {
+                "runeId": "last-stand",
+                "nameVi": "Chốt Chặn Cuối Cùng",
+                "nameEn": "Last Stand",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392114_last-stand.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Gây Thêm Sát Thương Khi Thấp Máu",
+                "shortDescVi": "Khi bản thân tụt dưới 60% Máu, gây thêm sát thương thích ứng lên tướng địch (mạnh nhất ở dưới 30% Máu).",
+                "detailDescVi": "Cực kỳ hợp với Đấu Sĩ cận chiến thích khô máu lật kèo khi còn ít máu."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "teleport",
+            "nameVi": "Dịch Chuyển",
+            "nameEn": "Teleport",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2021-01/1611110740_teleport-enchant.jpg"
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "2",
@@ -1067,7 +1338,7 @@
           {
             "headingVi": "(R) Chơi Khô Máu",
             "linesVi": [
-              "Bonus: 50% Giáp Penetration percentage → 50% Bonus Giáp Penetration percentage."
+              "cộng thêm: 50% Giáp Penetration percentage → 50% cộng thêm Giáp Penetration percentage."
             ]
           }
         ]
@@ -1081,8 +1352,8 @@
             "headingVi": "(R) Chơi Khô Máu",
             "linesVi": [
               "Máu tối đa lost: 25% → 30%.",
-              "Bonus Giáp lost: 70% → 80%.",
-              "Bonus Kháng Phép lost: 70% → 80%."
+              "cộng thêm Giáp lost: 70% → 80%.",
+              "cộng thêm Kháng Phép lost: 70% → 80%."
             ]
           }
         ]

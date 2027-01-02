@@ -1252,7 +1252,7 @@
               "Tốc độ đánh cơ bản: 0.4 → 0.3.",
               "Tốc độ đánh cộng thêm cơ bản: 0.6 → 1.1.",
               "Tốc độ đánh mỗi cấp: 0.05 → 0.025.",
-              "Bonus Tốc Độ Đánh now provides less benefit toward reducing her basic attack windup."
+              "cộng thêm Tốc Độ Đánh now provides less benefit toward reducing her basic attack windup."
             ]
           }
         ]
@@ -1276,7 +1276,7 @@
           {
             "headingVi": "(P) Giải Thoát",
             "linesVi": [
-              "Sát thương dựa trên Current Health: 1.2%-12% (theo cấp) → 1%-10% (theo cấp).",
+              "Sát thương dựa trên Máu hiện tại: 1.2%-12% (theo cấp) → 1%-10% (theo cấp).",
               "Tỉ lệ chí mạng gained per 20 Mist: 15% → 10%.",
               "[Mới] Basic attacks deal 90% of normal Sát thương chí mạng when they critically strike."
             ]
@@ -1304,7 +1304,7 @@
           {
             "headingVi": "(P) Giải Thoát",
             "linesVi": [
-              "Current health Sát thương: 1.2%–12% (theo cấp) → 1%–10% (theo cấp)."
+              "Máu hiện tại Sát thương: 1.2%–12% (theo cấp) → 1%–10% (theo cấp)."
             ]
           },
           {
@@ -1336,7 +1336,7 @@
           {
             "headingVi": "(P) Giải Thoát",
             "linesVi": [
-              "[Mới] If not attacked, souls nearby Senna will be absorbed automatically on disappearance.",
+              "[Mới] If not attacked, souls xung quanh Senna will be absorbed automatically on disappearance.",
               "We’ve also made some optimizations to Senna’s Controls. When Senna performs a basic attack, it will not be interrupted by other abilities. After the basic attack ends, the ability cast will then trigger."
             ]
           },
@@ -1614,7 +1614,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "2",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "dragon": {
         "laneId": "dragon",
@@ -1843,7 +1873,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "2",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

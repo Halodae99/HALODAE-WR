@@ -385,7 +385,238 @@
         "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn."
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Hỗ Trợ Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "black-mist-scythe",
+            "nameVi": "Lưỡi Hái Sương Đen",
+            "nameEn": "Black Mist Scythe",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+            "cost": 500,
+            "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+            "statsVi": [
+              "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+30 Điểm hồi kỹ năng",
+              "Giảm hồi Phép bổ trợ"
+            ],
+            "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+          },
+          {
+            "itemId": "echoes-of-helia",
+            "nameVi": "Vọng Âm Helia",
+            "nameEn": "Echoes of Helia",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790000547_6620.avif",
+            "cost": 2400,
+            "shortEffectVi": "+40 SMPT, +200 Máu",
+            "statsVi": [
+              "+40 SMPT",
+              "+200 Máu"
+            ],
+            "passiveVi": "Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất."
+          },
+          {
+            "itemId": "ardent-censer",
+            "nameVi": "Lư Hương Sôi Sục",
+            "nameEn": "Ardent Censer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+            "statsVi": [
+              "+60 SMPT",
+              "+250 Máu",
+              "Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên"
+            ],
+            "passiveVi": "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn."
+          },
+          {
+            "itemId": "redemption",
+            "nameVi": "Dây Chuyền Chuộc Tội",
+            "nameEn": "Redemption",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+            "cost": 2600,
+            "shortEffectVi": "+400 Máu, +300 Năng lượng",
+            "statsVi": [
+              "+400 Máu",
+              "+300 Năng lượng"
+            ],
+            "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây.",
+            "alternatives": [
+              {
+                "itemId": "mikael-s-blessing",
+                "nameVi": "Chuông Bảo Hộ Mikael",
+                "nameEn": "Mikael's Blessing",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+                "cost": 2500,
+                "shortEffectVi": "+300 Máu",
+                "statsVi": [
+                  "+300 Máu"
+                ],
+                "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+              },
+              {
+                "itemId": "shurelya-s-battlesong",
+                "nameVi": "Vương Miện Shurelya",
+                "nameEn": "Shurelya's Battlesong",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783187148_shurelyas-battlesong.avif",
+                "cost": 2500,
+                "shortEffectVi": "+55 SMPT, +4% Tốc chạy",
+                "statsVi": [
+                  "+55 SMPT",
+                  "+4% Tốc chạy"
+                ],
+                "passiveVi": "Kích hoạt — Lời Nói Truyền Lửa: Tăng cho các đồng minh ở gần 30% Tốc Độ Di Chuyển trong 4 giây."
+              }
+            ]
+          },
+          {
+            "nameVi": "Trượng Lưu Thủy",
+            "nameEn": "Staff of Flowing Waters",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388553_staff-of-flowing-water.avif",
+            "alternatives": [
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600,
+                "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+                "statsVi": [
+                  "+80 SMPT",
+                  "+200 Máu",
+                  "+10 Điểm hồi kỹ năng",
+                  "Phá tới 50% lá chắn địch"
+                ],
+                "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+              },
+              {
+                "nameVi": "Lời Thề Hiệp Sĩ",
+                "nameEn": "Knight's Vow",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif",
+                "shortEffectVi": "Gắn Kết Bảo Kê & Gánh Đỡ Sát Thương Cho Chủ Lực",
+                "cost": 2400,
+                "statsVi": [
+                  "+400 Máu Tối Đa",
+                  "+30 Giáp",
+                  "+15 Điểm Hồi Kỹ Năng"
+                ],
+                "passiveVi": "Liên kết với đồng minh chủ lực để chuyển bớt sát thương họ phải chịu sang bạn đồng thời hồi máu từ sát thương họ gây ra."
+              },
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2600,
+                "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+                "statsVi": [
+                  "+90 Sức Mạnh Phép Thuật",
+                  "+150 Máu"
+                ],
+                "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+                "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+              }
+            ],
+            "itemId": "staff-of-flowing-water",
+            "shortEffectVi": "Buff SMPT & Hồi Kỹ Năng Khi Hồi Máu/Lá Chắn",
+            "cost": 2500,
+            "statsVi": [
+              "+65 Sức Mạnh Phép Thuật",
+              "+350 Năng Lượng",
+              "+20 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Hồi máu hoặc tạo lá chắn cho đồng minh giúp cả hai nhận thêm Sức Mạnh Phép Thuật và Điểm Hồi Kỹ Năng."
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "aery",
+            "nameVi": "Triệu Hồi Aery",
+            "nameEn": "Aery",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+            "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+            "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+          },
+          {
+            "runeId": "axiom-arcanist",
+            "nameVi": "Bí Thuật Tối Thượng",
+            "nameEn": "Axiom Arcanist",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761189941_axiom-arcanist.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Tăng Sức Mạnh & Hoàn Hồi Chiêu Cuối",
+            "shortDescVi": "Khuếch đại sát thương, hồi máu hoặc lá chắn của Chiêu Cuối và giảm thời gian hồi Chiêu Cuối khi tham gia hạ gục.",
+            "detailDescVi": "Lựa chọn chủ lực mới nhánh Pháp Thuật dành cho các tướng phụ thuộc lớn vào Chiêu Cuối mở giao tranh hoặc dồn sát thương."
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+            "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+            "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+          },
+          {
+            "runeId": "scorch",
+            "nameVi": "Thiêu Rụi",
+            "nameEn": "Scorch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+            "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+            "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây)."
+          },
+          {
+            "runeId": "revitalize",
+            "nameVi": "Tiếp Sức",
+            "nameEn": "Revitalize",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Hiệu Quả Hồi Máu & Lá Chắn",
+            "shortDescVi": "Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.",
+            "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn."
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "heal",
+            "nameVi": "Hồi Máu",
+            "nameEn": "Heal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+            "cooldownText": "130 giây",
+            "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "3",
@@ -935,7 +1166,7 @@
             "linesVi": [
               "Hồi chiêu: 7/6.5/6/5.5/5 → 5/5/5/5/5.",
               "Max Sát thương: 80/145/210/275/340 → 100/160/220/280/340.",
-              "Best Friend Bonus | Sát thương cơ bản: 14/16/18/20/22 → 18/19/20/21/22."
+              "Best Friend cộng thêm | Sát thương cơ bản: 14/16/18/20/22 → 18/19/20/21/22."
             ]
           },
           {
@@ -954,7 +1185,7 @@
           {
             "headingVi": "(P) Mèo Đồng Hành",
             "linesVi": [
-              "Health Regen 25 + Champion Level × 7 + 25% SMPT → 60 + Champion Level × 7 + 25% SMPT.",
+              "Hồi máu 25 + tướng Level × 7 + 25% SMPT → 60 + tướng Level × 7 + 25% SMPT.",
               "Hồi chiêu: 18 ~ 8s → 12 ~ 8s."
             ]
           },
@@ -969,7 +1200,7 @@
           {
             "headingVi": "(W) Như Hình Với Bóng!",
             "linesVi": [
-              "Bonus Hồi máu and Lá chắn Power: 4/5/6/7% → 6/7/8/9%."
+              "cộng thêm Hồi máu and Lá chắn Power: 4/5/6/7% → 6/7/8/9%."
             ]
           },
           {
@@ -988,16 +1219,16 @@
           {
             "headingVi": "(P) Mèo Đồng Hành",
             "linesVi": [
-              "[Xóa bỏ] Removed Nội tại: Bop 'n Block",
-              "[Mới] Added Nội tại: Feline Friendship",
-              "[Mới] While attached, Yuumi and her host gain Friendship whenever they kill an enemy champion or minion. The ally with the highest Friendship becomes her Best Friend, empowering Yuumi’s abilities when attached to them.",
-              "[Điều chỉnh] Yuumi’s attacks against enemy champions grant her a permanent Lá chắn equal to (35 + Champion Level × 10 + 15% SMPT), with an 18-giây Hồi chiêu. While attached, the Lá chắn is transferred to her ally → When Yuumi’s attacks and abilities hit enemy champions, she heals herself for (25 + Champion Level × 7 + 25% SMPT). If Yuumi attaches to an ally within 4 giây, that ally is also healed."
+              "[Xóa bỏ] loại bỏ Nội tại: Bop 'n Block",
+              "[Mới] bổ sung Nội tại: Feline Friendship",
+              "[Mới] While attached, Yuumi and her host gain Friendship whenever they kill an enemy tướng or lính. The ally with the highest Friendship becomes her Best Friend, empowering Yuumi’s abilities when attached to them.",
+              "[Điều chỉnh] Yuumi’s attacks lên tướng địch grant her a permanent Lá chắn equal to (35 + tướng Level × 10 + 15% SMPT), with an 18-giây Hồi chiêu. While attached, the Lá chắn is transferred to her ally → When Yuumi’s attacks and abilities hit tướng địch, she heals herself for (25 + tướng Level × 7 + 25% SMPT). If Yuumi attaches to an ally within 4 giây, that ally is also healed."
             ]
           },
           {
             "headingVi": "(Q) Mũi Tên Thơ Thẩn",
             "linesVi": [
-              "[Mới] Best Friend Bonus: While attached, Prowling Projectile always slows enemies hit, and hitting an enemy champion grants the host (10/12/14/16/18 + 5% SMPT) Sát thương cộng thêm.",
+              "[Mới] Best Friend cộng thêm: While attached, Prowling Projectile always slows kẻ địch hit, and hitting an enemy tướng grants the host (10/12/14/16/18 + 5% SMPT) Sát thương cộng thêm.",
               "[Xóa bỏ] Projects dealing 2/3/4/5/6% Sát thương phép of current Máu.",
               "[Điều chỉnh] Slow: 20% → 25/30/35/40/45%.",
               "[Điều chỉnh] Empowered Sát thương cơ bản: 70/120/170/220/270 → 80/135/190/245/300."
@@ -1006,7 +1237,7 @@
           {
             "headingVi": "(W) Như Hình Với Bóng!",
             "linesVi": [
-              "[Mới] Best Friend Bonus: While attached to her Best Friend, Yuumi gains (4/5/6/7% + 0.02% SMPT) increased healing and shielding power, and her Best Friend gains (3/6/9/12 + 4% SMPT) bonus healing received.",
+              "[Mới] Best Friend cộng thêm: While attached to her Best Friend, Yuumi gains (4/5/6/7% + 0.02% SMPT) tăng healing and shielding power, and her Best Friend gains (3/6/9/12 + 4% SMPT) cộng thêm healing received.",
               "[Xóa bỏ] Grants the attached ally Sức mạnh thích ứng."
             ]
           },
@@ -1021,11 +1252,11 @@
           {
             "headingVi": "(R) Chương Cuối",
             "linesVi": [
-              "[Điều chỉnh] Waves deal (80/100/120 + 15% SMPT) Sát thương phép to enemies hit → Waves deal (80/100/120+15%SMPT) Sát thương phép and apply a 10% slow for 10% to enemies hit, and each additional wave hit increases the slow by 10%.",
+              "[Điều chỉnh] Waves deal (80/100/120 + 15% SMPT) Sát thương phép to kẻ địch hit → Waves deal (80/100/120+15%SMPT) Sát thương phép and apply a 10% slow for 10% to kẻ địch hit, and each additional wave hit increases the slow by 10%.",
               "[Điều chỉnh] Subsequent waves deal 50% Sát thương phép → Subsequent wave deal (20/30/40 + 5% SMPT) Sát thương phép.",
-              "[Mới] Each wave heals allied champions hit for (20/30/40 + 5% SMPT). Excess healing is converted into a shielding amount.",
-              "[Mới] Best Friend Bonus: Healing is increased to (26/39/52 + 8% SMPT) for her Best Friend.",
-              "[Xóa bỏ] Any enemy champion hit by 3 waves will be rooted for 1.5 giây."
+              "[Mới] Each wave heals tướng đồng minh hit for (20/30/40 + 5% SMPT). Excess healing is converted into a shielding amount.",
+              "[Mới] Best Friend cộng thêm: Healing is tăng to (26/39/52 + 8% SMPT) for her Best Friend.",
+              "[Xóa bỏ] Any enemy tướng hit by 3 waves will be rooted for 1.5 giây."
             ]
           }
         ]

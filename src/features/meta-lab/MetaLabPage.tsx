@@ -50,6 +50,7 @@ export const MetaLabPage: React.FC = () => {
     dictionary,
     metaCn,
     wrmetaRanked,
+    wrmetaHistory30d,
     championMap,
     itemMap,
     personalLab,
@@ -61,6 +62,7 @@ export const MetaLabPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [compareMode, setCompareMode] = useState(false);
   const [comparePeriod, setComparePeriod] = useState<7 | 14 | 30>(7);
+  const [customCompareDate, setCustomCompareDate] = useState<string>('');
   const [movementFilter, setMovementFilter] = useState<'all' | 'up' | 'down' | 'stable' | 'new'>('all');
   const [offMetaSub, setOffMetaSub] = useState<OffMetaSub>('hidden_gems');
   const [lane, setLane] = useState<LaneId | 'all'>('all');
@@ -243,13 +245,31 @@ export const MetaLabPage: React.FC = () => {
                         <>
                           <select
                             value={comparePeriod}
-                            onChange={(e) => setComparePeriod(Number(e.target.value) as 7 | 14 | 30)}
+                            onChange={(e) => {
+                              setComparePeriod(Number(e.target.value) as 7 | 14 | 30);
+                              setCustomCompareDate('');
+                            }}
                             className="h-10 rounded border border-[#263036] bg-[#0c0f10] px-2.5 text-xs font-bold text-white"
                           >
                             <option value={7}>7 ngày</option>
                             <option value={14}>14 ngày</option>
                             <option value={30}>30 ngày</option>
                           </select>
+                          {wrmetaHistory30d?.dates && wrmetaHistory30d.dates.length > 1 && (
+                            <select
+                              aria-label="Chọn ngày so sánh tùy chỉnh"
+                              value={customCompareDate}
+                              onChange={(e) => setCustomCompareDate(e.target.value)}
+                              className="h-10 rounded border border-[#263036] bg-[#0c0f10] px-2.5 text-xs font-bold text-[#60f0ff]"
+                            >
+                              <option value="">Mốc tùy chỉnh</option>
+                              {[...wrmetaHistory30d.dates].slice(0, -1).reverse().map((d) => (
+                                <option key={d} value={d} className="bg-[#0c0f10] text-white">
+                                  So với {d}
+                                </option>
+                              ))}
+                            </select>
+                          )}
                           <select
                             value={movementFilter}
                             onChange={(e) =>
@@ -415,7 +435,7 @@ export const MetaLabPage: React.FC = () => {
 
                       <div className="bg-[#0b0f11] p-3">
                         <div className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-[#7f8e95]">
-                          TRƯỚC ĐÓ · {comparePeriod} NGÀY ({prevCards.length})
+                          TRƯỚC ĐÓ · {customCompareDate ? `NGÀY ${customCompareDate}` : `${comparePeriod} NGÀY`} ({prevCards.length})
                         </div>
                         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                           {prevCards.map((card, idx) => {

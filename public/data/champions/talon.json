@@ -1074,7 +1074,7 @@
             "headingVi": "(W) Ám Khí",
             "linesVi": [
               "First phase Sát thương: 35/45/55/65 + 45% SMCK cộng thêm → 40/50/60/70 + 50% SMCK cộng thêm.",
-              "Sát thương ratio against jungle monsters: 70% → 80%."
+              "Sát thương ratio lên quái rừng: 70% → 80%."
             ]
           }
         ]
@@ -1102,13 +1102,13 @@
             "headingVi": "(P) Lưỡi Dao Kết Liễu",
             "linesVi": [
               "Bleeding Sát thương cơ bản: 80~280 → 100~300.",
-              "Bonus Tốc độ di chuyển for when an enemy champion is killed while bleeding: 40% → 50%."
+              "cộng thêm Tốc độ di chuyển for when an enemy tướng is killed while bleeding: 40% → 50%."
             ]
           },
           {
             "headingVi": "(Q) Ngoại Giao Kiểu Noxus",
             "linesVi": [
-              "Bonus Tầm đánh Thời gian hiệu lực after cast: 1s → 1.5s.",
+              "cộng thêm Tầm đánh Thời gian hiệu lực after cast: 1s → 1.5s.",
               "Hồi chiêu reduction for killing the target: 50% → 65%."
             ]
           },
@@ -1389,7 +1389,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "2",
+          "1",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "2": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1593,7 +1623,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "2",
+          "1",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "2": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

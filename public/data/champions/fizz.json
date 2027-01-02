@@ -1251,7 +1251,7 @@
           {
             "headingVi": "(Q) Đâm Lao",
             "linesVi": [
-              "Optimized the targeting logic, allowing Fizz to better recognize enemies along his path and reducing cases of missed Sát thương."
+              "Optimized the targeting logic, allowing Fizz to better recognize kẻ địch along his path and reducing cases of missed Sát thương."
             ]
           }
         ]
@@ -1264,7 +1264,7 @@
           {
             "headingVi": "(P) Chiến Binh Lanh Lợi",
             "linesVi": [
-              "Sát thương cộng thêm: 20+champion level*2+40% SMPT → 20+champion level*4+45%SMPT."
+              "Sát thương cộng thêm: 20+tướng level*2+40% SMPT → 20+tướng level*4+45%SMPT."
             ]
           },
           {
@@ -1538,7 +1538,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "3",
+          "2",
+          "1"
+        ],
+        "levelGrid": {
+          "1": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "2": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1777,7 +1807,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "2",
+          "3",
+          "1"
+        ],
+        "levelGrid": {
+          "1": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "2": [
+            1,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

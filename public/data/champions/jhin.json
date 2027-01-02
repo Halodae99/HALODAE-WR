@@ -492,7 +492,347 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Đường Rồng (Xạ Thủ) Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "the-collector",
+            "nameVi": "Súng Hải Tặc",
+            "nameEn": "The Collector",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304861_the-collector.avif",
+            "cost": 2900,
+            "shortEffectVi": "+45 SMCK, +25% Chí mạng, Xuyên giáp phẳng, Kết liễu địch dưới 5% máu",
+            "statsVi": [
+              "+45 SMCK",
+              "+25% Chí mạng",
+              "Xuyên giáp phẳng",
+              "Kết liễu địch dưới 5% máu"
+            ],
+            "passiveVi": "Nội tại — Về Với Cát Bụi: Gây sát thương sẽ kết liễu tướng dưới ngưỡng 5% Máu. • Nội tại — Lợi Tức: Hạ gục tướng sẽ cho 25 vàng cộng thêm."
+          },
+          {
+            "itemId": "boots-berserkers",
+            "nameVi": "Giày Cuồng Nộ",
+            "nameEn": "Berserker's Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389864_berserkers-greaves.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +20 SMCK, +35% Tốc độ đánh",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+20 SMCK",
+              "+35% Tốc độ đánh"
+            ],
+            "passiveVi": "Nội tại — Cuồng Nộ: Cung cấp tốc độ đánh và SMCK vượt trội ở đầu trận cho Xạ thủ và tướng đánh tay."
+          },
+          {
+            "itemId": "infinity-edge",
+            "nameVi": "Vô Cực Kiếm",
+            "nameEn": "Infinity Edge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300938_infinity-edge.avif",
+            "cost": 3400,
+            "shortEffectVi": "+55 SMCK, +25% Chí mạng, Khuếch đại mạnh sát thương chí mạng",
+            "statsVi": [
+              "+55 SMCK",
+              "+25% Chí mạng",
+              "Khuếch đại mạnh sát thương chí mạng"
+            ],
+            "passiveVi": "Tinh Chuẩn Vô Tận: Đòn Chí Mạng gây 250% sát thương thay vì 200%."
+          },
+          {
+            "itemId": "rapid-firecannon",
+            "nameVi": "Đại Bác Liên Thanh",
+            "nameEn": "Rapid Firecannon",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789129391_rapid-firecannon.avif",
+            "cost": 3000,
+            "shortEffectVi": "+35% Tốc đánh, +25% Chí mạng, Tăng tầm đánh đòn tích điện",
+            "statsVi": [
+              "+35% Tốc đánh",
+              "+25% Chí mạng",
+              "Tăng tầm đánh đòn tích điện"
+            ],
+            "passiveVi": "Nội tại — Tích Điện: Di chuyển và Tấn công sẽ tích tụ 1 Đòn Đánh Tích Điện. • Nội tại — Thiện Xạ: Đòn Đánh Tích Điện gây 200 sát thương phép cộng thêm. Ngoài ra, đòn đánh Tích Điện nhận thêm 35% Tầm Đánh.",
+            "alternatives": [
+              {
+                "itemId": "bloodthirster",
+                "nameVi": "Huyết Kiếm",
+                "nameEn": "Bloodthirster",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1733876753_3072.avif",
+                "cost": 3300,
+                "shortEffectVi": "+55 SMCK, +25% Chí mạng, Hút máu mạnh & tạo khiên ảo",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+25% Chí mạng",
+                  "Hút máu mạnh & tạo khiên ảo"
+                ],
+                "passiveVi": "Huyết Kiếm: Nhận 1 Sức Mạnh Công Kích và 0.2% Hút Máu mỗi cộng dồn (tối đa 30 Sức Mạnh Công Kích và 6% Hút Máu). Nhận 1 cộng dồn mỗi khi tiêu diệt một đơn vị (tối đa 30 cộng dồn). Một nửa số cộng dồn sẽ bị mất khi bị hạ gục."
+              },
+              {
+                "itemId": "stormrazor",
+                "nameVi": "Phong Thần Kiếm",
+                "nameEn": "Stormrazor",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789129106_stormrazor.avif",
+                "cost": 3000,
+                "shortEffectVi": "+50 SMCK, +20% Tốc đánh, +25% Chí mạng",
+                "statsVi": [
+                  "+50 SMCK",
+                  "+20% Tốc đánh",
+                  "+25% Chí mạng"
+                ],
+                "passiveVi": "Nội tại — Tích Điện: Di chuyển và Tấn công sẽ tích tụ 1 Đòn Đánh Tích Điện. • Nội tại — Điện Xẹt: Đòn Đánh Tích Điện gây thêm 0 sát thương phép và cho 45% Tốc Độ Di Chuyển trong 2 giây. • Tích Điện sẽ cộng dồn nhanh gấp đôi trong Võ Đài."
+              },
+              {
+                "itemId": "hexoptics-c44",
+                "nameVi": "Quang Kính Hextech C44",
+                "nameEn": "Hexoptics C44",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789127657_hexoptics-c44.avif",
+                "cost": 2900,
+                "shortEffectVi": "+55 SMCK, +25% Chí mạng",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+25% Chí mạng"
+                ],
+                "passiveVi": "Nội tại — Phóng Đại: Gây thêm tối đa 10% sát thương từ Đòn Đánh, dựa trên khoảng cách giữa bạn và kẻ địch (gây sát thương tối đa ở khoảng cách 500). • Nội tại — Xạ Pháp Thuật: Khi một tướng đã nhận sát thương từ bạn trong vòng 3 giây bị hạ gục, bạn được tăng 150 tầm đánh trong 15 giây."
+              }
+            ]
+          },
+          {
+            "itemId": "lord-dominik-s-regards",
+            "nameVi": "Nỏ Thần Dominik",
+            "nameEn": "Dominik’s Regards",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774953440_lord-dominiks-regards.avif",
+            "cost": 3300,
+            "shortEffectVi": "+35 SMCK, +25% Chí mạng, +35% Xuyên giáp",
+            "statsVi": [
+              "+35 SMCK",
+              "+25% Chí mạng",
+              "+35% Xuyên giáp"
+            ],
+            "passiveVi": "Trang bị Nỏ Thần Dominik giúp gia tăng sức mạnh giao tranh theo bộ chỉ số: +35 SMCK, +25% Chí mạng, +35% Xuyên giáp.",
+            "alternatives": [
+              {
+                "itemId": "mortal-reminder",
+                "nameVi": "Lời Nhắc Tử Vong",
+                "nameEn": "Mortal Reminder",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+                "cost": 3000,
+                "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+                "statsVi": [
+                  "+45 SMCK",
+                  "+25% Chí mạng",
+                  "+30% Xuyên giáp",
+                  "Vết Thương Sâu"
+                ],
+                "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+              }
+            ]
+          },
+          {
+            "itemId": "galeforce",
+            "nameVi": "Cung Phong Linh",
+            "nameEn": "Galeforce",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389842_galeforce.avif",
+            "cost": 3100,
+            "shortEffectVi": "+60 SMCK, +25% Chí mạng, +4% Tốc chạy",
+            "statsVi": [
+              "+60 SMCK",
+              "+25% Chí mạng",
+              "+4% Tốc chạy"
+            ],
+            "passiveVi": "Kích hoạt — Giông Tố II: Lướt về hướng chỉ định, có thể lướt xuyên địa hình, bắn ra 3 luồng đạn vào kẻ địch thấp máu nhất ở gần điểm đến. Gây sát thương vật lý, tăng thêm sát thương đối với mục tiêu thấp Máu.",
+            "alternatives": [
+              {
+                "itemId": "duskblade-of-draktharr",
+                "nameVi": "Dạ Kiếm Draktharr",
+                "nameEn": "Duskblade of Draktharr",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300931_yordle-duskblade-of-draktharr.avif",
+                "cost": 3000,
+                "shortEffectVi": "+55 SMCK, +18 Xuyên giáp",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+18 Xuyên giáp"
+                ],
+                "passiveVi": "Nội tại — Thợ Săn Đêm: Kỹ Năng của bạn sẽ gây thêm phần trăm sát thương dựa trên lượng máu đã mất của mục tiêu. Khi một tướng bạn đã gây sát thương trong vòng 3 giây bị hạ gục, bạn trở nên Không Thể Bị Chỉ Định bởi các đơn vị không phải công trình trong 1,5 giây (0 giây)."
+              },
+              {
+                "itemId": "bloodthirster",
+                "nameVi": "Huyết Kiếm",
+                "nameEn": "Bloodthirster",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1733876753_3072.avif",
+                "cost": 3300,
+                "shortEffectVi": "+55 SMCK, +25% Chí mạng, Hút máu mạnh & tạo khiên ảo",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+25% Chí mạng",
+                  "Hút máu mạnh & tạo khiên ảo"
+                ],
+                "passiveVi": "Huyết Kiếm: Nhận 1 Sức Mạnh Công Kích và 0.2% Hút Máu mỗi cộng dồn (tối đa 30 Sức Mạnh Công Kích và 6% Hút Máu). Nhận 1 cộng dồn mỗi khi tiêu diệt một đơn vị (tối đa 30 cộng dồn). Một nửa số cộng dồn sẽ bị mất khi bị hạ gục."
+              },
+              {
+                "itemId": "guardian-angel",
+                "nameVi": "Giáp Thiên Thần",
+                "nameEn": "Guardian Angel",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+                "cost": 3100,
+                "shortEffectVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+                "statsVi": [
+                  "+40 SMCK",
+                  "+40 Giáp",
+                  "Hồi sinh sau 4 giây khi bị hạ gục"
+                ],
+                "passiveVi": "Bất Tử Hộ Thân: Khi nhận sát thương chí tử, hồi lại 30% Máu và Năng Lượng tối đa sau 4 giây ngưng đọng (hồi chiêu 5 phút)."
+              },
+              {
+                "itemId": "serpents-fang",
+                "nameVi": "Kiếm Ác Xà",
+                "nameEn": "Serpent's Fang",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+                "cost": 2800,
+                "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+                "statsVi": [
+                  "+50 SMCK",
+                  "+15 Xuyên giáp phẳng",
+                  "Phá tới 50% lá chắn địch"
+                ],
+                "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "dark-harvest",
+            "nameVi": "Thu Thập Hắc Ám",
+            "nameEn": "Dark Harvest",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1760126804_dark_harvest_rune.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Sát Thương Cộng Thêm · Cộng Dồn Hồn",
+            "shortDescVi": "Gây thêm sát thương lên kẻ địch thấp máu và thu thập linh hồn vĩnh viễn.",
+            "detailDescVi": "Gây sát thương lên tướng địch thấp máu sẽ kích nổ thêm sát thương thích ứng và thu thập 1 Linh Hồn giúp tăng vĩnh viễn sát thương về sau.",
+            "tipsVi": "Ngọc Siêu Cấp này giúp kết liễu mục tiêu thấp máu cực mạnh và càng đánh càng khỏe nhờ cộng dồn Linh Hồn. Rất hợp lối chơi sát thủ lăn cầu tuyết dựa vào tham gia hạ gục liên tục.",
+            "alternatives": [
+              {
+                "runeId": "fleet-footwork",
+                "nameVi": "Bước Chân Thần Tốc",
+                "nameEn": "Fleet Footwork",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-06/1749148113_17377296298021.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Hồi Máu & Tăng Tốc Độ Di Chuyển",
+                "shortDescVi": "Di chuyển và đánh thường tích năng lượng; đòn đánh tích đầy sẽ hồi máu và tăng mạnh Tốc Độ Di Chuyển thoáng chốc.",
+                "detailDescVi": "Tích đầy 100 điểm Tích Điện khi di chuyển và tấn công; đòn đánh kế tiếp hồi phục lượng máu lớn đồng thời tăng tốc chạy giúp trụ đường và thả diều an toàn."
+              }
+            ]
+          },
+          {
+            "runeId": "brutal",
+            "nameVi": "Tàn Bạo",
+            "nameEn": "Brutal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392016_brutal.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "shortTagVi": "Tăng Sát Thương Đòn Đánh Thường",
+            "shortDescVi": "Các đòn đánh thường lên tướng địch gây thêm sát thương vật lý hoặc phép thích ứng.",
+            "detailDescVi": "Gia tăng trực tiếp sức trao đổi đòn đánh thường từ cấp 1 cho Xạ Thủ và Đấu Sĩ đánh tay nhiều.",
+            "alternatives": [
+              {
+                "nameVi": "Nhiệt Huyết Chiến Đấu",
+                "nameEn": "Battle Zeal",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774951578_battle-intent.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Sát Thương Giao Tranh Kéo Dài",
+                "shortDescVi": "Tích tụ nhiệt huyết khi giao tranh liên tục với tướng địch để khuếch đại sát thương gây ra.",
+                "detailDescVi": "Càng bám giao tranh lâu với tướng địch, sát thương gây ra càng tăng mạnh — phù hợp tướng đấu sĩ/sát thủ giao tranh sớm như Lee Sin."
+              }
+            ]
+          },
+          {
+            "runeId": "coup-de-grace",
+            "nameVi": "Nhát Chém Ân Huệ",
+            "nameEn": "Coup de Grace",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392209_coup-de-grace.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "shortTagVi": "Tăng Sát Thương Lên Địch Thấp Máu",
+            "shortDescVi": "Gây thêm sát thương lên tướng địch còn ít máu để kết liễu dứt điểm.",
+            "detailDescVi": "Các đòn đánh và kỹ năng của bạn gây thêm 8% sát thương thích ứng lên tướng địch có dưới 40% Máu.",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Sát Thương Lên Địch Đầy Máu",
+                "shortDescVi": "Gây thêm sát thương lên tướng địch đang có lượng máu cao.",
+                "detailDescVi": "Gây thêm sát thương thích ứng lên tướng địch có lượng máu lớn hơn hoặc đang giữ tỷ lệ máu cao, hỗ trợ cấu rỉa và mở giao tranh hiệu quả hơn.",
+                "tipsVi": "Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa."
+              }
+            ]
+          },
+          {
+            "runeId": "legend-bloodline",
+            "nameVi": "Huyền Thoại: Hút Máu",
+            "nameEn": "Legend: Bloodline",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392254_legend-bloodline.avif",
+            "slotKind": "primary",
+            "treeVi": "Chuẩn Xác",
+            "shortTagVi": "Tăng Hút Máu Toàn Phần Vĩnh Viễn",
+            "shortDescVi": "Tích lũy điểm hạ gục để nhận thêm Hút Máu Toàn Phần vĩnh viễn giúp trụ giao tranh lâu hơn.",
+            "detailDescVi": "Tăng dần Hút Máu Toàn Phần qua lính/quái/tướng bị hạ gục, hỗ trợ hồi phục bền bỉ ở giai đoạn giữa và cuối trận."
+          },
+          {
+            "runeId": "nimbus-cloak",
+            "nameVi": "Áo Choàng Mây",
+            "nameEn": "Nimbus Cloak",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392930_nimbus-cloak.avif",
+            "slotKind": "secondary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Tăng Tốc Chạy Sau Khi Dùng Phép Bổ Trợ",
+            "shortDescVi": "Sau khi dùng Phép Bổ Trợ, tăng mạnh Tốc Độ Di Chuyển và đi xuyên vật thể trong thoáng chốc.",
+            "detailDescVi": "Giúp truy đuổi kết liễu hoặc rút lui an toàn ngay sau khi dùng Tốc Biến, Thiêu Đốt hay Trừng Phạt.",
+            "alternatives": [
+              {
+                "runeId": "bone-plating",
+                "nameVi": "Giáp Cốt",
+                "nameEn": "Bone Plating",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Chống Dồn Sát Thương",
+                "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+                "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+                "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+              },
+              {
+                "nameVi": "Mau Lẹ",
+                "nameEn": "Celerity",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761189545_celerity.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Khuếch Đại Tốc Độ Di Chuyển",
+                "shortDescVi": "Tăng thêm hiệu quả từ mọi nguồn tăng Tốc Độ Di Chuyển và cộng tốc chạy cơ bản.",
+                "detailDescVi": "Phù hợp tướng cơ động cao, thả diều hoặc đảo đường liên tục."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "exhaust",
+            "nameVi": "Kiệt Sức",
+            "nameEn": "Exhaust",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695333_exhaust.avif",
+            "cooldownText": "100 giây",
+            "descriptionVi": "Làm kiệt sức tướng địch, giảm 35% tốc độ di chuyển và giảm 40% sát thương chúng gây ra trong 2.5 giây."
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "2",
@@ -1015,7 +1355,7 @@
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
               "Standard Sát thương chí mạng: 80% → 85%.",
-              "Sát thương dựa trên Missing Health: 11%-25% (reaches the cap at level 15) → 11.5%-25% (reaches the cap at level 10)."
+              "Sát thương dựa trên Máu đã mất: 11%-25% (reaches the cap at level 15) → 11.5%-25% (reaches the cap at level 10)."
             ]
           }
         ]
@@ -1043,8 +1383,8 @@
             "linesVi": [
               "[Mới] Critical strikes now deal only 80% of normal Sát thương chí mạng.",
               "Fourth-shot Sát thương cộng thêm to turrets: 135%/162% (with Infinity Edge) → 150%/172.5% (with Infinity Edge).",
-              "SMCK conversion ratio: bonus Tốc Độ Đánh × 30% + Tỉ lệ chí mạng × 45% + level × 4.5% → bonus Tốc Độ Đánh × 30% + Tỉ lệ chí mạng × 40% + level × 3%.",
-              "Critical-strike Tốc độ di chuyển: 15% + 0.55% × bonus Tốc Độ Đánh → 14% + 0.44% × bonus Tốc Độ Đánh."
+              "SMCK conversion ratio: cộng thêm Tốc Độ Đánh × 30% + Tỉ lệ chí mạng × 45% + level × 4.5% → cộng thêm Tốc Độ Đánh × 30% + Tỉ lệ chí mạng × 40% + level × 3%.",
+              "Critical-strike Tốc độ di chuyển: 15% + 0.55% × cộng thêm Tốc Độ Đánh → 14% + 0.44% × cộng thêm Tốc Độ Đánh."
             ]
           },
           {
@@ -1079,8 +1419,8 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "SMCK cộng thêm: (25% of bonus Tốc Độ Đánh + 40% of Crit Rate+ 4.5% of Champion Level)*SMCK → (30% of bonus Tốc Độ Đánh + 45% of Crit Rate+ 4.5% of Champion Level)*SMCK.",
-              "Tốc Độ Đánh boosted by Crit rate: 15% + 0.4% for every 1% bonus Tốc Độ Đánh → 15% + 0.55% for every 1% bonus Tốc Độ Đánh."
+              "SMCK cộng thêm: (25% of cộng thêm Tốc Độ Đánh + 40% of Crit Rate+ 4.5% of tướng Level)*SMCK → (30% of cộng thêm Tốc Độ Đánh + 45% of Crit Rate+ 4.5% of tướng Level)*SMCK.",
+              "Tốc Độ Đánh boosted by Crit rate: 15% + 0.4% for every 1% cộng thêm Tốc Độ Đánh → 15% + 0.55% for every 1% cộng thêm Tốc Độ Đánh."
             ]
           },
           {
@@ -1112,7 +1452,7 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "Sát thương cộng thêm of the last bullet: 14% + level × 1% (reach the upper limit of 25% on level 11) Health loss → 10% + level × 1% (reach the upper limit of 25% on level 15) Health loss."
+              "Sát thương cộng thêm of the last bullet: 14% + level × 1% (reach the upper limit of 25% on level 11) Máu loss → 10% + level × 1% (reach the upper limit of 25% on level 15) Máu loss."
             ]
           },
           {
@@ -1131,14 +1471,14 @@
           {
             "headingVi": "(P) Lời Thì Thầm",
             "linesVi": [
-              "SMCK bonus: 5% mỗi cấp → 4% mỗi cấp.",
-              "Movement bonus crit ratio: 10% → 15%."
+              "SMCK cộng thêm: 5% mỗi cấp → 4% mỗi cấp.",
+              "Movement cộng thêm crit ratio: 10% → 15%."
             ]
           },
           {
             "headingVi": "(Q) Lựu Đạn Nhảy Múa",
             "linesVi": [
-              "SMCK bonus: 40/50/60/70% → 35/45/55/65%."
+              "SMCK cộng thêm: 40/50/60/70% → 35/45/55/65%."
             ]
           }
         ]

@@ -418,7 +418,262 @@
         "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Hỗ Trợ Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "bulwark-of-the-mountain",
+            "nameVi": "Pháo Đài Sơn Thạch",
+            "nameEn": "Bulwark of the Mountain",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389518_bulwark-of-the-mountain.avif",
+            "cost": 500,
+            "shortEffectVi": "+175 Máu",
+            "statsVi": [
+              "+175 Máu"
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+30 Điểm hồi kỹ năng",
+              "Giảm hồi Phép bổ trợ"
+            ],
+            "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+          },
+          {
+            "itemId": "zeke-s-convergence",
+            "nameVi": "Tụ Bão Zeke",
+            "nameEn": "Zeke's Convergence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389063_zekes-convergence.avif",
+            "cost": 2400,
+            "shortEffectVi": "+300 Máu, +25 Giáp, +25 Kháng phép",
+            "statsVi": [
+              "+300 Máu",
+              "+25 Giáp",
+              "+25 Kháng phép"
+            ],
+            "passiveVi": "Nội tại — Băng Hỏa Cuồng Nộ: Sử dụng Chiêu Cuối sẽ triệu hồi một cơn bão quanh bạn trong 5 giây. Cơn bão này gây 30 sát thương phép mỗi giây lên tướng địch và Làm Chậm chúng đi 30%."
+          },
+          {
+            "itemId": "enchant-locket",
+            "nameVi": "Dây Chuyền Iron Solari",
+            "nameEn": "Locket of the Iron Solari",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389710_locket-enchant.avif",
+            "cost": 500,
+            "shortEffectVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+            "statsVi": [
+              "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
+            ],
+            "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc.",
+            "alternatives": [
+              {
+                "itemId": "shurelya-s-battlesong",
+                "nameVi": "Vương Miện Shurelya",
+                "nameEn": "Shurelya's Battlesong",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783187148_shurelyas-battlesong.avif",
+                "cost": 2500,
+                "shortEffectVi": "+55 SMPT, +4% Tốc chạy",
+                "statsVi": [
+                  "+55 SMPT",
+                  "+4% Tốc chạy"
+                ],
+                "passiveVi": "Kích hoạt — Lời Nói Truyền Lửa: Tăng cho các đồng minh ở gần 30% Tốc Độ Di Chuyển trong 4 giây."
+              },
+              {
+                "itemId": "mikael-s-blessing",
+                "nameVi": "Chuông Bảo Hộ Mikael",
+                "nameEn": "Mikael's Blessing",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+                "cost": 2500,
+                "shortEffectVi": "+300 Máu",
+                "statsVi": [
+                  "+300 Máu"
+                ],
+                "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+              },
+              {
+                "itemId": "redemption",
+                "nameVi": "Dây Chuyền Chuộc Tội",
+                "nameEn": "Redemption",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+                "cost": 2600,
+                "shortEffectVi": "+400 Máu, +300 Năng lượng",
+                "statsVi": [
+                  "+400 Máu",
+                  "+300 Năng lượng"
+                ],
+                "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây."
+              }
+            ]
+          },
+          {
+            "itemId": "imperial-mandate",
+            "nameVi": "Trát Lệnh Đế Vương",
+            "nameEn": "Imperial Mandate",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT",
+            "statsVi": [
+              "+60 SMPT"
+            ],
+            "passiveVi": "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động. • Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây.",
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2600,
+                "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+                "statsVi": [
+                  "+90 Sức Mạnh Phép Thuật",
+                  "+150 Máu"
+                ],
+                "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+                "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+              },
+              {
+                "nameVi": "Mặt Nạ Vực Thẳm",
+                "nameEn": "Abyssal Mask",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767912720_abyssal-mask.avif",
+                "itemId": "abyssal-mask",
+                "shortEffectVi": "Kháng Phép & Hồi Năng Lượng + Hấp Thụ Sát Thương Phép",
+                "cost": 2800,
+                "statsVi": [
+                  "+400 Máu Tối Đa",
+                  "+55 Kháng Phép",
+                  "+300 Năng Lượng",
+                  "+10 Điểm Hồi Kỹ Năng"
+                ],
+                "passiveVi": "Chịu sát thương phép tích trữ năng lượng để giải phóng vụ nổ sát thương phép xung quanh và làm suy yếu Kháng Phép của kẻ địch ở gần.",
+                "tipsVi": "Trang bị kháng phép tuyệt vời cho Đỡ Đòn & Pháp Sư Đấu Sĩ lao vào đội hình nhiều sát thương phép."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "glacial-augment",
+            "nameVi": "Nâng Cấp Băng Giá",
+            "nameEn": "Ice Overlord",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774949508_frost-sovereign.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Tạo Tia Băng Làm Chậm & Giảm Sát Thương Địch",
+            "shortDescVi": "Bất động tướng địch tạo ra 3 tia băng lan rộng trên mặt đất làm chậm mạnh kẻ địch và giảm sát thương chúng gây lên đồng minh.",
+            "detailDescVi": "Khống chế cứng tướng địch kích hoạt 3 tia băng tỏa về phía bạn và địch gần nhất, vừa làm chậm mạnh vừa giảm sát thương kẻ địch gây lên đồng đội của bạn."
+          },
+          {
+            "nameVi": "Kiên Định Bất Khuất",
+            "nameEn": "Unshakeable",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761195304_unshakeable.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Giáp & Kháng Phép Khi Chịu Sát Thương",
+            "shortDescVi": "Nhận thêm Giáp và Kháng Phép cộng thêm giúp trụ vững trước các pha lao vào và giao tranh kéo dài.",
+            "detailDescVi": "Gia tăng khả năng chống chịu ổn định cho Đỡ Đòn, Đấu Sĩ và Hỗ Trợ tuyến trước."
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+            "alternatives": [
+              {
+                "runeId": "second-wind",
+                "nameVi": "Ngọn Gió Thứ Hai",
+                "nameEn": "Second Wind",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392641_second-wind.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Khả Năng Hồi Phục",
+                "shortDescVi": "Hồi lại lượng máu đáng kể sau khi bạn chịu sát thương từ tướng địch.",
+                "detailDescVi": "Sau khi nhận sát thương từ tướng địch, tự động hồi phục máu trong vài giây kế tiếp (hồi mạnh hơn dựa trên lượng Máu đã mất), cực mạnh khi trụ đường gặp kèo cấu rỉa."
+              }
+            ]
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Máu Tối Đa",
+            "shortDescVi": "Hấp thụ sinh lực từ lính/quái chết gần bên để tăng vĩnh viễn Máu tối đa.",
+            "detailDescVi": "Mỗi khi lính hoặc quái bị hạ gục gần bạn, nhận cộng dồn tăng vĩnh viễn Máu tối đa và thưởng thêm % Máu tổng khi đạt mốc tối đa về cuối trận.",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+                "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+                "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "secondary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+            "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+            "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "heal",
+            "nameVi": "Hồi Máu",
+            "nameEn": "Heal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+            "cooldownText": "130 giây",
+            "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "2",
       "3",
@@ -1034,7 +1289,7 @@
             "headingVi": "(Q) Phi Tiêu Lấp Lánh",
             "linesVi": [
               "Hồi chiêu: 12/11/10/9s → 10/9/8/7s.",
-              "Base regeneration: 15 + champion level *7 → 30 + champion level *6."
+              "Base regeneration: 15 + tướng level *7 → 30 + tướng level *6."
             ]
           },
           {

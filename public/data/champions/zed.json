@@ -377,7 +377,420 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Đường Giữa Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "youmuus-ghostblade",
+            "nameVi": "Kiếm Ma Youmuu",
+            "nameEn": "Youmuu's Ghostblade",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300869_youmuus-ghostblade.avif",
+            "cost": 3000,
+            "shortEffectVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+            "statsVi": [
+              "+55 SMCK",
+              "+15 Điểm hồi kỹ năng",
+              "Xuyên giáp phẳng",
+              "Tăng tốc chạy đảo đường"
+            ],
+            "passiveVi": "Lưỡi Dao Linh Hồn: 20 Sát LựcKích Hoạt 45 giây Nhận 20% Tốc Độ Di Chuyển và 40% Tốc Độ Đánh (kéo dài 6 giây đối với tướng cận chiến, 4 giây đối với tướng đánh xa)."
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+30 Điểm hồi kỹ năng",
+              "Giảm hồi Phép bổ trợ"
+            ],
+            "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+          },
+          {
+            "itemId": "eclipse",
+            "nameVi": "Nguyệt Đao",
+            "nameEn": "Eclipse",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305145_eclipse.avif",
+            "cost": 2900,
+            "shortEffectVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
+            "statsVi": [
+              "+55 SMCK",
+              "+20 Điểm hồi kỹ năng",
+              "Gây % máu & tạo khiên khi trúng 2 đòn/chiêu"
+            ],
+            "passiveVi": "Nội tại — Ánh Trăng Công Kích: Tấn công tướng địch bằng 2 Đòn Đánh hoặc Kỹ Năng riêng biệt trong 2 giây sẽ cho bạn Lá Chắn trong 2 giây."
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+            "cost": 3100,
+            "shortEffectVi": "Xuyên Giáp % và làm chậm kẻ địch bằng kỹ năng",
+            "statsVi": [
+              "+50 SMCK",
+              "+35% Xuyên Giáp",
+              "+15 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương và đòn đánh cường hóa làm chậm 30% tốc chạy trong 1 giây lên kẻ địch dưới 60% máu.",
+            "tipsVi": "Hạn chế độ cơ động và khả năng thả diều của mục tiêu khi máu xuống thấp.",
+            "alternatives": [
+              {
+                "itemId": "mortal-reminder",
+                "nameVi": "Lời Nhắc Tử Vong",
+                "nameEn": "Mortal Reminder",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+                "cost": 3000,
+                "shortEffectVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+                "statsVi": [
+                  "+45 SMCK",
+                  "+25% Chí mạng",
+                  "+30% Xuyên giáp",
+                  "Vết Thương Sâu"
+                ],
+                "passiveVi": "Nội tại — Hỏa Khuẩn: Gây sát thương vật lý sẽ khiến tướng địch chịu 40% Vết Thương Sâu trong 3 giây. • Nếu một kẻ địch hồi lại lượng máu nhiều hơn 60% máu tối đa của chúng trong khi liên tục hứng chịu Vết Thương Sâu, hiệu ứng này sẽ tăng thành 80% Vết Thương Sâu. • Vết Thương Sâu giảm hiệu lực của các hiệu ứng Hồi Máu và Hồi Phục."
+              }
+            ]
+          },
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+            "cost": 2800,
+            "shortEffectVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+50 SMCK",
+              "+15 Xuyên giáp phẳng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương lên một tướng địch sẽ làm giảm lượng lá chắn chúng nhận được. Khi gây sát thương lên một tướng chưa bị tác động bởi Phá Khiên, giảm tất cả lá chắn hiện có của chúng. • Trang bị có sự khác nhau khi được sử dụng bởi tướng cận chiến và tướng đánh xa."
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn 1 kỹ năng cho tướng Sát Lực",
+            "statsVi": [
+              "+250 Máu Tối Đa",
+              "+50 SMCK",
+              "+12 Xuyên Giáp"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo Khiên Phép chặn kỹ năng đầu tiên của kẻ địch, tự hồi lại khi rời giao tranh (Hồi chiêu: 35 giây).",
+            "tipsVi": "Giúp Sát Thủ vật lý lao vào mà không sợ bị chặn ngang bằng Hôn Gió (E).",
+            "alternatives": [
+              {
+                "itemId": "guardian-angel",
+                "nameVi": "Giáp Thiên Thần",
+                "nameEn": "Guardian Angel",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+                "cost": 3100,
+                "shortEffectVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+                "statsVi": [
+                  "+40 SMCK",
+                  "+40 Giáp",
+                  "Hồi sinh sau 4 giây khi bị hạ gục"
+                ],
+                "passiveVi": "Bất Tử Hộ Thân: Khi nhận sát thương chí tử, hồi lại 30% Máu và Năng Lượng tối đa sau 4 giây ngưng đọng (hồi chiêu 5 phút)."
+              },
+              {
+                "itemId": "maw-of-malmortius",
+                "nameVi": "Chùy Gai Malmortius",
+                "nameEn": "Maw of Malmortius",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+                "cost": 3000,
+                "shortEffectVi": "Chuyển hóa sát thương chịu vào thành Khiên Phép & Hút Máu Toàn Phần",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+45 Kháng Phép",
+                  "+10 Điểm Hồi Kỹ Năng"
+                ],
+                "passiveVi": "Bảo Hiểm Ma Pháp: Khi nhận sát thương phép khiến máu tụt xuống dưới 35%, nhận Khiên Phép hấp thụ sát thương phép và +10% Hút Máu Toàn Phần cho tới hết giao tranh.",
+                "tipsVi": "Trang bị chống sốc phép tuyệt vời cho Đấu Sĩ/Xạ Thủ/Sát Thủ vật lý, ngăn hoàn toàn khả năng bị pháp sư dồn chết trong 1 combo."
+              },
+              {
+                "itemId": "duskblade-of-draktharr",
+                "nameVi": "Dạ Kiếm Draktharr",
+                "nameEn": "Duskblade of Draktharr",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300931_yordle-duskblade-of-draktharr.avif",
+                "cost": 3000,
+                "shortEffectVi": "+55 SMCK, +18 Xuyên giáp",
+                "statsVi": [
+                  "+55 SMCK",
+                  "+18 Xuyên giáp"
+                ],
+                "passiveVi": "Nội tại — Thợ Săn Đêm: Kỹ Năng của bạn sẽ gây thêm phần trăm sát thương dựa trên lượng máu đã mất của mục tiêu. Khi một tướng bạn đã gây sát thương trong vòng 3 giây bị hạ gục, bạn trở nên Không Thể Bị Chỉ Định bởi các đơn vị không phải công trình trong 1,5 giây (0 giây)."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "conqueror",
+            "nameVi": "Chinh Phục",
+            "nameEn": "Conqueror",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Cộng Dồn Sát Thương, Hút Máu",
+            "shortDescVi": "Nhận cộng dồn SMCK hoặc SMPT mỗi khi trúng tướng bằng đòn đánh/kỹ năng riêng biệt (tối đa 6 tầng). Đủ tầng nhận thêm Hút Máu Toàn Phần.",
+            "detailDescVi": "Mỗi đòn đánh hoặc kỹ năng riêng biệt trúng tướng địch tích 1 cộng dồn SMCK/SMPT thích ứng (tối đa 6 tầng). Khi đủ 6 tầng, nhận thêm Hút Máu Toàn Phần (thích ứng) giúp thắng vượt trội trong giao tranh kéo dài.",
+            "alternatives": [
+              {
+                "runeId": "first-strike",
+                "nameVi": "Đòn Phủ Đầu",
+                "nameEn": "First Strike",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729700_8369.avif",
+                "slotKind": "keystone",
+                "shortTagVi": "Sát Thương Chuẩn Cộng Thêm & Nhận Vàng",
+                "shortDescVi": "Ra đòn trước tướng địch sẽ gây thêm sát thương chuẩn trong vài giây và nhận lượng vàng thưởng tương ứng.",
+                "detailDescVi": "Tối ưu cho pháp sư/sát thủ cấu rỉa hoặc dồn sát thương mở đầu giao tranh, vừa tăng sức sốc sát thương vừa đẩy nhanh ngưỡng trang bị."
+              }
+            ]
+          },
+          {
+            "runeId": "sudden-impact",
+            "nameVi": "Tác Động Bất Chợt",
+            "nameEn": "Sudden Impact",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Kích Hoạt Khi Tàng Hình Hoặc Lướt",
+            "shortDescVi": "Sau khi lướt hoặc thoát tàng hình, đòn đánh hoặc kỹ năng gây sát thương tiếp theo gây thêm sát thương chuẩn trúng đích. Nhận thêm hiệu ứng ở cấp cao hơn.",
+            "detailDescVi": "Sau khi lướt, dịch chuyển hoặc thoát tàng hình, đòn đánh thường hoặc kỹ năng kế tiếp trúng tướng địch sẽ gây thêm sát thương chuẩn tức thì (hiệu ứng được cường hóa thêm ở các mốc cấp cao).",
+            "tipsVi": "Cực kỳ hợp với tướng có nhiều nhịp lướt hoặc áp sát như Fiora, Ahri, Lee Sin để bổ sung sát thương chuẩn tức thì ngay đầu pha trao đổi."
+          },
+          {
+            "runeId": "chain-assault",
+            "nameVi": "Liên Hoàn Kích",
+            "nameEn": "Chain Assault",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761194718_chain-assault.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng",
+            "shortDescVi": "Khuếch đại sát thương cộng thêm cho các kỹ năng và đòn đánh nối tiếp liên hoàn.",
+            "detailDescVi": "Tăng mạnh lượng sát thương dồn trong các chuỗi combo liên hoàn nhanh."
+          },
+          {
+            "runeId": "eyeball-collector",
+            "nameVi": "Thu Thập Nhãn Cầu",
+            "nameEn": "Eyeball Collection",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391605_eyeball-collector.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Cộng Dồn Sát Thương Khi Hạ Gục Tướng",
+            "shortDescVi": "Tham gia hạ gục tướng địch cộng vĩnh viễn SMCK hoặc SMPT thích ứng (tối đa 10 tầng).",
+            "detailDescVi": "Lăn cầu tuyết sức mạnh nhanh khi liên tục tham gia giao tranh nhỏ lẻ."
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "secondary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+            "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+            "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+            "alternatives": [
+              {
+                "runeId": "bone-plating",
+                "nameVi": "Giáp Cốt",
+                "nameEn": "Bone Plating",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Chống Dồn Sát Thương",
+                "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+                "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+                "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "cooldownText": "100 giây",
+            "descriptionVi": "Thiêu đốt tướng địch mục tiêu, gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu làm giảm mạnh hồi máu và hồi phục."
+          }
+        ]
+      },
+      {
+        "titleVi": "Build Đi Rừng Đa Dụng 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "youmuus-ghostblade",
+            "nameVi": "Kiếm Ma Youmuu",
+            "nameEn": "Youmuu's Ghostblade",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300869_youmuus-ghostblade.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "boots-gluttonous",
+            "nameVi": "Giày Phàm Ăn",
+            "nameEn": "Gluttonous Greaves",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389849_gluttonous-greaves.avif",
+            "cost": 1000
+          },
+          {
+            "itemId": "trinity-force",
+            "nameVi": "Tam Hợp Kiếm",
+            "nameEn": "Trinity Force",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301537_trinity-force.avif",
+            "cost": 3333
+          },
+          {
+            "itemId": "serylda-grudge",
+            "nameVi": "Thương Phục Hận Serylda",
+            "nameEn": "Serylda’s Grudge",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302257_yordle-seryldas-grudge.avif",
+            "cost": 3100,
+            "alternatives": [
+              {
+                "itemId": "mortal-reminder",
+                "nameVi": "Lời Nhắc Tử Vong",
+                "nameEn": "Mortal Reminder",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301062_mortal-reminder.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "serpents-fang",
+            "nameVi": "Kiếm Ác Xà",
+            "nameEn": "Serpent's Fang",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303456_serpents-fang.avif",
+            "cost": 2800
+          },
+          {
+            "itemId": "edge-of-night",
+            "nameVi": "Áo Choàng Bóng Tối",
+            "nameEn": "Edge of Night",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302335_edge-of-night.avif",
+            "cost": 3000,
+            "alternatives": [
+              {
+                "itemId": "guardian-angel",
+                "nameVi": "Giáp Thiên Thần",
+                "nameEn": "Guardian Angel",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
+                "cost": 3100
+              },
+              {
+                "itemId": "maw-of-malmortius",
+                "nameVi": "Chùy Gai Malmortius",
+                "nameEn": "Maw of Malmortius",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301577_maw-of-malmortius.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "duskblade-of-draktharr",
+                "nameVi": "Dạ Kiếm Draktharr",
+                "nameEn": "Duskblade of Draktharr",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300931_yordle-duskblade-of-draktharr.avif",
+                "cost": 3000
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "first-strike",
+            "nameVi": "Đòn Phủ Đầu",
+            "nameEn": "First Strike",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729700_8369.avif",
+            "slotKind": "keystone",
+            "alternatives": [
+              {
+                "runeId": "conqueror",
+                "nameVi": "Chinh Phục",
+                "nameEn": "Conqueror",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729565_8010.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "sudden-impact",
+            "nameVi": "Tác Động Bất Chợt",
+            "nameEn": "Sudden Impact",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391561_sudden-impact.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo"
+          },
+          {
+            "runeId": "chain-assault",
+            "nameVi": "Liên Kích",
+            "nameEn": "Chain Assault",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761194718_chain-assault.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo"
+          },
+          {
+            "runeId": "eyeball-collector",
+            "nameVi": "Thu Thập Nhãn Cầu",
+            "nameEn": "Eyeball Collection",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391605_eyeball-collector.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo"
+          },
+          {
+            "runeId": "overgrowth",
+            "nameVi": "Lan Tràn",
+            "nameEn": "Overgrowth",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392435_overgrowth.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "runeId": "bone-plating",
+                "nameVi": "Giáp Cốt",
+                "nameEn": "Bone Plating",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+                "slotKind": "secondary"
+              },
+              {
+                "runeId": "transcendence",
+                "nameVi": "Thăng Tiến Sức Mạnh",
+                "nameEn": "Transcendence",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "smite",
+            "nameVi": "Trừng Phạt",
+            "nameEn": "Smite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695616_smite.avif"
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "3",
@@ -867,13 +1280,13 @@
           {
             "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
             "linesVi": [
-              "[Xóa bỏ] 80% Sát thương modifier against monsters."
+              "[Xóa bỏ] 80% Sát thương modifier lên quái rừng."
             ]
           },
           {
             "headingVi": "(E) Đường Kiếm Bóng Tối",
             "linesVi": [
-              "[Xóa bỏ] 60% Sát thương modifier against monsters."
+              "[Xóa bỏ] 60% Sát thương modifier lên quái rừng."
             ]
           }
         ]
@@ -939,7 +1352,7 @@
           {
             "headingVi": "(Q) Phi Tiêu Sắc Lẻm",
             "linesVi": [
-              "Sát thương Dealt to other enemies in the path: 42/72/102/132 + 66% SMCK cộng thêm → 49/84/119/154 + 77% SMCK cộng thêm."
+              "Sát thương Dealt to other kẻ địch in the path: 42/72/102/132 + 66% SMCK cộng thêm → 49/84/119/154 + 77% SMCK cộng thêm."
             ]
           }
         ]
@@ -1210,7 +1623,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            3,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1428,7 +1871,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            1,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

@@ -1266,7 +1266,7 @@
             "headingVi": "(P) Vỏ Bọc Cộng Sinh",
             "linesVi": [
               "Plasma Sát thương: 4.5 + 0.5 × level + 15% SMPT → 4 + 1 × level + 12% SMPT + current Plasma stacks × (1 + 0.2 × level + 2% SMPT).",
-              "Missing Health Sát thương: (15 + 2.5% SMPT)% → (15 + 5% SMPT)%."
+              "Máu đã mất Sát thương: (15 + 2.5% SMPT)% → (15 + 5% SMPT)%."
             ]
           },
           {
@@ -1278,7 +1278,7 @@
           {
             "headingVi": "(E) Tích Tụ Năng Lượng",
             "linesVi": [
-              "Tốc độ di chuyển: 50/55/60/65% + 80% × item Tốc Độ Đánh × 50/55/60/65% (item Tốc Độ Đánh capped at 90/99/108/117%) → 50/55/60/65% + bonus Tốc Độ Đánh × 50/55/60/65% (maximum 100/110/120/130%)."
+              "Tốc độ di chuyển: 50/55/60/65% + 80% × item Tốc Độ Đánh × 50/55/60/65% (item Tốc Độ Đánh capped at 90/99/108/117%) → 50/55/60/65% + cộng thêm Tốc Độ Đánh × 50/55/60/65% (maximum 100/110/120/130%)."
             ]
           },
           {
@@ -1352,8 +1352,8 @@
           {
             "headingVi": "(W) Tia Truy Kích",
             "linesVi": [
-              "SMCK bonus: 130% → 110%.",
-              "SMPT bonus: 70% → 60%."
+              "SMCK cộng thêm: 130% → 110%.",
+              "SMPT cộng thêm: 70% → 60%."
             ]
           }
         ]
@@ -1417,10 +1417,10 @@
             "linesVi": [
               "SMCK ratio per missile: 40% → 45%.",
               "SMPT ratio per missile: 25% → 30%.",
-              "SMCK ratio on isolated champion: 90% → 101.25%.",
-              "SMPT ratio on isolated champion: 56.25% → 67.5%.",
-              "Evolved SMCK ratio on isolated champion: 150% → 168.75%.",
-              "Evolved SMPT ratio on isolated champion: 93.75% → 112.5%."
+              "SMCK ratio on isolated tướng: 90% → 101.25%.",
+              "SMPT ratio on isolated tướng: 56.25% → 67.5%.",
+              "Evolved SMCK ratio on isolated tướng: 150% → 168.75%.",
+              "Evolved SMPT ratio on isolated tướng: 93.75% → 112.5%."
             ]
           }
         ]

@@ -447,7 +447,636 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Hỗ Trợ Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "black-mist-scythe",
+            "nameVi": "Lưỡi Hái Sương Đen",
+            "nameEn": "Black Mist Scythe",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+            "cost": 500,
+            "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+            "statsVi": [
+              "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+            "statsVi": [
+              "+25 Sức Mạnh Phép Thuật",
+              "+8 Xuyên Kháng Phép",
+              "+75% Hồi Năng Lượng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+            "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+          },
+          {
+            "nameVi": "Đuốc Lửa Đen",
+            "nameEn": "Blackfire Torch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif",
+            "cost": 2800,
+            "shortEffectVi": "Gây sát thương đốt liên tục & cộng dồn SMPT",
+            "statsVi": [
+              "+80 Sức Mạnh Phép Thuật",
+              "+500 Năng Lượng Tối Đa",
+              "+20 Điểm Hồi Kỹ Năng"
+            ],
+            "passiveVi": "Ngọn Lửa Tai Ương: Gây sát thương kỹ năng thiêu đốt kẻ địch 20 + 2% SMPT sát thương phép mỗi giây trong 3 giây (40 + 2% lên quái). Hắc Hỏa: Mỗi tướng địch hoặc quái chịu hiệu ứng đốt giúp bạn tăng 4% SMPT.",
+            "tipsVi": "Món đồ hoàn hảo cho pháp sư gây sát thương kỹ năng liên tục và diện rộng. Càng nhiều mục tiêu bị đốt cùng lúc bạn càng được cộng nhiều SMPT, tăng mạnh tốc độ dọn lính và sát thương giao tranh."
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000,
+            "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+            "statsVi": [
+              "+70 SMPT",
+              "+250 Máu",
+              "Thiêu đốt theo % Máu tối đa của mục tiêu"
+            ],
+            "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Đồng Hồ Cát Zhonya",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "shortEffectVi": "Kích hoạt Ngưng Đọng bất tử 2.5 giây",
+            "statsVi": [
+              "+40 Giáp",
+              "+110 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Ngưng Đọng (Kích hoạt): Trở nên bất tử và không thể bị chỉ định trong 2.5 giây, nhưng không thể di chuyển, tấn công hay dùng chiêu (Hồi chiêu: 90 giây).",
+            "tipsVi": "Kết hợp lượng SMPT cao với Giáp và kích hoạt Ngưng Đọng cứu mạng cực kỳ giá trị. Giúp bạn câu giờ chờ hồi chiêu Phi Hồ (R) hoặc chặn đứng combo dồn sát thương từ sát thủ địch.",
+            "alternatives": [
+              {
+                "itemId": "imperial-mandate",
+                "nameVi": "Trát Lệnh Đế Vương",
+                "nameEn": "Imperial Mandate",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388613_imperial-mandate.avif",
+                "cost": 2600,
+                "shortEffectVi": "+60 SMPT",
+                "statsVi": [
+                  "+60 SMPT"
+                ],
+                "passiveVi": "Nội tại — Khống Chế: Nhận thêm 20 Điểm Hồi Kỹ Năng cho các kỹ năng có hiệu ứng Làm Bất Động. • Nội tại — Chỉ Huy: Khi Làm Bất Động một tướng địch, đánh dấu chúng là 7% Suy Yếu trong 4 giây."
+              },
+              {
+                "itemId": "rabadon-deathcap",
+                "nameVi": "Mũ Phù Thủy Rabadon",
+                "nameEn": "Rabadon's Deathcap",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+                "cost": 3400,
+                "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+                "statsVi": [
+                  "+130 Sức Mạnh Phép Thuật"
+                ],
+                "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+                "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+              },
+              {
+                "itemId": "banshee-s-veil",
+                "nameVi": "Dây Chuyền Chữ Thập",
+                "nameEn": "Banshee's Veil",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+                "cost": 3000,
+                "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+                "statsVi": [
+                  "+105 Sức Mạnh Phép Thuật",
+                  "+40 Kháng Phép"
+                ],
+                "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+                "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh."
+              }
+            ]
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "shortEffectVi": "Kỹ năng phép làm chậm kẻ địch liên tục",
+            "statsVi": [
+              "+350 Máu Tối Đa",
+              "+65 Sức Mạnh Phép Thuật"
+            ],
+            "passiveVi": "Băng Giá: Kỹ năng gây sát thương làm chậm kẻ địch 30% trong 0.75 giây.",
+            "tipsVi": "Giúp pháp sư kiểm soát khoảng cách tốt hơn và kìm hãm các tướng cơ động.",
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2600,
+                "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+                "statsVi": [
+                  "+90 Sức Mạnh Phép Thuật",
+                  "+150 Máu"
+                ],
+                "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+                "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+              },
+              {
+                "itemId": "void-staff",
+                "nameVi": "Trượng Hư Vô",
+                "nameEn": "Void Staff",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+                "cost": 3000,
+                "shortEffectVi": "Xuyên Kháng Phép theo phần trăm (%)",
+                "statsVi": [
+                  "+95 Sức Mạnh Phép Thuật",
+                  "+40% Xuyên Kháng Phép"
+                ],
+                "passiveVi": "Hư Không Gõ Cửa: Sát thương phép bỏ qua 40% Kháng Phép của mục tiêu, duy trì sức sát thương ổn định ngay cả trước đội hình chống chịu nhiều Kháng Phép.",
+                "tipsVi": "Lựa chọn số 1 khi đội địch lên nhiều Kháng Phép. 40% Xuyên Kháng Phép giúp các kỹ năng của bạn vẫn gây sát thương ổn định ngay cả lên dàn chống chịu trâu bò nhất."
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600,
+                "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+                "statsVi": [
+                  "+80 SMPT",
+                  "+200 Máu",
+                  "+10 Điểm hồi kỹ năng",
+                  "Phá tới 50% lá chắn địch"
+                ],
+                "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "arcane-comet",
+            "nameVi": "Thiên Thạch Bí Ẩn",
+            "nameEn": "Arcane Comet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Triệu Hồi Thiên Thạch Cấu Rỉa",
+            "shortDescVi": "Tung kỹ năng trúng tướng địch gọi thiên thạch rơi xuống gây sát thương phép diện nhỏ, tích thêm sát thương theo số lần trúng.",
+            "detailDescVi": "Gia tăng áp lực cấu rỉa tầm xa từ đầu đến cuối trận cho pháp sư kiểm soát.",
+            "alternatives": [
+              {
+                "runeId": "aery",
+                "nameVi": "Triệu Hồi Aery",
+                "nameEn": "Aery",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+                "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+                "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+              }
+            ]
+          },
+          {
+            "nameVi": "Tốc Biến Ma Thuật",
+            "nameEn": "Hextech Flashtraption",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Tốc Biến Ma Thuật Khi Tốc Biến Đang Hồi",
+            "shortDescVi": "Khi Tốc Biến đang hồi chiêu, biến thành Tốc Biến Ma Thuật cho phép vận sức nhảy qua tường mở góc bất ngờ.",
+            "detailDescVi": "Cực kỳ lợi hại trên các Hỗ Trợ mở giao tranh như Thresh, Blitzcrank, Alistar để tạo đột biến từ bụi cỏ và vượt địa hình liên tục.",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Năng Lượng Tối Đa",
+                "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+                "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+            "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+            "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây)."
+          },
+          {
+            "runeId": "scorch",
+            "nameVi": "Thiêu Rụi",
+            "nameEn": "Scorch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Kỹ Năng Gây Thêm Sát Thương Đốt",
+            "shortDescVi": "Tung kỹ năng trúng tướng địch sẽ đốt thêm sát thương phép.",
+            "detailDescVi": "Gây sát thương lên tướng địch bằng kỹ năng sẽ thiêu đốt chúng, gây thêm 21–49 sát thương phép sau 1 giây (Hồi chiêu: 8 giây)."
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Sát Thương Lên Địch Đầy Máu",
+                "shortDescVi": "Gây thêm sát thương lên tướng địch đang có lượng máu cao.",
+                "detailDescVi": "Gây thêm sát thương thích ứng lên tướng địch có lượng máu lớn hơn hoặc đang giữ tỷ lệ máu cao, hỗ trợ cấu rỉa và mở giao tranh hiệu quả hơn.",
+                "tipsVi": "Lựa chọn thay thế tốt khi đối đầu đội hình nhiều tướng máu cao hoặc muốn tối ưu sát thương mở đầu pha cấu rỉa."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "heal",
+            "nameVi": "Hồi Máu",
+            "nameEn": "Heal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+            "cooldownText": "130 giây",
+            "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+          }
+        ]
+      },
+      {
+        "titleVi": "Build Đường Giữa Đa Dụng 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "blackfire-torch-aram",
+            "nameVi": "Đuốc Lửa Đen",
+            "nameEn": "Blackfire Torch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif",
+            "cost": 2800
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Phù Phép: Đồng Hồ Cát",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "infinity-orb",
+                "nameVi": "Ngọc Vô Cực",
+                "nameEn": "Infinity Orb",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+                "cost": 2900
+              },
+              {
+                "itemId": "bloodletters-curse-aram",
+                "nameVi": "Lời Nguyền Huyết Sư",
+                "nameEn": "Bloodletter's Curse",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561458_bloodletters-curse.avif",
+                "cost": 2900
+              }
+            ]
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600
+              },
+              {
+                "itemId": "cryptbloom",
+                "nameVi": "Hoa Tử Linh",
+                "nameEn": "Cryptbloom",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+                "cost": 3000
+              }
+            ]
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "alternatives": [
+              {
+                "itemId": "void-staff",
+                "nameVi": "Trượng Hư Vô",
+                "nameEn": "Void Staff",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+                "cost": 3000
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "arcane-comet",
+            "nameVi": "Thiên Thạch Bí Ẩn",
+            "nameEn": "Arcane Comet",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729714_8229.avif",
+            "slotKind": "keystone"
+          },
+          {
+            "nameVi": "Thảo Dược Học",
+            "nameEn": "Botanist",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952316_botanist.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "scorch",
+            "nameVi": "Thiêu Rụi",
+            "nameEn": "Scorch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp"
+          }
+        ]
+      },
+      {
+        "titleVi": "Build Đi Rừng Đa Dụng 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "blackfire-torch-aram",
+            "nameVi": "Đuốc Lửa Đen",
+            "nameEn": "Blackfire Torch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783191589_blackfire-torch.avif",
+            "cost": 2800
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1400
+          },
+          {
+            "itemId": "liandrys-torment",
+            "nameVi": "Mặt Nạ Đọa Đày Liandry",
+            "nameEn": "Liandry's Torment",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+            "cost": 3000
+          },
+          {
+            "itemId": "enchant-stasis",
+            "nameVi": "Phù Phép: Đồng Hồ Cát",
+            "nameEn": "Zhonya's Hourglass",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
+            "cost": 3300,
+            "alternatives": [
+              {
+                "itemId": "infinity-orb",
+                "nameVi": "Ngọc Vô Cực",
+                "nameEn": "Infinity Orb",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
+                "cost": 2900
+              }
+            ]
+          },
+          {
+            "itemId": "rylais-crystal-scepter",
+            "nameVi": "Trượng Pha Lê Rylai",
+            "nameEn": "Rylai's Crystal Scepter",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388390_rylais-crystal-scepter.avif",
+            "cost": 2700,
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2500
+              },
+              {
+                "itemId": "bloodletters-curse-aram",
+                "nameVi": "Lời Nguyền Huyết Sư",
+                "nameEn": "Bloodletter's Curse",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561458_bloodletters-curse.avif",
+                "cost": 2900
+              },
+              {
+                "itemId": "cryptbloom",
+                "nameVi": "Hoa Tử Linh",
+                "nameEn": "Cryptbloom",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192528_3137_11zon.avif",
+                "cost": 3000
+              },
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600
+              }
+            ]
+          },
+          {
+            "itemId": "rabadon-deathcap",
+            "nameVi": "Mũ Phù Thủy Rabadon",
+            "nameEn": "Rabadon's Deathcap",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+            "cost": 3400,
+            "alternatives": [
+              {
+                "itemId": "void-staff",
+                "nameVi": "Trượng Hư Vô",
+                "nameEn": "Void Staff",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192299_3135_11zon.avif",
+                "cost": 3000
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "phase-rush",
+            "nameVi": "Tăng Tốc Pha",
+            "nameEn": "Phase Rush",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729570_8230.avif",
+            "slotKind": "keystone",
+            "alternatives": [
+              {
+                "runeId": "first-strike",
+                "nameVi": "Đòn Phủ Đầu",
+                "nameEn": "First Strike",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729700_8369.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "nameVi": "Tốc Biến Ma Thuật",
+            "nameEn": "Hextech Flashtraption",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392779_hextech-flashtraption.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary"
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "scorch",
+            "nameVi": "Thiêu Rụi",
+            "nameEn": "Scorch",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-03/1774952748_scorch.avif",
+            "slotKind": "primary",
+            "treeVi": "Pháp Thuật"
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "alternatives": [
+              {
+                "nameVi": "Đốn Hạ",
+                "nameEn": "Cut Down",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392215_giant-slayer.avif",
+                "slotKind": "secondary",
+                "treeVi": "Chuẩn Xác"
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif"
+          },
+          {
+            "spellId": "smite",
+            "nameVi": "Trừng Phạt",
+            "nameEn": "Smite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695616_smite.avif"
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "2",
@@ -1023,7 +1652,7 @@
             "linesVi": [
               "Immediate Sát thương dealt: Máu tối đa của mục tiêu (14% + 0.015% SMPT) as Sát thương phép → 150/225/300 + 70% SMPT as Sát thương phép.",
               "Sát thương after 3s: Máu tối đa của mục tiêu (14% + 0.015% SMPT) as Sát thương phép → 150/225/300 + 70% SMPT as Sát thương phép.",
-              "While the Chain persists, Morgana gains 15% → 10%/25%/40% Bonus Tốc độ di chuyển."
+              "While the Chain persists, Morgana gains 15% → 10%/25%/40% cộng thêm Tốc độ di chuyển."
             ]
           }
         ]
@@ -1036,7 +1665,7 @@
           {
             "headingVi": "(W) Vùng Đất Chết",
             "linesVi": [
-              "For each instance that Soul Siphon triggers, Tormented Shadow’s remaining Hồi chiêu is reduced by 5% → 3.5% total Hồi chiêu."
+              "For each instance that Soul Siphon triggers, Tormented Shadow’s remaining Hồi chiêu is giảm by 5% → 3.5% total Hồi chiêu."
             ]
           }
         ]
@@ -1347,7 +1976,37 @@
             "slotKind": "secondary",
             "treeVi": "Kiên Định"
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "2",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "mid": {
         "laneId": "mid",
@@ -1573,7 +2232,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "2",
+          "1",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "2": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "3": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1808,7 +2497,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "2",
+          "1",
+          "3"
+        ],
+        "levelGrid": {
+          "1": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "2": [
+            1,
+            3,
+            6,
+            7
+          ],
+          "3": [
+            4,
+            12,
+            14,
+            15
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

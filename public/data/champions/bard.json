@@ -444,7 +444,285 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Hỗ Trợ Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "black-mist-scythe",
+            "nameVi": "Lưỡi Hái Sương Đen",
+            "nameEn": "Black Mist Scythe",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+            "cost": 500,
+            "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+            "statsVi": [
+              "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+          },
+          {
+            "itemId": "boots-of-mana",
+            "nameVi": "Giày Năng Lượng",
+            "nameEn": "Boots of Mana",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
+            "cost": 1200,
+            "shortEffectVi": "Tăng SMPT, Xuyên Phép & Hồi Năng Lượng",
+            "statsVi": [
+              "+25 Sức Mạnh Phép Thuật",
+              "+8 Xuyên Kháng Phép",
+              "+75% Hồi Năng Lượng",
+              "+45 Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Cân Bằng: Tướng không dùng Năng Lượng nhận thêm 50% Hồi Máu cơ bản. Đè Đường: Đòn đánh và kỹ năng kích hoạt gây thêm 18 sát thương chuẩn lên lính.",
+            "tipsVi": "Đôi giày tuyệt vời giúp pháp sư tăng mạnh sát thương phép đầu trận nhờ Xuyên Phép, hồi Năng Lượng dồi dào để tung chiêu liên tục và dọn lính nhanh vượt trội."
+          },
+          {
+            "itemId": "lich-bane",
+            "nameVi": "Kiếm Tai Ương",
+            "nameEn": "Lich Bane",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388405_lich-bane.avif",
+            "cost": 2800,
+            "shortEffectVi": "Đòn đánh thường sau tung chiêu gây thêm sát thương phép",
+            "statsVi": [
+              "+100 Sức Mạnh Phép Thuật",
+              "+10 Điểm Hồi Kỹ Năng",
+              "+6% Tốc Độ Di Chuyển"
+            ],
+            "passiveVi": "Kiếm Phép: Sau khi tung kỹ năng, đòn đánh kế tiếp trong vòng 10 giây gây thêm sát thương phép bằng 75% SMCK cơ bản + 50% SMPT (Hồi chiêu: 1.5 giây). Giảm sát thương lên công trình.",
+            "tipsVi": "Cực hợp với tướng xen kẽ đòn đánh thường giữa các lần tung chiêu như Ahri. Mỗi cú lướt Phi Hồ (R) + đánh thường lập tức kích Kiếm Phép giúp dồn chết mục tiêu máu giấy và đẩy trụ nhanh."
+          },
+          {
+            "itemId": "oceanids-trident",
+            "nameVi": "Đinh Ba Hải Thần",
+            "nameEn": "Oceanid's Trident",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+            "cost": 2600,
+            "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+            "statsVi": [
+              "+80 SMPT",
+              "+200 Máu",
+              "+10 Điểm hồi kỹ năng",
+              "Phá tới 50% lá chắn địch"
+            ],
+            "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây.",
+            "alternatives": [
+              {
+                "itemId": "morellonomicon",
+                "nameVi": "Quỷ Thư Morello",
+                "nameEn": "Morellonomicon",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
+                "cost": 2600,
+                "shortEffectVi": "Sát thương phép áp dụng Vết Thương Sâu cắt hồi máu",
+                "statsVi": [
+                  "+90 Sức Mạnh Phép Thuật",
+                  "+150 Máu"
+                ],
+                "passiveVi": "Hận Thù Của Morello: Gây sát thương phép lên tướng địch áp dụng Vết Thương Sâu làm giảm mạnh hiệu quả hồi máu và hồi phục của chúng.",
+                "tipsVi": "Trang bị khắc chế trực tiếp các tướng hồi máu và hút máu mạnh. Mọi sát thương phép bạn gây ra đều áp dụng Vết Thương Sâu làm giảm mạnh lượng hồi phục của đội địch."
+              },
+              {
+                "itemId": "redemption",
+                "nameVi": "Dây Chuyền Chuộc Tội",
+                "nameEn": "Redemption",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+                "cost": 2600,
+                "shortEffectVi": "+400 Máu, +300 Năng lượng",
+                "statsVi": [
+                  "+400 Máu",
+                  "+300 Năng lượng"
+                ],
+                "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây."
+              },
+              {
+                "itemId": "shurelya-s-battlesong",
+                "nameVi": "Vương Miện Shurelya",
+                "nameEn": "Shurelya's Battlesong",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783187148_shurelyas-battlesong.avif",
+                "cost": 2500,
+                "shortEffectVi": "+55 SMPT, +4% Tốc chạy",
+                "statsVi": [
+                  "+55 SMPT",
+                  "+4% Tốc chạy"
+                ],
+                "passiveVi": "Kích hoạt — Lời Nói Truyền Lửa: Tăng cho các đồng minh ở gần 30% Tốc Độ Di Chuyển trong 4 giây."
+              },
+              {
+                "itemId": "mikael-s-blessing",
+                "nameVi": "Chuông Bảo Hộ Mikael",
+                "nameEn": "Mikael's Blessing",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+                "cost": 2500,
+                "shortEffectVi": "+300 Máu",
+                "statsVi": [
+                  "+300 Máu"
+                ],
+                "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+              },
+              {
+                "itemId": "enchant-locket",
+                "nameVi": "Dây Chuyền Iron Solari",
+                "nameEn": "Locket of the Iron Solari",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389710_locket-enchant.avif",
+                "cost": 500,
+                "shortEffectVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+                "statsVi": [
+                  "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc"
+                ],
+                "passiveVi": "Kích hoạt — Iron Solari: Tạo lớp lá chắn diện rộng bảo vệ bản thân và toàn bộ đồng minh xung quanh khỏi sát thương sốc."
+              }
+            ]
+          },
+          {
+            "itemId": "banshee-s-veil",
+            "nameVi": "Dây Chuyền Chữ Thập",
+            "nameEn": "Banshee's Veil",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783192846_3102_11zon.avif",
+            "cost": 3000,
+            "shortEffectVi": "Tạo Khiên Phép chặn hoàn toàn 1 kỹ năng địch",
+            "statsVi": [
+              "+105 Sức Mạnh Phép Thuật",
+              "+40 Kháng Phép"
+            ],
+            "passiveVi": "Hủy Diệt: Tạo một Khiên Phép chặn kỹ năng đầu tiên của kẻ địch (Hồi chiêu: 30 giây).",
+            "tipsVi": "Bảo vệ mạnh trước đội hình sát thương phép và các tướng phụ thuộc 1 kỹ năng mở đầu khống chế/bắt lẻ, giúp bạn an toàn hơn khi bọc sườn giao tranh.",
+            "alternatives": [
+              {
+                "itemId": "liandrys-torment",
+                "nameVi": "Mặt Nạ Đọa Đày Liandry",
+                "nameEn": "Liandry's Torment",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388368_yorlde-liandrys-torment.avif",
+                "cost": 3000,
+                "shortEffectVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+                "statsVi": [
+                  "+70 SMPT",
+                  "+250 Máu",
+                  "Thiêu đốt theo % Máu tối đa của mục tiêu"
+                ],
+                "passiveVi": "Đau Mắt: 15 Xuyên Kháng Phép Đốt Năng Lượng: Gây sát thương bằng kỹ năng sẽ áp dụng hiệu ứng gây sát thương theo thời gian trong 3 giây, gây sát thương phép cộng thêm bằng 2% Máu hiện tại của mục tiêu mỗi giây. Sát thương cộng thêm này được nhân đôi với các đơn vị bị hạn chế di chuyển và giới hạn ở 100 sát thương mỗi giây với quái."
+              }
+            ]
+          },
+          {
+            "itemId": "amaranths-twinguard",
+            "nameVi": "Giáp Bảo Hộ Bình Minh",
+            "nameEn": "Amaranth's Twinguard",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389236_amaranths-twinguard.avif",
+            "cost": 3200,
+            "shortEffectVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+            "statsVi": [
+              "+55 Giáp",
+              "+55 Kháng phép",
+              "Tăng mạnh kích cỡ",
+              "Giáp",
+              "Kháng phép & Kháng hiệu ứng khi giao tranh lâu"
+            ],
+            "passiveVi": "Nội tại — Bền Bỉ: Giao tranh với tướng địch tích cộng dồn mỗi giây (tối đa 5 tầng). Khi đủ 5 tầng nhận thêm kích cỡ, +30% Giáp, +30% Kháng Phép và +20% Kháng Hiệu Ứng cho tới khi rời giao tranh.",
+            "alternatives": [
+              {
+                "nameVi": "Lời Thề Hiệp Sĩ",
+                "nameEn": "Knight's Vow",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif",
+                "cost": 2400,
+                "shortEffectVi": "Gắn Kết Bảo Kê & Gánh Đỡ Sát Thương Cho Chủ Lực",
+                "statsVi": [
+                  "+400 Máu Tối Đa",
+                  "+30 Giáp",
+                  "+15 Điểm Hồi Kỹ Năng"
+                ],
+                "passiveVi": "Liên kết với đồng minh chủ lực để chuyển bớt sát thương họ phải chịu sang bạn đồng thời hồi máu từ sát thương họ gây ra."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "electrocute",
+            "nameVi": "Sốc Điện",
+            "nameEn": "Electrocute",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729550_8112.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Dồn Sát Thương",
+            "shortDescVi": "Đánh trúng tướng địch 3 đòn/kỹ năng liên tiếp sẽ kích nổ thêm sát thương thích ứng.",
+            "detailDescVi": "Trong vòng 3 giây, đánh trúng cùng một tướng địch bằng 3 đòn đánh thường hoặc kỹ năng sẽ giáng thêm 60–210 + 10% SMCK cộng thêm + 5% SMPT sát thương thích ứng (Hồi chiêu: 20–13 giây)."
+          },
+          {
+            "runeId": "empowered-attack",
+            "nameVi": "Đòn Đánh Cường Hóa",
+            "nameEn": "Empowered Attack",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391560_empowered-attack.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Cường Hóa Đòn Đánh Định Kỳ",
+            "shortDescVi": "Mỗi vài giây, đòn đánh thường tiếp theo lên tướng địch gây thêm sát thương thích ứng.",
+            "detailDescVi": "Tăng mạnh khả năng trao đổi chiêu ngắn đầu trận cho các tướng tay dài hoặc đấu sĩ đánh thường nhiều."
+          },
+          {
+            "runeId": "chain-assault",
+            "nameVi": "Liên Hoàn Kích",
+            "nameEn": "Chain Assault",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-10/1761194718_chain-assault.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Tăng Sát Thương Chuỗi Đòn Đánh & Kỹ Năng",
+            "shortDescVi": "Khuếch đại sát thương cộng thêm cho các kỹ năng và đòn đánh nối tiếp liên hoàn.",
+            "detailDescVi": "Tăng mạnh lượng sát thương dồn trong các chuỗi combo liên hoàn nhanh."
+          },
+          {
+            "runeId": "zombie-ward",
+            "nameVi": "Mắt Thây Ma",
+            "nameEn": "Zombie Ward",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753391650_zombie-ward.avif",
+            "slotKind": "primary",
+            "treeVi": "Áp Đảo",
+            "shortTagVi": "Phá Mắt Tạo Mắt Thây Ma & Tăng Sát Thương",
+            "shortDescVi": "Phá mắt địch để lại Mắt Thây Ma đồng minh và tích vĩnh viễn SMCK/SMPT thích ứng.",
+            "detailDescVi": "Vừa tăng tầm nhìn bản đồ vừa cộng thêm sát thương cho tướng đi rừng/hỗ trợ kiểm soát mắt."
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "secondary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ.",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+                "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+                "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "ignite",
+            "nameVi": "Thiêu Đốt",
+            "nameEn": "Ignite",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695236_ignite.webp",
+            "cooldownText": "100 giây",
+            "descriptionVi": "Thiêu đốt tướng địch mục tiêu, gây 72–380 sát thương chuẩn trong 5 giây và áp dụng 60% Vết Thương Sâu làm giảm mạnh hồi máu và hồi phục."
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "1",
       "2",
@@ -1080,7 +1358,7 @@
             "headingVi": "(Q) Mắt Xích Không Gian",
             "linesVi": [
               "Sát thương cơ bản 90/140/190/240 → 80/130/180/230.",
-              "Reduced the energy bolt travel speed.",
+              "giảm the energy bolt travel speed.",
               "Narrowed the hit detection width of the energy bolt."
             ]
           }

@@ -1367,13 +1367,13 @@
           {
             "headingVi": "(W) Sốc Điện Tim",
             "linesVi": [
-              "Detonation Sát thương: 20/40/60/80 + 7% bonus Health → 20/40/60/80 + 5% bonus Health."
+              "Detonation Sát thương: 20/40/60/80 + 7% Máu cộng thêm → 20/40/60/80 + 5% Máu cộng thêm."
             ]
           },
           {
             "headingVi": "(E) Đập Bầm Dập",
             "linesVi": [
-              "Empowered base SMCK: 5/20/35/50 + 7% bonus Health → 5/20/35/50 + 5% bonus Health."
+              "Empowered base SMCK: 5/20/35/50 + 7% Máu cộng thêm → 5/20/35/50 + 5% Máu cộng thêm."
             ]
           }
         ]
@@ -1400,15 +1400,15 @@
           {
             "headingVi": "(P) Điên Thì Cứ Đi",
             "linesVi": [
-              "Loss of current health when being immobilized: 7% → 3%.",
-              "Restore Dr. Mundo's health when picking up a chemical canister: 8% → 4%."
+              "Loss of Máu hiện tại when being immobilized: 7% → 3%.",
+              "Restore Dr. Mundo's Máu when picking up a chemical canister: 8% → 4%."
             ]
           },
           {
             "headingVi": "(R) Suýt Quá Liều",
             "linesVi": [
-              "Health gained: 15/20/25% Missing health → 25/30/35% Missing health.",
-              "Health regeneration: 20/40/60% of Máu tối đa → 15/35/55% of Máu tối đa."
+              "Máu gained: 15/20/25% Máu đã mất → 25/30/35% Máu đã mất.",
+              "Hồi máu: 20/40/60% of Máu tối đa → 15/35/55% of Máu tối đa."
             ]
           }
         ]
@@ -1440,7 +1440,7 @@
           {
             "headingVi": "(R) Suýt Quá Liều",
             "linesVi": [
-              "Initial Hồi máu: Heals 20% of his missing health → Increases his Máu cơ bản by 15/20/25% of missing health."
+              "Initial Hồi máu: Heals 20% of his Máu đã mất → Increases his Máu cơ bản by 15/20/25% of Máu đã mất."
             ]
           }
         ]
@@ -1454,7 +1454,7 @@
             "headingVi": "Chỉ số cơ bản",
             "linesVi": [
               "Máu cơ bản regeneration: 12 → 9.",
-              "Health regeneration mỗi cấp: 0,81 → 0,68."
+              "Hồi máu mỗi cấp: 0,81 → 0,68."
             ]
           }
         ]
@@ -1717,7 +1717,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "baron": {
         "laneId": "baron",
@@ -1959,7 +1989,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            2,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

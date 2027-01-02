@@ -1474,7 +1474,7 @@
           {
             "headingVi": "(P) Dấu Ấn Sát Thủ",
             "linesVi": [
-              "Sát thương: 25 + champion level*10 + 60% SMCK cộng thêm + 55% SMPT → 25 + champion level*12 + 60%SMCK cộng thêm + 65% SMPT."
+              "Sát thương: 25 + tướng level*10 + 60% SMCK cộng thêm + 55% SMPT → 25 + tướng level*12 + 60%SMCK cộng thêm + 65% SMPT."
             ]
           },
           {
@@ -1529,8 +1529,8 @@
           {
             "headingVi": "(P) Dấu Ấn Sát Thủ",
             "linesVi": [
-              "Moving towards the outside of the ring of energy grants you bonus Tốc độ di chuyển: 30% → 30/40/50/60%.",
-              "Exiting the ring of energy towards enemy champions grants you bonus Tốc độ di chuyển: 30% → 30/40/50/60%."
+              "Moving towards the outside of the ring of energy grants you cộng thêm Tốc độ di chuyển: 30% → 30/40/50/60%.",
+              "Exiting the ring of energy towards tướng địch grants you cộng thêm Tốc độ di chuyển: 30% → 30/40/50/60%."
             ]
           },
           {
@@ -1767,7 +1767,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            3,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "baron": {
         "laneId": "baron",
@@ -2012,7 +2042,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "1",
+          "3",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "2": [
+            2,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            3,
+            8,
+            10,
+            11
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

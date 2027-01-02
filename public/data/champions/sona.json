@@ -394,7 +394,249 @@
         ]
       }
     ],
-    "communityBuilds": [],
+    "communityBuilds": [
+      {
+        "titleVi": "Build Hỗ Trợ Leo Rank 7.3I",
+        "fullBuild": [
+          {
+            "itemId": "black-mist-scythe",
+            "nameVi": "Lưỡi Hái Sương Đen",
+            "nameEn": "Black Mist Scythe",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389555_black-mist-scythe.avif",
+            "cost": 500,
+            "shortEffectVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+            "statsVi": [
+              "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến"
+            ],
+            "passiveVi": "Trang bị này khiến vàng từ lính bị giảm nếu như có người trong đội của bạn mang trang bị này hạ gục quá nhiều lính. • Kích hoạt — KÍCH HOẠT: • Kích hoạt — Mắt: Đặt một Mắt Xanh Vô Hình cho tầm nhìn. Tích trữ 0 Mắt Xanh, hồi đầy khi ghé thăm cửa hàng."
+          },
+          {
+            "itemId": "boots-lucidity",
+            "nameVi": "Giày Khai Sáng Ionia",
+            "nameEn": "Ionian Boots of Lucidity",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
+            "cost": 1400,
+            "shortEffectVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+            "statsVi": [
+              "+45 Tốc chạy",
+              "+30 Điểm hồi kỹ năng",
+              "Giảm hồi Phép bổ trợ"
+            ],
+            "passiveVi": "Nội tại — Khai Sáng: Giảm 15% thời gian hồi Phép bổ trợ và cộng 30 Điểm Hồi Kỹ Năng."
+          },
+          {
+            "itemId": "echoes-of-helia",
+            "nameVi": "Vọng Âm Helia",
+            "nameEn": "Echoes of Helia",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1790000547_6620.avif",
+            "cost": 2400,
+            "shortEffectVi": "+40 SMPT, +200 Máu",
+            "statsVi": [
+              "+40 SMPT",
+              "+200 Máu"
+            ],
+            "passiveVi": "Nội tại — Hút Hồn: Gây sát thương lên tướng địch tích 1 Mảnh Hồn (tối đa 2). Hồi máu hoặc tạo lá chắn cho đồng minh sẽ tiêu thụ toàn bộ Mảnh Hồn để hồi thêm máu cho đồng minh và bắn sát thương phép lên tướng địch gần nhất."
+          },
+          {
+            "itemId": "ardent-censer",
+            "nameVi": "Lư Hương Sôi Sục",
+            "nameEn": "Ardent Censer",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
+            "cost": 2600,
+            "shortEffectVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+            "statsVi": [
+              "+60 SMPT",
+              "+250 Máu",
+              "Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên"
+            ],
+            "passiveVi": "Tận Tụy Hết Lòng: 8% Tốc Độ Di Chuyển Sương Nhiệt Huyết: Hồi Máu và Lá Chắn mà bạn trao cho một đơn vị khác sẽ tăng 25% tốc độ đánh cho đơn vị đó trong 6 giây. Điều này không bao gồm các hiệu ứng hồi phục hoặc các hiệu ứng tác động lên bản thân bạn."
+          },
+          {
+            "itemId": "redemption",
+            "nameVi": "Dây Chuyền Chuộc Tội",
+            "nameEn": "Redemption",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
+            "cost": 2600,
+            "shortEffectVi": "+400 Máu, +300 Năng lượng",
+            "statsVi": [
+              "+400 Máu",
+              "+300 Năng lượng"
+            ],
+            "passiveVi": "Kích hoạt — Phán Quyết: Hồi lại 150 - 350 Máu cho các đơn vị đồng minh và gây sát thương chuẩn bằng 10% Máu tối đa lên tướng địch sau 2,5 giây.",
+            "alternatives": [
+              {
+                "itemId": "mikael-s-blessing",
+                "nameVi": "Chuông Bảo Hộ Mikael",
+                "nameEn": "Mikael's Blessing",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783571078_3222_11zon.avif",
+                "cost": 2500,
+                "shortEffectVi": "+300 Máu",
+                "statsVi": [
+                  "+300 Máu"
+                ],
+                "passiveVi": "Kích hoạt — Thanh Tẩy: Loại bỏ tất cả hiệu ứng khống chế (ngoại trừ Hất Tung và Áp Chế) khỏi một tướng đồng minh và hồi cho họ 100 - 250 Máu."
+              }
+            ]
+          },
+          {
+            "itemId": "harmonic-echo",
+            "nameVi": "Vọng Âm Hòa Điệu",
+            "nameEn": "Harmonic Echo",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
+            "cost": 2700,
+            "shortEffectVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+            "statsVi": [
+              "+75 SMPT",
+              "+300 Năng lượng",
+              "+20 Điểm hồi kỹ năng",
+              "Hồi máu lan đồng minh"
+            ],
+            "passiveVi": "Nội tại — Hòa Điệu: Di chuyển và tung kỹ năng giúp tích cộng dồn. Khi đủ 100 điểm, lần hồi máu hoặc tạo khiên kế tiếp cho đồng minh sẽ hồi máu lan sang tối đa 3 đồng minh xung quanh.",
+            "alternatives": [
+              {
+                "itemId": "oceanids-trident",
+                "nameVi": "Đinh Ba Hải Thần",
+                "nameEn": "Oceanid's Trident",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388583_oceanids-trident.avif",
+                "cost": 2600,
+                "shortEffectVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+                "statsVi": [
+                  "+80 SMPT",
+                  "+200 Máu",
+                  "+10 Điểm hồi kỹ năng",
+                  "Phá tới 50% lá chắn địch"
+                ],
+                "passiveVi": "Nội tại — Phá Khiên: Gây sát thương phép lên tướng địch sẽ giảm lượng lá chắn chúng nhận vào (50% với cận chiến / 30% với đánh xa) trong 3 giây."
+              },
+              {
+                "itemId": "rabadon-deathcap",
+                "nameVi": "Mũ Phù Thủy Rabadon",
+                "nameEn": "Rabadon's Deathcap",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388295_rabadons-deathcap.avif",
+                "cost": 3400,
+                "shortEffectVi": "Khuếch đại tối đa tổng Sức Mạnh Phép Thuật",
+                "statsVi": [
+                  "+130 Sức Mạnh Phép Thuật"
+                ],
+                "passiveVi": "Quá Tải: Tăng tổng Sức Mạnh Phép Thuật thêm 30%.",
+                "tipsVi": "Trang bị khuếch đại sát thương tối thượng cho mọi pháp sư. Không chỉ cộng lượng SMPT khổng lồ mà còn nhân thêm 30% tổng SMPT, đẩy mạnh toàn bộ sát thương kỹ năng lẫn lượng hồi máu theo SMPT."
+              }
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "runeId": "fleet-footwork",
+            "nameVi": "Bước Chân Thần Tốc",
+            "nameEn": "Fleet Footwork",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-06/1749148113_17377296298021.avif",
+            "slotKind": "keystone",
+            "shortTagVi": "Hồi Máu & Tăng Tốc Độ Di Chuyển",
+            "shortDescVi": "Di chuyển và đánh thường tích năng lượng; đòn đánh tích đầy sẽ hồi máu và tăng mạnh Tốc Độ Di Chuyển thoáng chốc.",
+            "detailDescVi": "Tích đầy 100 điểm Tích Điện khi di chuyển và tấn công; đòn đánh kế tiếp hồi phục lượng máu lớn đồng thời tăng tốc chạy giúp trụ đường và thả diều an toàn.",
+            "alternatives": [
+              {
+                "runeId": "aery",
+                "nameVi": "Triệu Hồi Aery",
+                "nameEn": "Aery",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-01/1737729544_8214.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Cấu Rỉa & Tạo Lá Chắn Đồng Minh",
+                "shortDescVi": "Đòn đánh/kỹ năng gọi Aery gây thêm sát thương thích ứng lên địch hoặc tạo lá chắn bảo vệ đồng minh.",
+                "detailDescVi": "Linh hoạt bậc nhất cho Hỗ Trợ Thuật Sư và Pháp Sư cấu rỉa nhờ hồi chiêu cực ngắn."
+              }
+            ]
+          },
+          {
+            "runeId": "font-of-life",
+            "nameVi": "Suối Nguồn Sinh Mệnh",
+            "nameEn": "Font of Life",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392605_font-of-life.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Hồi Máu Cho Bản Thân & Đồng Minh",
+            "shortDescVi": "Làm chậm hoặc bất động tướng địch sẽ đánh dấu giúp bạn và đồng minh hồi máu khi tấn công chúng.",
+            "detailDescVi": "Tăng mạnh khả năng hồi phục trong các pha giao tranh đôi đường Rồng và giao tranh tổng cho Hỗ Trợ có khống chế."
+          },
+          {
+            "runeId": "bone-plating",
+            "nameVi": "Giáp Cốt",
+            "nameEn": "Bone Plating",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392660_bone-plating.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Chống Dồn Sát Thương",
+            "shortDescVi": "Giảm mạnh sát thương từ 3 đòn đánh/kỹ năng kế tiếp của tướng địch.",
+            "detailDescVi": "Sau khi nhận sát thương từ tướng địch, 3 kỹ năng hoặc đòn đánh tiếp theo của chúng trong 1.5 giây sẽ bị giảm lượng sát thương đáng kể.",
+            "tipsVi": "Rất hữu ích khi đi đường gặp các tướng sát thủ dồn sát thương mạnh (như Zed, Fizz, Yasuo), giúp bạn trụ đường an toàn và không bị sốc chết bất ngờ."
+          },
+          {
+            "runeId": "revitalize",
+            "nameVi": "Tiếp Sức",
+            "nameEn": "Revitalize",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392494_revitalize.avif",
+            "slotKind": "primary",
+            "treeVi": "Kiên Định",
+            "shortTagVi": "Tăng Hiệu Quả Hồi Máu & Lá Chắn",
+            "shortDescVi": "Khuếch đại lượng Hồi Máu và Lá Chắn bạn tạo ra hoặc nhận được, tăng mạnh hơn khi mục tiêu dưới 40% Máu.",
+            "detailDescVi": "Lựa chọn cốt lõi cho tướng Hỗ Trợ bảo kê hoặc Đấu Sĩ sở hữu khả năng tự hồi phục lớn.",
+            "alternatives": [
+              {
+                "runeId": "perseverance",
+                "nameVi": "Kiên Cường",
+                "nameEn": "Perseverance",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392452_perseverance.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Giáp & Kháng Phép Khi Bị Khống Chế",
+                "shortDescVi": "Nhận thêm Kháng Hiệu Ứng và tăng mạnh Giáp cùng Kháng Phép mỗi khi dính bất động.",
+                "detailDescVi": "Giúp đấu sĩ/chống chịu đứng vững trước chuỗi khống chế dồn của đội địch."
+              }
+            ]
+          },
+          {
+            "runeId": "transcendence",
+            "nameVi": "Thăng Tiến Sức Mạnh",
+            "nameEn": "Transcendence",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392866_transcendence.avif",
+            "slotKind": "secondary",
+            "treeVi": "Pháp Thuật",
+            "shortTagVi": "Giảm Hồi Chiêu Kỹ Năng",
+            "shortDescVi": "Càng lên cấp càng nhận nhiều Điểm Hồi Kỹ Năng và hoàn trả thời gian hồi chiêu.",
+            "detailDescVi": "Nhận thưởng theo mốc cấp: Cấp 1 nhận +5 Điểm Hồi Kỹ Năng; Cấp 5 nhận thêm +5 Điểm Hồi Kỹ Năng; Cấp 9, sau khi kỹ năng cơ bản trúng mục tiêu sẽ giảm 8% thời gian hồi chiêu (Hồi chiêu: 8 giây).",
+            "alternatives": [
+              {
+                "runeId": "manaflow-band",
+                "nameVi": "Dải Băng Năng Lượng",
+                "nameEn": "Manaflow Band",
+                "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753392903_manaflow-band.avif",
+                "slotKind": "secondary",
+                "shortTagVi": "Tăng Năng Lượng Tối Đa",
+                "shortDescVi": "Tăng vĩnh viễn Năng Lượng tối đa mỗi khi tung kỹ năng trúng tướng địch.",
+                "detailDescVi": "Đánh trúng tướng địch bằng kỹ năng hoặc đòn đánh cường hóa giúp tăng vĩnh viễn 30 Năng Lượng tối đa (tối đa +300 Năng Lượng)."
+              }
+            ]
+          }
+        ],
+        "summonerSpells": [
+          {
+            "spellId": "flash",
+            "nameVi": "Tốc Biến",
+            "nameEn": "Flash",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691694210_flash.avif",
+            "cooldownText": "150 giây",
+            "descriptionVi": "Dịch chuyển tức thời một khoảng ngắn về phía trước hoặc theo hướng chỉ định để mở giao tranh, né kỹ năng hoặc thoát thân."
+          },
+          {
+            "spellId": "heal",
+            "nameVi": "Hồi Máu",
+            "nameEn": "Heal",
+            "iconUrl": "https://wr-meta.com/uploads/posts/2023-08/1691695008_heal.avif",
+            "cooldownText": "130 giây",
+            "descriptionVi": "Hồi máu cho bản thân và tướng đồng minh thấp máu nhất ở gần, đồng thời tăng tốc độ di chuyển trong thoáng chốc."
+          }
+        ]
+      }
+    ],
     "skillOrderMax": [
       "2",
       "1",
@@ -1122,7 +1364,7 @@
           {
             "headingVi": "(P) Sức Mạnh Hợp Âm",
             "linesVi": [
-              "[Điều chỉnh] Stacks are only consumed when attacking champions or epic monsters.",
+              "[Điều chỉnh] Stacks are only consumed when attacking tướng or quái khủng.",
               "[Mới] Grants full stack of passive when respawn."
             ]
           },
@@ -1192,9 +1434,9 @@
           {
             "headingVi": "(P) Sức Mạnh Hợp Âm",
             "linesVi": [
-              "[Xóa bỏ] After casting basic abilities for 3 times, Sona’s empowered attack will gain a bonus effect from the last ability she casts.",
-              "[Mới] After casting basic abilities for 3 times, Sona’s next attack will be empowered, dealing (20~160 + 15% SMPT) bonus Sát thương phép, stunning the target for 0.5s. Casting basic abilities creates a non-stacking buff aura for 3s.",
-              "[Mới] CD of basic abilities will be reduced (level *2%)."
+              "[Xóa bỏ] After casting basic abilities for 3 times, Sona’s empowered attack will gain a cộng thêm effect from the last ability she casts.",
+              "[Mới] After casting basic abilities for 3 times, Sona’s next attack will be empowered, dealing (20~160 + 15% SMPT) cộng thêm Sát thương phép, stunning the target for 0.5s. Casting basic abilities creates a non-stacking buff aura for 3s.",
+              "[Mới] CD of basic abilities will be giảm (level *2%)."
             ]
           },
           {
@@ -1208,17 +1450,17 @@
           {
             "headingVi": "(W) Giai Điệu Khích Lệ",
             "linesVi": [
-              "Health regeneration: 30/45/60/75 + 25% SMPT → 20/35/50/65 + 20% SMPT.",
-              "Bonus Lá chắn of aura effect: 25/55/85/115 + 30% SMPT → 20/50/80/110 + 20% SMPT."
+              "Hồi máu: 30/45/60/75 + 25% SMPT → 20/35/50/65 + 20% SMPT.",
+              "cộng thêm Lá chắn of aura effect: 25/55/85/115 + 30% SMPT → 20/50/80/110 + 20% SMPT."
             ]
           },
           {
             "headingVi": "(R) Khúc Cao Trào",
             "linesVi": [
               "[Xóa bỏ] Nội tại: Reduce 10/20/30% basic Hồi chiêu of basic abilities.",
-              "[Xóa bỏ] Kích hoạt: Strikes an irresistible chord, dealing (150/250/350+50% SMPT) Sát thương phép to enemies hit and stunning them for 1s.",
+              "[Xóa bỏ] Kích hoạt: Strikes an irresistible chord, dealing (150/250/350+50% SMPT) Sát thương phép to kẻ địch hit and stunning them for 1s.",
               "[Mới] Nội tại: The aura will be reinforced for 20s after casting the ability, providing a higher buff effect than usual.",
-              "[Mới] Kích hoạt: Plays a chord that emits a soundwave every 0.75s as it travels to the target location. The soundwave deals (40/80/120 + 15% SMPT) Sát thương phép and stuns enemies hit for the first time for 1s. Enemies caught inside the chord are also slowed."
+              "[Mới] Kích hoạt: Plays a chord that emits a soundwave every 0.75s as it travels to the target location. The soundwave Gây (40/80/120 + 15% SMPT) Sát thương phép and stuns kẻ địch hit for the first time for 1s. kẻ địch caught inside the chord are also slowed."
             ]
           }
         ]

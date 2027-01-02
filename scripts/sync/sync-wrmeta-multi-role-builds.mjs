@@ -320,6 +320,76 @@ function parseLegacySection($, $sec) {
       runes.push(ref);
     });
 
+  // Fallback đọc từ .champ-rune-keystone & .champ-rune-game-tree nếu intro thiếu ngọc
+  if (runes.length < 5) {
+    runes.length = 0;
+    const ksEl = $sec.find('.champ-rune-keystone .wrm2-game-icon, [class*="keystone"] .wrm2-game-icon').first();
+    if (ksEl.length > 0) {
+      const lbl = ksEl.find('.wrm2-game-icon__label').first().text().trim();
+      if (lbl) runes.push(resolveRune(lbl, getImgSrc(ksEl.find('img').first()), 'keystone'));
+    }
+    $sec.find('.champ-rune-game-tree').each((tIdx, tr) => {
+      const tVi = treeNames[tIdx];
+      const slotKind = tIdx === 0 ? 'primary' : 'secondary';
+      const limit = tIdx === 0 ? 3 : 1;
+      let added = 0;
+      $(tr)
+        .find('.wrm2-game-icon')
+        .filter((__, ic) => $(ic).closest('.champ-rune-switch-tray').length === 0)
+        .each((__, ic) => {
+          if (added >= limit) return;
+          const lbl = $(ic).find('.wrm2-game-icon__label').first().text().trim();
+          if (lbl && !runes.some((r) => r.nameEn === lbl)) {
+            runes.push(resolveRune(lbl, getImgSrc($(ic).find('img').first()), slotKind, tVi));
+            added++;
+          }
+        });
+    });
+  }
+
+  // Parse ma trận nâng chiêu 1..15 (.wrm2-legacy-skill-matrix) riêng của lane này
+  const mat = $sec.find('.wrm2-legacy-skill-matrix').first();
+  const keyToSlot = (k) => {
+    const up = String(k || '').trim().toUpperCase();
+    if (up === 'Q' || up === '1') return '1';
+    if (up === 'W' || up === '2') return '2';
+    if (up === 'E' || up === '3') return '3';
+    return null;
+  };
+  const maxRaw = [];
+  mat.find('.champ-max-order b').each((_, b) => {
+    const s = keyToSlot($(b).text());
+    if (s && !maxRaw.includes(s)) maxRaw.push(s);
+  });
+  const skillOrderMax = maxRaw.length === 3 ? maxRaw : ['1', '2', '3'];
+  const grid = { '1': [], '2': [], '3': [], R: [] };
+  const rowDefs = [
+    { cls: '.champ-skill-row.skill-q', slot: '1' },
+    { cls: '.champ-skill-row.skill-w', slot: '2' },
+    { cls: '.champ-skill-row.skill-e', slot: '3' },
+    { cls: '.champ-skill-row.skill-r', slot: 'R' },
+  ];
+  for (const { cls, slot } of rowDefs) {
+    const row = mat.find(cls).first();
+    if (row.length === 0) continue;
+    row.children().slice(1).each((idx, cell) => {
+      const level = idx + 1;
+      if (level < 1 || level > 15) return;
+      const cCls = $(cell).attr('class') || '';
+      const cTxt = $(cell).text().trim();
+      if (cCls.includes('active') || /^[QWER123]$/i.test(cTxt)) {
+        grid[slot].push(level);
+      }
+    });
+  }
+  const allLv = [...grid['1'], ...grid['2'], ...grid['3'], ...grid.R].sort((a, b) => a - b);
+  const isValid15 = allLv.length === 15 && allLv.every((v, idx) => v === idx + 1) && grid.R.length === 3;
+  const fallbackGrid = { '1': [], '2': [], '3': [], R: [5, 9, 13] };
+  fallbackGrid[skillOrderMax[0]] = [1, 4, 6, 7];
+  fallbackGrid[skillOrderMax[1]] = [2, 8, 10, 11];
+  fallbackGrid[skillOrderMax[2]] = [3, 12, 14, 15];
+  const levelGrid = isValid15 ? grid : fallbackGrid;
+
   // Clean Vietnamese intros built from the actual lane items/runes
   const startNames = startItems.map((i) => i.nameVi).join(' + ');
   const coreNames = coreItems.map((i) => i.nameVi).join(' → ');
@@ -348,6 +418,8 @@ function parseLegacySection($, $sec) {
     exampleFullBuild,
     situationalItems,
     runes: runes.slice(0, 5),
+    skillOrderMax,
+    levelGrid,
   };
 }
 

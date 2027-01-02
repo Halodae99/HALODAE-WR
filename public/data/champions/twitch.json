@@ -1117,20 +1117,20 @@
             "headingVi": "(P) Độc Chết Người",
             "linesVi": [
               "Sát thương per stack: 1/2/3/4/5 + 2.5% SMPT → 1/2/3/4/5 + 3% SMPT.",
-              "[Xóa bỏ] Reaching maximum poison stacks on an enemy champion no longer grants 30/35/40/45/50% Tốc Độ Đánh for 5s."
+              "[Xóa bỏ] Reaching maximum poison stacks on an enemy tướng no longer grants 30/35/40/45/50% Tốc Độ Đánh for 5s."
             ]
           },
           {
             "headingVi": "(Q) Đột Kích",
             "linesVi": [
-              "[Mới] After leaving camouflage, Twitch gains 35/40/45/50% bonus Tốc Độ Đánh for 6s.",
+              "[Mới] After leaving camouflage, Twitch gains 35/40/45/50% cộng thêm Tốc Độ Đánh for 6s.",
               "[Xóa bỏ] Basic attacks no longer apply 2 Deadly Venom stacks for 3s after leaving camouflage."
             ]
           },
           {
             "headingVi": "(W) Độc Suy Nhược",
             "linesVi": [
-              "Now grants vision in the area, slows enemies by 30/35/40/45% + 0.06% × SMPT, lasts 3s, and applies 1 Deadly Venom stack each giây."
+              "Now grants vision in the area, slows kẻ địch by 30/35/40/45% + 0.06% × SMPT, lasts 3s, and applies 1 Deadly Venom stack each giây."
             ]
           },
           {
@@ -1199,7 +1199,7 @@
           {
             "headingVi": "(E) Nhiễm Khuẩn",
             "linesVi": [
-              "Bonus Sát thương cơ bản of per stack of poison: 15/20/25/30 → 20/25/30/35."
+              "cộng thêm Sát thương cơ bản of per stack of poison: 15/20/25/30 → 20/25/30/35."
             ]
           }
         ]
@@ -1282,13 +1282,13 @@
           {
             "headingVi": "(P) Độc Chết Người",
             "linesVi": [
-              "Monster Sát thương modification: 170% → 130%."
+              "quái rừng Sát thương modification: 170% → 130%."
             ]
           },
           {
             "headingVi": "(Q) Đột Kích",
             "linesVi": [
-              "Tốc độ di chuyển bonus when not detected by enemy champions: 30% → 20%."
+              "Tốc độ di chuyển cộng thêm when not detected by tướng địch: 30% → 20%."
             ]
           },
           {
@@ -1526,7 +1526,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "3",
+          "1",
+          "2"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            8,
+            10,
+            11
+          ],
+          "2": [
+            3,
+            12,
+            14,
+            15
+          ],
+          "3": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       "jungle": {
         "laneId": "jungle",
@@ -1762,7 +1792,37 @@
               }
             ]
           }
-        ]
+        ],
+        "skillOrderMax": [
+          "3",
+          "2",
+          "1"
+        ],
+        "levelGrid": {
+          "1": [
+            1,
+            12,
+            14,
+            15
+          ],
+          "2": [
+            3,
+            8,
+            10,
+            11
+          ],
+          "3": [
+            2,
+            4,
+            6,
+            7
+          ],
+          "R": [
+            5,
+            9,
+            13
+          ]
+        }
       }
     }
   },

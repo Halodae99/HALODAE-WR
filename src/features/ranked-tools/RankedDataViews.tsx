@@ -866,6 +866,7 @@ export const MetaShiftView: React.FC<{
   lane: LaneId | 'all';
 }> = ({ wrmetaRanked, wrmetaHistory30d, championMap, rankTier, lane }) => {
   const [shiftPeriod, setShiftPeriod] = useState<7 | 14 | 30>(7);
+  const [customShiftDate, setCustomShiftDate] = useState<string>('');
   const [activeBucket, setActiveBucket] = useState<'split' | 'stable' | 'new' | 'dropped'>('split');
   const [selectedShift, setSelectedShift] = useState<WrMetaShiftItem | null>(null);
 
@@ -874,14 +875,15 @@ export const MetaShiftView: React.FC<{
       wrmetaRanked?.metaShift?.byRank?.[rankTier]?.[lane] ??
       wrmetaRanked?.metaShift?.byRank?.[rankTier]?.all ??
       null;
-    if (shiftPeriod === 7 || !wrmetaHistory30d?.dates?.length) return base7;
+    if (!wrmetaHistory30d?.dates?.length || (!customShiftDate && shiftPeriod === 7)) return base7;
 
-    // Compute real 14d / 30d shift from wrmetaHistory30d
+    // Compute real 14d / 30d / custom date shift from wrmetaHistory30d
     const stats = (wrmetaRanked?.statistics?.[rankTier] ?? []).filter((r) =>
       lane === 'all' ? true : r.lane === lane,
     );
-    const dates = wrmetaHistory30d.dates;
-    const oldIdx = Math.max(0, dates.length - shiftPeriod);
+    const dates = wrmetaHistory30d?.dates ?? [];
+    const customIdx = customShiftDate ? dates.indexOf(customShiftDate) : -1;
+    const oldIdx = customIdx >= 0 ? customIdx : Math.max(0, dates.length - shiftPeriod);
     const tierOrder = { 'S+': 4, S: 3, A: 2, B: 1 } as Record<string, number>;
     const toTier = (wr: number) => (wr >= 53.2 ? 'S+' : wr >= 51.4 ? 'S' : wr >= 49.0 ? 'A' : 'B');
 
@@ -925,7 +927,7 @@ export const MetaShiftView: React.FC<{
       counts: { up: up.length, down: down.length, stable: stable.length, new: 0, dropped: 0 },
       lists: { up: up.slice(0, 20), down: down.slice(0, 20), stable: stable.slice(0, 30), new: [], dropped: [] },
     };
-  }, [wrmetaRanked, wrmetaHistory30d, rankTier, lane, shiftPeriod]);
+  }, [wrmetaRanked, wrmetaHistory30d, rankTier, lane, shiftPeriod, customShiftDate]);
 
   if (!shiftData) return null;
   const { counts, lists } = shiftData;
@@ -961,15 +963,33 @@ export const MetaShiftView: React.FC<{
               <button
                 key={p}
                 type="button"
-                onClick={() => setShiftPeriod(p)}
+                onClick={() => {
+                  setShiftPeriod(p);
+                  setCustomShiftDate('');
+                }}
                 className={`rounded px-2.5 py-0.5 text-[10px] font-black uppercase ${
-                  shiftPeriod === p ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
+                  !customShiftDate && shiftPeriod === p ? 'bg-[#1cfb8c] text-[#0c0f10]' : 'text-[#9eb0b8]'
                 }`}
               >
                 {p} ngày
               </button>
             ))}
           </div>
+          {wrmetaHistory30d?.dates && wrmetaHistory30d.dates.length > 1 && (
+            <select
+              aria-label="Chọn ngày biến động tùy chỉnh"
+              value={customShiftDate}
+              onChange={(e) => setCustomShiftDate(e.target.value)}
+              className="rounded border border-[#263036] bg-[#0c0f10] px-2 py-1 text-[10px] font-bold text-[#60f0ff] outline-none focus:border-[#1cfb8c]"
+            >
+              <option value="">Chọn ngày cụ thể</option>
+              {[...wrmetaHistory30d.dates].slice(0, -1).reverse().map((d) => (
+                <option key={d} value={d} className="bg-[#0c0f10] text-white">
+                  So với {d}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
         <div className="flex gap-1.5">
           {(
