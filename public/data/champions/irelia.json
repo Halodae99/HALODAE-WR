@@ -1531,8 +1531,29 @@
     },
     "combos": [
       {
-        "tierVi": "Combo 1 / Khó",
-        "titleVi": "Irelia Ám Sát Bất Ngờ",
+        "tierVi": "Combo 1 / RẤT KHÓ",
+        "titleVi": "Ám Sát Tầm Xa",
+        "steps": [
+          "E1",
+          "R",
+          "F",
+          "Q",
+          "E2",
+          "AA",
+          "W",
+          "Q",
+          "AA",
+          "Q",
+          "AA"
+        ],
+        "introVi": "",
+        "detailVi": "Dùng combo này để ám sát một kẻ địch đang đứng ngoài tầm chiêu. Mở đầu bằng (E1) Bước Nhảy Hoàn Vũ, sau đó bấm (R) Thanh Kiếm Tiên Phong rồi Tốc Biến ngay giữa hoạt ảnh tung chiêu và bấm nối sẵn (Q) Đâm Kiếm. Tung (E2) trong lúc đang lướt. Ngay khi tiếp đất, nối liền tay đánh thường, (W) Vũ Điệu Thách Thức rồi (Q). Kết liễu bằng chuỗi đánh thường, (Q) và đánh thường.",
+        "videoUrl": "https://wr-meta.com/uploads/combo/IRELIA/Irelia%20Assassination.mp4",
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Irelia%20Assassination.avif"
+      },
+      {
+        "tierVi": "Combo 1 / KHÓ",
+        "titleVi": "Ám Sát Bất Ngờ",
         "steps": [
           "E1",
           "R",
@@ -1557,10 +1578,43 @@
           "https://wr-meta.com/uploads/posts/2021-06/1622542997_ireliaq.avif",
           "https://wr-meta.com/uploads/aa.png"
         ],
+        "introVi": "",
+        "detailVi": "Dùng combo này để bất ngờ ám sát kẻ địch. Mở đầu bằng (E1) Bước Nhảy Hoàn Vũ, lập tức tung (R) Thanh Kiếm Tiên Phong và (Q) Đâm Kiếm. Tung (E2) trong lúc đang lướt. Ngay khi tiếp đất, nối liền tay đánh thường, (W) Vũ Điệu Thách Thức rồi (Q). Kết liễu bằng đánh thường, (Q) và đánh thường.",
         "videoUrl": "https://wr-meta.com/uploads/combo/IRELIA/Irelia%20Assassination.mp4",
-        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Irelia%20Assassination.avif",
-        "introVi": "Dùng combo này để bất ngờ ám sát hạ gục một kẻ địch.",
-        "detailVi": "Mở đầu bằng (E1) Bước Nhảy Hoàn Vũ, sau đó tung ngay (R) Thanh Kiếm Tiên Phong rồi (Q) Đâm Kiếm. Kích hoạt (E2) trong lúc đang lướt. Ngay khi tiếp đất, tung liền mạch AA, (W) Vũ Điệu Thách Thức, (Q) liên tiếp. Kết thúc bằng AA, (Q) và AA."
+        "posterUrl": "https://wr-meta.com/uploads/combo-cadr/Irelia%20Assassination.avif"
+      },
+      {
+        "tierVi": "Combo 2 / KHÓ",
+        "titleVi": "Dồn Sát Thương Tiêu Chuẩn",
+        "steps": [
+          "E1",
+          "E2",
+          "Q",
+          "R",
+          "AA",
+          "W",
+          "Q",
+          "AA",
+          "Q",
+          "AA"
+        ],
+        "introVi": "",
+        "detailVi": "Dùng combo này để lao vào dồn sát thương hạ gục kẻ địch. Đặt (E1) Bước Nhảy Hoàn Vũ ra sau lưng đối thủ và bấm ngay (E2) lên vị trí bản thân để làm choáng nhanh. Lập tức (Q) Đâm Kiếm áp sát và bấm nối sẵn (R) Thanh Kiếm Tiên Phong trong lúc lướt. Ngay khi tiếp đất, nối tiếp đánh thường, (W) Vũ Điệu Thách Thức và (Q). Kết thúc bằng đánh thường, (Q) và đánh thường."
+      },
+      {
+        "tierVi": "Combo 3 / KHÓ",
+        "titleVi": "Dồn Sát Thương Đầu Trận",
+        "steps": [
+          "E1",
+          "E2",
+          "Q",
+          "AA",
+          "W",
+          "Q",
+          "AA"
+        ],
+        "introVi": "",
+        "detailVi": "Dùng combo này để lao vào dứt điểm kẻ địch ở những cấp độ đầu. Đặt (E1) Bước Nhảy Hoàn Vũ ra sau lưng đối thủ và bấm ngay (E2) về phía mình để làm choáng nhanh. Lập tức (Q) Đâm Kiếm lao vào. Ngay khi tiếp đất, nối liền tay đánh thường, (W) Vũ Điệu Thách Thức rồi (Q). Kết thúc bằng các đòn đánh thường liên tiếp."
       }
     ],
     "tipsSections": [
@@ -2313,7 +2367,65 @@
           ]
         }
       }
-    }
+    },
+    "gamePlanVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Giai đoạn đầu trận của Irelia rất mạnh. Hãy tìm cơ hội hạ gục đối thủ đi đường từ sớm. Chỉ cần kiếm được một mạng hoặc dẫn trước lượng máu đáng kể, bạn sẽ dễ thở hơn rất nhiều suốt giai đoạn đi đường.",
+          "Khi đạt cấp 5, hãy chơi chủ động hổ báo và tìm góc kết liễu. Cố gắng cấu rỉa cho đối thủ thấp máu trước khi lao vào dồn toàn lực để chắc chắn thắng gọn.",
+          "Hãy nhớ rằng (Q) Đâm Kiếm sẽ được hồi lại ngay nếu dùng để kết liễu lính thấp máu. Luôn quan sát kỹ đợt lính để tận dụng làm bàn đạp lao lên đánh bất ngờ."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Sau khi kết thúc giai đoạn đi đường, hãy di chuyển sang một đường cánh (hoặc giữ đường đơn) để đẩy lẻ. Bạn là tướng đẩy lẻ rất tốt và có thể kéo nhiều sự chú ý của địch về phía mình.",
+          "Nếu có người ra chặn pha đẩy lẻ của bạn, hãy sẵn sàng lao vào đánh luôn. Irelia là một đấu sĩ tay đôi xuất sắc và có thể xử lý phần lớn các tướng khi 1v1.",
+          "Dù thường được giao nhiệm vụ đẩy lẻ, bạn vẫn cần sẵn sàng hội quân với đồng đội nếu đối phương định ép giao tranh. Luôn quan sát bản đồ để đảo sang hỗ trợ kịp thời."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Về cuối trận, hãy tiếp tục đẩy lẻ nếu đồng đội của bạn vẫn an toàn và không có nguy cơ bị bắt lẻ hoặc chết oan.",
+          "Nếu thế trận đang giằng co hoặc đồng đội có nguy cơ bị ép đánh, bạn bắt buộc phải tập trung cùng cả đội để giao tranh tổng.",
+          "Hãy đẩy ở cánh bản đồ gần với mục tiêu lớn tiếp theo để tiện xoay sang ăn cùng đồng đội. Hoặc nếu mang Dịch Chuyển (phù phép giày), bạn có thể đẩy cánh xa rồi Dịch Chuyển ngay về hợp quân khi cần."
+        ]
+      }
+    ],
+    "powerSpikesVi": [
+      {
+        "phase": "early",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Irelia cực kỳ mạnh khi tích đủ cộng dồn (P) Ý Chí Ionia. Đây là thời điểm vàng để cô chủ động lao vào đánh lớn vì sát thương và tốc đánh cộng thêm giúp cô áp đảo hoàn toàn miễn là có mục tiêu để đánh thường. Độ sống sót còn tăng thêm nữa nếu cô liên tục lướt (Q) Đâm Kiếm qua bầy lính thấp máu để hồi chiêu và hồi phục.",
+          "Mảnh trang bị đầu tiên giúp Irelia mạnh lên rõ rệt khi đi đường, vừa tăng sức tay đôi vừa cải thiện khả năng trụ đường. Hiệu quả này càng phát huy tối đa khi (P) Ý Chí Ionia đã đầy cộng dồn.",
+          "Cấp 5 là ngưỡng sức mạnh bước ngoặt giúp Irelia làm chủ hoàn toàn nhịp độ đường. Đối thủ phải cực kỳ dè chừng vì Irelia có thể thổi bay họ bằng combo (R) Thanh Kiếm Tiên Phong và (Q) Đâm Kiếm nếu không né được lần tung chiêu cuối đầu tiên."
+        ]
+      },
+      {
+        "phase": "mid",
+        "ratingVi": "MẠNH",
+        "paragraphsVi": [
+          "Ở cấp 7, Irelia sẽ nâng tối đa (Q) Đâm Kiếm. Khi kỹ năng gây sát thương chủ lực đạt ngưỡng mạnh nhất, cô có thể múa lượn outplay đối thủ liên tục kèm lượng hồi phục rất ổn.",
+          "Khi nâng thêm điểm cho chiêu cuối (R) Thanh Kiếm Tiên Phong, tần suất sử dụng chiêu này tăng lên đáng kể, giúp cô tự tin mở nhiều pha va chạm nhỏ lẻ và thắng phần lớn các kèo tay đôi.",
+          "Irelia cực mạnh trong các pha giao tranh nhỏ nhờ độ cơ động, khả năng giảm sát thương từ (W) và chiêu cuối (R) Thanh Kiếm Tiên Phong. Đánh nhau ở các nút cổ chai trong rừng và hang mục tiêu chắc chắn sẽ giúp cô vượt lên dẫn trước."
+        ]
+      },
+      {
+        "phase": "late",
+        "ratingVi": "TRUNG BÌNH",
+        "paragraphsVi": [
+          "Nâng tối đa chiêu cuối (R) Thanh Kiếm Tiên Phong mang lại bước nhảy sức mạnh cực lớn. Với thời gian hồi chiêu ngắn, cô có thể chủ động đánh nhiều pha hơn và dễ dàng bắt lẻ kẻ địch ở đường cánh.",
+          "Đến lúc này, nhờ lượng trang bị tích lũy, Irelia vừa rất lì lợm vừa gây sát thương khổng lồ. Lượng sát thương bất ngờ của cô đủ khiến đối thủ trở tay không kịp, đặc biệt khi cô chọn được góc đánh bọc sườn.",
+          "Irelia đặc biệt nguy hiểm khi giao tranh ở những khu vực địa hình hẹp. Bức tường kiếm từ (R) Thanh Kiếm Tiên Phong sẽ khóa chặt di chuyển của kẻ địch, tạo điều kiện cho đồng đội cùng lao vào càn quét."
+        ]
+      }
+    ]
   },
   "wrchinaGuide": {
     "available": true,
