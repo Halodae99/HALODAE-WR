@@ -26,6 +26,7 @@ import {
 import { useAppData } from '../../shared/DataContext.tsx';
 import { ChampionAvatar } from '../../shared/ChampionAvatar.tsx';
 import { HexTierBadge, WrMetaFilterBar } from '../ranked-tools/RankedShared.tsx';
+import { RankedToolFooterGuide } from '../ranked-tools/RankedToolFooterGuide.tsx';
 import {
   LANE_MAP_VI,
   LANES_VI,
@@ -786,6 +787,7 @@ export const MetaLabPage: React.FC = () => {
           )}
         </div>
       )}
+      <RankedToolFooterGuide toolId="meta" />
     </div>
   );
 };

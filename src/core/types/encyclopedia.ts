@@ -42,6 +42,7 @@ export interface EncyclopediaItem {
   buildsIntoIds: string[];
   combineCost?: number;
   passivesVi: string[];
+  wrmetaFormulaVi?: string;
 }
 
 export interface EncyclopediaItemEntry {
@@ -65,6 +66,7 @@ export interface EncyclopediaItemEntry {
   buildsIntoIds: string[];
   combineCost?: number;
   passivesVi: string[];
+  wrmetaFormulaVi?: string;
 }
 
 export type EncyclopediaRuneTree =
@@ -83,6 +85,7 @@ export interface EncyclopediaRune {
   slotLabelVi: string;
   summaryVi: string;
   detailVi: string;
+  wrmetaFormulaVi?: string;
 }
 
 export interface EncyclopediaSpell {

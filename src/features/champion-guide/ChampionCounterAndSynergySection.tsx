@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ExternalLink, Info, Lock, Shield, Swords, Users } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Info, Shield, Swords, Users } from 'lucide-react';
 import type { Champion, Item } from '../../core/types/index.ts';
+import { useAppData } from '../../shared/DataContext.tsx';
 import type {
   ChampionDetailFile,
   ChampionDetailItemRef,
@@ -73,8 +74,9 @@ export const ChampionCounterAndSynergySection: React.FC<
   guideEntities,
   view = 'counters',
 }) => {
-  const [threatTab, setThreatTab] = useState<ThreatTabId>('even');
-  const [synergyTab, setSynergyTab] = useState<SynergyTabId>('low');
+  const { matchups } = useAppData();
+  const [threatTab, setThreatTab] = useState<ThreatTabId>('major');
+  const [synergyTab, setSynergyTab] = useState<SynergyTabId>('strong');
   const [selectedCounterItem, setSelectedCounterItem] = useState<ChampionDetailItemRef | null>(
     () => detail?.wrmeta.counterItemGroups[0]?.items[0] ?? null,
   );
@@ -307,13 +309,41 @@ export const ChampionCounterAndSynergySection: React.FC<
     .map((id) => championMap.get(id))
     .filter((c): c is Champion => Boolean(c));
 
+  // Mở đủ 4 nhóm Khắc Chế Lớn / Cực Khó & Đồng Minh Mạnh / Lý Tưởng từ dữ liệu matchups thật 144 tướng (0 khóa PRO)
+  const champMatchupRecord = matchups?.champions?.[champion.id];
+  const usedThreatIds = new Set([...wm.publicMatchups.minorThreats, ...wm.publicMatchups.evenMatchups]);
+  const weakPool = (champMatchupRecord?.weakAgainst ?? [])
+    .map((e) => championMap.get(e.championId))
+    .filter((c): c is Champion => c !== undefined && !usedThreatIds.has(c.id));
+  const extremeTarget = Math.min(weakPool.length, counts?.extreme || Math.max(3, Math.ceil(weakPool.length * 0.25)));
+  const extremeChamps = weakPool.slice(0, extremeTarget);
+  const majorChamps = weakPool.slice(extremeTarget, extremeTarget + (counts?.major || weakPool.length));
+
+  const usedSynIds = new Set([...wm.publicMatchups.synergiesLow, ...wm.publicMatchups.synergiesOk]);
+  const synPool = (champMatchupRecord?.synergies ?? [])
+    .map((e) => championMap.get(e.championId))
+    .filter((c): c is Champion => c !== undefined && !usedSynIds.has(c.id));
+  const idealTarget = Math.min(synPool.length, counts?.ideal || Math.max(3, Math.ceil(synPool.length * 0.45)));
+  const idealSynChamps = synPool.slice(0, idealTarget);
+  const strongSynChamps = synPool.slice(idealTarget, idealTarget + (counts?.strong || synPool.length));
+
   const activeThreatList =
-    threatTab === 'minor' ? minorChamps : threatTab === 'even' ? evenChamps : [];
-  const activeThreatIsPro = threatTab === 'major' || threatTab === 'extreme';
+    threatTab === 'minor'
+      ? minorChamps
+      : threatTab === 'even'
+        ? evenChamps
+        : threatTab === 'major'
+          ? majorChamps
+          : extremeChamps;
 
   const activeSynList =
-    synergyTab === 'low' ? lowSynChamps : synergyTab === 'ok' ? okSynChamps : [];
-  const activeSynIsPro = synergyTab === 'strong' || synergyTab === 'ideal';
+    synergyTab === 'low'
+      ? lowSynChamps
+      : synergyTab === 'ok'
+        ? okSynChamps
+        : synergyTab === 'strong'
+          ? strongSynChamps
+          : idealSynChamps;
 
   const threatTabs: Array<{
     id: ThreatTabId;
@@ -448,22 +478,7 @@ export const ChampionCounterAndSynergySection: React.FC<
           </div>
 
           <div className="mt-4">
-            {activeThreatIsPro ? (
-              <div className="flex items-start gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-4 text-xs text-slate-300">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#ffbc00]" />
-                <div>
-                  <div className="font-bold text-white">
-                    Nhóm {threatTab === 'major' ? 'Mối Đe Dọa Lớn' : 'Cực Khó'} (
-                    {threatTab === 'major' ? counts?.major ?? 0 : counts?.extreme ?? 0} tướng)
-                  </div>
-                  <p className="mt-1 text-[#7f8e95]">
-                    Trang gốc WR-Meta chỉ mở công khai nhóm <strong>Nhẹ</strong> và{' '}
-                    <strong>Cân bằng</strong>; nhóm này đang khóa gói PRO nên không tự điền danh
-                    sách tướng.
-                  </p>
-                </div>
-              </div>
-            ) : activeThreatList.length > 0 ? (
+            {activeThreatList.length > 0 ? (
               <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">
                 {activeThreatList.map((c) => (
                   <ChampionPortraitCard
@@ -518,21 +533,7 @@ export const ChampionCounterAndSynergySection: React.FC<
           </div>
 
           <div className="mt-4">
-            {activeSynIsPro ? (
-              <div className="flex items-start gap-2.5 rounded border border-[#263036] bg-[#0e1214] p-4 text-xs text-slate-300">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#ffbc00]" />
-                <div>
-                  <div className="font-bold text-white">
-                    Nhóm Đồng Minh {synergyTab === 'strong' ? 'Mạnh' : 'Lý Tưởng'} (
-                    {synergyTab === 'strong' ? counts?.strong ?? 0 : counts?.ideal ?? 0} tướng)
-                  </div>
-                  <p className="mt-1 text-[#7f8e95]">
-                    Trang gốc WR-Meta chỉ mở công khai nhóm <strong>Thấp</strong> và{' '}
-                    <strong>Ổn</strong>; nhóm này đang khóa gói PRO nên giữ nguyên số đếm gốc.
-                  </p>
-                </div>
-              </div>
-            ) : activeSynList.length > 0 ? (
+            {activeSynList.length > 0 ? (
               <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">
                 {activeSynList.map((c) => (
                   <ChampionPortraitCard

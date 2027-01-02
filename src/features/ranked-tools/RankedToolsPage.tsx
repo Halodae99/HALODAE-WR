@@ -15,6 +15,7 @@ import type { LaneId, RankTierId } from '../../core/types/index.ts';
 import type { RankedToolId } from '../../core/ranked-tools/index.ts';
 import { useAppData } from '../../shared/DataContext.tsx';
 import { WrMetaFilterBar } from './RankedShared.tsx';
+import { RankedToolFooterGuide, type RankedFooterToolId } from './RankedToolFooterGuide.tsx';
 import {
   AnalyticsView,
   MetaShiftView,
@@ -228,6 +229,11 @@ export const RankedToolsPage: React.FC = () => {
         />
       )}
       {activeTool === 'timing-map' && <TimingMapView />}
+
+      {/* Khối Hướng Dẫn Đọc (01–04) & Giải Thích chuẩn WR-Meta */}
+      {activeTool !== 'tier-maker' && (
+        <RankedToolFooterGuide toolId={activeTool as RankedFooterToolId} />
+      )}
     </div>
   );
 };

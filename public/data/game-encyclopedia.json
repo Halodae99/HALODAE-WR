@@ -54,14 +54,14 @@
       "itemId": "divine-sunderer",
       "nameVi": "Búa Rìu Sát Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753303444_divine-sunderer.avif",
-      "cost": 3400,
+      "cost": 3300,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMCK, +400 Máu, +20 Điểm hồi kỹ năng, Kiếm Phép % Máu & Hồi phục",
+      "statsSummaryVi": "+425 Máu Tối Đa, +25 SMCK, +25 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Vừa đánh theo % máu tối đa vừa hồi máu lớn khi tay đôi với Đỡ đòn.",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -82,7 +82,8 @@
       "wrmetaCategories": [
         "fighter"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "10% cận chiến / 7% đánh xa · 6% cận chiến / 2.5% đánh xa · Hồi chiêu: 1.5s"
     },
     {
       "itemId": "rabadon-deathcap",
@@ -95,7 +96,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+100 SMPT, +7% Xuyên kháng phép, Khuếch đại tổng SMPT cực lớn",
+      "statsSummaryVi": "+130 SMPT",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -126,7 +127,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Khuếch đại mạnh sát thương chí mạng",
+      "statsSummaryVi": "+75 SMCK, +25% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -158,7 +159,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+30 SMCK, +30% Tốc đánh, +250 Máu, +25 Điểm hồi kỹ năng, Kiếm Phép",
+      "statsSummaryVi": "+333 Máu Tối Đa, +36 SMCK, +30% Tốc Độ Đánh, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "sheen",
@@ -176,20 +177,21 @@
         "fighter",
         "marksman"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "bloodthirster",
       "nameVi": "Huyết Kiếm",
       "iconUrl": "https://wr-meta.com/uploads/posts/2024-12/1733876753_3072.avif",
-      "cost": 3300,
+      "cost": 3200,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +25% Chí mạng, Hút máu mạnh & tạo khiên ảo",
+      "statsSummaryVi": "+75 SMCK, +15% Lifesteal",
       "enemyThreatSignals": [
         "heavy_heal",
         "heavy_crit_as"
@@ -222,7 +224,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMCK, +25% Chí mạng, +35% Xuyên giáp",
+      "statsSummaryVi": "+35 SMCK, +35% Xuyên Giáp, +25% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -253,7 +255,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Giáp, +55 Kháng phép, Tăng mạnh kích cỡ, Giáp, Kháng phép & Kháng hiệu ứng khi giao tranh lâu",
+      "statsSummaryVi": "+300 Máu Tối Đa, +50 Giáp, +50 Kháng Phép",
       "counterTipVi": "Biến tướng chống chịu thành bức tường bất tử kèm kháng khống chế trong giao tranh kéo dài.",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -280,14 +282,14 @@
       "itemId": "blade-of-the-ruined-king",
       "nameVi": "Gươm Của Vua Vô Danh",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300221_blade-of-the-ruined-king.avif",
-      "cost": 3200,
+      "cost": 3100,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +10% Hút máu, Sát thương theo % máu hiện tại",
+      "statsSummaryVi": "+40 SMCK, +35% Tốc Độ Đánh, +12% Lifesteal",
       "counterTipVi": "Bào máu cực nhanh các tướng siêu nhiều máu như Mundo, Sion, Heartsteel.",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -309,7 +311,8 @@
         "fighter",
         "marksman"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 30s"
     },
     {
       "itemId": "overlord-s-bloodmail",
@@ -322,7 +325,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+30 SMCK, +450 Máu",
+      "statsSummaryVi": "+450 Máu Tối Đa, +30 SMCK",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -373,14 +376,14 @@
       "itemId": "immortal-shieldbow",
       "nameVi": "Nỏ Tử Thủ",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789130273_immortal-shieldbow.avif",
-      "cost": 3200,
+      "cost": 3000,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +15% Tốc đánh, Khiên bảo hiểm khi thấp máu",
+      "statsSummaryVi": "+55 SMCK, +25% Tỉ Lệ Chí Mạng",
       "counterTipVi": "Giúp Xạ thủ sống sót khi sát thủ địch lao vào dồn sát thương.",
       "enemyThreatSignals": [
         "heavy_shield",
@@ -402,20 +405,21 @@
       "wrmetaCategories": [
         "marksman"
       ],
-      "wrmetaCategory": "marksman"
+      "wrmetaCategory": "marksman",
+      "wrmetaFormulaVi": "Hồi chiêu: 70s"
     },
     {
       "itemId": "riftmaker",
       "nameVi": "Quyền Trượng Ác Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388604_riftmaker.avif",
-      "cost": 3200,
+      "cost": 3100,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 SMPT, +150 Máu, +15% Hút máu toàn phần, Gây sát thương chuẩn giao tranh dài",
+      "statsSummaryVi": "+350 Máu Tối Đa, +70 SMPT, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Chuyển hóa thành sát thương chuẩn xuyên qua lớp kháng phép dày của địch.",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -474,7 +478,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+60 SMPT, +300 Máu, +20% Tốc đánh",
+      "statsSummaryVi": "+300 Máu Tối Đa, +20% Tốc Độ Đánh, +60 SMPT, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "sheen",
@@ -491,7 +495,8 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "hullbreaker",
@@ -504,7 +509,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMCK, +400 Máu, +5% Tốc chạy",
+      "statsSummaryVi": "+400 Máu Tối Đa, +50 SMCK",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -536,7 +541,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +400 Máu",
+      "statsSummaryVi": "+400 Máu Tối Đa, +45 SMCK, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -556,7 +561,8 @@
       "wrmetaCategories": [
         "fighter"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 12s"
     },
     {
       "itemId": "stridebreaker",
@@ -569,7 +575,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +400 Máu, +25% Tốc đánh",
+      "statsSummaryVi": "+400 Máu Tối Đa, +40 SMCK, +25% Tốc Độ Đánh",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -589,7 +595,8 @@
       "wrmetaCategories": [
         "fighter"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 25s"
     },
     {
       "itemId": "galeforce",
@@ -602,7 +609,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+60 SMCK, +25% Chí mạng, +4% Tốc chạy",
+      "statsSummaryVi": "+60 SMCK, +25% Tỉ Lệ Chí Mạng, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -621,7 +628,8 @@
       "wrmetaCategories": [
         "marksman"
       ],
-      "wrmetaCategory": "marksman"
+      "wrmetaCategory": "marksman",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "mercurial-scimitar",
@@ -634,7 +642,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +40 Kháng phép",
+      "statsSummaryVi": "+45 SMCK, +12% Lifesteal, +40 Kháng Phép",
       "enemyThreatSignals": [
         "heavy_mr"
       ],
@@ -655,20 +663,21 @@
         "assassin",
         "marksman"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "guardian-angel",
       "nameVi": "Giáp Thiên Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300268_guardian-angel.avif",
-      "cost": 3100,
+      "cost": 3200,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +40 Giáp, Hồi sinh sau 4 giây khi bị hạ gục",
+      "statsSummaryVi": "+45 SMCK, +40 Giáp",
       "counterTipVi": "Bảo hiểm tối thượng cho chủ lực vật lý ở các pha giao tranh Baron/Rồng Ngàn Tuổi.",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -690,7 +699,8 @@
         "marksman",
         "defense"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 180s"
     },
     {
       "itemId": "spear-of-shojin",
@@ -703,7 +713,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +450 Máu",
+      "statsSummaryVi": "+450 Máu Tối Đa, +40 SMCK",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -735,7 +745,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +15 Điểm hồi kỹ năng, +30% Xuyên giáp, Làm chậm kỹ năng",
+      "statsSummaryVi": "+50 SMCK, +35% Xuyên Giáp, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Rất mạnh cho tướng vật lý tung chiêu nhiều để xuyên giáp và thả diều.",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -759,14 +769,14 @@
       "itemId": "malignance",
       "nameVi": "Ác Tính",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388765_malignance.avif",
-      "cost": 3000,
+      "cost": 2700,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+75 SMPT, +400 Năng lượng, Giảm hồi Chiêu cuối & đốt vùng giảm kháng phép địch",
+      "statsSummaryVi": "+90 SMPT, +500 Năng Lượng Tối Đa, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -798,7 +808,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMCK, +250 Máu, Xuyên giáp phẳng, Khiên chặn 1 kỹ năng địch",
+      "statsSummaryVi": "+250 Máu Tối Đa, +50 SMCK",
       "counterTipVi": "Chặn đứng chiêu khống chế mở giao tranh đầu tiên của địch khi lao vào.",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -819,7 +829,8 @@
       "wrmetaCategories": [
         "assassin"
       ],
-      "wrmetaCategory": "assassin"
+      "wrmetaCategory": "assassin",
+      "wrmetaFormulaVi": "Hồi chiêu: 35 second"
     },
     {
       "itemId": "reality-bender-aram",
@@ -857,7 +868,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +45 Kháng phép, Tạo khiên phép chặn sốc sát thương SMPT",
+      "statsSummaryVi": "+55 SMCK, +45 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Sống sót qua combo dồn sát thương phép của Pháp sư/Sát thủ phép địch.",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -878,7 +889,8 @@
         "assassin",
         "marksman"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 70s"
     },
     {
       "itemId": "terminus",
@@ -891,7 +903,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMCK, +35% Tốc đánh",
+      "statsSummaryVi": "+35 SMCK, +35% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "recurve-bow",
@@ -921,7 +933,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMCK, +30 SMPT, +25% Tốc đánh",
+      "statsSummaryVi": "+35 SMCK, +25% Tốc Độ Đánh, +30 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -952,7 +964,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +18 Xuyên giáp",
+      "statsSummaryVi": "+55 SMCK, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -970,7 +982,8 @@
       "wrmetaCategories": [
         "assassin"
       ],
-      "wrmetaCategory": "assassin"
+      "wrmetaCategory": "assassin",
+      "wrmetaFormulaVi": "Hồi chiêu: 10s"
     },
     {
       "itemId": "banshee-s-veil",
@@ -983,7 +996,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+105 SMPT, +40 Kháng phép, Khiên Phép chặn 1 kỹ năng địch & hồi máu khi vỡ khiên",
+      "statsSummaryVi": "+105 SMPT, +40 Kháng Phép",
       "counterTipVi": "Lớp Khiên Phép Vô Hình cực mạnh giúp Pháp sư chống bắt lẻ, chặn kỹ năng mở giao tranh & sốc phép.",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -1004,20 +1017,21 @@
         "magic",
         "defense"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 30s"
     },
     {
       "itemId": "rapid-firecannon",
       "nameVi": "Đại Bác Liên Thanh",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-09/1789129391_rapid-firecannon.avif",
-      "cost": 3000,
+      "cost": 2650,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35% Tốc đánh, +25% Chí mạng, Tăng tầm đánh đòn tích điện",
+      "statsSummaryVi": "+25% Tỉ Lệ Chí Mạng, +40% Tốc Độ Đánh, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -1075,7 +1089,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+70 SMPT, +300 Máu, +4% Tốc chạy",
+      "statsSummaryVi": "+300 Máu Tối Đa, +70 SMPT, +25 Điểm Hồi Kỹ Năng, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "aether-wisp",
@@ -1105,7 +1119,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu, +50 Giáp, +250 Năng lượng",
+      "statsSummaryVi": "+300 Máu Tối Đa, +50 Giáp, +250 Năng Lượng Tối Đa, +30 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_armor"
       ],
@@ -1124,7 +1138,8 @@
       "wrmetaCategories": [
         "defense"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "sundered-sky",
@@ -1137,7 +1152,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu, +40 SMCK, +15 Điểm hồi kỹ năng, Đòn đánh đầu lên mỗi địch tự chí mạng & hồi máu",
+      "statsSummaryVi": "+350 Máu Tối Đa, +40 SMCK, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Cực khỏe cho Đấu sĩ giao tranh dài nhờ đòn đánh đầu tự chí mạng kèm hồi phục theo máu đã mất.",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -1157,7 +1172,8 @@
       "wrmetaCategories": [
         "fighter"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 6s"
     },
     {
       "itemId": "experimental-hexplate-aram",
@@ -1170,7 +1186,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMCK, +400 Máu, +20% Tốc đánh",
+      "statsSummaryVi": "+400 Máu Tối Đa, +35 SMCK, +20% Tốc Độ Đánh",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_crit_as"
@@ -1190,7 +1206,8 @@
       "wrmetaCategories": [
         "fighter"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 30s"
     },
     {
       "itemId": "cryptbloom",
@@ -1203,7 +1220,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+75 SMPT, +30% Xuyên kháng phép",
+      "statsSummaryVi": "+75 SMPT, +30% Xuyên Kháng Phép, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1223,7 +1240,8 @@
         "magic",
         "support"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "perplexity-aram",
@@ -1254,14 +1272,14 @@
       "itemId": "youmuus-ghostblade",
       "nameVi": "Kiếm Ma Youmuu",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753300869_youmuus-ghostblade.avif",
-      "cost": 3000,
+      "cost": 2900,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +15 Điểm hồi kỹ năng, Xuyên giáp phẳng, Tăng tốc chạy đảo đường",
+      "statsSummaryVi": "+55 SMCK, +15 Xuyên Giáp, +15 Điểm Hồi Kỹ Năng, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1317,7 +1335,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, +30% Xuyên giáp, Vết Thương Sâu",
+      "statsSummaryVi": "+35 SMCK, +30% Xuyên Giáp, +25% Tỉ Lệ Chí Mạng",
       "counterTipVi": "Món đa năng số 1 cho Xạ thủ/Sát thủ vật lý khi địch vừa trâu giáp vừa hồi máu mạnh.",
       "enemyThreatSignals": [
         "heavy_crit_as"
@@ -1378,7 +1396,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
+      "statsSummaryVi": "+55 SMCK, +25% Tỉ Lệ Chí Mạng, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -1397,20 +1415,21 @@
       "wrmetaCategories": [
         "marksman"
       ],
-      "wrmetaCategory": "marksman"
+      "wrmetaCategory": "marksman",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "phantom-dancer",
       "nameVi": "Ma Vũ Song Kiếm",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302001_phantom-dancer.avif",
-      "cost": 3000,
+      "cost": 2650,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMCK, +35% Tốc đánh, +25% Chí mạng, Tốc chạy thả diều",
+      "statsSummaryVi": "+25% Tỉ Lệ Chí Mạng, +40% Tốc Độ Đánh, +7% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -1442,7 +1461,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+70 SMPT, +250 Máu, Thiêu đốt theo % Máu tối đa của mục tiêu",
+      "statsSummaryVi": "+300 Máu Tối Đa, +60 SMPT",
       "counterTipVi": "Đốt chảy máu các tướng Đỡ đòn và Đấu sĩ lên nhiều máu.",
       "enemyThreatSignals": [],
       "buildFromIds": [
@@ -1465,14 +1484,14 @@
       "itemId": "steraks-gage",
       "nameVi": "Móng Vuốt Sterak",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305021_steraks-gage.avif",
-      "cost": 3000,
+      "cost": 3200,
       "tier": "completed",
       "group": "defense",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+400 Máu, Tăng SMCK cơ bản, Tạo lớp khiên lớn & Kháng hiệu ứng khi thấp máu",
+      "statsSummaryVi": "+400 Máu Tối Đa, +20% Tenacity",
       "counterTipVi": "Giúp Đấu sĩ trụ vững trong pha lao vào giữa đội hình nhiều khống chế & dồn sát thương.",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1493,7 +1512,8 @@
         "fighter",
         "defense"
       ],
-      "wrmetaCategory": "fighter"
+      "wrmetaCategory": "fighter",
+      "wrmetaFormulaVi": "Hồi chiêu: 70s"
     },
     {
       "itemId": "yun-tal-wildarrows",
@@ -1506,7 +1526,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMCK, +35% Tốc đánh",
+      "statsSummaryVi": "+50 SMCK, +35% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "b-f-sword",
@@ -1523,20 +1543,21 @@
       "wrmetaCategories": [
         "marksman"
       ],
-      "wrmetaCategory": "marksman"
+      "wrmetaCategory": "marksman",
+      "wrmetaFormulaVi": "Hồi chiêu: 25s"
     },
     {
       "itemId": "nashors-tooth",
       "nameVi": "Nanh Nashor",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302010_nashors-tooth.avif",
-      "cost": 3000,
+      "cost": 2900,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45% Tốc đánh, +20 Điểm hồi kỹ năng, Sát thương thích ứng trên đòn đánh",
+      "statsSummaryVi": "+50% Tốc Độ Đánh, +80 SMPT, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1597,7 +1618,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMCK, +20% Tốc đánh, +25% Chí mạng",
+      "statsSummaryVi": "+50 SMCK, +25% Tỉ Lệ Chí Mạng, +20% Tốc Độ Đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -1631,7 +1652,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+60 SMPT, +1200 Năng lượng",
+      "statsSummaryVi": "+60 SMPT, +1200 Năng Lượng Tối Đa, +25 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "archangels-staff"
@@ -1646,7 +1667,8 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 70s"
     },
     {
       "itemId": "archangels-staff",
@@ -1659,7 +1681,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+500 Năng lượng, +35 SMPT, +20 Điểm hồi kỹ năng, Tích năng lượng & tạo khiên",
+      "statsSummaryVi": "+60 SMPT, +500 Năng Lượng Tối Đa, +25 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "fiendish-codex",
@@ -1691,7 +1713,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +450 Máu",
+      "statsSummaryVi": "+450 Máu Tối Đa, +40 SMCK",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -1727,7 +1749,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +350 Máu, +20 Điểm hồi kỹ năng, Trừ giáp cả đội địch",
+      "statsSummaryVi": "+400 Máu Tối Đa, +40 SMCK, +20 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Giảm giáp mục tiêu giúp cả bạn lẫn Xạ thủ đồng minh bắn đau hơn hẳn.",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -1811,7 +1833,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+95 SMPT, +40% Xuyên kháng phép",
+      "statsSummaryVi": "+95 SMPT, +40% Xuyên Kháng Phép",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1842,7 +1864,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu, +40 Giáp, +40 Kháng phép",
+      "statsSummaryVi": "+300 Máu Tối Đa, +40 Giáp, +40 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr",
@@ -1869,14 +1891,14 @@
       "itemId": "ludens-echo",
       "nameVi": "Vọng Âm Luden",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388218_ludens-echo.avif",
-      "cost": 3000,
+      "cost": 2800,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+85 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Nổ sát thương lan khi tung chiêu",
+      "statsSummaryVi": "+100 SMPT, +500 Năng Lượng Tối Đa, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1894,20 +1916,21 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 9s"
     },
     {
       "itemId": "deaths-dance",
       "nameVi": "Vũ Điệu Tử Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301539_yordle-deaths-dance.avif",
-      "cost": 3000,
+      "cost": 3300,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +40 Giáp, Trì hoãn sát thương nhận vào & hồi máu khi hạ gục",
+      "statsSummaryVi": "+50 SMCK, +45 Giáp, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Tránh bị bốc hơi tức thì trước sát thủ vật lý và lật kèo nhờ hồi máu khi tham gia hạ gục.",
       "enemyThreatSignals": [
         "heavy_heal",
@@ -1937,14 +1960,14 @@
       "itemId": "lich-bane",
       "nameVi": "Kiếm Tai Ương",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388405_lich-bane.avif",
-      "cost": 2950,
+      "cost": 2800,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 SMPT, +5% Tốc chạy, +10 Điểm hồi kỹ năng, Kiếm Phép SMPT",
+      "statsSummaryVi": "+100 SMPT, +10 Điểm Hồi Kỹ Năng, +6% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -1963,7 +1986,8 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "statikk-shiv",
@@ -1976,7 +2000,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +40 SMPT, +30% Tốc đánh, +4% Tốc chạy",
+      "statsSummaryVi": "+40 SMCK, +30% Tốc Độ Đánh, +40 SMPT, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "aether-wisp",
@@ -2007,7 +2031,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+500 Máu, +15 Điểm hồi kỹ năng, Thiêu đốt diện rộng theo Máu tối đa",
+      "statsSummaryVi": "+350 Máu Tối Đa, +40 Giáp, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_armor"
@@ -2039,7 +2063,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+65 SMPT, +350 Máu",
+      "statsSummaryVi": "+350 Máu Tối Đa, +65 SMPT, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_burst"
@@ -2071,7 +2095,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +35% Tốc đánh, +4% Tốc chạy",
+      "statsSummaryVi": "+45 SMCK, +35% Tốc Độ Đánh, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword",
@@ -2094,14 +2118,14 @@
       "itemId": "infinity-orb",
       "nameVi": "Ngọc Vô Cực",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388486_yordle-infinity-orb.avif",
-      "cost": 2900,
+      "cost": 3100,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+85 SMPT, +15 Xuyên kháng phép, Chí mạng kỹ năng lên mục tiêu dưới 35% máu",
+      "statsSummaryVi": "+110 SMPT, +15 Xuyên Kháng Phép",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -2125,14 +2149,14 @@
       "itemId": "eclipse",
       "nameVi": "Nguyệt Đao",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753305145_eclipse.avif",
-      "cost": 2900,
+      "cost": 3000,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +20 Điểm hồi kỹ năng, Gây % máu & tạo khiên khi trúng 2 đòn/chiêu",
+      "statsSummaryVi": "+60 SMCK, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_shield",
         "heavy_burst"
@@ -2189,7 +2213,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMCK, +25% Chí mạng",
+      "statsSummaryVi": "+55 SMCK, +25% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -2222,7 +2246,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+90 SMPT, +15 Xuyên kháng phép, +6% Tốc chạy",
+      "statsSummaryVi": "+90 SMPT, +15 Xuyên Kháng Phép, +6% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -2240,20 +2264,21 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 25s"
     },
     {
       "itemId": "the-collector",
       "nameVi": "Súng Hải Tặc",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753304861_the-collector.avif",
-      "cost": 2900,
+      "cost": 3000,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +25% Chí mạng, Xuyên giáp phẳng, Kết liễu địch dưới 5% máu",
+      "statsSummaryVi": "+50 SMCK, +10 Xuyên Giáp, +25% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [
         "heavy_burst",
         "heavy_crit_as"
@@ -2287,7 +2312,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+700 Máu, Hồi phục cực nhanh ngoài giao tranh khi đủ mốc máu thưởng",
+      "statsSummaryVi": "+700 Máu Tối Đa, +100% Hồi Máu, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_heal"
@@ -2312,14 +2337,14 @@
       "itemId": "force-of-nature",
       "nameVi": "Giáp Thiên Nhiên",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389153_force-of-nature.avif",
-      "cost": 2850,
+      "cost": 2800,
       "tier": "completed",
       "group": "defense",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+350 Máu, +50 Kháng phép, +5% Tốc chạy, Giảm tới 25% sát thương phép nhận vào",
+      "statsSummaryVi": "+400 Máu Tối Đa, +60 Kháng Phép, +5% Tốc Độ Di Chuyển",
       "counterTipVi": "Trang bị kháng phép mạnh nhất cho tướng chống chịu khi gặp đội hình 2+ sát thương phép.",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -2353,7 +2378,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+400 Máu, +40 Kháng phép, Thiêu đốt phép diện rộng xung quanh bản thân",
+      "statsSummaryVi": "+400 Máu Tối Đa, +40 Kháng Phép, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Vừa chống phép vừa đẩy lính và gây sát thương đốt phép diện rộng ổn định trong giao tranh.",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -2387,7 +2412,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 SMCK, +250 Máu, +15 Điểm hồi kỹ năng, Vết Thương Sâu",
+      "statsSummaryVi": "+400 Máu Tối Đa, +45 SMCK, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Lựa chọn cắt hồi máu vừa có máu vừa có sát thương cho Đấu sĩ vật lý.",
       "enemyThreatSignals": [
         "heavy_hp"
@@ -2421,7 +2446,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 SMPT, +500 Năng lượng",
+      "statsSummaryVi": "+80 SMPT, +500 Maximum Năng Lượng, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -2452,7 +2477,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+350 Máu, +70 Giáp, +4% Tốc chạy",
+      "statsSummaryVi": "+350 Máu Tối Đa, +70 Giáp, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
@@ -2486,7 +2511,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+65 Giáp, +400 Máu, Hấp thụ & giảm mạnh sát thương chí mạng",
+      "statsSummaryVi": "+400 Máu Tối Đa, +75 Giáp",
       "counterTipVi": "Khắc tinh số 1 của Yasuo, Yone, Tryndamere và các Xạ thủ lên chí mạng.",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2519,7 +2544,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMCK, +15 Xuyên giáp phẳng, Phá tới 50% lá chắn địch",
+      "statsSummaryVi": "+50 SMCK, +10 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Khắc tinh tuyệt đối của đội hình nhiều khiên (Lulu, Karma, Sett, Shen, Yuumi).",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -2552,7 +2577,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMCK, +1000 Năng lượng, Chuyển hóa năng lượng thành sát thương cộng thêm",
+      "statsSummaryVi": "+40 SMCK, +1200 Năng Lượng Tối Đa, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "tear-of-the-goddess",
@@ -2577,14 +2602,14 @@
       "itemId": "heartsteel",
       "nameVi": "Trái Tim Khổng Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389201_heartsteel.avif",
-      "cost": 2800,
+      "cost": 3000,
       "tier": "completed",
       "group": "defense",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+700 Máu, +150% Hồi máu cơ bản, Cộng dồn Máu tối đa vĩnh viễn theo mỗi cú đập",
+      "statsSummaryVi": "+700 Máu Tối Đa, +150% Hồi Máu, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -2604,7 +2629,8 @@
       "wrmetaCategories": [
         "defense"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 20 second"
     },
     {
       "itemId": "kaenic-rookern",
@@ -2617,7 +2643,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+350 Máu, +80 Kháng phép, Tạo lớp Khiên Phép dày hấp thụ sát thương phép",
+      "statsSummaryVi": "+350 Máu Tối Đa, +100% Hồi Máu, +85 Kháng Phép",
       "counterTipVi": "Lớp Khiên Phép & +80 Kháng phép khắc chế triệt để đội hình 2–3 Pháp sư sốc sát thương phép.",
       "enemyThreatSignals": [
         "heavy_mr",
@@ -2650,7 +2676,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+250 Máu, +50 Giáp, +30 Kháng phép, Đốt sát thương phép theo % máu tối đa địch",
+      "statsSummaryVi": "+250 Máu Tối Đa, +50 Giáp, +30 Kháng Phép",
       "counterTipVi": "Bổ sung đồng đều cả Giáp lẫn Kháng phép kèm sát thương đốt % máu cực mạnh vào tuyến đầu địch.",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -2672,20 +2698,21 @@
         "defense",
         "support"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 3s"
     },
     {
       "itemId": "wits-end",
       "nameVi": "Đao Tím",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753302068_wits-end.avif",
-      "cost": 2700,
+      "cost": 2800,
       "tier": "completed",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45% Tốc đánh, +50 Kháng phép, Sát thương phép trên đòn đánh & hồi phục",
+      "statsSummaryVi": "+50% Tốc Độ Đánh, +45 Kháng Phép, +20% Tenacity",
       "counterTipVi": "Lựa chọn công thủ toàn diện cho tướng đánh tay khi gặp đội hình nhiều sát thương phép.",
       "enemyThreatSignals": [
         "heavy_mr"
@@ -2711,14 +2738,14 @@
       "itemId": "thornmail",
       "nameVi": "Giáp Gai",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389035_thornmail.avif",
-      "cost": 2700,
+      "cost": 2850,
       "tier": "completed",
       "group": "defense",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+75 Giáp, +200 Máu, Phản sát thương đòn đánh & áp Vết Thương Sâu",
+      "statsSummaryVi": "+200 Máu Tối Đa, +75 Giáp",
       "counterTipVi": "Cực kỳ hiệu quả khi địch có Xạ thủ tốc đánh cao hoặc Đấu sĩ hút máu mạnh.",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -2751,7 +2778,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 SMPT",
+      "statsSummaryVi": "+80 SMPT, +25 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -2772,7 +2799,8 @@
       "wrmetaCategories": [
         "magic"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 12s"
     },
     {
       "itemId": "dawncore-aram",
@@ -2804,14 +2832,14 @@
       "itemId": "protectors-vow",
       "nameVi": "Lời Thề Hộ Vệ",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-01/1767914013_3109_11zon.avif",
-      "cost": 2700,
+      "cost": 2450,
       "tier": "completed",
       "group": "support",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+400 Máu, +40 Giáp, +10 Điểm hồi kỹ năng, Tạo lá chắn bảo kê đồng minh gần nhất",
+      "statsSummaryVi": "+200 Máu Tối Đa, +100% Hồi Máu, +40 Giáp, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_shield",
         "heavy_armor"
@@ -2838,14 +2866,14 @@
       "itemId": "frozen-heart",
       "nameVi": "Tim Băng",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389159_frozen-heart.avif",
-      "cost": 2700,
+      "cost": 2550,
       "tier": "completed",
       "group": "defense",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 Giáp, +300 Năng lượng, +25 Điểm hồi kỹ năng, Giảm tốc đánh kẻ địch xung quanh",
+      "statsSummaryVi": "+80 Giáp, +400 Năng Lượng Tối Đa, +20 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Bóp nghẹt tốc độ đánh của Xạ thủ và tướng đánh tay đối phương trong giao tranh.",
       "enemyThreatSignals": [
         "heavy_armor"
@@ -2878,7 +2906,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+70 SMPT, +350 Máu, Kỹ năng gây sát thương sẽ làm chậm địch 30%",
+      "statsSummaryVi": "+350 Máu Tối Đa, +65 SMPT",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -2903,14 +2931,14 @@
       "itemId": "harmonic-echo",
       "nameVi": "Vọng Âm Hòa Điệu",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388518_yordle-harmonic-echo.avif",
-      "cost": 2700,
+      "cost": 2500,
       "tier": "completed",
       "group": "support",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+75 SMPT, +300 Năng lượng, +20 Điểm hồi kỹ năng, Hồi máu lan đồng minh",
+      "statsSummaryVi": "+200 Máu Tối Đa, +25 SMPT, +50% Hồi Năng Lượng, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_heal"
       ],
@@ -2941,7 +2969,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
+      "statsSummaryVi": "+25% Tỉ Lệ Chí Mạng, +45% Tốc Độ Đánh, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -2960,7 +2988,8 @@
       "wrmetaCategories": [
         "marksman"
       ],
-      "wrmetaCategory": "marksman"
+      "wrmetaCategory": "marksman",
+      "wrmetaFormulaVi": "Hồi chiêu: 45s"
     },
     {
       "itemId": "runaan-s-hurricane",
@@ -2973,7 +3002,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
+      "statsSummaryVi": "+40% Tốc Độ Đánh, +25% Tỉ Lệ Chí Mạng, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -3004,7 +3033,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40% Tốc đánh, +25% Chí mạng, +4% Tốc chạy",
+      "statsSummaryVi": "+25% Tỉ Lệ Chí Mạng, +40% Tốc Độ Đánh, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -3036,7 +3065,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu, +30 Giáp, +30 Kháng phép",
+      "statsSummaryVi": "+300 Máu Tối Đa, +30 Giáp, +30 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr"
@@ -3058,7 +3087,8 @@
         "defense",
         "support"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "winters-approach",
@@ -3071,7 +3101,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+500 Máu, +500 Năng lượng",
+      "statsSummaryVi": "+500 Máu Tối Đa, +500 Năng Lượng Tối Đa, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_shield"
@@ -3100,14 +3130,14 @@
       "itemId": "redemption",
       "nameVi": "Dây Chuyền Chuộc Tội",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389247_yordle-redeeming.avif",
-      "cost": 2600,
+      "cost": 2450,
       "tier": "completed",
       "group": "support",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+400 Máu, +300 Năng lượng",
+      "statsSummaryVi": "+40 SMPT, +50% Hồi Năng Lượng, +10 Điểm Hồi Kỹ Năng, +8% Heal and Shield Strength",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -3126,7 +3156,8 @@
         "magic",
         "support"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "oceanids-trident",
@@ -3139,7 +3170,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+80 SMPT, +200 Máu, +10 Điểm hồi kỹ năng, Phá tới 50% lá chắn địch",
+      "statsSummaryVi": "+200 Máu Tối Đa, +80 SMPT, +10 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Cực kỳ lợi hại cho Pháp sư khi team địch spam lá chắn liên tục.",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -3173,7 +3204,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+500 Máu, +1200 Năng lượng",
+      "statsSummaryVi": "+500 Máu Tối Đa, +1200 Năng Lượng Tối Đa, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_hp",
         "heavy_shield"
@@ -3191,20 +3222,21 @@
       "wrmetaCategories": [
         "defense"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 8s"
     },
     {
       "itemId": "ardent-censer",
       "nameVi": "Lư Hương Sôi Sục",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388425_ardent-censer.avif",
-      "cost": 2600,
+      "cost": 2400,
       "tier": "completed",
       "group": "support",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+60 SMPT, +250 Máu, Tăng tốc đánh & sát thương phép đòn đánh cho đồng minh được hồi máu/khiên",
+      "statsSummaryVi": "+50 SMPT, +50% Hồi Năng Lượng, +8% Heal and Shield Strength, +4% Tốc Độ Di Chuyển.",
       "enemyThreatSignals": [
         "heavy_shield"
       ],
@@ -3235,7 +3267,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+60 SMPT",
+      "statsSummaryVi": "+60 SMPT, +50% Hồi Năng Lượng, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "blasting-wand",
@@ -3266,7 +3298,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMPT, +350 Máu, +400 Năng lượng",
+      "statsSummaryVi": "+350 Máu Tối Đa, +50 SMPT, +400 Năng Lượng Tối Đa",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -3297,7 +3329,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+600 Máu",
+      "statsSummaryVi": "+600 Máu Tối Đa, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_mr",
@@ -3319,7 +3351,8 @@
         "defense",
         "support"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 70s"
     },
     {
       "itemId": "mikael-s-blessing",
@@ -3332,7 +3365,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu",
+      "statsSummaryVi": "+300 Máu Tối Đa, +50% Hồi Năng Lượng, +15 Điểm Hồi Kỹ Năng, +9% Heal and Shield Strength",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "forbidden-idol",
@@ -3348,7 +3381,8 @@
       "wrmetaCategories": [
         "support"
       ],
-      "wrmetaCategory": "support"
+      "wrmetaCategory": "support",
+      "wrmetaFormulaVi": "Hồi chiêu: 75s"
     },
     {
       "itemId": "tycoons-plate",
@@ -3380,14 +3414,14 @@
       "itemId": "morellonomicon",
       "nameVi": "Quỷ Thư Morello",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753388237_morellonomicon.avif",
-      "cost": 2500,
+      "cost": 2550,
       "tier": "completed",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+70 SMPT, +150 Máu, +20 Điểm hồi kỹ năng, Vết Thương Sâu",
+      "statsSummaryVi": "+300 Máu Tối Đa, +75 SMPT, +15 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Trang bị cắt hồi máu giá rẻ, hiệu quả cao cho mọi Pháp sư và Hỗ trợ phép.",
       "enemyThreatSignals": [
         "heavy_burst"
@@ -3422,7 +3456,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 SMPT, +4% Tốc chạy",
+      "statsSummaryVi": "+55 SMPT, +50% Năng Lượng Regeneration, +20 Điểm Hồi Kỹ Năng, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "aether-wisp",
@@ -3438,7 +3472,8 @@
       "wrmetaCategories": [
         "support"
       ],
-      "wrmetaCategory": "support"
+      "wrmetaCategory": "support",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "yordle-trap",
@@ -3451,7 +3486,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+200 Máu, +20 Giáp, +20 Kháng phép",
+      "statsSummaryVi": "+200 Máu Tối Đa, +20 Giáp, +20 Kháng Phép, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_armor",
         "heavy_hp"
@@ -3485,7 +3520,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+350 Máu, +45 Kháng phép",
+      "statsSummaryVi": "+350 Máu Tối Đa, +45 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [
         "heavy_mr",
         "heavy_hp"
@@ -3518,7 +3553,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+50 SMPT",
+      "statsSummaryVi": "+50 SMPT, +50% Hồi Năng Lượng, +10 Điểm Hồi Kỹ Năng, +8% Heal and Shield Strength",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "fiendish-codex",
@@ -3547,7 +3582,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu, +25 Giáp, +25 Kháng phép",
+      "statsSummaryVi": "+300 Máu Tối Đa, +25 Giáp, +25 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "cloth-armor",
@@ -3565,7 +3600,8 @@
         "defense",
         "support"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 30s"
     },
     {
       "itemId": "echoes-of-helia",
@@ -3578,7 +3614,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMPT, +200 Máu",
+      "statsSummaryVi": "+200 Máu Tối Đa, +40 SMPT, +50% Hồi Năng Lượng, +20 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "bandleglass-mirror",
@@ -3607,7 +3643,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+200 Máu, +500 Năng lượng",
+      "statsSummaryVi": "+200 Máu Tối Đa, +500 Năng Lượng Tối Đa, +50% Hồi Năng Lượng, +6% Heal and Shield Strength",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "forbidden-idol",
@@ -3641,7 +3677,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+200 Máu, +1200 Năng lượng",
+      "statsSummaryVi": "+200 Máu Tối Đa, +1200 Năng Lượng Tối Đa, +50% Hồi Năng Lượng, +6% Heal and Shield Strength",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "whispering-circlet"
@@ -4630,7 +4666,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "statsSummaryVi": "+10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "spectral-sickle"
@@ -4660,7 +4696,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+175 Máu",
+      "statsSummaryVi": "+175 Máu Tối Đa, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "relic-shield"
@@ -4849,14 +4885,14 @@
       "itemId": "boots-berserkers",
       "nameVi": "Giày Cuồng Nộ",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389864_berserkers-greaves.avif",
-      "cost": 1400,
+      "cost": 1200,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +20 SMCK, +35% Tốc độ đánh",
+      "statsSummaryVi": "+30% Tốc Độ Đánh, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -4882,14 +4918,14 @@
       "itemId": "boots-lucidity",
       "nameVi": "Giày Khai Sáng Ionia",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389658_ionian-boots-of-lucidity.avif",
-      "cost": 1400,
+      "cost": 1000,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +30 Điểm hồi kỹ năng, Giảm hồi Phép bổ trợ",
+      "statsSummaryVi": "+50% Hồi Năng Lượng, +15 Điểm Hồi Kỹ Năng, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ring-of-revelation",
@@ -4913,14 +4949,14 @@
       "itemId": "boots-of-mana",
       "nameVi": "Giày Năng Lượng",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389619_boots-of-mana.avif",
-      "cost": 1400,
+      "cost": 1200,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +55 SMPT, +8 Xuyên kháng phép, Hồi năng lượng",
+      "statsSummaryVi": "+25 SMPT, +8 Xuyên Kháng Phép, +75% Năng Lượng Regeneration, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -4946,14 +4982,14 @@
       "itemId": "boots-gluttonous",
       "nameVi": "Giày Phàm Ăn",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389849_gluttonous-greaves.avif",
-      "cost": 1400,
+      "cost": 1000,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +30 SMCK, +7% Hút máu toàn phần",
+      "statsSummaryVi": "+45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_heal"
       ],
@@ -4978,14 +5014,14 @@
       "itemId": "boots-plated-steelcaps",
       "nameVi": "Giày Thép Gai",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389651_plated-steelcaps.avif",
-      "cost": 1400,
+      "cost": 1200,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +35 Giáp, Giảm mạnh sát thương đòn đánh thường & vật lý",
+      "statsSummaryVi": "+150 Máu Tối Đa, +20 Giáp, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_armor"
       ],
@@ -5011,14 +5047,14 @@
       "itemId": "boots-mercury-treads",
       "nameVi": "Giày Thủy Ngân",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389863_mercurys-treads.avif",
-      "cost": 1400,
+      "cost": 1200,
       "tier": "boots",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+45 Tốc chạy, +35 Kháng phép, +35% Kháng hiệu ứng khống chế",
+      "statsSummaryVi": "+150 Máu Tối Đa, +25 Kháng Phép, +30 Tenacity, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_mr"
       ],
@@ -5051,7 +5087,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+15 SMCK, +10 Xuyên giáp",
+      "statsSummaryVi": "+15 SMCK, +10 Xuyên Giáp, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -5084,7 +5120,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "statsSummaryVi": "+25 Tốc Độ Di Chuyển.",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -5130,14 +5166,14 @@
       "itemId": "enchant-stasis",
       "nameVi": "Phù Phép: Đồng Hồ Cát",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389628_stasis-enchant.avif",
-      "cost": 1000,
+      "cost": 3300,
       "tier": "enchant",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Ngưng đọng 2.5 giây không thể bị chọn làm mục tiêu, né trọn combo dồn sát thương",
+      "statsSummaryVi": "+40 Giáp, +110 SMPT",
       "counterTipVi": "Bấm ngay khi sát thủ địch dồn chiêu cuối (Zed, Fizz, Syndra, Rengar).",
       "enemyThreatSignals": [
         "heavy_armor",
@@ -5158,13 +5194,14 @@
         "magic",
         "defense"
       ],
-      "wrmetaCategory": "magic"
+      "wrmetaCategory": "magic",
+      "wrmetaFormulaVi": "Hồi chiêu: 90s"
     },
     {
       "itemId": "enchant-quicksilver",
       "nameVi": "Phù Phép: Khăn Giải Thuật",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389685_quicksilver-enchant.avif",
-      "cost": 800,
+      "cost": 1100,
       "tier": "enchant",
       "group": "boots_enchant",
       "gameModes": [
@@ -5191,20 +5228,21 @@
       "wrmetaCategories": [
         "mid_tier"
       ],
-      "wrmetaCategory": "mid_tier"
+      "wrmetaCategory": "mid_tier",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "enchant-locket",
       "nameVi": "Phù Phép: Dây Chuyền Iron Solari",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389710_locket-enchant.avif",
-      "cost": 500,
+      "cost": 2500,
       "tier": "enchant",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Tạo lá chắn diện rộng bảo vệ toàn bộ đồng minh xung quanh khỏi sát thương sốc",
+      "statsSummaryVi": "+300 Máu Tối Đa, +30 Giáp, +30 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Khắc chế cực tốt các đội hình sốc sát thương diện rộng (Kennen, Orianna, Brand).",
       "enemyThreatSignals": [
         "heavy_shield",
@@ -5227,7 +5265,8 @@
         "defense",
         "support"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "enchant-protobelt",
@@ -5265,14 +5304,14 @@
       "itemId": "enchant-gargoyle",
       "nameVi": "Phù Phép: Thú Tượng Thạch Giáp",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753389735_stoneplate-enchant.avif",
-      "cost": 500,
+      "cost": 2900,
       "tier": "enchant",
       "group": "boots_enchant",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Tạo lớp lá chắn cực lớn theo Máu tối đa khi đứng giữa đội hình địch",
+      "statsSummaryVi": "+200 Máu Tối Đa, +45 Giáp, +45 Kháng Phép, +10 Điểm Hồi Kỹ Năng",
       "counterTipVi": "Phù phép tối ưu cho tướng chống chịu và đấu sĩ mở giao tranh.",
       "enemyThreatSignals": [
         "heavy_shield",
@@ -5294,7 +5333,8 @@
       "wrmetaCategories": [
         "defense"
       ],
-      "wrmetaCategory": "defense"
+      "wrmetaCategory": "defense",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "itemId": "mejai-s-soulstealer",
@@ -5307,7 +5347,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMPT, +70 Máu",
+      "statsSummaryVi": "+70 Máu Tối Đa, +25 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome"
@@ -5335,7 +5375,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMPT, +25 Kháng phép",
+      "statsSummaryVi": "+40 SMPT, +25 Kháng Phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -5353,7 +5393,8 @@
       "wrmetaCategories": [
         "mid_tier"
       ],
-      "wrmetaCategory": "mid_tier"
+      "wrmetaCategory": "mid_tier",
+      "wrmetaFormulaVi": "Hồi chiêu: 50s"
     },
     {
       "itemId": "b-f-sword",
@@ -5429,14 +5470,14 @@
       "itemId": "seeker-s-armguard",
       "nameVi": "Giáp Tay Seeker",
       "iconUrl": "https://wr-meta.com/uploads/posts/2022-01/1641809649_seekers-armguard.avif",
-      "cost": 1400,
+      "cost": 1200,
       "tier": "component",
       "group": "magic",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMPT, +20 Giáp",
+      "statsSummaryVi": "+20 Giáp, +35 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -5455,7 +5496,8 @@
       "wrmetaCategories": [
         "mid_tier"
       ],
-      "wrmetaCategory": "mid_tier"
+      "wrmetaCategory": "mid_tier",
+      "wrmetaFormulaVi": "Hồi chiêu: 120s"
     },
     {
       "itemId": "zeal",
@@ -5468,7 +5510,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+15% Tốc đánh, +15% Chí mạng, +4% Tốc chạy",
+      "statsSummaryVi": "+15% Tỉ Lệ Chí Mạng, +15% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "brawler-s-gloves",
@@ -5503,7 +5545,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMCK, +15% Chí mạng",
+      "statsSummaryVi": "+20 SMCK, +15% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword",
@@ -5539,7 +5581,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+30 SMPT, +200 Máu",
+      "statsSummaryVi": "+200 Máu Tối Đa, +30 SMPT",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -5572,7 +5614,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMPT, +200 Năng lượng",
+      "statsSummaryVi": "+35 SMPT, +200 Năng Lượng Tối Đa, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -5608,7 +5650,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMCK",
+      "statsSummaryVi": "+25 SMCK, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword",
@@ -5652,7 +5694,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+15 SMCK, +15% Xuyên giáp",
+      "statsSummaryVi": "+15 SMCK, +15% Xuyên Giáp",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword"
@@ -5684,7 +5726,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMCK",
+      "statsSummaryVi": "+20 SMCK, +8% Lifesteal",
       "enemyThreatSignals": [
         "heavy_heal"
       ],
@@ -5745,7 +5787,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMCK, +20 Kháng phép",
+      "statsSummaryVi": "+20 SMCK, +20 Kháng Phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword",
@@ -5769,14 +5811,14 @@
       "itemId": "jaurims-fist",
       "nameVi": "Nắm Đấm Jaurim",
       "iconUrl": "https://wr-meta.com/uploads/posts/2021-01/1611444901_jaurims-fist.webp",
-      "cost": 1200,
+      "cost": 1100,
       "tier": "component",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+15 SMCK, +200 Máu",
+      "statsSummaryVi": "+175 Máu Tối Đa, +15 SMCK",
       "enemyThreatSignals": [
         "heavy_hp"
       ],
@@ -5819,7 +5861,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMCK, +15% Tốc đánh",
+      "statsSummaryVi": "+20 SMCK, +15% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword",
@@ -5853,7 +5895,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+250 Máu",
+      "statsSummaryVi": "+250 Máu Tối Đa, +5 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ring-of-revelation",
@@ -5885,7 +5927,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+175 Máu, +20 Kháng phép",
+      "statsSummaryVi": "+175 Máu Tối Đa, +20 Kháng Phép",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "null-magic-mantle"
@@ -5916,7 +5958,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+200 Máu, +300 Năng lượng",
+      "statsSummaryVi": "+200 Máu Tối Đa, +300 Năng Lượng Tối Đa",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ruby-crystal"
@@ -5967,7 +6009,8 @@
       "wrmetaCategories": [
         "mid_tier"
       ],
-      "wrmetaCategory": "mid_tier"
+      "wrmetaCategory": "mid_tier",
+      "wrmetaFormulaVi": "Hồi chiêu: 20s"
     },
     {
       "itemId": "warden-s-mail",
@@ -6068,7 +6111,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+15 SMCK, +150 Máu",
+      "statsSummaryVi": "+150 Máu Tối Đa, +15 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword"
@@ -6102,7 +6145,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMCK, +8 Xuyên giáp",
+      "statsSummaryVi": "+20 SMCK",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "long-sword"
@@ -6141,7 +6184,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+300 Máu",
+      "statsSummaryVi": "+300 Máu Tối Đa",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ruby-crystal"
@@ -6180,7 +6223,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+175 Máu",
+      "statsSummaryVi": "+175 Máu Tối Đa, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ruby-crystal"
@@ -6230,7 +6273,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 Giáp, +150 Năng lượng",
+      "statsSummaryVi": "+20 Giáp, +150 Năng Lượng Tối Đa, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "cloth-armor"
@@ -6261,7 +6304,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMPT, +10% Xuyên kháng phép",
+      "statsSummaryVi": "+20 SMPT, +10% Xuyên Kháng Phép",
       "enemyThreatSignals": [
         "heavy_burst"
       ],
@@ -6294,7 +6337,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+35 SMPT, +4% Tốc chạy",
+      "statsSummaryVi": "+35 SMPT, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome"
@@ -6330,7 +6373,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 Kháng phép",
+      "statsSummaryVi": "+40 Kháng Phép",
       "enemyThreatSignals": [
         "heavy_mr"
       ],
@@ -6369,7 +6412,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20% Tốc đánh",
+      "statsSummaryVi": "+20% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "dagger"
@@ -6404,7 +6447,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+150 Máu, +4% Tốc chạy",
+      "statsSummaryVi": "+150 Máu Tối Đa, +4% Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ruby-crystal"
@@ -6477,7 +6520,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 SMPT",
+      "statsSummaryVi": "+20 SMPT, +50% Hồi Năng Lượng, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome",
@@ -6504,7 +6547,7 @@
       "itemId": "oblivion-orb",
       "nameVi": "Ngọc Quên Lãng",
       "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985971_3916.avif",
-      "cost": 900,
+      "cost": 800,
       "tier": "component",
       "group": "magic",
       "gameModes": [
@@ -6541,7 +6584,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+25 SMPT",
+      "statsSummaryVi": "+25 SMPT, +10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "amplifying-tome"
@@ -6611,7 +6654,7 @@
       "itemId": "blasting-wand",
       "nameVi": "Gậy Bùng Nổ",
       "iconUrl": "https://wr-meta.com/uploads/posts/2021-03/1616985924_1026.avif",
-      "cost": 800,
+      "cost": 900,
       "tier": "component",
       "group": "magic",
       "gameModes": [
@@ -6689,7 +6732,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20% Tốc đánh",
+      "statsSummaryVi": "+20% Tốc Độ Đánh",
       "enemyThreatSignals": [
         "heavy_crit_as"
       ],
@@ -6745,7 +6788,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "statsSummaryVi": "+10 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "ring-of-revelation"
@@ -6767,7 +6810,8 @@
       "wrmetaCategories": [
         "mid_tier"
       ],
-      "wrmetaCategory": "mid_tier"
+      "wrmetaCategory": "mid_tier",
+      "wrmetaFormulaVi": "Hồi chiêu: 1.5s"
     },
     {
       "itemId": "fated-ashes",
@@ -6811,7 +6855,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "statsSummaryVi": "+25% Hồi Năng Lượng, +6% Heal and Shield Strength",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -6841,7 +6885,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+20 Kháng phép",
+      "statsSummaryVi": "+20 Kháng Phép",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -6895,7 +6939,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+10% Chí mạng",
+      "statsSummaryVi": "+10% Tỉ Lệ Chí Mạng",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -6965,7 +7009,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+150 Máu",
+      "statsSummaryVi": "+150 Máu Tối Đa",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -7007,7 +7051,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+125 Máu",
+      "statsSummaryVi": "+125 Máu Tối Đa",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -7201,7 +7245,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+12% Tốc đánh",
+      "statsSummaryVi": "+12% Tốc Độ Đánh",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -7231,14 +7275,14 @@
       "itemId": "tear-of-the-goddess",
       "nameVi": "Nước Mắt Nữ Thần",
       "iconUrl": "https://wr-meta.com/uploads/posts/2021-01/1611442459_tear-of-the-goddess.webp",
-      "cost": 400,
+      "cost": 500,
       "tier": "component",
       "group": "physical",
       "gameModes": [
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+200 Năng lượng",
+      "statsSummaryVi": "+200 Năng Lượng Tối Đa",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -7268,7 +7312,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "Mảnh ghép hoặc hiệu ứng kích hoạt đặc biệt trong Tốc Chiến",
+      "statsSummaryVi": "+5 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [
@@ -7294,7 +7338,7 @@
       "nameVi": "Giày Phàm Ăn T3",
       "nameEn": "Immortal Treds",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.avif",
-      "cost": 2100,
+      "cost": 2000,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-orage",
@@ -7302,7 +7346,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +40 SMCK, +10% Hút Máu Toàn Phần",
+      "statsSummaryVi": "+45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7319,7 +7363,7 @@
       "nameVi": "Giày Cuồng Nộ T3",
       "nameEn": "Gunmetal Greaves",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561598_gunmetal-greaves.avif",
-      "cost": 2100,
+      "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-orage",
@@ -7327,7 +7371,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +40% Tốc Độ Đánh, +20 SMCK",
+      "statsSummaryVi": "+45% Tốc Độ Đánh, +45 Tốc Độ Di Chuyển, +5% Lifesteal",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7344,7 +7388,7 @@
       "nameVi": "Giày Thủy Ngân T3",
       "nameEn": "Chainlaced Crushers",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561548_chainlaced-crushers.avif",
-      "cost": 2100,
+      "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-green",
@@ -7352,7 +7396,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +200 Máu, +45 Kháng Phép, +30% Kháng Hiệu Ứng",
+      "statsSummaryVi": "+150 Máu Tối Đa, +30 Kháng Phép, +30% Tenacity, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7362,14 +7406,15 @@
       "wrmetaCategories": [
         "boots_t3"
       ],
-      "wrmetaCategory": "boots_t3"
+      "wrmetaCategory": "boots_t3",
+      "wrmetaFormulaVi": "Hồi chiêu: 12s"
     },
     {
       "itemId": "armored-advance-t3",
       "nameVi": "Giày Thép Gai T3",
       "nameEn": "Armored Advance",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561641_armored-advance.avif",
-      "cost": 2100,
+      "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-green",
@@ -7377,7 +7422,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +200 Máu, +45 Giáp",
+      "statsSummaryVi": "+150 Máu Tối Đa, +30 Giáp, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7387,14 +7432,15 @@
       "wrmetaCategories": [
         "boots_t3"
       ],
-      "wrmetaCategory": "boots_t3"
+      "wrmetaCategory": "boots_t3",
+      "wrmetaFormulaVi": "Hồi chiêu: 12s"
     },
     {
       "itemId": "crimson-lucidity-t3",
       "nameVi": "Giày Khai Sáng T3",
       "nameEn": "Crimson Lucidity",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561706_crimson-lucidity.avif",
-      "cost": 2100,
+      "cost": 2000,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-white",
@@ -7402,7 +7448,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +35 Điểm Hồi Kỹ Năng, +15% Giảm Hồi Chiêu Phép Bổ Trợ",
+      "statsSummaryVi": "+75% Năng Lượng Regeneration, +25 Điểm Hồi Kỹ Năng, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7419,7 +7465,7 @@
       "nameVi": "Giày Pháp Sư T3",
       "nameEn": "Spellslinger's Shoes",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561512_spellslingers-shoes.avif",
-      "cost": 2100,
+      "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-blue",
@@ -7427,7 +7473,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +65 SMPT, +12 Xuyên Kháng Phép",
+      "statsSummaryVi": "+35 SMPT, +18 Xuyên Kháng Phép, +8% Xuyên Kháng Phép, +100% Năng Lượng Regeneration, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7444,7 +7490,7 @@
       "nameVi": "Giày Xuyên Giáp T3",
       "nameEn": "Armorcrusher Boots",
       "iconUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.avif",
-      "cost": 2100,
+      "cost": 2200,
       "tier": "boots",
       "group": "boots_enchant",
       "tone": "img-bg2-orage",
@@ -7452,7 +7498,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+55 Tốc Độ Di Chuyển, +40 SMCK, +12 Xuyên Giáp",
+      "statsSummaryVi": "+25 SMCK, +12 Xuyên Giáp, +6% Xuyên Giáp, +45 Tốc Độ Di Chuyển",
       "enemyThreatSignals": [],
       "buildFromIds": [],
       "buildsIntoIds": [],
@@ -7469,7 +7515,7 @@
       "nameVi": "Kiếm Manamune",
       "nameEn": "Manamune",
       "iconUrl": "https://wr-meta.com/uploads/posts/2025-07/1753301442_manamune.avif",
-      "cost": 2800,
+      "cost": 2900,
       "tier": "completed",
       "group": "physical",
       "wrmetaCategory": "fighter",
@@ -7483,7 +7529,7 @@
         "ranked",
         "aram"
       ],
-      "statsSummaryVi": "+40 SMCK, +500 Năng Lượng Tối Đa, +20 Điểm Hồi Kỹ Năng",
+      "statsSummaryVi": "+40 SMCK, +500 Năng Lượng Tối Đa, +15 Điểm Hồi Kỹ Năng",
       "enemyThreatSignals": [],
       "buildFromIds": [
         "tear-of-the-goddess",
@@ -7525,7 +7571,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Ra tay trước địch gây thêm sát thương chuẩn và nhận thưởng vàng trực tiếp.",
-      "detailVi": "Giúp tướng dồn sát thương tầm xa hoặc sát thủ lăn cầu tuyết lượng vàng vượt trội ở giữa trận."
+      "detailVi": "Giúp tướng dồn sát thương tầm xa hoặc sát thủ lăn cầu tuyết lượng vàng vượt trội ở giữa trận.",
+      "wrmetaFormulaVi": "Hồi chiêu: 20-30s"
     },
     {
       "id": "guardian",
@@ -7535,7 +7582,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Tạo lớp lá chắn bảo vệ bản thân và đồng minh gần nhất khi cả hai sắp chịu sát thương lớn.",
-      "detailVi": "Ngọc phòng thủ bảo kê xạ thủ siêu chắc tay khi gặp cặp đôi đường Rồng dồn sát thương mạnh."
+      "detailVi": "Ngọc phòng thủ bảo kê xạ thủ siêu chắc tay khi gặp cặp đôi đường Rồng dồn sát thương mạnh.",
+      "wrmetaFormulaVi": "Lá chắn: 40–165 (/cấp) + 6% cộng thêm Máu + 15% SMPT · Hồi chiêu: 55–25s (/cấp)"
     },
     {
       "id": "glacial-augment",
@@ -7575,7 +7623,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Đánh 3 đòn lên cùng một tướng gây sát thương thích ứng và khiến địch chịu thêm sát thương.",
-      "detailVi": "Cực mạnh cho Lucian, Vayne, Tristana, Renekton hay các tướng kích 3 đòn đánh cực nhanh."
+      "detailVi": "Cực mạnh cho Lucian, Vayne, Tristana, Renekton hay các tướng kích 3 đòn đánh cực nhanh.",
+      "wrmetaFormulaVi": "Hồi chiêu: 4s."
     },
     {
       "id": "electrocute",
@@ -7585,7 +7634,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Trúng 3 đòn đánh hoặc kỹ năng khác nhau trong 3 giây gây nổ sát thương thích ứng lớn.",
-      "detailVi": "Rất mạnh cho Sát thủ và Pháp sư dồn sát thương nhanh giai đoạn đi đường và bắt lẻ chủ lực máu giấy."
+      "detailVi": "Rất mạnh cho Sát thủ và Pháp sư dồn sát thương nhanh giai đoạn đi đường và bắt lẻ chủ lực máu giấy.",
+      "wrmetaFormulaVi": "Sát thương: 60-210 (/cấp) + 10% cộng thêm SMCK + 5% SMPT · Hồi chiêu: 20-13s (/cấp)"
     },
     {
       "id": "phase-rush",
@@ -7595,7 +7645,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Trúng 3 đòn/kỹ năng trong 4 giây nhận bùng nổ tốc chạy, kháng làm chậm và giảm hồi chiêu.",
-      "detailVi": "Tuyệt vời cho Pháp sư kiểm soát hoặc Đấu sĩ cần thả diều, thoát gank hoặc bám đuổi mục tiêu cơ động."
+      "detailVi": "Tuyệt vời cho Pháp sư kiểm soát hoặc Đấu sĩ cần thả diều, thoát gank hoặc bám đuổi mục tiêu cơ động.",
+      "wrmetaFormulaVi": "Thời gian: 3s. · Hồi chiêu: 21-7s (/cấp)"
     },
     {
       "id": "arcane-comet",
@@ -7605,7 +7656,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Kỹ năng trúng tướng triệu hồi thiên thạch rơi xuống vị trí địch gây sát thương diện rộng.",
-      "detailVi": "Hợp nhất với Pháp sư hoặc tướng cấu rỉa có làm chậm/khống chế (Lux, Morgana, Zyra, Syndra, Malphite)."
+      "detailVi": "Hợp nhất với Pháp sư hoặc tướng cấu rỉa có làm chậm/khống chế (Lux, Morgana, Zyra, Syndra, Malphite).",
+      "wrmetaFormulaVi": "Sát thương: (15 to 100) + (2 x total hits on enemy champions) + 10% cộng thêm SMCK + 5% SMPT. · Hồi chiêu: 16-8s (/cấp)"
     },
     {
       "id": "dark-harvest",
@@ -7615,7 +7667,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Gây sát thương lên tướng dưới 50% máu để thu thập Linh Hồn, tăng vĩnh viễn sát thương kết liễu.",
-      "detailVi": "Càng về cuối trận càng mạnh khi tích được nhiều linh hồn, tự làm mới hồi chiêu khi tham gia hạ gục."
+      "detailVi": "Càng về cuối trận càng mạnh khi tích được nhiều linh hồn, tự làm mới hồi chiêu khi tham gia hạ gục.",
+      "wrmetaFormulaVi": "Hồi chiêu: 20s (Resets to 1s on takedown)"
     },
     {
       "id": "aery",
@@ -7625,7 +7678,8 @@
       "tree": "keystone",
       "slotLabelVi": "Ngọc Siêu Cấp",
       "summaryVi": "Cấu rỉa thêm sát thương lên kẻ địch hoặc bay sang tạo lá chắn cho đồng minh.",
-      "detailVi": "Lựa chọn linh hoạt nhất cho Hỗ trợ buff (Lulu, Nami, Janna, Karma) và Pháp sư cấu rỉa liên tục."
+      "detailVi": "Lựa chọn linh hoạt nhất cho Hỗ trợ buff (Lulu, Nami, Janna, Karma) và Pháp sư cấu rỉa liên tục.",
+      "wrmetaFormulaVi": "Sát thương: 15-70 (/cấp) + 10% cộng thêm SMCK + 5% SMPT · Lá chắn: 20-100 (/cấp) + 10% cộng thêm SMCK + 5% SMPT"
     },
     {
       "id": "empowered-attack",
@@ -7645,7 +7699,8 @@
       "tree": "domination",
       "slotLabelVi": "Hàng 1",
       "summaryVi": "Gây thêm sát thương chuẩn lên kẻ địch đang bị làm chậm hoặc khống chế cứng.",
-      "detailVi": "Rất dễ kích hoạt với các tướng có sẵn làm chậm, choáng, trói như Ashe, Lux, Pantheon, Lissandra."
+      "detailVi": "Rất dễ kích hoạt với các tướng có sẵn làm chậm, choáng, trói như Ashe, Lux, Pantheon, Lissandra.",
+      "wrmetaFormulaVi": "Hồi chiêu: 5s"
     },
     {
       "id": "sudden-impact",
@@ -7655,7 +7710,8 @@
       "tree": "domination",
       "slotLabelVi": "Hàng 1",
       "summaryVi": "Sau khi lướt, nhảy, dịch chuyển hoặc thoát tàng hình nhận thêm sát thương chuẩn/xuyên giáp phép.",
-      "detailVi": "Phù hợp tuyệt đối với Sát thủ và Đấu sĩ cơ động (Evelynn, Zed, Akali, Lee Sin, Tryndamere)."
+      "detailVi": "Phù hợp tuyệt đối với Sát thủ và Đấu sĩ cơ động (Evelynn, Zed, Akali, Lee Sin, Tryndamere).",
+      "wrmetaFormulaVi": "Hồi chiêu: 10s"
     },
     {
       "id": "mark-of-the-weak",
@@ -7675,7 +7731,8 @@
       "tree": "domination",
       "slotLabelVi": "Hàng 2",
       "summaryVi": "Gây sát thương liên tiếp bằng kỹ năng lên tướng địch giúp tăng sát thương các chiêu kế tiếp.",
-      "detailVi": "Phát huy tối đa sức mạnh trên tướng xả chuỗi chiêu liên tục trong giao tranh."
+      "detailVi": "Phát huy tối đa sức mạnh trên tướng xả chuỗi chiêu liên tục trong giao tranh.",
+      "wrmetaFormulaVi": "Hồi chiêu: 15s"
     },
     {
       "id": "tyrant",
@@ -7685,7 +7742,8 @@
       "tree": "domination",
       "slotLabelVi": "Hàng 2",
       "summaryVi": "Tăng thêm sát thương khi tấn công mục tiêu đang thấp máu hoặc trong pha lăn cầu tuyết.",
-      "detailVi": "Giúp Sát thủ và chủ lực dễ kết liễu mục tiêu hơn trong các pha dồn sát thương."
+      "detailVi": "Giúp Sát thủ và chủ lực dễ kết liễu mục tiêu hơn trong các pha dồn sát thương.",
+      "wrmetaFormulaVi": "Hồi chiêu: 10s"
     },
     {
       "id": "zombie-ward",
@@ -7825,7 +7883,8 @@
       "tree": "resolve",
       "slotLabelVi": "Hàng 1",
       "summaryVi": "Làm chậm hoặc khống chế địch sẽ đánh dấu giúp bạn và đồng minh đánh vào được hồi máu.",
-      "detailVi": "Rất tốt cho Hỗ trợ đỡ đòn và Pháp sư khống chế nhiều trong giao tranh đường Rồng."
+      "detailVi": "Rất tốt cho Hỗ trợ đỡ đòn và Pháp sư khống chế nhiều trong giao tranh đường Rồng.",
+      "wrmetaFormulaVi": "Hồi chiêu: 15s"
     },
     {
       "id": "demolish",
@@ -7835,7 +7894,8 @@
       "tree": "resolve",
       "slotLabelVi": "Hàng 1",
       "summaryVi": "Đứng cạnh trụ địch tích tụ đòn đánh công phá cực mạnh theo Máu tối đa.",
-      "detailVi": "Vũ khí ăn khiên trụ sớm và đẩy lẻ phá nhà siêu nhanh cho đường Baron (Sion, Mundo, Garen, Tryndamere)."
+      "detailVi": "Vũ khí ăn khiên trụ sớm và đẩy lẻ phá nhà siêu nhanh cho đường Baron (Sion, Mundo, Garen, Tryndamere).",
+      "wrmetaFormulaVi": "Hồi chiêu: 30s"
     },
     {
       "id": "steadfast-bulwark",
@@ -7855,7 +7915,8 @@
       "tree": "resolve",
       "slotLabelVi": "Hàng 2",
       "summaryVi": "Sau khi nhận sát thương từ tướng, 3 đòn/kỹ năng kế tiếp từ địch bị giảm mạnh sát thương.",
-      "detailVi": "Khắc chế mạnh các tướng dồn combo 1 nhịp (Zed, Renekton, Fizz, Riven, Pantheon)."
+      "detailVi": "Khắc chế mạnh các tướng dồn combo 1 nhịp (Zed, Renekton, Fizz, Riven, Pantheon).",
+      "wrmetaFormulaVi": "Hồi chiêu: 40s"
     },
     {
       "id": "second-wind",
@@ -7875,7 +7936,8 @@
       "tree": "resolve",
       "slotLabelVi": "Hàng 2",
       "summaryVi": "Khi tụt xuống dưới 35% máu tự động bật lớp lá chắn chống sốc sát thương.",
-      "detailVi": "Lớp bảo hiểm cực ngon ở đầu trận giúp chủ lực thoát chết trước combo dồn sát thương bất ngờ."
+      "detailVi": "Lớp bảo hiểm cực ngon ở đầu trận giúp chủ lực thoát chết trước combo dồn sát thương bất ngờ.",
+      "wrmetaFormulaVi": "Hồi chiêu: 60s"
     },
     {
       "id": "perseverance",
@@ -8005,7 +8067,8 @@
       "tree": "inspiration",
       "slotLabelVi": "Hàng 2",
       "summaryVi": "Nhận thêm Điểm Hồi Kỹ Năng theo cấp độ và giảm hồi chiêu cơ bản khi tham gia hạ gục ở cấp 11.",
-      "detailVi": "Một trong những ngọc phụ mạnh nhất cho mọi Pháp sư, Hỗ trợ và Đấu sĩ đánh bằng kỹ năng."
+      "detailVi": "Một trong những ngọc phụ mạnh nhất cho mọi Pháp sư, Hỗ trợ và Đấu sĩ đánh bằng kỹ năng.",
+      "wrmetaFormulaVi": "Hồi chiêu: 8s"
     },
     {
       "id": "nimbus-cloak",
@@ -8045,7 +8108,8 @@
       "tree": "inspiration",
       "slotLabelVi": "Hàng 3",
       "summaryVi": "Kỹ năng trúng tướng địch đốt thêm sát thương phép ngay lập tức ở giai đoạn đi đường.",
-      "detailVi": "Tạo áp lực đè đường sớm cực tốt cho Pháp sư và Hỗ trợ cấu rỉa."
+      "detailVi": "Tạo áp lực đè đường sớm cực tốt cho Pháp sư và Hỗ trợ cấu rỉa.",
+      "wrmetaFormulaVi": "Hồi chiêu: 8s"
     }
   ],
   "spells": [

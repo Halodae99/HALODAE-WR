@@ -617,6 +617,11 @@ export const EncyclopediaPage: React.FC = () => {
                           <p className="text-xs leading-relaxed text-[#c9c9c9]">
                             <RichSkillText text={r.detailVi} skills={EMPTY_SKILLS} />
                           </p>
+                          {r.wrmetaFormulaVi && (
+                            <div className="rounded border border-[#1cfb8c]/35 bg-[#0a1612] px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#1cfb8c]">
+                              <RichSkillText text={r.wrmetaFormulaVi} skills={EMPTY_SKILLS} />
+                            </div>
+                          )}
                         </div>
                       );
                     })}
@@ -892,6 +897,12 @@ export const EncyclopediaPage: React.FC = () => {
                     </li>
                   ))}
                 </ul>
+                {selectedItem.wrmetaFormulaVi && (
+                  <div className="mt-2 rounded border border-[#1cfb8c]/40 bg-[#0a1612] px-3 py-2 font-mono text-xs font-bold text-[#1cfb8c]">
+                    <span className="uppercase text-[#60f0ff]">Thông số chi tiết Patch 7.3i: </span>
+                    <RichSkillText text={selectedItem.wrmetaFormulaVi} skills={EMPTY_SKILLS} />
+                  </div>
+                )}
                 {selectedItem.counterTipVi && (
                   <div className="mt-2 rounded border border-[#ffbc00]/35 bg-[#ffbc00]/10 px-3 py-2 text-xs text-white">
                     <strong className="font-mono uppercase text-[#ffbc00]">Mẹo khắc chế:</strong>{' '}
